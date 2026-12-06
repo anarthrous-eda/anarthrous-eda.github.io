@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copperhead PCB Analysis Suite - Anarthrous EDA</title>
+<meta name="description" content="Copperhead PCB Analysis Suite: open-source PCB power, signal and thermal analysis tools from Anarthrous EDA.">
+<link rel="icon" href="assets/copperhead-gem.svg" type="image/svg+xml">
+<script>
+  /* Theme: the visitor's choice if they made one, otherwise their system setting. */
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-color', dark ? 'dark' : 'light');
+  })();
+</script>
+<style>
+  :root {
+    --bg: #eef0f3;
+    --card: #ffffff;
+    --ink: #16202c;
+    --muted: #4a5563;
+    --faint: #6b7685;
+    --rule: #e3e7ec;
+    --copper: #B87333;
+    --link: #2c63ab;
+    --link-hover: #1f4f8f;
+    --power: #4E9A6B;
+    --signal: #4A7FC1;
+    --thermal: #C8553D;
+    --hover: #f5f6f8;
+    --chip-line: #d5dae1;
+    --badge: #f0f2f5;
+    --released-bg: #e7f3ec; --released-ink: #2f6b46;
+    --pre-bg: #fbf0e3; --pre-ink: #8a5420;
+    --btn: #16202c; --btn-hover: #2a3746; --btn-ink: #ffffff; --btn-line: #16202c;
+    --card-line: transparent;
+    color-scheme: light;
+  }
+  html[data-color="dark"] {
+    /* Matches the FYSA desktop app's dark theme */
+    --bg: #2b2b2b;
+    --card: #333333;
+    --card-line: #555555;
+    --ink: #e6e6e6;
+    --muted: #909090;
+    --faint: #909090;
+    --rule: #555555;
+    --link: #b8d4ff;
+    --link-hover: #d6e6ff;
+    --hover: #3c3c3c;
+    --chip-line: #555555;
+    --badge: #3c3c3c;
+    --released-bg: #33402f; --released-ink: #9fd3a8;
+    --pre-bg: #45392c; --pre-ink: #f0b97a;
+    --btn: #3c3c3c; --btn-hover: #464646; --btn-ink: #e6e6e6; --btn-line: #545454;
+    color-scheme: dark;
+  }
+  html[data-color="dark"] .app h2 { color: #ffffff; }
+  html:not([data-color="dark"]) .on-dark,
+  html[data-color="dark"] .on-light { display: none !important; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  a { color: var(--link); }
+  a:hover { color: var(--link-hover); }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 40px 20px 32px; position: relative; }
+  .theme-toggle {
+    position: absolute; top: 52px; right: 32px; z-index: 1;
+    width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--chip-line);
+    background: var(--card); color: var(--muted); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .theme-toggle:hover { color: var(--ink); background: var(--hover); }
+  .theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  .theme-toggle svg { width: 20px; height: 20px; }
+
+  /* ---------- Hero: lock-up L7 ---------- */
+  .hero {
+    background: var(--card);
+    border: 1px solid var(--card-line);
+    border-radius: 14px;
+    padding: 36px 28px 32px;
+    display: flex; flex-direction: column; align-items: center; gap: 22px;
+  }
+  .eyebrow { font-size: 12px; letter-spacing: 3px; color: var(--faint); font-weight: 600; margin: 0; }
+  .lockup { display: flex; align-items: center; justify-content: center; gap: 22px; margin: 0; }
+  .lockup .gem { width: clamp(64px, 14vw, 104px); height: auto; flex: none; }
+  .lockup .wordmark { width: clamp(220px, 52vw, 420px); height: auto; }
+  .divider { width: 90%; height: 2px; background: var(--copper); opacity: 0.6; border: 0; margin: 0; }
+  .tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; }
+  .tool {
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    text-decoration: none; color: inherit; padding: 10px 4px 12px; border-radius: 10px;
+    transition: background-color 0.15s ease;
+  }
+  .tool:hover, .tool:focus-visible { background: var(--hover); color: inherit; }
+  .tool .mark-box { height: clamp(60px, 13vw, 96px); display: flex; align-items: center; }
+  .tool .mark { height: 100%; width: auto; }
+  .tool .mark.fypa { height: 77%; } /* the fangs sit smaller, as on the canvas */
+  .tool .word-box { width: min(136px, 86%); aspect-ratio: 922 / 270; display: flex; align-items: center; }
+  .tool .tool-word { width: 100%; height: auto; }
+  .tool .label { display: flex; align-items: center; gap: 7px; font-size: 13.5px; color: var(--muted); }
+  .tool .label img { width: 24px; height: 24px; flex: none; }
+
+  .strap { text-align: center; color: var(--muted); font-size: 17px; max-width: 640px; margin: 28px auto 8px; }
+
+  .imports { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 10px; margin: 14px auto 0; }
+  .imports .lead { font-size: 14px; font-weight: 600; color: var(--muted); margin-right: 2px; }
+  .chip { font-size: 14px; font-weight: 600; color: var(--ink); background: var(--card); border: 1px solid var(--chip-line); padding: 5px 12px; border-radius: 999px; }
+
+  /* ---------- Tool sections ---------- */
+  .apps { display: flex; flex-direction: column; gap: 18px; margin-top: 24px; }
+  .app {
+    background: var(--card); border-radius: 14px; padding: 26px 28px;
+    display: grid; grid-template-columns: 64px 1fr; gap: 6px 20px;
+    border: 1px solid var(--card-line);
+    border-left: 5px solid var(--accent);
+    scroll-margin-top: 16px;
+  }
+  .app > img { width: 64px; height: 64px; grid-row: span 3; }
+  .app h2 { margin: 0; font-size: 22px; letter-spacing: -0.2px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+  .app h2 .desc { font-size: 15px; font-weight: 500; color: var(--muted); }
+  .app .expansion { margin: 0; font-size: 14px; color: var(--faint); }
+  .app p.body { margin: 8px 0 0; color: var(--ink); }
+  .app .meta { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 12px; }
+  .status { font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--badge); color: var(--muted); }
+  .status.released { background: var(--released-bg); color: var(--released-ink); }
+  .status.prerelease { background: var(--pre-bg); color: var(--pre-ink); }
+  .gh {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--btn); color: var(--btn-ink); text-decoration: none; border: 1px solid var(--btn-line);
+    font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 8px;
+  }
+  .gh:hover { background: var(--btn-hover); color: var(--btn-ink); }
+  .gh svg { width: 18px; height: 18px; fill: currentColor; }
+
+  footer { text-align: center; color: var(--faint); font-size: 13.5px; padding: 36px 20px 8px; }
+
+  @media (max-width: 560px) {
+    .hero { padding: 28px 14px 24px; }
+    .theme-toggle { top: 46px; right: 26px; width: 40px; height: 40px; }
+    .lockup { gap: 14px; }
+    .tool .label span { font-size: 12px; }
+    .app { grid-template-columns: 1fr; padding: 22px 20px; }
+    .app > img { width: 52px; height: 52px; grid-row: auto; }
+    .app .meta { grid-column: 1; }
+  }
+  @media (max-width: 420px) {
+    .tool .label img { display: none; }
+    .tool .label span { font-size: 11.5px; white-space: nowrap; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+    <svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+  </button>
+
+  <header class="hero">
+    <p class="eyebrow">ANARTHROUS EDA</p>
+    <h1 class="lockup">
+      <img class="gem" src="assets/copperhead-gem.svg" alt="">
+      <img class="wordmark on-light" src="assets/copperhead-wordmark.svg" alt="Copperhead PCB Analysis Suite">
+      <img class="wordmark on-dark" src="assets/copperhead-wordmark-dark.svg" alt="Copperhead PCB Analysis Suite">
+    </h1>
+    <hr class="divider">
+    <nav class="tools" aria-label="Tools in the suite">
+      <a class="tool" href="#fypa">
+        <span class="mark-box"><img class="mark fypa" src="assets/fypa-mark.png" alt=""></span>
+        <span class="word-box"><img class="tool-word on-light" src="assets/fypa-wordmark.png" alt="FYPA"><img class="tool-word on-dark" src="assets/fypa-wordmark-dark.png" alt="FYPA"></span>
+        <span class="label"><img src="assets/pa-icon.svg" alt=""><span>Power Analyser</span></span>
+      </a>
+      <a class="tool" href="#fysa">
+        <span class="mark-box"><img class="mark" src="assets/fysa-mark.svg" alt=""></span>
+        <span class="word-box"><img class="tool-word on-light" src="assets/fysa-wordmark.svg" alt="FYSA"><img class="tool-word on-dark" src="assets/fysa-wordmark-dark.svg" alt="FYSA"></span>
+        <span class="label"><img src="assets/sa-icon.svg" alt=""><span>Signal Analyser</span></span>
+      </a>
+      <a class="tool" href="#fyta">
+        <span class="mark-box"><img class="mark" src="assets/fyta-mark.svg" alt=""></span>
+        <span class="word-box"><img class="tool-word on-light" src="assets/fyta-wordmark.svg" alt="FYTA"><img class="tool-word on-dark" src="assets/fyta-wordmark-dark.svg" alt="FYTA"></span>
+        <span class="label"><img src="assets/ta-icon.svg" alt=""><span>Thermal Analyser</span></span>
+      </a>
+    </nav>
+  </header>
+
+  <p class="strap">Open-source PCB analysis tools for power integrity, signal integrity and thermal design. Each one is built on a finite-element solver.</p>
+
+  <div class="imports" aria-label="Supported imports">
+    <span class="lead">Imports designs from</span>
+    <span class="chip">Altium</span>
+    <span class="chip">KiCad</span>
+    <span class="chip">Gerber</span>
+  </div>
+
+  <section class="apps">
+
+    <article class="app" id="fypa" style="--accent: var(--power)">
+      <img src="assets/pa-icon.svg" alt="">
+      <h2>FYPA <span class="desc">Power Analyser</span></h2>
+      <p class="expansion">FEM Y-parameter Power Analyser</p>
+      <p class="body">Finite-element analysis of PCB power delivery networks. FYPA computes the DC drop across planes, pours and vias, so you can see where voltage is lost before the board is built.</p>
+      <div class="meta">
+        <span class="status released">Released</span>
+        <a class="gh" href="https://github.com/anarthrous-eda/FYPA"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>FYPA on GitHub</a>
+      </div>
+    </article>
+
+    <article class="app" id="fysa" style="--accent: var(--signal)">
+      <img src="assets/sa-icon.svg" alt="">
+      <h2>FYSA <span class="desc">Signal Analyser</span></h2>
+      <p class="expansion">FEM Y-parameter Signal Analyser</p>
+      <p class="body">Signal-integrity analysis of PCB transmission lines. FYSA pairs a finite-element field solver with Y-parameter network analysis to show how traces behave between driver and receiver.</p>
+      <div class="meta">
+        <span class="status">Early development</span>
+        <a class="gh" href="https://github.com/anarthrous-eda/FYSA"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>FYSA on GitHub</a>
+      </div>
+    </article>
+
+    <article class="app" id="fyta" style="--accent: var(--thermal)">
+      <img src="assets/ta-icon.svg" alt="">
+      <h2>FYTA <span class="desc">Thermal Analyser</span></h2>
+      <p class="expansion">FEM &Psi;-parameter Thermal Analyser</p>
+      <p class="body">Steady-state thermal analysis of PCBs. FYTA models how heat spreads from components through the copper and finds the hotspots, using part models built on &theta;<sub>JC</sub> and &theta;<sub>JB</sub>.</p>
+      <div class="meta">
+        <span class="status prerelease">Pre-release</span>
+        <a class="gh" href="https://github.com/anarthrous-eda/FYTA"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>FYTA on GitHub</a>
+      </div>
+    </article>
+
+  </section>
+</main>
+
+<footer>
+  &copy; 2026 Anarthrous EDA &middot; <a href="https://github.com/anarthrous-eda">github.com/anarthrous-eda</a>
+</footer>
+<script>
+  {
+    const root = document.documentElement;
+    const btn = document.querySelector('.theme-toggle');
+    const label = () => btn.setAttribute('aria-label',
+      root.getAttribute('data-color') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    label();
+    btn.addEventListener('click', () => {
+      const next = root.getAttribute('data-color') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-color', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+    /* Follow system changes until the visitor picks a theme themselves. */
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    mq.addEventListener('change', (e) => {
+      let saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-color', e.matches ? 'dark' : 'light'); label(); }
+    });
+  }
+</script>
+</body>
+</html>

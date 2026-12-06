@@ -1,0 +1,26 @@
+<?xml version="1.0"?><svg xmlns="http://www.w3.org/2000/svg" width="450" height="450" viewBox="0 0 450 450">
+  <defs>
+    <linearGradient id="ramp" x1="20" y1="0" x2="430" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8f0da4"/>
+      <stop offset="0.4" stop-color="#e16462"/>
+      <stop offset="0.75" stop-color="#fca636"/>
+      <stop offset="1" stop-color="#f0f921"/>
+    </linearGradient>
+    <clipPath id="ends"><rect x="30" y="0" width="390" height="450"/></clipPath>
+    <path id="traceA" d="M20,132 C90,132 120,318 225,318 C330,318 360,132 430,132"/>
+    <path id="traceB" d="M20,318 C90,318 120,132 225,132 C330,132 360,318 430,318"/>
+    <clipPath id="eyeClip"><rect x="109.375" y="0" width="231.25" height="450"/></clipPath>
+  </defs>
+  <path d="M20,132 C90,132 120,318 225,318 C330,318 360,132 430,132 L430,318 C360,318 330,132 225,132 C120,132 90,318 20,318 Z" fill="#fff" clip-path="url(#eyeClip)"/>
+  <g fill="none" stroke="#000" stroke-width="50">
+    <use href="#traceA"/>
+    <use href="#traceB"/>
+  </g>
+  <g fill="none" stroke="url(#ramp)" stroke-width="30" clip-path="url(#ends)">
+    <use href="#traceA"/>
+    <use href="#traceB"/>
+  </g>
+  <path d="M225,162 Q264,225 225,288 Q186,225 225,162 Z" fill="#000"/>
+  <path d="M22.5,205 L22.5,245 L56.5,225 Z" fill="#8f0da4" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M393.5,205 L393.5,245 L427.5,225 Z" fill="#f0f921" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+</svg>
