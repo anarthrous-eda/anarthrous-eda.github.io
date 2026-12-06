@@ -106,6 +106,9 @@
   .tool .mark.fypa { height: 77%; } /* the fangs sit smaller, as on the canvas */
   .tool .word-box { width: min(136px, 86%); aspect-ratio: 922 / 270; display: flex; align-items: center; }
   .tool .tool-word { width: 100%; height: auto; }
+  /* FYPA's PNGs carry 8 px of room (of 981) each side for the dark outline:
+     widen them by that so the letters stay the size they were. */
+  .tool .tool-word.fypa { flex: none; width: calc(100% * 997 / 981); margin: 0 calc(-100% * 8 / 981); }
   .tool .label { display: flex; align-items: center; gap: 7px; font-size: 13.5px; color: var(--muted); }
   .tool .label img { width: 24px; height: 24px; flex: none; }
 
@@ -133,6 +136,10 @@
   .status { font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--badge); color: var(--muted); }
   .status.released { background: var(--released-bg); color: var(--released-ink); }
   .status.prerelease { background: var(--pre-bg); color: var(--pre-ink); }
+  /* Latest GitHub release, filled in by the script at the foot of the page. */
+  a.status.version { color: var(--ink); text-decoration: none; font-variant-numeric: tabular-nums; }
+  a.status.version:hover, a.status.version:focus-visible { background: var(--hover); color: var(--ink); }
+  .status.version[hidden] { display: none; }
   .gh {
     display: inline-flex; align-items: center; gap: 8px;
     background: var(--btn); color: var(--btn-ink); text-decoration: none; border: 1px solid var(--btn-line);
@@ -176,7 +183,7 @@
     <nav class="tools" aria-label="Tools in the suite">
       <a class="tool" href="#fypa">
         <span class="mark-box"><img class="mark fypa" src="assets/fypa-mark.png" alt=""></span>
-        <span class="word-box"><img class="tool-word on-light" src="assets/fypa-wordmark.png" alt="FYPA"><img class="tool-word on-dark" src="assets/fypa-wordmark-dark.png" alt="FYPA"></span>
+        <span class="word-box"><img class="tool-word fypa on-light" src="assets/fypa-wordmark.png" alt="FYPA"><img class="tool-word fypa on-dark" src="assets/fypa-wordmark-dark.png" alt="FYPA"></span>
         <span class="label"><img src="assets/pa-icon.svg" alt=""><span>Power Analyser</span></span>
       </a>
       <a class="tool" href="#fysa">
@@ -210,6 +217,7 @@
       <p class="body">Finite-element analysis of PCB power delivery networks. FYPA computes the DC drop across planes, pours and vias, so you can see where voltage is lost before the board is built.</p>
       <div class="meta">
         <span class="status released">Released</span>
+        <a class="status version" data-repo="anarthrous-eda/FYPA" hidden></a>
         <a class="gh" href="https://github.com/anarthrous-eda/FYPA"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>FYPA on GitHub</a>
       </div>
     </article>
@@ -263,6 +271,30 @@
       if (!saved) { root.setAttribute('data-color', e.matches ? 'dark' : 'light'); label(); }
     });
   }
+  /* Latest release badges: ask GitHub for each repo's latest (non-pre)
+     release, so a new release shows here without editing the page. Cached
+     for the visit (GitHub allows 60 unauthenticated calls an hour per IP);
+     if the call fails the badge simply stays hidden. */
+  document.querySelectorAll('.status.version[data-repo]').forEach(async (el) => {
+    const repo = el.dataset.repo, key = 'release:' + repo;
+    let rel = null;
+    try { rel = JSON.parse(sessionStorage.getItem(key)); } catch (e) {}
+    if (!rel) {
+      try {
+        const r = await fetch('https://api.github.com/repos/' + repo + '/releases/latest',
+                              { headers: { Accept: 'application/vnd.github+json' } });
+        if (!r.ok) return;
+        const j = await r.json();
+        rel = { tag: j.tag_name, url: j.html_url };
+        try { sessionStorage.setItem(key, JSON.stringify(rel)); } catch (e) {}
+      } catch (e) { return; }
+    }
+    if (!rel || !rel.tag) return;
+    el.textContent = rel.tag;
+    el.href = rel.url;
+    el.title = 'Latest release on GitHub';
+    el.hidden = false;
+  });
 </script>
 </body>
 </html>

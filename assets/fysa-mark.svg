@@ -6,13 +6,13 @@
       <stop offset="0.75" stop-color="#fca636"/>
       <stop offset="1" stop-color="#f0f921"/>
     </linearGradient>
-    <clipPath id="ends"><rect x="30" y="0" width="390" height="450"/></clipPath>
+    <clipPath id="ends"><rect x="27" y="0" width="396" height="450"/></clipPath>
     <path id="traceA" d="M20,132 C90,132 120,318 225,318 C330,318 360,132 430,132"/>
     <path id="traceB" d="M20,318 C90,318 120,132 225,132 C330,132 360,318 430,318"/>
     <clipPath id="eyeClip"><rect x="109.375" y="0" width="231.25" height="450"/></clipPath>
   </defs>
   <path d="M20,132 C90,132 120,318 225,318 C330,318 360,132 430,132 L430,318 C360,318 330,132 225,132 C120,132 90,318 20,318 Z" fill="#fff" clip-path="url(#eyeClip)"/>
-  <g fill="none" stroke="#000" stroke-width="50">
+  <g fill="none" stroke="#000" stroke-width="44">
     <use href="#traceA"/>
     <use href="#traceB"/>
   </g>
