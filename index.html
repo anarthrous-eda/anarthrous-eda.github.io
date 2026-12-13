@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" style="--accent:#B87333;--accent-hi:#deb187;--bright:#DE7A36;--r1:#A3501C;--r2:#CC6A2A;--r3:#E8843F;--r4:#F6A86A;--ramp:linear-gradient(90deg,#A3501C,#CC6A2A,#E8843F,#F6A86A);--ramp-text:linear-gradient(90deg,#CC6A2A,#E8843F,#F6A86A);">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Copperhead PCB Analysis Suite - Anarthrous EDA</title>
 <meta name="description" content="Copperhead PCB Analysis Suite: open-source PCB power, signal and thermal analysis tools from Anarthrous EDA.">
 <link rel="icon" href="assets/copperhead-gem.svg" type="image/svg+xml">
+<meta name="color-scheme" content="light dark">
 <script>
-  /* Theme: the visitor's choice if they made one, otherwise their system setting. */
   (function () {
     var saved = null;
     try { saved = localStorage.getItem('theme'); } catch (e) {}
@@ -16,271 +16,376 @@
   })();
 </script>
 <style>
-  :root {
-    --bg: #eef0f3;
-    --card: #ffffff;
-    --ink: #16202c;
-    --muted: #4a5563;
-    --faint: #6b7685;
-    --rule: #e3e7ec;
-    --copper: #B87333;
-    --link: #2c63ab;
-    --link-hover: #1f4f8f;
-    --power: #376C4B;
-    --signal: #365D8D;
-    --thermal: #A34532;
-    --hover: #f5f6f8;
-    --chip-line: #d5dae1;
-    --badge: #f0f2f5;
-    --released-bg: #e7f3ec; --released-ink: #2f6b46;
-    --pre-bg: #fbf0e3; --pre-ink: #8a5420;
-    --btn: #16202c; --btn-hover: #2a3746; --btn-ink: #ffffff; --btn-line: #16202c;
-    --card-line: transparent;
-    color-scheme: light;
-  }
-  html[data-color="dark"] {
-    /* Matches the FYSA desktop app's dark theme */
-    --bg: #2b2b2b;
-    --card: #333333;
-    --card-line: #555555;
-    --ink: #e6e6e6;
-    --muted: #909090;
-    --faint: #909090;
-    --rule: #555555;
-    --link: #b8d4ff;
-    --link-hover: #d6e6ff;
-    --hover: #3c3c3c;
-    --chip-line: #555555;
-    --badge: #3c3c3c;
-    --released-bg: #33402f; --released-ink: #9fd3a8;
-    --pre-bg: #45392c; --pre-ink: #f0b97a;
-    --btn: #3c3c3c; --btn-hover: #464646; --btn-ink: #e6e6e6; --btn-line: #545454;
-    color-scheme: dark;
-  }
-  html[data-color="dark"] .app h2 { color: #ffffff; }
-  html:not([data-color="dark"]) .on-dark,
-  html[data-color="dark"] .on-light { display: none !important; }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.5;
-  }
-  a { color: var(--link); }
-  a:hover { color: var(--link-hover); }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 40px 20px 32px; position: relative; }
-  .theme-toggle {
-    position: absolute; top: 52px; right: 32px; z-index: 1;
-    width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--chip-line);
-    background: var(--card); color: var(--muted); cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .theme-toggle:hover { color: var(--ink); background: var(--hover); }
-  .theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-  .theme-toggle svg { width: 20px; height: 20px; }
+*{box-sizing:border-box}
+img{max-width:100%}
+.tag{position:absolute;top:12px;right:12px;z-index:2;font:600 11px/1 Inter,"Segoe UI",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;border-radius:999px;backdrop-filter:blur(6px)}
+.tag.real{background:rgba(22,120,70,.85);color:#fff}
+.tag.ill{background:rgba(20,22,28,.75);color:#e6e6e6;border:1px solid rgba(255,255,255,.18)}
+/* before / after */
+.ba{position:relative;overflow:hidden;user-select:none;line-height:0;border-radius:inherit}
+.ba>img,.ba-before img{display:block;width:100%;height:auto}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-before img{width:100%;height:100%}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}
+.ba-handle span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.ba-handle span::before{content:"\2039\00a0\203A";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 20px/1 system-ui;color:#111}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-tag{position:absolute;bottom:14px;font:600 12px/1 Inter,"Segoe UI",system-ui;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px}
+/* small HTML visuals */
+.widget{width:100%;padding:26px;font:14px/1.45 Inter,"Segoe UI",system-ui,sans-serif;color:var(--w-ink,#e6e6e6)}
+.w-head{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;letter-spacing:.04em;color:var(--w-muted,#9aa3af);margin-bottom:14px;text-transform:uppercase}
+.w-head span:first-child{color:var(--w-ink,#e6e6e6);font-weight:700}
+.w-cap table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.w-cap th{text-align:left;font-weight:600;color:var(--w-muted,#9aa3af);font-size:12px;padding:0 8px 8px 0;border-bottom:1px solid var(--w-line,rgba(255,255,255,.12))}
+.w-cap td{padding:10px 8px 10px 0;border-bottom:1px solid var(--w-line,rgba(255,255,255,.08));white-space:nowrap}
+.st{display:inline-block;font-weight:650;font-size:12.5px;padding:3px 9px;border-radius:999px}
+.st.good{background:rgba(60,170,100,.18);color:var(--w-good,#7fe0a8)}
+.st.warn{background:rgba(240,170,60,.18);color:var(--w-warn,#f3c46b)}
+.st.bad{background:rgba(235,80,80,.18);color:var(--w-bad,#ff8f8f)}
+.w-bars{display:grid;gap:14px}
+.w-bar{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center}
+.w-bar span{color:var(--w-ink,#e6e6e6)}
+.w-bar b{font-variant-numeric:tabular-nums;color:var(--w-ink,#e6e6e6)}
+.w-bar i{grid-column:1/-1;height:10px;border-radius:999px;background:var(--w-line,rgba(255,255,255,.08));position:relative;overflow:hidden}
+.w-bar i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);border-radius:999px;background:var(--bright)}
+.w-total{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--w-line,rgba(255,255,255,.12));font-weight:650}
+.w-hot .w-sum{margin:0 0 12px;color:var(--w-muted,#9aa3af)}
+.w-hot ul{list-style:none;margin:0;padding:0}
+.w-hot li{display:grid;grid-template-columns:60px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--w-line,rgba(255,255,255,.08));font-variant-numeric:tabular-nums}
+.w-hot li span:first-child{font-weight:700}
+.code{margin:0;padding:22px 24px;border-radius:12px;background:#0b0d11;color:#d7dce3;font:13.5px/1.75 "JetBrains Mono","Cascadia Code",Consolas,ui-monospace,monospace;overflow-x:auto;border:1px solid rgba(255,255,255,.08);white-space:pre}
+.code .c{color:#6f7884}.code .p{color:var(--bright)}.code .k{color:#fff;font-weight:600}
+/* mockup switcher */
+.mockbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:4px;padding:6px;border-radius:12px;background:rgba(16,18,22,.92);backdrop-filter:blur(10px);box-shadow:0 10px 40px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12);font:600 12.5px/1 Inter,"Segoe UI",system-ui,sans-serif;white-space:nowrap;max-width:calc(100vw - 24px);overflow-x:auto}
+.mockbar a{color:#aab2bd;text-decoration:none;padding:8px 10px;border-radius:8px}
+.mockbar a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.mockbar a[aria-current]{color:#111;background:#fff}
+.mockbar i{width:1px;height:18px;background:rgba(255,255,255,.15);margin:0 4px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-  /* ---------- Hero: lock-up L7 ---------- */
-  .hero {
-    background: var(--card);
-    border: 1px solid var(--card-line);
-    border-radius: 14px;
-    padding: 36px 28px 32px;
-    display: flex; flex-direction: column; align-items: center; gap: 22px;
-  }
-  .eyebrow { font-size: 12px; letter-spacing: 3px; color: var(--faint); font-weight: 600; margin: 0; }
-  .lockup { display: flex; align-items: center; justify-content: center; gap: 22px; margin: 0; }
-  .lockup .gem { width: clamp(64px, 14vw, 104px); height: auto; flex: none; }
-  .lockup .wordmark { width: clamp(220px, 52vw, 420px); height: auto; }
-  .divider { width: 90%; height: 2px; background: var(--copper); opacity: 0.6; border: 0; margin: 0; }
-  .tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; }
-  .tool {
-    display: flex; flex-direction: column; align-items: center; gap: 12px;
-    text-decoration: none; color: inherit; padding: 10px 4px 12px; border-radius: 10px;
-    transition: background-color 0.15s ease;
-  }
-  .tool:hover, .tool:focus-visible { background: var(--hover); color: inherit; }
-  .tool .mark-box { height: clamp(60px, 13vw, 96px); display: flex; align-items: center; }
-  .tool .mark { height: 100%; width: auto; }
-  .tool .mark.fypa { height: 77%; } /* the fangs sit smaller, as on the canvas */
-  .tool .word-box { width: min(136px, 86%); aspect-ratio: 922 / 270; display: flex; align-items: center; }
-  .tool .tool-word { width: 100%; height: auto; }
-  /* FYPA's PNGs carry 8 px of room (of 981) each side for the dark outline:
-     widen them by that so the letters stay the size they were. */
-  .tool .tool-word.fypa { flex: none; width: calc(100% * 997 / 981); margin: 0 calc(-100% * 8 / 981); }
-  .tool .label { display: flex; align-items: center; gap: 7px; font-size: 13.5px; color: var(--muted); }
-  .tool .label img { width: 24px; height: 24px; flex: none; }
+:root{--tx-accent:var(--accent);--hl:color-mix(in srgb,var(--accent) 26%,transparent);--paper:#f3f2ec;--card:#fbfaf6;--ink:#121418;--muted:#575d66;--line:#d6d3c8;--mono:"JetBrains Mono","Cascadia Code",Consolas,ui-monospace,monospace;--w-ink:#e6e6e6;--w-muted:#9aa3af}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:80px}
+a{color:inherit}
+.frame{max-width:1200px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.ramp{height:6px;background:var(--ramp)}
+.nav{display:flex;align-items:center;gap:26px;padding:18px 32px;border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:20}
+.nav .word{height:26px;width:auto;display:block}
+.nav .home{display:flex;padding-right:18px;margin-right:-8px;border-right:1px solid var(--line)}
+.nav .home img{height:22px;width:auto;display:block}
+.suite-link{text-decoration:none}
+.suite-link:hover{color:var(--ink)}
+footer a{color:inherit}
+.nav .role{font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-left:16px;border-left:1px solid var(--line)}
+.nav .sp{flex:1}
+.nav a.l{font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--muted)}
+.nav a.l:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 20px;font-weight:650;text-decoration:none;font-size:15px;border:1px solid var(--ink);border-radius:4px}
+.btn svg{width:16px;height:16px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn.sm{padding:8px 13px;font-size:13px}
+.hero{display:grid;grid-template-columns:1.45fr 1fr;border-bottom:1px solid var(--line)}
+.hero .l{padding:40px 40px 56px 32px;border-right:1px solid var(--line)}
+.label{font:600 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.label b{color:var(--tx-accent)}
+h1{font-size:clamp(40px,5.6vw,72px);line-height:1.02;letter-spacing:-.035em;margin:22px 0 24px;font-weight:700}
+h1 .hl{background:linear-gradient(transparent 64%,var(--hl) 64%)}
+.lede{font-size:18.5px;color:var(--muted);max-width:620px;margin:0}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.spec{padding:40px 32px 40px;background:var(--card)}
+.spec h2{font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+.spec dl{margin:0;display:grid;grid-template-columns:auto 1fr;font-size:14.5px}
+.spec dt,.spec dd{padding:11px 0;border-bottom:1px dashed var(--line);margin:0}
+.spec dt{font:500 12.5px/1.9 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding-right:20px}
+.spec dd{font-weight:550}
+.pill{font:600 12px/1 var(--mono);letter-spacing:.04em;padding:5px 9px;border-radius:3px;background:#e6e3d8;color:var(--muted);text-transform:uppercase}
+.pill.released{background:#dcebdf;color:#2f6b46}
+.pill.pre{background:#f4e3cf;color:#8a5420}
+.pill.early{background:#dfe5f1;color:#34507a}
+.mark-big{display:block;width:120px;height:auto;margin:0 0 30px}
+/* The FYSA mark is drawn across the middle of a square canvas, leaving about
+   38 px of empty canvas above and below it at this size: pull that in. */
+.mark-big.fysa{width:156px;margin:-24px 0 -8px}
+/* The FYTA diamond leaves about 11 px of empty canvas above and below at this size. */
+.mark-big.fyta{width:132px;margin:-8px 0 18px}
+.fig{margin:0;border-bottom:1px solid var(--line)}
+.fig .img{position:relative;background:#16181c;line-height:0}
+.fig .img>img{width:100%;display:block}
+.fig .img .widget{line-height:1.45}
+figcaption{display:flex;justify-content:space-between;gap:20px;padding:12px 32px;font:500 12px/1.5 var(--mono);color:var(--muted);letter-spacing:.02em}
+figcaption b{color:var(--ink);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.stat{padding:30px 32px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font:700 44px/1.1 Inter,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.035em;color:var(--tx-accent)}
+.stat span{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
+.statnote{padding:12px 32px;border-bottom:1px solid var(--line);font:500 12px/1.5 var(--mono);color:var(--muted)}
+.sec-h{display:flex;align-items:baseline;gap:18px;padding:16px 32px;border-bottom:1px solid var(--line);font:600 12.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.sec-h span{color:var(--tx-accent)}
+.sec-h i{flex:1;height:1px;background:var(--line);font-style:normal}
+.feat{display:grid;grid-template-columns:1fr 1.35fr;border-bottom:1px solid var(--line)}
+.feat.flip .txt{order:2;border-right:0;border-left:1px solid var(--line)}
+.feat .txt{padding:46px 40px 46px 32px;border-right:1px solid var(--line)}
+.feat h3{font-size:32px;line-height:1.1;letter-spacing:-.025em;margin:14px 0 14px;font-weight:680}
+.feat p{color:var(--muted);margin:0 0 20px}
+.feat ul{list-style:none;padding:0;margin:0;font-size:15px}
+.feat li{padding:9px 0 9px 26px;border-top:1px solid var(--line);position:relative}
+.feat li::before{content:"\2192";position:absolute;left:0;font-family:var(--mono);color:var(--tx-accent)}
+.feat .vis{position:relative;background:#16181c;display:flex;align-items:center;justify-content:center;min-height:380px}
+.feat .vis>img{display:block;width:100%;height:100%;object-fit:contain;max-height:520px}
+.feat .vis .widget{max-width:560px}
+.feat .vis .code{border:0;width:100%;max-width:640px}
+.compare{display:grid;grid-template-columns:1fr 1.35fr;border-bottom:1px solid var(--line)}
+.compare .txt{padding:46px 40px 46px 32px;border-right:1px solid var(--line)}
+.compare h3{font-size:32px;line-height:1.1;letter-spacing:-.025em;margin:14px 0}
+.compare p{color:var(--muted)}
+.compare .vis{position:relative;background:#16181c}
+.compare.flip .txt{order:2;border-right:0;border-left:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.two>div{padding:40px 32px}
+.two>div+div{border-left:1px solid var(--line)}
+.two h3{font-size:24px;letter-spacing:-.02em;margin:10px 0 16px}
+table.v{width:100%;border-collapse:collapse;font-size:14px}
+table.v th{text-align:left;font:600 11.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0 10px 10px 0;border-bottom:1px solid var(--ink)}
+table.v td{padding:11px 10px 11px 0;border-bottom:1px solid var(--line)}
+table.v td:nth-child(n+3){font-family:var(--mono);font-size:13px;white-space:nowrap}
+table.v td:last-child{color:var(--tx-accent);font-weight:700}
+/* On wide screens the validation half gets more room, so each case and
+   reference fits on one line. */
+@media (min-width:901px){.two.val{grid-template-columns:1.4fr 1fr}table.v td{white-space:nowrap}}
+/* The measured-boards table: only its last column (the error) is a figure. */
+table.v.m td:nth-child(3){font-family:inherit;font-size:14px;color:var(--muted)}
+.vlabel2{display:block;margin:40px 0 16px}
+.vnote{margin:12px 0 0;font-size:13px;color:var(--muted)}
+.limits{list-style:none;margin:0;padding:0}
+.limits li{padding:11px 0 11px 28px;border-bottom:1px solid var(--line);position:relative;color:var(--muted)}
+.limits li::before{content:"\2014";position:absolute;left:0;font-family:var(--mono);color:var(--ink)}
+.vfig{position:relative;margin-top:24px;border:1px solid var(--line);background:#fff;line-height:0}
+.vfig img{width:100%}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.step{padding:34px 32px;border-right:1px solid var(--line)}
+.step:last-child{border-right:0}
+.step b{font:600 13px/1 var(--mono);color:var(--tx-accent)}
+.step h3{font-size:21px;margin:14px 0 8px;letter-spacing:-.01em}
+.step p{margin:0;color:var(--muted);font-size:15px}
+.cli{padding:32px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1.6fr;gap:32px;align-items:center}
+.cli p{color:var(--muted);margin:8px 0 0}
+.cli h3{font-size:24px;margin:10px 0 0;letter-spacing:-.02em}
+.suite{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.suite-card{display:flex;align-items:center;gap:14px;padding:24px 32px;border-right:1px solid var(--line);text-decoration:none}
+.suite-card:last-child{border-right:0}
+.suite-card:hover{background:var(--card)}
+.suite-card .m{width:40px;height:40px;object-fit:contain}
+.suite-card span:not(.pill){flex:1;color:var(--muted);font-size:14px}
+.suite-card b{color:var(--ink);font-size:16px;margin-right:4px}
+.suite-card[aria-current]{background:var(--card);box-shadow:inset 0 -3px 0 var(--accent)}
+.cta{background:var(--accent);color:#fff;padding:64px 32px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.cta h2{font-size:clamp(30px,3.6vw,46px);letter-spacing:-.03em;line-height:1.05;margin:0;max-width:16ch}
+.cta p{margin:10px 0 0;opacity:.85}
+.cta .btn{background:#fff;color:var(--ink);border-color:#fff}
+.cta .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+footer{display:flex;justify-content:space-between;gap:16px;padding:22px 32px;font:500 12px/1.5 var(--mono);color:var(--muted);flex-wrap:wrap}
+@media (max-width:900px){.hero,.feat,.compare,.two,.cli{grid-template-columns:1fr}.hero .l,.feat .txt,.compare .txt{border-right:0}.feat.flip .txt,.compare.flip .txt{order:0;border-left:0}.stats{grid-template-columns:1fr 1fr}.steps,.suite{grid-template-columns:1fr}.nav a.l{display:none}}
 
-  .strap { text-align: center; color: var(--muted); font-size: 17px; max-width: 640px; margin: 28px auto 8px; }
+html[data-color="dark"]{--paper:#2a2b2f;--card:#323438;--ink:#ecebe6;--muted:#adaaa3;--line:#45474d;--tx-accent:var(--accent-hi);--hl:color-mix(in srgb,var(--accent-hi) 30%,transparent)}
+html[data-color="dark"] .pill{background:#3c3e43;color:#c6c3bb}
+html[data-color="dark"] .pill.released{background:#33473a;color:#a6dcb2}
+html[data-color="dark"] .pill.pre{background:#4a3d30;color:#f3c18a}
+html[data-color="dark"] .pill.early{background:#333e57;color:#bccafc}
+a.pill.version{text-decoration:none;font-variant-numeric:tabular-nums}
+a.pill.version:hover{color:var(--ink)}
+.pill.version[hidden]{display:none}
+.spec dd.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html[data-color="dark"] .fig .img,html[data-color="dark"] .feat .vis,html[data-color="dark"] .compare .vis{background:#1f2023}
+html[data-color="dark"] .vfig{background:#1f2023;border-color:var(--line)}
+html[data-color="dark"] .vfig img{filter:invert(.88) hue-rotate(180deg) saturate(1.3)}
+html[data-color="dark"] .btn.ghost{border-color:#6a6c72}
+html[data-color="dark"] .code{background:#1c1d20;border-color:var(--line)}
+html[data-color="dark"] table.v th{border-bottom-color:#73757b}
+html[data-color="dark"] .nav{background:rgba(42,43,47,.94);backdrop-filter:blur(10px)}
+html[data-color="dark"] .cta .btn{color:#121418}
+html[data-color="dark"] .cta .btn.ghost{color:#fff}
+html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display:none!important}
+.theme-toggle{width:38px;height:38px;flex:none;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.theme-toggle:hover{color:var(--ink);border-color:var(--ink)}
+.theme-toggle:focus-visible{outline:2px solid var(--tx-accent);outline-offset:2px}
+.theme-toggle svg{width:18px;height:18px}
 
-  .imports { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 10px; margin: 14px auto 0; }
-  .imports .lead { font-size: 14px; font-weight: 600; color: var(--muted); margin-right: 2px; }
-  .chip { font-size: 14px; font-weight: 600; color: var(--ink); background: var(--card); border: 1px solid var(--chip-line); padding: 5px 12px; border-radius: 999px; }
-
-  /* ---------- Tool sections ---------- */
-  .apps { display: flex; flex-direction: column; gap: 18px; margin-top: 24px; }
-  .app {
-    background: var(--card); border-radius: 14px; padding: 26px 28px;
-    display: grid; grid-template-columns: 64px 1fr; gap: 6px 20px;
-    border: 1px solid var(--card-line);
-    border-left: 5px solid var(--accent);
-    scroll-margin-top: 16px;
-  }
-  .app > img { width: 64px; height: 64px; grid-row: span 3; }
-  .app h2 { margin: 0; font-size: 22px; letter-spacing: -0.2px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
-  .app h2 .desc { font-size: 15px; font-weight: 500; color: var(--muted); }
-  .app .expansion { margin: 0; font-size: 14px; color: var(--faint); }
-  .app p.body { margin: 8px 0 0; color: var(--ink); }
-  .app .meta { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 12px; }
-  .status { font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--badge); color: var(--muted); }
-  .status.released { background: var(--released-bg); color: var(--released-ink); }
-  .status.prerelease { background: var(--pre-bg); color: var(--pre-ink); }
-  /* Latest GitHub release, filled in by the script at the foot of the page. */
-  a.status.version { color: var(--ink); text-decoration: none; font-variant-numeric: tabular-nums; }
-  a.status.version:hover, a.status.version:focus-visible { background: var(--hover); color: var(--ink); }
-  .status.version[hidden] { display: none; }
-  .gh {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: var(--btn); color: var(--btn-ink); text-decoration: none; border: 1px solid var(--btn-line);
-    font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 8px;
-  }
-  .gh:hover { background: var(--btn-hover); color: var(--btn-ink); }
-  .gh svg { width: 18px; height: 18px; fill: currentColor; }
-  /* Request access (private repos): an outlined button, pushed to the row's end. */
-  .gh.access { margin-left: auto; background: transparent; color: var(--ink); border-color: var(--chip-line); }
-  .gh.access:hover, .gh.access:focus-visible { background: var(--hover); color: var(--ink); }
-  .gh.access svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
-  footer { text-align: center; color: var(--faint); font-size: 13.5px; padding: 36px 20px 8px; }
-
-  @media (max-width: 560px) {
-    .hero { padding: 28px 14px 24px; }
-    .theme-toggle { top: 46px; right: 26px; width: 40px; height: 40px; }
-    .lockup { gap: 14px; }
-    .tool .label span { font-size: 12px; }
-    .app { grid-template-columns: 1fr; padding: 22px 20px; }
-    .app > img { width: 52px; height: 52px; grid-row: auto; }
-    .app .meta { grid-column: 1; }
-  }
-  @media (max-width: 420px) {
-    .tool .label img { display: none; }
-    .tool .label span { font-size: 11.5px; white-space: nowrap; }
-  }
+.nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 12px/1 var(--mono);letter-spacing:.14em;color:var(--muted)}
+.nav .brand img{height:22px;width:auto;display:block}
+.nav a.l.tool-link{font-size:18px}
+.nav a.l.tool-link:hover{text-decoration:underline;text-underline-offset:5px}
+/* Tool names and role lines in each tool's icon colour, in both themes. */
+.tools .tool .role{color:var(--accent)}
+.top{padding:64px 32px 52px;display:flex;flex-direction:column;align-items:center;gap:22px;border-bottom:1px solid var(--line);text-align:center}
+.top .eyebrow{font-size:12px;letter-spacing:3px;color:var(--muted);font-weight:600;margin:0}
+.lockup{display:flex;align-items:center;justify-content:center;gap:22px;margin:0}
+.lockup .gem{width:clamp(64px,14vw,104px);height:auto;flex:none}
+.lockup .wordmark{width:clamp(220px,52vw,420px);height:auto}
+.top .divider{width:min(560px,90%);height:2px;background:#B87333;opacity:.6;border:0;margin:0}
+.top .lede{max-width:640px;font-size:18.5px;margin:4px 0 0;color:var(--muted)}
+.imports{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 10px}
+.imports .label{margin-right:4px}
+.chip{font-size:14px;font-weight:600;padding:5px 12px;border:1px solid var(--line);border-radius:3px;background:var(--card)}
+.glance{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.glance div{padding:22px 32px;border-right:1px solid var(--line)}
+.glance div:last-child{border-right:0}
+.glance dt{font:600 11.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.glance dd{margin:0;font-weight:550;font-size:15px}
+/* Each card spans the same six rows (subgrid), so logos, lines, headlines,
+   badges and buttons line up across the three cards. */
+.tools{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(6,auto);border-bottom:1px solid var(--line)}
+.tool{position:relative;display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:14px;align-content:start;padding:34px 32px 32px;border-right:1px solid var(--line);--hl:color-mix(in srgb,var(--accent) 26%,transparent)}
+html[data-color="dark"] .tool{--hl:color-mix(in srgb,var(--accent-hi) 30%,transparent)}
+.tool:last-child{border-right:0}
+.tool::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--ramp)}
+/* The mark + wordmark row is exactly as wide as the line beneath it: the grid
+   takes the role line's width, and the row (a size container) scales its
+   images in cqw, from per-tool sizes worked out in build_home(). */
+.tool .ident{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:14px;width:fit-content;max-width:100%}
+.tool .marks{align-self:center}
+.tool .role{align-self:start}
+.tool .marks{width:0;min-width:100%;container-type:inline-size;display:flex;align-items:center;text-decoration:none}
+.tool .mark{height:var(--mh);width:auto;flex:none}
+.tool .word{height:var(--wh);width:auto;margin-left:var(--g);flex:none}
+.tool .role{display:flex;align-items:center;gap:8px;font:600 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tool .role img{width:22px;height:22px}
+.tool h3{font-size:24px;line-height:1.15;letter-spacing:-.02em;margin:4px 0 0;font-weight:680}
+.tool h3 .hl{background:linear-gradient(transparent 62%,var(--hl) 62%)}
+.tool p{margin:0;color:var(--muted);font-size:15px}
+.tool .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.tool .actions{align-self:start}
+.tool .btn{padding:9px 14px;font-size:14px}
+.tool .btn.primary{background:var(--accent);border-color:var(--accent)}
+.tool .btn svg{width:15px;height:15px}
+.figs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.figs a{display:block;text-decoration:none;border-right:1px solid var(--line)}
+.figs a:last-child{border-right:0}
+.figs .img{position:relative;aspect-ratio:16/10;background:#16181c;overflow:hidden}
+.figs .img img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.figs a:hover .img img{transform:scale(1.03)}
+.figs figcaption{padding:12px 20px}
+html[data-color="dark"] .figs .img{background:#1f2023}
+/* A figure shown whole (its heat scale sits in a corner): letterboxed on the capture's own background. */
+.figs .img.whole,html[data-color="dark"] .figs .img.whole{background:#272735}
+.figs .img.whole img{object-fit:contain}
+@media (max-width:900px){.glance{grid-template-columns:1fr 1fr}.glance div:nth-child(2){border-right:0}.tools,.figs{grid-template-columns:1fr}.tool,.figs a{border-right:0;border-bottom:1px solid var(--line)}}
 </style>
 </head>
 <body>
-<main class="wrap">
-  <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
-    <svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-    <svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
-  </button>
+<div class="frame">
+<div class="ramp"></div>
+<header class="nav">
+  <a class="brand" href="./"><img src="assets/copperhead-gem.svg" alt="">ANARTHROUS EDA</a>
+  <span class="sp"></span>
+  <a class="l tool-link" href="fypa/" style="color:#376C4B">FYPA</a><a class="l tool-link" href="fysa/" style="color:#365D8D">FYSA</a><a class="l tool-link" href="fyta/" style="color:#A34532">FYTA</a>
+  <a class="btn ghost sm" href="https://github.com/anarthrous-eda"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+  <button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button>
+</header>
 
-  <header class="hero">
-    <p class="eyebrow">ANARTHROUS EDA</p>
-    <h1 class="lockup">
-      <img class="gem" src="assets/copperhead-gem.svg" alt="">
-      <img class="wordmark on-light" src="assets/copperhead-wordmark.svg" alt="Copperhead PCB Analysis Suite">
-      <img class="wordmark on-dark" src="assets/copperhead-wordmark-dark.svg" alt="Copperhead PCB Analysis Suite">
-    </h1>
-    <hr class="divider">
-    <nav class="tools" aria-label="Tools in the suite">
-      <a class="tool" href="#fypa">
-        <span class="mark-box"><img class="mark fypa" src="assets/fypa-mark.png" alt=""></span>
-        <span class="word-box"><img class="tool-word fypa on-light" src="assets/fypa-wordmark.png" alt="FYPA"><img class="tool-word fypa on-dark" src="assets/fypa-wordmark-dark.png" alt="FYPA"></span>
-        <span class="label"><img src="assets/pa-icon.svg" alt=""><span>Power Analyser</span></span>
-      </a>
-      <a class="tool" href="#fysa">
-        <span class="mark-box"><img class="mark" src="assets/fysa-mark.svg" alt=""></span>
-        <span class="word-box"><img class="tool-word on-light" src="assets/fysa-wordmark.svg" alt="FYSA"><img class="tool-word on-dark" src="assets/fysa-wordmark-dark.svg" alt="FYSA"></span>
-        <span class="label"><img src="assets/sa-icon.svg" alt=""><span>Signal Analyser</span></span>
-      </a>
-      <a class="tool" href="#fyta">
-        <span class="mark-box"><img class="mark" src="assets/fyta-mark.svg" alt=""></span>
-        <span class="word-box"><img class="tool-word on-light" src="assets/fyta-wordmark.svg" alt="FYTA"><img class="tool-word on-dark" src="assets/fyta-wordmark-dark.svg" alt="FYTA"></span>
-        <span class="label"><img src="assets/ta-icon.svg" alt=""><span>Thermal Analyser</span></span>
-      </a>
-    </nav>
-  </header>
+<section class="top">
+  <p class="eyebrow">ANARTHROUS EDA</p>
+  <h1 class="lockup">
+    <img class="gem" src="assets/copperhead-gem.svg" alt="">
+    <img class="wordmark on-light" src="assets/copperhead-wordmark.svg" alt="Copperhead PCB Analysis Suite">
+    <img class="wordmark on-dark" src="assets/copperhead-wordmark-dark.svg" alt="Copperhead PCB Analysis Suite">
+  </h1>
+  <hr class="divider">
+  <p class="lede">Open-source PCB analysis tools for power integrity, signal integrity and thermal design.</p>
+  <div class="imports" aria-label="Supported imports"><span class="label">Imports designs from</span><span class="chip">Altium</span><span class="chip">KiCad</span><span class="chip">Gerber</span></div>
+</section>
 
-  <p class="strap">Open-source PCB analysis tools for power integrity, signal integrity and thermal design.</p>
+<dl class="glance">
+  <div><dt>Tools</dt><dd>Power, signal and thermal</dd></div>
+  <div><dt>Method</dt><dd>Finite-element solvers</dd></div>
+  <div><dt>Validation</dt><dd>Published, against closed-form results</dd></div>
+  <div><dt>Runs on</dt><dd>Windows; Linux and macOS from source</dd></div>
+</dl>
 
-  <div class="imports" aria-label="Supported imports">
-    <span class="lead">Imports designs from</span>
-    <span class="chip">Altium</span>
-    <span class="chip">KiCad</span>
-    <span class="chip">Gerber</span>
+<div class="sec-h" id="tools"><span>01</span>The tools<i></i></div>
+<section class="tools"><article class="tool" id="fypa" style="--accent:#376C4B;--accent-hi:#90d5aa;--bright:#5ec962;--r1:#3b528b;--r2:#21918c;--r3:#5ec962;--r4:#fde725;--ramp:linear-gradient(90deg,#3b528b,#21918c,#5ec962,#fde725);--ramp-text:linear-gradient(90deg,#21918c,#5ec962,#fde725);">
+  <div class="ident">
+  <a class="marks" href="fypa/" aria-label="FYPA Power Analyser" style="--mh:29.953cqw;--g:8.696cqw;--wh:14.493cqw">
+    <img class="mark fypa" src="assets/fypa-mark.png" alt="">
+    <img class="word on-light" src="assets/fypa-wordmark.png" alt="FYPA"><img class="word on-dark" src="assets/fypa-wordmark-dark.png" alt="FYPA">
+  </a>
+  <span class="role"><img src="assets/pa-icon.svg" alt="">FEM Y-parameter Power Analyser</span>
   </div>
+  <h3>Every millivolt, <span class="hl">accounted for.</span></h3>
+  <p>Finite-element analysis of PCB power delivery networks. FYPA computes the DC drop across planes, pours and vias, so you can see where voltage is lost before the board is built.</p>
+  <div class="meta"><span class="pill released">Released</span><a class="pill version" data-repo="anarthrous-eda/FYPA" hidden></a></div>
+  <div class="meta actions">
+    <a class="btn primary" href="fypa/">Overview <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="btn ghost" href="https://github.com/anarthrous-eda/FYPA"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+  </div>
+</article><article class="tool" id="fysa" style="--accent:#365D8D;--accent-hi:#90afd5;--bright:#fca636;--r1:#8f0da4;--r2:#e16462;--r3:#fca636;--r4:#f0f921;--ramp:linear-gradient(90deg,#8f0da4,#e16462,#fca636,#f0f921);--ramp-text:linear-gradient(90deg,#e16462,#fca636,#f0f921);">
+  <div class="ident">
+  <a class="marks" href="fysa/" aria-label="FYSA Signal Analyser" style="--mh:35.812cqw;--g:8.482cqw;--wh:14.136cqw">
+    <img class="mark fysa" src="assets/fysa-mark.svg" alt="">
+    <img class="word on-light" src="assets/fysa-wordmark.svg" alt="FYSA"><img class="word on-dark" src="assets/fysa-wordmark-dark.svg" alt="FYSA">
+  </a>
+  <span class="role"><img src="assets/sa-icon.svg" alt="">FEM Y-parameter Signal Analyser</span>
+  </div>
+  <h3>Signal integrity, <span class="hl">from trace to eye.</span></h3>
+  <p>Signal-integrity analysis of PCB transmission lines. FYSA pairs a finite-element field solver with Y-parameter network analysis to show how traces behave between driver and receiver.</p>
+  <div class="meta"><span class="pill early">Early development</span></div>
+  <div class="meta actions">
+    <a class="btn primary" href="fysa/">Overview <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="btn ghost" href="mailto:anarthrous@proton.me?subject=Early%20Access%20Request%20to%20FYSA&amp;body=GitHub%20username%3A%20"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M3 6l9 7 9-7"/></svg>Request access</a>
+  </div>
+</article><article class="tool" id="fyta" style="--accent:#A34532;--accent-hi:#db988a;--bright:#ff7a1a;--r1:#1b2a8c;--r2:#00a6d6;--r3:#ff7a1a;--r4:#e8261b;--ramp:linear-gradient(90deg,#1b2a8c,#00a6d6,#ffe14d,#ff7a1a,#e8261b);--ramp-text:linear-gradient(90deg,#00a6d6,#ffe14d,#ff7a1a,#e8261b);">
+  <div class="ident">
+  <a class="marks" href="fyta/" aria-label="FYTA Thermal Analyser" style="--mh:35.812cqw;--g:8.482cqw;--wh:14.136cqw">
+    <img class="mark fyta" src="assets/fyta-mark.svg" alt="">
+    <img class="word on-light" src="assets/fyta-wordmark.svg" alt="FYTA"><img class="word on-dark" src="assets/fyta-wordmark-dark.svg" alt="FYTA">
+  </a>
+  <span class="role"><img src="assets/ta-icon.svg" alt="">FEM &Psi;-parameter Thermal Analyser</span>
+  </div>
+  <h3>Heat, <span class="hl">mapped.</span></h3>
+  <p>Steady-state thermal analysis of PCBs. FYTA models how heat spreads from components through the copper and finds the hotspots, using part models built on &theta;<sub>JC</sub> and &theta;<sub>JB</sub>.</p>
+  <div class="meta"><span class="pill released">Released</span><a class="pill version" data-repo="anarthrous-eda/FYTA" hidden></a></div>
+  <div class="meta actions">
+    <a class="btn primary" href="fyta/">Overview <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="btn ghost" href="https://github.com/anarthrous-eda/FYTA"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+  </div>
+</article></section>
 
-  <section class="apps">
+<div class="sec-h"><span>02</span>Figures<i></i></div>
+<section class="figs"><a href="fypa/"><figure style="margin:0"><div class="img"><span class="tag real">Real capture</span><img src="assets/tools/fypa-viewer.webp" alt="" loading="lazy"></div>
+<figcaption><span><b>FIG. 1</b> &mdash; FYPA &middot; current density on the Raspberry Pi CM5 IO Board</span></figcaption></figure></a><a href="fysa/"><figure style="margin:0"><div class="img whole"><span class="tag real">Real capture</span><img src="assets/tools/fysa-field.webp" alt="" loading="lazy"></div>
+<figcaption><span><b>FIG. 2</b> &mdash; FYSA &middot; odd-mode field around a microstrip pair</span></figcaption></figure></a><a href="fyta/"><figure style="margin:0"><div class="img whole"><span class="tag real">Real capture</span><img src="assets/tools/fyta-hero.webp" alt="" loading="lazy"></div>
+<figcaption><span><b>FIG. 3</b> &mdash; FYTA &middot; Oven_LED_pcb in 3D, top layer temperature</span></figcaption></figure></a></section>
 
-    <article class="app" id="fypa" style="--accent: var(--power)">
-      <img src="assets/pa-icon.svg" alt="">
-      <h2>FYPA <span class="desc">Power Analyser</span></h2>
-      <p class="expansion">FEM Y-parameter Power Analyser</p>
-      <p class="body">Finite-element analysis of PCB power delivery networks. FYPA computes the DC drop across planes, pours and vias, so you can see where voltage is lost before the board is built.</p>
-      <div class="meta">
-        <span class="status released">Released</span>
-        <a class="status version" data-repo="anarthrous-eda/FYPA" hidden></a>
-        <a class="gh" href="https://github.com/anarthrous-eda/FYPA"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>FYPA on GitHub</a>
-      </div>
-    </article>
-
-    <article class="app" id="fysa" style="--accent: var(--signal)">
-      <img src="assets/sa-icon.svg" alt="">
-      <h2>FYSA <span class="desc">Signal Analyser</span></h2>
-      <p class="expansion">FEM Y-parameter Signal Analyser</p>
-      <p class="body">Signal-integrity analysis of PCB transmission lines. FYSA pairs a finite-element field solver with Y-parameter network analysis to show how traces behave between driver and receiver.</p>
-      <div class="meta">
-        <span class="status">Early development</span>
-        <a class="gh" href="https://github.com/anarthrous-eda/FYSA"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>FYSA on GitHub</a>
-        <a class="gh access" href="mailto:anarthrous@proton.me?subject=Early%20Access%20Request%20to%20FYSA&amp;body=GitHub%20username%3A%20"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M3 6l9 7 9-7"/></svg>Request Access</a>
-      </div>
-    </article>
-
-    <article class="app" id="fyta" style="--accent: var(--thermal)">
-      <img src="assets/ta-icon.svg" alt="">
-      <h2>FYTA <span class="desc">Thermal Analyser</span></h2>
-      <p class="expansion">FEM &Psi;-parameter Thermal Analyser</p>
-      <p class="body">Steady-state thermal analysis of PCBs. FYTA models how heat spreads from components through the copper and finds the hotspots, using part models built on &theta;<sub>JC</sub> and &theta;<sub>JB</sub>.</p>
-      <div class="meta">
-        <span class="status prerelease">Pre-release</span>
-        <a class="gh" href="https://github.com/anarthrous-eda/FYTA"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>FYTA on GitHub</a>
-      </div>
-    </article>
-
-  </section>
-</main>
-
-<footer>
-  &copy; 2026 Anarthrous EDA &middot; <a href="https://github.com/anarthrous-eda">github.com/anarthrous-eda</a>
-</footer>
+<footer><span>&copy; 2026 Anarthrous EDA</span><span>Copperhead PCB Analysis Suite</span><a href="https://github.com/anarthrous-eda">github.com/anarthrous-eda</a></footer>
+</div>
 <script>
-  {
-    const root = document.documentElement;
-    const btn = document.querySelector('.theme-toggle');
-    const label = () => btn.setAttribute('aria-label',
-      root.getAttribute('data-color') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  (function () {
+    var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    var label = function () {
+      btn.setAttribute('aria-label', root.getAttribute('data-color') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    };
     label();
-    btn.addEventListener('click', () => {
-      const next = root.getAttribute('data-color') === 'dark' ? 'light' : 'dark';
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-color') === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-color', next);
       try { localStorage.setItem('theme', next); } catch (e) {}
       label();
     });
-    /* Follow system changes until the visitor picks a theme themselves. */
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    mq.addEventListener('change', (e) => {
-      let saved = null;
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      var saved = null;
       try { saved = localStorage.getItem('theme'); } catch (err) {}
       if (!saved) { root.setAttribute('data-color', e.matches ? 'dark' : 'light'); label(); }
     });
-  }
+  })();
+</script>
+<script>
   /* Latest release badges: ask GitHub for each repo's latest (non-pre)
      release, so a new release shows here without editing the page. Cached
      for the visit (GitHub allows 60 unauthenticated calls an hour per IP);
      if the call fails the badge simply stays hidden. */
-  document.querySelectorAll('.status.version[data-repo]').forEach(async (el) => {
+  document.querySelectorAll('.pill.version[data-repo]').forEach(async (el) => {
     const repo = el.dataset.repo, key = 'release:' + repo;
     let rel = null;
     try { rel = JSON.parse(sessionStorage.getItem(key)); } catch (e) {}
@@ -300,6 +405,17 @@
     el.title = 'Latest release on GitHub';
     el.hidden = false;
   });
+</script>
+<script>
+  /* Opened from disk (file://), a link to a folder shows a file listing rather
+     than the page: point such links at the folder's index.html. Online,
+     where the server does that itself, this does nothing. */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!/^([a-z]+:|#|\/\/)/i.test(h) && /\/$/.test(h)) a.setAttribute('href', h + 'index.html');
+    });
+  }
 </script>
 </body>
 </html>

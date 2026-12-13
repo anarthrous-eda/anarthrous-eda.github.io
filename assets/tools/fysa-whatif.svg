@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="200" viewBox="0 0 480 200">
+  <!-- What-if hero: a link on a schematic - transmitter (purple), line,
+       receiver (yellow) - and the eye it gives. -->
+  <rect width="480" height="200" rx="14" fill="#140f1e"/>
+  <g fill="#2e2545">
+    <circle cx="40" cy="40" r="1.6"/><circle cx="80" cy="40" r="1.6"/><circle cx="120" cy="40" r="1.6"/>
+    <circle cx="160" cy="40" r="1.6"/><circle cx="200" cy="40" r="1.6"/><circle cx="240" cy="40" r="1.6"/>
+    <circle cx="40" cy="160" r="1.6"/><circle cx="80" cy="160" r="1.6"/><circle cx="120" cy="160" r="1.6"/>
+    <circle cx="160" cy="160" r="1.6"/><circle cx="200" cy="160" r="1.6"/><circle cx="240" cy="160" r="1.6"/>
+  </g>
+  <!-- transmitter -->
+  <path d="M30 70 L72 98 L30 126 Z" fill="#8f0da4" fill-opacity="0.25" stroke="#8f0da4" stroke-width="4" stroke-linejoin="round"/>
+  <text x="38" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#d27ce0">TX</text>
+  <!-- the pair to the line -->
+  <path d="M72 98 H100" stroke="#e16462" stroke-width="6"/>
+  <path d="M72 98 H100" stroke="#140f1e" stroke-width="2"/>
+  <!-- the line: a tube with elliptical ends -->
+  <path d="M108 84 H196 A8 14 0 0 1 196 112 H108 A8 14 0 0 1 108 84 Z" fill="#251d38" stroke="#e8dcff" stroke-width="2.5"/>
+  <ellipse cx="196" cy="98" rx="8" ry="14" fill="none" stroke="#e8dcff" stroke-width="2.5"/>
+  <path d="M112 93 H190 M112 103 H190" stroke="#e16462" stroke-width="1.5"/>
+  <path d="M204 98 H226" stroke="#e16462" stroke-width="6"/>
+  <path d="M204 98 H226" stroke="#140f1e" stroke-width="2"/>
+  <!-- receiver -->
+  <path d="M226 70 L268 98 L226 126 Z" fill="#f0f921" fill-opacity="0.18" stroke="#f0f921" stroke-width="4" stroke-linejoin="round"/>
+  <text x="233" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#f0f921">RX</text>
+  <!-- the eye -->
+  <rect x="290" y="30" width="166" height="140" rx="8" fill="#0c0914" stroke="#3a2d55" stroke-width="2"/>
+  <g fill="none" stroke-width="2" stroke-linecap="round">
+    <path d="M300 60 C330 60 340 140 372 140 C404 140 414 60 446 60" stroke="#fca636" stroke-opacity="0.9"/>
+    <path d="M300 140 C330 140 340 60 372 60 C404 60 414 140 446 140" stroke="#fca636" stroke-opacity="0.9"/>
+    <path d="M300 64 C332 64 342 136 372 136 C402 136 412 64 446 64" stroke="#e16462" stroke-opacity="0.7"/>
+    <path d="M300 136 C332 136 342 64 372 64 C402 64 412 136 446 136" stroke="#e16462" stroke-opacity="0.7"/>
+    <path d="M300 60 H446" stroke="#f0f921" stroke-opacity="0.85"/>
+    <path d="M300 140 H446" stroke="#f0f921" stroke-opacity="0.85"/>
+    <path d="M300 68 C334 68 344 132 372 132 C400 132 410 68 446 68" stroke="#b12a90" stroke-opacity="0.6"/>
+    <path d="M300 132 C334 132 344 68 372 68 C400 68 410 132 446 132" stroke="#b12a90" stroke-opacity="0.6"/>
+  </g>
+  <path d="M300 100 H446" stroke="#f6e6ff" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
+</svg>

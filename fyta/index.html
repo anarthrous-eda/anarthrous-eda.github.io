@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en-GB" style="--accent:#A34532;--accent-hi:#db988a;--bright:#ff7a1a;--r1:#1b2a8c;--r2:#00a6d6;--r3:#ff7a1a;--r4:#e8261b;--ramp:linear-gradient(90deg,#1b2a8c,#00a6d6,#ffe14d,#ff7a1a,#e8261b);--ramp-text:linear-gradient(90deg,#00a6d6,#ffe14d,#ff7a1a,#e8261b);">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FYTA Thermal Analyser &middot; Copperhead PCB Analysis Suite</title>
+<meta name="description" content="FYTA models heat through every copper layer, the laminate and the vias, in still or moving air, and tells you how much margin each part's junction has left. From your Altium, KiCad or Gerber files, in seconds.">
+
+<link rel="icon" href="../assets/ta-icon.svg" type="image/svg+xml">
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-color', dark ? 'dark' : 'light');
+  })();
+</script>
+<style>
+*{box-sizing:border-box}
+img{max-width:100%}
+.tag{position:absolute;top:12px;right:12px;z-index:2;font:600 11px/1 Inter,"Segoe UI",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;border-radius:999px;backdrop-filter:blur(6px)}
+.tag.real{background:rgba(22,120,70,.85);color:#fff}
+.tag.ill{background:rgba(20,22,28,.75);color:#e6e6e6;border:1px solid rgba(255,255,255,.18)}
+/* before / after */
+.ba{position:relative;overflow:hidden;user-select:none;line-height:0;border-radius:inherit}
+.ba>img,.ba-before img{display:block;width:100%;height:auto}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-before img{width:100%;height:100%}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}
+.ba-handle span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.ba-handle span::before{content:"\2039\00a0\203A";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 20px/1 system-ui;color:#111}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-tag{position:absolute;bottom:14px;font:600 12px/1 Inter,"Segoe UI",system-ui;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px}
+/* small HTML visuals */
+.widget{width:100%;padding:26px;font:14px/1.45 Inter,"Segoe UI",system-ui,sans-serif;color:var(--w-ink,#e6e6e6)}
+.w-head{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;letter-spacing:.04em;color:var(--w-muted,#9aa3af);margin-bottom:14px;text-transform:uppercase}
+.w-head span:first-child{color:var(--w-ink,#e6e6e6);font-weight:700}
+.w-cap table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.w-cap th{text-align:left;font-weight:600;color:var(--w-muted,#9aa3af);font-size:12px;padding:0 8px 8px 0;border-bottom:1px solid var(--w-line,rgba(255,255,255,.12))}
+.w-cap td{padding:10px 8px 10px 0;border-bottom:1px solid var(--w-line,rgba(255,255,255,.08));white-space:nowrap}
+.st{display:inline-block;font-weight:650;font-size:12.5px;padding:3px 9px;border-radius:999px}
+.st.good{background:rgba(60,170,100,.18);color:var(--w-good,#7fe0a8)}
+.st.warn{background:rgba(240,170,60,.18);color:var(--w-warn,#f3c46b)}
+.st.bad{background:rgba(235,80,80,.18);color:var(--w-bad,#ff8f8f)}
+.w-bars{display:grid;gap:14px}
+.w-bar{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center}
+.w-bar span{color:var(--w-ink,#e6e6e6)}
+.w-bar b{font-variant-numeric:tabular-nums;color:var(--w-ink,#e6e6e6)}
+.w-bar i{grid-column:1/-1;height:10px;border-radius:999px;background:var(--w-line,rgba(255,255,255,.08));position:relative;overflow:hidden}
+.w-bar i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);border-radius:999px;background:var(--bright)}
+.w-total{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--w-line,rgba(255,255,255,.12));font-weight:650}
+.w-hot .w-sum{margin:0 0 12px;color:var(--w-muted,#9aa3af)}
+.w-hot ul{list-style:none;margin:0;padding:0}
+.w-hot li{display:grid;grid-template-columns:60px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--w-line,rgba(255,255,255,.08));font-variant-numeric:tabular-nums}
+.w-hot li span:first-child{font-weight:700}
+.code{margin:0;padding:22px 24px;border-radius:12px;background:#0b0d11;color:#d7dce3;font:13.5px/1.75 "JetBrains Mono","Cascadia Code",Consolas,ui-monospace,monospace;overflow-x:auto;border:1px solid rgba(255,255,255,.08);white-space:pre}
+.code .c{color:#6f7884}.code .p{color:var(--bright)}.code .k{color:#fff;font-weight:600}
+/* mockup switcher */
+.mockbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:4px;padding:6px;border-radius:12px;background:rgba(16,18,22,.92);backdrop-filter:blur(10px);box-shadow:0 10px 40px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12);font:600 12.5px/1 Inter,"Segoe UI",system-ui,sans-serif;white-space:nowrap;max-width:calc(100vw - 24px);overflow-x:auto}
+.mockbar a{color:#aab2bd;text-decoration:none;padding:8px 10px;border-radius:8px}
+.mockbar a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.mockbar a[aria-current]{color:#111;background:#fff}
+.mockbar i{width:1px;height:18px;background:rgba(255,255,255,.15);margin:0 4px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--tx-accent:var(--accent);--hl:color-mix(in srgb,var(--accent) 26%,transparent);--paper:#f3f2ec;--card:#fbfaf6;--ink:#121418;--muted:#575d66;--line:#d6d3c8;--mono:"JetBrains Mono","Cascadia Code",Consolas,ui-monospace,monospace;--w-ink:#e6e6e6;--w-muted:#9aa3af}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:80px}
+a{color:inherit}
+.frame{max-width:1200px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.ramp{height:6px;background:var(--ramp)}
+.nav{display:flex;align-items:center;gap:26px;padding:18px 32px;border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:20}
+.nav .word{height:26px;width:auto;display:block}
+.nav .home{display:flex;padding-right:18px;margin-right:-8px;border-right:1px solid var(--line)}
+.nav .home img{height:22px;width:auto;display:block}
+.suite-link{text-decoration:none}
+.suite-link:hover{color:var(--ink)}
+footer a{color:inherit}
+.nav .role{font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-left:16px;border-left:1px solid var(--line)}
+.nav .sp{flex:1}
+.nav a.l{font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--muted)}
+.nav a.l:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 20px;font-weight:650;text-decoration:none;font-size:15px;border:1px solid var(--ink);border-radius:4px}
+.btn svg{width:16px;height:16px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn.sm{padding:8px 13px;font-size:13px}
+.hero{display:grid;grid-template-columns:1.45fr 1fr;border-bottom:1px solid var(--line)}
+.hero .l{padding:40px 40px 56px 32px;border-right:1px solid var(--line)}
+.label{font:600 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.label b{color:var(--tx-accent)}
+h1{font-size:clamp(40px,5.6vw,72px);line-height:1.02;letter-spacing:-.035em;margin:22px 0 24px;font-weight:700}
+h1 .hl{background:linear-gradient(transparent 64%,var(--hl) 64%)}
+.lede{font-size:18.5px;color:var(--muted);max-width:620px;margin:0}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.spec{padding:40px 32px 40px;background:var(--card)}
+.spec h2{font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+.spec dl{margin:0;display:grid;grid-template-columns:auto 1fr;font-size:14.5px}
+.spec dt,.spec dd{padding:11px 0;border-bottom:1px dashed var(--line);margin:0}
+.spec dt{font:500 12.5px/1.9 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding-right:20px}
+.spec dd{font-weight:550}
+.pill{font:600 12px/1 var(--mono);letter-spacing:.04em;padding:5px 9px;border-radius:3px;background:#e6e3d8;color:var(--muted);text-transform:uppercase}
+.pill.released{background:#dcebdf;color:#2f6b46}
+.pill.pre{background:#f4e3cf;color:#8a5420}
+.pill.early{background:#dfe5f1;color:#34507a}
+.mark-big{display:block;width:120px;height:auto;margin:0 0 30px}
+/* The FYSA mark is drawn across the middle of a square canvas, leaving about
+   38 px of empty canvas above and below it at this size: pull that in. */
+.mark-big.fysa{width:156px;margin:-24px 0 -8px}
+/* The FYTA diamond leaves about 11 px of empty canvas above and below at this size. */
+.mark-big.fyta{width:132px;margin:-8px 0 18px}
+.fig{margin:0;border-bottom:1px solid var(--line)}
+.fig .img{position:relative;background:#16181c;line-height:0}
+.fig .img>img{width:100%;display:block}
+.fig .img .widget{line-height:1.45}
+figcaption{display:flex;justify-content:space-between;gap:20px;padding:12px 32px;font:500 12px/1.5 var(--mono);color:var(--muted);letter-spacing:.02em}
+figcaption b{color:var(--ink);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.stat{padding:30px 32px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font:700 44px/1.1 Inter,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.035em;color:var(--tx-accent)}
+.stat span{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
+.statnote{padding:12px 32px;border-bottom:1px solid var(--line);font:500 12px/1.5 var(--mono);color:var(--muted)}
+.sec-h{display:flex;align-items:baseline;gap:18px;padding:16px 32px;border-bottom:1px solid var(--line);font:600 12.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.sec-h span{color:var(--tx-accent)}
+.sec-h i{flex:1;height:1px;background:var(--line);font-style:normal}
+.feat{display:grid;grid-template-columns:1fr 1.35fr;border-bottom:1px solid var(--line)}
+.feat.flip .txt{order:2;border-right:0;border-left:1px solid var(--line)}
+.feat .txt{padding:46px 40px 46px 32px;border-right:1px solid var(--line)}
+.feat h3{font-size:32px;line-height:1.1;letter-spacing:-.025em;margin:14px 0 14px;font-weight:680}
+.feat p{color:var(--muted);margin:0 0 20px}
+.feat ul{list-style:none;padding:0;margin:0;font-size:15px}
+.feat li{padding:9px 0 9px 26px;border-top:1px solid var(--line);position:relative}
+.feat li::before{content:"\2192";position:absolute;left:0;font-family:var(--mono);color:var(--tx-accent)}
+.feat .vis{position:relative;background:#16181c;display:flex;align-items:center;justify-content:center;min-height:380px}
+.feat .vis>img{display:block;width:100%;height:100%;object-fit:contain;max-height:520px}
+.feat .vis .widget{max-width:560px}
+.feat .vis .code{border:0;width:100%;max-width:640px}
+.compare{display:grid;grid-template-columns:1fr 1.35fr;border-bottom:1px solid var(--line)}
+.compare .txt{padding:46px 40px 46px 32px;border-right:1px solid var(--line)}
+.compare h3{font-size:32px;line-height:1.1;letter-spacing:-.025em;margin:14px 0}
+.compare p{color:var(--muted)}
+.compare .vis{position:relative;background:#16181c}
+.compare.flip .txt{order:2;border-right:0;border-left:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.two>div{padding:40px 32px}
+.two>div+div{border-left:1px solid var(--line)}
+.two h3{font-size:24px;letter-spacing:-.02em;margin:10px 0 16px}
+table.v{width:100%;border-collapse:collapse;font-size:14px}
+table.v th{text-align:left;font:600 11.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0 10px 10px 0;border-bottom:1px solid var(--ink)}
+table.v td{padding:11px 10px 11px 0;border-bottom:1px solid var(--line)}
+table.v td:nth-child(n+3){font-family:var(--mono);font-size:13px;white-space:nowrap}
+table.v td:last-child{color:var(--tx-accent);font-weight:700}
+/* On wide screens the validation half gets more room, so each case and
+   reference fits on one line. */
+@media (min-width:901px){.two.val{grid-template-columns:1.4fr 1fr}table.v td{white-space:nowrap}}
+/* The measured-boards table: only its last column (the error) is a figure. */
+table.v.m td:nth-child(3){font-family:inherit;font-size:14px;color:var(--muted)}
+.vlabel2{display:block;margin:40px 0 16px}
+.vnote{margin:12px 0 0;font-size:13px;color:var(--muted)}
+.limits{list-style:none;margin:0;padding:0}
+.limits li{padding:11px 0 11px 28px;border-bottom:1px solid var(--line);position:relative;color:var(--muted)}
+.limits li::before{content:"\2014";position:absolute;left:0;font-family:var(--mono);color:var(--ink)}
+.vfig{position:relative;margin-top:24px;border:1px solid var(--line);background:#fff;line-height:0}
+.vfig img{width:100%}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.step{padding:34px 32px;border-right:1px solid var(--line)}
+.step:last-child{border-right:0}
+.step b{font:600 13px/1 var(--mono);color:var(--tx-accent)}
+.step h3{font-size:21px;margin:14px 0 8px;letter-spacing:-.01em}
+.step p{margin:0;color:var(--muted);font-size:15px}
+.cli{padding:32px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1.6fr;gap:32px;align-items:center}
+.cli p{color:var(--muted);margin:8px 0 0}
+.cli h3{font-size:24px;margin:10px 0 0;letter-spacing:-.02em}
+.suite{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.suite-card{display:flex;align-items:center;gap:14px;padding:24px 32px;border-right:1px solid var(--line);text-decoration:none}
+.suite-card:last-child{border-right:0}
+.suite-card:hover{background:var(--card)}
+.suite-card .m{width:40px;height:40px;object-fit:contain}
+.suite-card span:not(.pill){flex:1;color:var(--muted);font-size:14px}
+.suite-card b{color:var(--ink);font-size:16px;margin-right:4px}
+.suite-card[aria-current]{background:var(--card);box-shadow:inset 0 -3px 0 var(--accent)}
+.cta{background:var(--accent);color:#fff;padding:64px 32px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.cta h2{font-size:clamp(30px,3.6vw,46px);letter-spacing:-.03em;line-height:1.05;margin:0;max-width:16ch}
+.cta p{margin:10px 0 0;opacity:.85}
+.cta .btn{background:#fff;color:var(--ink);border-color:#fff}
+.cta .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+footer{display:flex;justify-content:space-between;gap:16px;padding:22px 32px;font:500 12px/1.5 var(--mono);color:var(--muted);flex-wrap:wrap}
+@media (max-width:900px){.hero,.feat,.compare,.two,.cli{grid-template-columns:1fr}.hero .l,.feat .txt,.compare .txt{border-right:0}.feat.flip .txt,.compare.flip .txt{order:0;border-left:0}.stats{grid-template-columns:1fr 1fr}.steps,.suite{grid-template-columns:1fr}.nav a.l{display:none}}
+
+html[data-color="dark"]{--paper:#2a2b2f;--card:#323438;--ink:#ecebe6;--muted:#adaaa3;--line:#45474d;--tx-accent:var(--accent-hi);--hl:color-mix(in srgb,var(--accent-hi) 30%,transparent)}
+html[data-color="dark"] .pill{background:#3c3e43;color:#c6c3bb}
+html[data-color="dark"] .pill.released{background:#33473a;color:#a6dcb2}
+html[data-color="dark"] .pill.pre{background:#4a3d30;color:#f3c18a}
+html[data-color="dark"] .pill.early{background:#333e57;color:#bccafc}
+a.pill.version{text-decoration:none;font-variant-numeric:tabular-nums}
+a.pill.version:hover{color:var(--ink)}
+.pill.version[hidden]{display:none}
+.spec dd.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html[data-color="dark"] .fig .img,html[data-color="dark"] .feat .vis,html[data-color="dark"] .compare .vis{background:#1f2023}
+html[data-color="dark"] .vfig{background:#1f2023;border-color:var(--line)}
+html[data-color="dark"] .vfig img{filter:invert(.88) hue-rotate(180deg) saturate(1.3)}
+html[data-color="dark"] .btn.ghost{border-color:#6a6c72}
+html[data-color="dark"] .code{background:#1c1d20;border-color:var(--line)}
+html[data-color="dark"] table.v th{border-bottom-color:#73757b}
+html[data-color="dark"] .nav{background:rgba(42,43,47,.94);backdrop-filter:blur(10px)}
+html[data-color="dark"] .cta .btn{color:#121418}
+html[data-color="dark"] .cta .btn.ghost{color:#fff}
+html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display:none!important}
+.theme-toggle{width:38px;height:38px;flex:none;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.theme-toggle:hover{color:var(--ink);border-color:var(--ink)}
+.theme-toggle:focus-visible{outline:2px solid var(--tx-accent);outline-offset:2px}
+.theme-toggle svg{width:18px;height:18px}
+</style>
+</head>
+<body>
+
+<div class="frame">
+<div class="ramp"></div>
+<header class="nav">
+  <a class="home" href="../" aria-label="Copperhead PCB Analysis Suite home"><img src="../assets/copperhead-gem.svg" alt=""></a>
+  <a href="../fyta/"><img class="word fyta on-light" src="../assets/fyta-wordmark.svg" alt="FYTA"><img class="word fyta on-dark" src="../assets/fyta-wordmark-dark.svg" alt="FYTA"></a>
+  <span class="role">Thermal Analyser</span>
+  <span class="sp"></span>
+  <a class="l" href="#capabilities">Capabilities</a><a class="l" href="#validation">Validation</a><a class="l" href="#start">Get started</a>
+  <a class="btn ghost sm" href="https://github.com/anarthrous-eda/FYTA"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+  <button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button>
+</header>
+
+<section class="hero">
+  <div class="l">
+    <span class="label"><b>&#9632;</b> <a class="suite-link" href="../">Copperhead PCB Analysis Suite</a> &middot; FEM &Psi;-parameter Thermal Analyser</span>
+    <h1>Heat, <span class="hl">mapped.</span></h1>
+    <p class="lede">FYTA models heat through every copper layer, the laminate and the vias, in still or moving air, and tells you how much margin each part's junction has left. From your Altium, KiCad or Gerber files, in seconds.</p>
+    <div class="ctas"><a class="btn primary" href="https://github.com/anarthrous-eda/FYTA/releases/latest">Download for Windows <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn ghost" href="https://github.com/anarthrous-eda/FYTA"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>FYTA on GitHub</a></div>
+  </div>
+  <aside class="spec">
+    <img class="mark-big fyta" src="../assets/fyta-mark.svg" alt="">
+    <h2>At a glance</h2>
+    <dl>
+      <dt>Status</dt><dd class="status"><span class="pill released">Released</span><a class="pill version" data-repo="anarthrous-eda/FYTA" hidden></a></dd>
+      <dt>Reads</dt><dd>Altium, KiCad, Gerber, STEP</dd>
+      <dt>Analyses</dt><dd>Temperatures, Junction margins, Relief, Heatsinks</dd>
+      <dt>Outputs</dt><dd>Heatmaps, tables, HTML / PDF reports, JSON</dd>
+      <dt>Runs on</dt><dd>Windows; Linux and macOS from source</dd>
+      <dt>Licence</dt><dd>AGPL-3.0, free</dd>
+    </dl>
+  </aside>
+</section>
+
+<figure class="fig"><div class="img"><span class="tag real">Real capture</span><img src="../assets/tools/fyta-hero.webp" alt="FYTA's 3D view of an LED board, its LEDs and resistors on the top layer's temperature"></div>
+<figcaption><span><b>FIG. 1</b> &mdash; FYTA &mdash; Oven_LED_pcb in 3D, top layer temperature</span><span>Real capture</span></figcaption></figure>
+
+<section class="stats" id="validation-stats"><div class="stat"><b>0.11 %</b><span>worst error across five closed-form checks</span></div><div class="stat"><b>0.002 %</b><span>fin heat flow at a 0.1 mm&sup2; mesh</span></div><div class="stat"><b>&plusmn;15 %</b><span>of the measured junction rise, on published test boards</span></div><div class="stat"><b>200+</b><span>rated heatsinks, ready to drop on a part</span></div></section>
+<p class="statnote">Errors against closed-form heat-transfer results and published measurements, from FYTA's validation report.</p>
+
+<div id="capabilities" class="sec-h" style="background:var(--card)">Capabilities &middot; 7 sections<i></i></div>
+<div class="sec-h"><span>01</span>Temperatures<i></i></div>
+<div class="feat">
+  <div class="txt"><span class="label">FYTA / Temperatures</span><h3>Every layer, as it is drawn</h3><p>A steady-state finite-element model of each copper layer, the laminate between them and the vias, cooled by natural or forced convection and by radiation. Probe it per layer, stack it in 3D, or raise it into a relief.</p><ul><li>Heat-flow and power-density views show the paths heat takes</li><li>Where each part's heat goes: case, vias, laminate, copper</li><li>Every number says which model produced it</li></ul></div>
+  <div class="vis"><span class="tag real">Real capture</span><img src="../assets/tools/fyta-viewer.webp" alt="An LED oven board, solved in 2.3 s with the correlations." loading="lazy"></div>
+</div><div class="sec-h"><span>02</span>Junction margins<i></i></div>
+<div class="feat flip">
+  <div class="txt"><span class="label">FYTA / Junction margins</span><h3>How much margin every part has left</h3><p>From each part's &theta;<sub>JC</sub> and &theta;<sub>JB</sub> (the JEDEC two-resistor model), FYTA estimates the part's junction temperature and how much of its thermal budget it uses, and flags any part over its limit or over 85 % of it.</p><ul><li>Auto Setup fills currents, &theta;<sub>JC</sub>, &theta;<sub>JB</sub> and T<sub>j</sub> max from your data sheets, quoting each source</li><li>Import power from Excel or CSV, per part or per rail</li><li>Exposed pads joined through &theta;<sub>JC</sub>(bottom)</li></ul></div>
+  <div class="vis"><span class="tag real">Real capture</span><div class="widget">
+<div class="w-hot">
+  <div class="w-head"><span>Hot parts</span><span>Oven_LED_pcb</span></div>
+  <p class="w-sum">Solved in 2.3 s. Hottest 164.8 &deg;C; <b>42 over limit</b>.</p>
+  <ul>
+    <li><span>D12</span><span>Tj 164.8 &deg;C</span><span class="st bad">186 %</span></li>
+    <li><span>D20</span><span>Tj 163.2 &deg;C</span><span class="st bad">184 %</span></li>
+    <li><span>D11</span><span>Tj 163.2 &deg;C</span><span class="st bad">184 %</span></li>
+    <li><span>D14</span><span>Tj 163.1 &deg;C</span><span class="st bad">184 %</span></li>
+    <li><span>D8</span><span>Tj 163.1 &deg;C</span><span class="st bad">184 %</span></li>
+  </ul>
+</div></div></div>
+</div><div class="sec-h"><span>03</span>Relief<i></i></div>
+<div class="feat">
+  <div class="txt"><span class="label">FYTA / Relief</span><h3>Heat as a landscape</h3><p>Raise the temperature into a relief, where each hotspot is a peak, with the thermal mesh drawn over it to show how finely each place was solved.</p><ul><li>Layers pulled apart in 3D</li><li>Part bodies coloured by their temperature</li></ul></div>
+  <div class="vis"><span class="tag real">Real capture</span><img src="../assets/tools/fyta-relief.webp" alt="A Compute Module 5 carrier board's temperature as a relief." loading="lazy"></div>
+</div><div class="sec-h"><span>04</span>Heatsinks<i></i></div>
+<div class="feat flip">
+  <div class="txt"><span class="label">FYTA / Heatsinks</span><h3>200+ rated heatsinks, or create your own</h3><p>Browse over 200 manufacturers' rated sinks by maker, style, size and rating, or design a plate-fin, pin-fin or cross-cut sink with a live 3D preview and export it as a STEP solid.</p><ul><li>Rated by a data sheet's &theta;<sub>SA</sub>, or computed from the fins</li><li>Fins resolved in the solved air, as conducting solids</li><li>Sinks shared across parts, and heat-pipe bases</li></ul></div>
+  <div class="vis"><span class="tag real">Real capture</span><img src="../assets/tools/fyta-heatsink.webp" alt="A plate-fin sink on the Compute Module, solved with the air around it." loading="lazy"></div>
+</div><div class="sec-h"><span>05</span>Solved air<i></i></div>
+<div class="feat">
+  <div class="txt"><span class="label">FYTA / Solved air</span><h3>The air, solved in 3D</h3><p>Choose the air model beside Run. The correlations answer in seconds. Solved air works out the air round the board on a 3D grid in tens of seconds to minutes, so parts sit in each other's plumes and wakes, heatsink fins stand in it as solids, and each part radiates to what it sees. Results and reports name the model used.</p><ul><li>Still air, a set speed, or a fan's curve through a duct</li><li>A slice of the air and velocity arrows in 3D</li><li>STEP enclosures, radiation surroundings, altitude and chassis contacts</li></ul></div>
+  <div class="vis"><span class="tag real">Real capture</span><img src="../assets/tools/fyta-solved-air.webp" alt="Still air rising in a plume off a heatsinked part, shown as 3D velocity arrows." loading="lazy"></div>
+</div><div class="sec-h"><span>06</span>Sandbox boards<i></i></div>
+<div class="feat flip">
+  <div class="txt"><span class="label">FYTA / Sandbox boards</span><h3>Before there's a layout</h3><p>Make a board in FYTA from its outline and a standard 2, 4, 6 or 8-layer stackup, place the hot parts by hand, and see whether the plan holds before anyone routes a trace.</p><ul><li>Rectangle, rounded or polygon outlines, with mounting holes</li><li>Each layer solid, partial or bare; copper pours drawn on any layer</li><li>Parts placed by hand, each standing on copper of its own</li></ul></div>
+  <div class="vis"><span class="tag ill">Illustrative</span><div class="widget">
+<div class="w-cap">
+  <div class="w-head"><span>Sandbox board</span><span>80 &times; 60 mm &middot; 4-layer, 1.6 mm</span></div>
+  <table>
+    <tr><th>Layer</th><th>Copper</th><th>Fill</th><th>Net</th></tr>
+    <tr><td>Top</td><td>35 &micro;m</td><td><span class="st warn">Partial 30 %</span></td><td>GND</td></tr>
+    <tr><td>Inner 1</td><td>17.5 &micro;m</td><td><span class="st good">Solid</span></td><td>GND</td></tr>
+    <tr><td>Inner 2</td><td>17.5 &micro;m</td><td><span class="st good">Solid</span></td><td>PWR</td></tr>
+    <tr><td>Bottom</td><td>35 &micro;m</td><td>Bare</td><td>&mdash;</td></tr>
+  </table>
+</div></div></div>
+</div><div class="sec-h"><span>07</span>Reports<i></i></div>
+<div class="feat">
+  <div class="txt"><span class="label">FYTA / Reports</span><h3>A record anyone can trace</h3><p>HTML or PDF reports with temperature maps, margins, inputs and their sources, and every assumption, stamped with SHA-256 fingerprints of the design and the setup.</p><ul><li>Never written over an older report</li><li>JSON output and pass/fail exit codes for automated builds</li></ul></div>
+  <div class="vis"><span class="tag ill">Illustrative</span><div class="widget"><pre class="code"><code><span class="c"># what is still assumed</span>
+<span class="p">&gt;</span> <span class="k">python FYTA.py gaps</span> Board.PrjPcb
+<span class="c"># temperatures and margins</span>
+<span class="p">&gt;</span> <span class="k">python FYTA.py run</span> Board.PrjPcb</code></pre></div></div>
+</div>
+
+<div class="sec-h"><span>08</span>Before &amp; after<i></i></div>
+<section class="compare flip">
+  <div class="txt"><span class="label">Drag to compare</span><h3>Try the heatsink before you commit.</h3><p>A scenario is a copy of the design with one thing changed. Here, a rated heatsink on the Compute Module takes the board's hottest point from 80 &deg;C to 69 &deg;C.</p></div>
+  <div class="vis"><span class="tag real">Real capture</span><div class="ba" style="--pos:72%">
+  <img src="../assets/tools/fyta-scenario-after.webp" alt="After" draggable="false">
+  <div class="ba-before"><img src="../assets/tools/fyta-scenario-before.webp" alt="Before" draggable="false"></div>
+  <span class="ba-tag l">Before</span><span class="ba-tag r">After</span>
+  <div class="ba-handle" aria-hidden="true"><span></span></div>
+  <input type="range" min="0" max="100" value="72" aria-label="Compare before and after">
+</div></div>
+</section>
+
+<div class="sec-h" id="validation"><span>09</span>Validation &amp; limits<i></i></div>
+<section class="two val">
+  <div><span class="label">Against closed-form answers and benchmarks</span><h3>The numbers, and where they come from.</h3>
+    <table class="v"><thead><tr><th>Case</th><th>Reference</th><th>FYTA</th><th>Expected</th><th>Error</th></tr></thead><tbody><tr><td>Slab, uniform heat</td><td>Closed form</td><td>36.3636 K</td><td>36.3636 K</td><td>+0.000 %</td></tr><tr><td>Fin, rise at 25 mm</td><td>Fin equation</td><td>3.85114 K</td><td>3.85113 K</td><td>+0.000 %</td></tr><tr><td>Annular fin, hub heat</td><td>Bessel functions</td><td>0.358671 W</td><td>0.358294 W</td><td>+0.105 %</td></tr><tr><td>Thin plate, 2 mm source</td><td>Spreading resistance</td><td>37.3182 K</td><td>37.3475 K</td><td>&minus;0.078 %</td></tr><tr><td>Vertical plate, 2 W</td><td>Churchill&ndash;Chu + radiation</td><td>10.0715 K</td><td>10.0715 K</td><td>&minus;0.000 %</td></tr><tr><td>Heated cavity, solved air</td><td>de Vahl Davis</td><td>Nu 8.8252</td><td>Nu 8.825</td><td>+0.002 %</td></tr><tr><td>Laminar channel, solved air</td><td>Shah &amp; London</td><td>Nu 7.485</td><td>Nu 7.541</td><td>&minus;0.743 %</td></tr></tbody></table><span class="label vlabel2">Against measured boards</span><table class="v m"><thead><tr><th>Measured board</th><th>Source</th><th>Compared</th><th>Error</th></tr></thead><tbody><tr><td>Heated cube in a channel</td><td>Meinders, TU Delft</td><td>Heat transfer coefficient</td><td>&minus;3 %</td></tr><tr><td>One PQFP, still air to 4 m/s</td><td>Eveloy, DCU</td><td>Junction rise</td><td>&minus;6 to &minus;15 %</td></tr><tr><td>Fifteen PQFPs, all powered</td><td>Eveloy, DCU</td><td>Junctions, mean error</td><td>4.5 K</td></tr><tr><td>Vented eight-board module</td><td>Beckermann et al.</td><td>Mean board rise</td><td>&minus;3 to &minus;18 %</td></tr></tbody></table><p class="vnote">Solved air, uncalibrated. Each board ships as an example you can rerun: File &gt; Open Example &gt; Validation.</p></div>
+  <div><span class="label">Stated plainly</span><h3>What FYTA doesn't do (yet).</h3><ul class="limits"><li>Steady state only.</li><li>The two-resistor package model is typically within 10&#8288;&ndash;&#8288;30&nbsp;% on the junction rise.</li><li>Solved air takes tens of seconds to minutes, not seconds; it is fastest on an NVIDIA card.</li><li>In a hot, crowded chimney solved air reads low: &minus;18&nbsp;% at the vented module's highest power.</li><li>LVEL turbulence reads high over parts, so laminar is the default.</li><li>Windows build; on Linux and macOS, run it from source.</li></ul></div>
+</section>
+
+<div class="sec-h" id="start"><span>10</span>Get started<i></i></div>
+<section class="steps"><div class="step"><b>STEP 01</b><h3>Open your design</h3><p>Altium, KiCad, or Gerber and drill files with a pick-and-place, or sketch a sandbox board.</p></div><div class="step"><b>STEP 02</b><h3>Say what gets warm</h3><p>Type each part's power and pick its package, or let Auto Setup read the data sheets.</p></div><div class="step"><b>STEP 03</b><h3>Set the air and run</h3><p>Still or moving air, ambient and altitude. Choose correlations or solved air, press F5 and read each part's margin.</p></div></section>
+<section class="cli"><div><span class="label">Command line</span><h3>Scriptable, end to end.</h3><p>JSON output and exit codes, for scripts and CI.</p></div><pre class="code"><code><span class="c"># what is still assumed</span>
+<span class="p">&gt;</span> <span class="k">python FYTA.py gaps</span> Board.PrjPcb
+<span class="c"># temperatures and margins</span>
+<span class="p">&gt;</span> <span class="k">python FYTA.py run</span> Board.PrjPcb</code></pre></section>
+
+<div class="sec-h"><span>11</span>The suite<i></i></div>
+<section class="suite"><a class="suite-card" href="../fypa/" style="--accent:#376C4B;--accent-hi:#90d5aa;--bright:#5ec962;--r1:#3b528b;--r2:#21918c;--r3:#5ec962;--r4:#fde725;--ramp:linear-gradient(90deg,#3b528b,#21918c,#5ec962,#fde725);--ramp-text:linear-gradient(90deg,#21918c,#5ec962,#fde725);">
+  <img class="m" src="../assets/fypa-mark.png" alt=""><span><b>FYPA</b> Power Analyser</span><span class="pill released">Released</span></a>
+<a class="suite-card" href="../fysa/" style="--accent:#365D8D;--accent-hi:#90afd5;--bright:#fca636;--r1:#8f0da4;--r2:#e16462;--r3:#fca636;--r4:#f0f921;--ramp:linear-gradient(90deg,#8f0da4,#e16462,#fca636,#f0f921);--ramp-text:linear-gradient(90deg,#e16462,#fca636,#f0f921);">
+  <img class="m" src="../assets/fysa-mark.svg" alt=""><span><b>FYSA</b> Signal Analyser</span><span class="pill early">Early development</span></a>
+<a class="suite-card" href="../fyta/" aria-current="page" style="--accent:#A34532;--accent-hi:#db988a;--bright:#ff7a1a;--r1:#1b2a8c;--r2:#00a6d6;--r3:#ff7a1a;--r4:#e8261b;--ramp:linear-gradient(90deg,#1b2a8c,#00a6d6,#ffe14d,#ff7a1a,#e8261b);--ramp-text:linear-gradient(90deg,#00a6d6,#ffe14d,#ff7a1a,#e8261b);">
+  <img class="m" src="../assets/fyta-mark.svg" alt=""><span><b>FYTA</b> Thermal Analyser</span><span class="pill released">Released</span></a></section>
+
+<section class="cta"><div><h2>Free, open source, and yours to check.</h2><p>AGPL-3.0. No licence server, no seat count.</p></div>
+<div class="ctas" style="margin:0"><a class="btn" href="https://github.com/anarthrous-eda/FYTA/releases/latest">Download for Windows <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn ghost" href="https://github.com/anarthrous-eda/FYTA"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div></section>
+<footer><span>&copy; 2026 Anarthrous EDA &middot; <a href="../">Copperhead PCB Analysis Suite</a></span><span>FYTA &middot; FEM &Psi;-parameter Thermal Analyser</span><a href="https://github.com/anarthrous-eda">github.com/anarthrous-eda</a></footer>
+</div>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    var label = function () {
+      btn.setAttribute('aria-label', root.getAttribute('data-color') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+    label();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-color') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-color', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-color', e.matches ? 'dark' : 'light'); label(); }
+    });
+  })();
+</script><script>
+  /* Latest release badges: ask GitHub for each repo's latest (non-pre)
+     release, so a new release shows here without editing the page. Cached
+     for the visit (GitHub allows 60 unauthenticated calls an hour per IP);
+     if the call fails the badge simply stays hidden. */
+  document.querySelectorAll('.pill.version[data-repo]').forEach(async (el) => {
+    const repo = el.dataset.repo, key = 'release:' + repo;
+    let rel = null;
+    try { rel = JSON.parse(sessionStorage.getItem(key)); } catch (e) {}
+    if (!rel) {
+      try {
+        const r = await fetch('https://api.github.com/repos/' + repo + '/releases/latest',
+                              { headers: { Accept: 'application/vnd.github+json' } });
+        if (!r.ok) return;
+        const j = await r.json();
+        rel = { tag: j.tag_name, url: j.html_url };
+        try { sessionStorage.setItem(key, JSON.stringify(rel)); } catch (e) {}
+      } catch (e) { return; }
+    }
+    if (!rel || !rel.tag) return;
+    el.textContent = rel.tag;
+    el.href = rel.url;
+    el.title = 'Latest release on GitHub';
+    el.hidden = false;
+  });
+</script><script>
+  /* Opened from disk (file://), a link to a folder shows a file listing rather
+     than the page: point such links at the folder's index.html. Online,
+     where the server does that itself, this does nothing. */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!/^([a-z]+:|#|\/\/)/i.test(h) && /\/$/.test(h)) a.setAttribute('href', h + 'index.html');
+    });
+  }
+</script>
+
+<script>
+document.querySelectorAll('.ba').forEach(function (ba) {
+  var r = ba.querySelector('input');
+  var set = function () { ba.style.setProperty('--pos', r.value + '%'); };
+  r.addEventListener('input', set); set();
+});
+document.querySelectorAll('[data-tabs]').forEach(function (root) {
+  var tabs = root.querySelectorAll('[role=tab]'), panels = root.querySelectorAll('[role=tabpanel]');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x, j) { x.setAttribute('aria-selected', i === j); panels[j].hidden = i !== j; });
+    });
+  });
+});
+</script>
+</body>
+</html>
