@@ -1014,7 +1014,7 @@ HOME = {  # the homepage's own copy for each tool (unchanged from the hand-writt
             "copper and finds the hotspots, using part models built on &theta;<sub>JC</sub> and &theta;<sub>JB</sub>.",
 }
 HOME_FIGS = [  # (tool, image, kind, caption, whole): whole=True shows the full image (no crop)
-    ("fypa", "assets/tools/fypa-viewer.webp", "real", "FYPA &middot; current density on the Raspberry Pi CM5 IO Board", False),
+    ("fypa", "assets/tools/fypa-hero.webp", "real", "FYPA &middot; voltage drop across the 2V5_SL plane in 3D, 16-layer board", False),
     ("fysa", "assets/tools/fysa-field.webp", "real", "FYSA &middot; odd-mode field around a microstrip pair", True),
     ("fyta", "assets/tools/fyta-hero.webp", "real", "FYTA &middot; Oven_LED_pcb in 3D, top layer temperature", True),
 ]
