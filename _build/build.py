@@ -85,13 +85,13 @@ def visual(p, t):
     return f'<img src="{p["img"]}" alt="{p["cap"]}" loading="lazy">'
 
 
-def compare_html(t):
+def compare_html(t, before="Before", after="After", low_alt="Before", high_alt="After"):
     c = t["compare"]
     pos = c.get("pos", 50)
     return f'''<div class="ba" style="--pos:{pos}%">
-  <img src="{c["after"]}" alt="After" draggable="false">
-  <div class="ba-before"><img src="{c["before"]}" alt="Before" draggable="false"></div>
-  <span class="ba-tag l">Before</span><span class="ba-tag r">After</span>
+  <img src="{c["after"]}" alt="{high_alt}" draggable="false">
+  <div class="ba-before"><img src="{c["before"]}" alt="{low_alt}" draggable="false"></div>
+  <span class="ba-tag l">{before}</span><span class="ba-tag r">{after}</span>
   <div class="ba-handle" aria-hidden="true"><span></span></div>
   <input type="range" min="0" max="100" value="{pos}" aria-label="Compare before and after">
 </div>'''
@@ -123,13 +123,7 @@ def mockbar(d, key):
     return f'<nav class="mockbar" aria-label="Mockup switcher"><a href="index.html">&larr; All mockups</a><i></i>{dirs}<i></i>{tools}</nav>'
 
 
-SHARED_CSS = r"""
-*{box-sizing:border-box}
-img{max-width:100%}
-.tag{position:absolute;top:12px;right:12px;z-index:2;font:600 11px/1 Inter,"Segoe UI",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;border-radius:999px;backdrop-filter:blur(6px)}
-.tag.real{background:rgba(22,120,70,.85);color:#fff}
-.tag.ill{background:rgba(20,22,28,.75);color:#e6e6e6;border:1px solid rgba(255,255,255,.18)}
-/* before / after */
+COMPARE_CSS = r"""/* before / after */
 .ba{position:relative;overflow:hidden;user-select:none;line-height:0;border-radius:inherit}
 .ba>img,.ba-before img{display:block;width:100%;height:auto}
 .ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
@@ -140,7 +134,15 @@ img{max-width:100%}
 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .ba-tag{position:absolute;bottom:14px;font:600 12px/1 Inter,"Segoe UI",system-ui;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
 .ba-tag.l{left:14px}.ba-tag.r{right:14px}
-/* small HTML visuals */
+"""
+
+SHARED_CSS = r"""
+*{box-sizing:border-box}
+img{max-width:100%}
+.tag{position:absolute;top:12px;right:12px;z-index:2;font:600 11px/1 Inter,"Segoe UI",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;border-radius:999px;backdrop-filter:blur(6px)}
+.tag.real{background:rgba(22,120,70,.85);color:#fff}
+.tag.ill{background:rgba(20,22,28,.75);color:#e6e6e6;border:1px solid rgba(255,255,255,.18)}
+""" + COMPARE_CSS + r"""/* small HTML visuals */
 .widget{width:100%;padding:26px;font:14px/1.45 Inter,"Segoe UI",system-ui,sans-serif;color:var(--w-ink,#e6e6e6)}
 .w-head{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;letter-spacing:.04em;color:var(--w-muted,#9aa3af);margin-bottom:14px;text-transform:uppercase}
 .w-head span:first-child{color:var(--w-ink,#e6e6e6);font-weight:700}
@@ -641,12 +643,42 @@ TOGGLE = ('<button class="theme-toggle" type="button" aria-label="Switch to dark
           '</button>')
 
 
+# Leave the documentation link within reach when the other section links collapse.
+DOCS_NAV_CSS = """
+.nav .docs {white-space:nowrap}
+.docs-start {padding:22px 32px;border-bottom:1px solid var(--line)}
+@media(max-width:1120px){
+  .nav .role {display:none}
+  .nav {gap:18px}
+}
+@media(max-width:900px){
+  .nav a.docs {display:inline-flex}
+  .nav {padding:16px 20px}
+  .two>div,.cli>div,.feat>div {min-width:0;overflow-x:auto}
+}
+@media(max-width:570px){
+  .nav .btn {display:none}
+  .nav {gap:12px;padding:12px 14px}
+  .nav .word {height:19px}
+  .nav .home {margin:0;padding-right:10px}
+  .nav a.docs {font-size:11px}
+  .docs-start {padding:18px}
+}
+@media(max-width:365px){.nav .home {display:none}}
+"""
+
+
 def build_b(key):
     t = TOOLS[key]
     v = "b"
     # An early-development tool's repository is private, so its page links to
     # no GitHub repo: the request-access buttons stand alone.
     public = t["status"][1] != "early"
+    docs = t.get("docs") if SITE else None
+    docs_nav = f'<a class="l docs" href="{docs}">Documentation</a>' if docs else ""
+    docs_start = (f'<div class="docs-start">'
+                  f'<a class="btn primary" href="{docs}">Tutorials and user guide {ARROW}</a></div>\n'
+                  if docs else "")
     gh_nav = f'<a class="btn ghost sm" href="{t["cta2"][1]}">{GH_SVG}GitHub</a>' if public else ""
     gh_hero = f'<a class="btn ghost" href="{t["cta2"][1]}">{GH_SVG}{t["cta2"][0]}</a>' if public else ""
     gh_cta = f'<a class="btn ghost" href="{t["cta2"][1]}">{GH_SVG}GitHub</a>' if public else ""
@@ -687,7 +719,7 @@ def build_b(key):
   <a href="{tool_href(v, key)}"><img class="word {key} on-light" src="{t["word"]}" alt="{t["name"]}"><img class="word {key} on-dark" src="{t["word_dark"]}" alt="{t["name"]}"></a>
   <span class="role">{t["role"]}</span>
   <span class="sp"></span>
-  <a class="l" href="#capabilities">Capabilities</a><a class="l" href="#validation">Validation</a><a class="l" href="#start">Get started</a>
+  <a class="l" href="#capabilities">Capabilities</a><a class="l" href="#validation">Validation</a><a class="l" href="#start">Get started</a>{docs_nav}
   {gh_nav}
   {TOGGLE}
 </header>
@@ -737,7 +769,7 @@ def build_b(key):
 
 <div class="sec-h" id="start"><span>{n + 3:02d}</span>Get started<i></i></div>
 <section class="steps">{steps}</section>
-<section class="cli"><div><span class="label">Command line</span><h3>Scriptable, end to end.</h3><p>JSON output and exit codes, for scripts and CI.</p></div>{code_html(t)}</section>
+{docs_start}<section class="cli"><div><span class="label">Command line</span><h3>Scriptable, end to end.</h3><p>JSON output and exit codes, for scripts and CI.</p></div>{code_html(t)}</section>
 
 <div class="sec-h"><span>{n + 4:02d}</span>The suite<i></i></div>
 <section class="suite">{suite_cards(v, key)}</section>
@@ -747,7 +779,7 @@ def build_b(key):
 <footer><span>&copy; 2026 Anarthrous EDA &middot; <a href="{"../" if SITE else "index.html"}">Copperhead PCB Analysis Suite</a></span><span>{t["name"]} &middot; {t["expansion"]}</span><a href="https://github.com/anarthrous-eda">github.com/anarthrous-eda</a></footer>
 </div>
 '''
-    return page(v, key, t["name"], B_CSS + B2_CSS, body + THEME_JS + RELEASE_JS + LOCAL_LINKS_JS, "light dark", head=THEME_HEAD)
+    return page(v, key, t["name"], B_CSS + B2_CSS + (DOCS_NAV_CSS if docs else ""), body + THEME_JS + RELEASE_JS + LOCAL_LINKS_JS, "light dark", head=THEME_HEAD)
 
 
 # ======================================================================== C

@@ -1,0 +1,157 @@
+"""Check the generated documentation without a running server or a network connection."""
+
+import stat
+import tomllib
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path, PurePosixPath
+from urllib.parse import unquote, urljoin, urlsplit
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+
+# Explicit file lists keep local project settings, caches and unrelated designs out of downloads.
+EXAMPLES = {
+    "KiCad_QFN_10W": {
+        "3dmodels/C_0402_body.step",
+        "3dmodels/QFN-68_10x10x0.9mm_body.step",
+        "KiCad_QFN_10W.kicad_pcb",
+        "KiCad_QFN_10W.kicad_pro",
+        "KiCad_QFN_10W.kicad_sch",
+        "QFN_10W.kicad_sym",
+        "QFN_10W.pretty/CAPC1005X55N.kicad_mod",
+        "QFN_10W.pretty/QFN50P1000X1000X90-69N.kicad_mod",
+        "fp-lib-table",
+        "sym-lib-table",
+    },
+    "Sandbox_Board": {"README.md", "Sandbox_Board.fyta"},
+    "Validation_SEMI_PQFP": {
+        "README.md",
+        "SEMI_PQFP.fyta",
+        "SEMI_PQFP.kicad_pcb",
+        "SEMI_PQFP.kicad_pro",
+        "SEMI_PQFP_wind_tunnel.fyta",
+    },
+}
+
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.ids = []
+        self.links = []
+        self.title = ""
+        self.in_title = False
+        self.viewport = ""
+        self.headings = 0
+        self.feed(path.read_text(encoding="utf-8"))
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        attr = dict(attrs)
+        if "id" in attr:
+            self.ids.append(attr["id"])
+        if tag == "title":
+            self.in_title = True
+        if tag == "h1":
+            self.headings += 1
+        if tag == "meta" and attr.get("name") == "viewport":
+            self.viewport = attr.get("content", "")
+        if "href" in attr:
+            self.links.append(attr["href"])
+        if tag == "img" or "src" in attr:
+            self.links.append(attr.get("src"))
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.title += data
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self.in_title = False
+
+
+def local_links(path, page):
+    base = "https://anarthrous-eda.github.io/" + path.relative_to(ROOT).as_posix()
+    for link in page.links:
+        if not link:
+            raise AssertionError(f"Missing link or image path in {path}")
+        url = urlsplit(urljoin(base, link))
+        if url.scheme == "file":
+            raise AssertionError(f"Machine-specific URL in {path}: {link}")
+        if url.hostname != "anarthrous-eda.github.io":
+            continue
+        target = ROOT / unquote(url.path).lstrip("/")
+        if target.is_dir():
+            target /= "index.html"
+        yield target, unquote(url.fragment)
+
+
+class DocumentationTests(unittest.TestCase):
+    def test_pages_and_links(self):
+        for catalogue in (ROOT / "_docs").glob("*/catalogue.toml"):
+            product = catalogue.parent.name
+            with self.subTest(product=product):
+                self.check_product(product, tomllib.loads(catalogue.read_text(encoding="utf-8")))
+        self.assertTrue((ROOT / "_docs/fyta/catalogue.toml").is_file())
+
+    def check_product(self, product, catalogue):
+        landing = ROOT / product / "index.html"
+        docs = landing.parent / "docs"
+        home = docs / "index.html"
+        self.assertIn(home, {p for p, _ in local_links(landing, Page(landing))})
+        pages = {p: Page(p) for p in docs.rglob("*.html")}
+        self.assertIn(home, pages)
+        for group in ("tutorials", "guide"):
+            self.assertIn(docs / group / "index.html", pages)
+            for entry in catalogue[group]:
+                self.assertIn(docs / group / entry["slug"] / "index.html", pages)
+
+        pending = [home]
+        visited = set()
+        downloads = set()
+        while pending:
+            path = pending.pop()
+            if path in visited:
+                continue
+            visited.add(path)
+            page = pages[path]
+            self.assertTrue(page.title.strip(), path)
+            self.assertIn("width=device-width", page.viewport, path)
+            self.assertEqual(page.headings, 1, path)
+            self.assertEqual(len(page.ids), len(set(page.ids)), path)
+            for target, fragment in local_links(path, page):
+                self.assertTrue(target.is_file(), f"{path} links to missing {target}")
+                if target in pages:
+                    pending.append(target)
+                    if fragment:
+                        self.assertIn(fragment, pages[target].ids, f"{path} → {target}#{fragment}")
+                if target.suffix == ".zip":
+                    downloads.add(target)
+        self.assertEqual(visited, set(pages), "Unreachable documentation pages")
+        if product == "fyta":
+            folder = ROOT / "assets/docs/fyta/examples"
+            expected = {folder / f"{name}.zip" for name in EXAMPLES}
+            self.assertEqual(downloads, expected)
+            self.assertEqual(set(folder.rglob("*.zip")), expected)
+
+    def test_fyta_example_contents(self):
+        for name, files in EXAMPLES.items():
+            expected = {f"ExampleDesigns/{name}/{file}" for file in files} | {"LICENSE", "NOTICE"}
+            folders = {str(p) + "/" for f in expected for p in PurePosixPath(f).parents if p.parts}
+            archive = ROOT / f"assets/docs/fyta/examples/{name}.zip"
+            with self.subTest(name=name), ZipFile(archive) as z:
+                self.assertEqual(len(z.namelist()), len(set(z.namelist())))
+                self.assertEqual({f.filename for f in z.infolist() if not f.is_dir()}, expected)
+                for f in z.infolist():
+                    self.assertFalse(stat.S_ISLNK(f.external_attr >> 16), f.filename)
+                    if f.is_dir():
+                        self.assertIn(f.filename, folders)
+                        self.assertEqual(f.file_size, 0, f.filename)
+                    else:
+                        self.assertGreater(f.file_size, 0, f.filename)
+                self.assertIsNone(z.testzip())
+
+
+if __name__ == "__main__":
+    unittest.main()

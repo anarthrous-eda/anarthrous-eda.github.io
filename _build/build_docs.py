@@ -1,0 +1,299 @@
+"""Render Markdown guides into the public product directories, beside their overview pages."""
+
+from __future__ import annotations
+
+import json
+import re
+import tomllib
+from html import escape, unescape
+from pathlib import Path
+from typing import Any
+
+from markdown_it import MarkdownIt
+
+import build
+
+ROOT = Path(__file__).resolve().parent.parent
+SECTIONS = {"tutorials": "Tutorials", "guide": "User guide"}
+MD = MarkdownIt("commonmark", {"html": False}).enable("table")
+SEARCH_ICON = """<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg>"""
+DOWNLOAD = """<svg aria-hidden="true" viewBox="0 0 24 24">
+<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>"""
+
+
+def plain(html: str) -> str:
+    return " ".join(unescape(re.sub("<[^>]+>", " ", html)).split())
+
+
+def figure(asset: str, name: str, caption: str, options: str) -> str:
+    """Use the Markdown image title for a second map or percentage highlight rectangles."""
+    alt = escape(caption)
+    src = asset + escape(name)
+    if options.startswith("compare|"):
+        _, image, left, right = options.split("|")
+        visual = build.compare_html(
+            {"compare": {"before": src, "after": asset + escape(image)}},
+            escape(left),
+            escape(right),
+            escape(left),
+            escape(right),
+        )
+        visual = f'<div class="comparison">{visual}</div>'
+    else:
+        outlines = []
+        if options:
+            for box in options.split(","):
+                x, y, w, h = map(float, box.split())
+                if min(x, y) < 0 or min(w, h) <= 0 or x + w > 100 or y + h > 100:
+                    raise ValueError(f"Highlight outside {name}")
+                outlines.append(f'<i style="left:{x}%;top:{y}%;width:{w}%;height:{h}%"></i>')
+        visual = (
+            f'<a class="zoom" href="{src}" aria-label="Enlarge image. {alt}">'
+            f'<img loading="lazy" src="{src}" alt="{alt}">{"".join(outlines)}</a>'
+        )
+    return f"<figure>{visual}<figcaption>{alt}</figcaption></figure>"
+
+
+def render_article(path: Path, asset: str) -> tuple[str, list[tuple[str, str]]]:
+    tokens = MD.parse(path.read_text(encoding="utf-8"))
+    headings = []
+    for i, token in enumerate(tokens):
+        if token.type == "heading_open" and token.tag == "h2":
+            heading = tokens[i + 1].content
+            anchor = re.sub("[^a-z0-9]+", "-", heading.lower()).strip("-")
+            token.attrSet("id", anchor)
+            headings.append((anchor, heading))
+        # Only a standalone image becomes a figure. Inline Markdown remains untouched.
+        if (
+            token.type == "inline"
+            and token.children
+            and len(token.children) == 1
+            and token.children[0].type == "image"
+            and tokens[i - 1].type == "paragraph_open"
+        ):
+            image = token.children[0]
+            tokens[i - 1].hidden = tokens[i + 1].hidden = True
+            token.type = "html_block"
+            token.content = figure(
+                asset, str(image.attrs["src"]), image.content, str(image.attrs.get("title", ""))
+            )
+    html = MD.renderer.render(tokens, MD.options, {})
+    return html.replace("<table>", '<div class="table-scroll"><table>').replace(
+        "</table>", "</table></div>"
+    ), headings
+
+
+def download(page: dict, media: str) -> str:
+    return (
+        f'<a class="download" href="{media}examples/{page["download"]}" download>'
+        f"{DOWNLOAD} Download {escape(page['board'])} <small>ZIP</small></a>"
+    )
+
+
+def meta(page: dict) -> str:
+    return (
+        f'<span class="meta"><span class="level {page["level"].lower()}">'
+        f"{page['level']}</span><span>~{page['minutes']} min</span></span>"
+    )
+
+
+def cards(items: list[dict], root: str, media: str) -> str:
+    result = []
+    for page in items:
+        url = root + page["path"]
+        result.append(f"""<div class="card" data-level="{page["level"]}">
+<a href="{url}"><div class="thumb"><img src="{media}{page["image"]}" alt=""></div>
+<div class="details">{meta(page)}<h3>{escape(page["title"])} {build.ARROW}</h3>
+<p>{escape(page["summary"])}</p></div></a>
+{download(page, media)}</div>""")
+    return '<div class="cards">' + "".join(result) + "</div>"
+
+
+def guide_list(items: list[dict], root: str) -> str:
+    rows = "".join(
+        f'<a class="row" href="{root}{page["path"]}"><span><b>{escape(page["title"])}</b>'
+        f"<span>{escape(page['summary'])}</span></span>{build.ARROW}</a>"
+        for page in items
+    )
+    return f'<div class="rows">{rows}</div>'
+
+
+def overview(data: dict, media: str) -> str:
+    lead = data["tutorials"][0]
+    return f"""<div class="intro">
+<div class="intro-copy"><div class="eyebrow">{escape(data["topic"])}</div>
+<h1>{escape(lead["title"])}</h1>
+<p>{escape(lead["summary"])}</p>
+<div class="actions"><a class="primary" href="{lead["path"]}">Start tutorial {build.ARROW}</a>
+<a href="{data["guide"][0]["path"]}">Use your own board</a></div></div>
+<figure class="relief"><img src="{media}{data["hero"]}" alt="{escape(data["hero_alt"])}">
+<figcaption>{escape(data["caption"])}</figcaption></figure></div>
+<section class="band"><div class="heading"><h2>Tutorials</h2>
+<a href="tutorials/">Browse all {build.ARROW}</a></div>
+{cards(data["tutorials"][:3], "", media)}</section>
+<section class="band"><div class="heading"><h2>User guide</h2>
+<a href="guide/">View guide {build.ARROW}</a></div>
+{guide_list(data["guide"], "")}</section>"""
+
+
+def collection(data: dict, group: str, root: str, media: str) -> str:
+    items = data[group]
+    crumb = f'<a class="back" href="{root}">← Documentation</a>'
+    if group == "guide":
+        body = guide_list(items, root)
+    else:
+        levels = dict.fromkeys(["All"] + [p["level"] for p in items])
+        buttons = "".join(
+            f'<button type="button" aria-pressed="{str(k == "All").lower()}">{escape(k)}</button>'
+            for k in levels
+        )
+        body = f'<div class="filters" role="group" aria-label="Difficulty">{buttons}</div>' + cards(
+            items, root, media
+        )
+    return f"""<section class="band collection">{crumb}<h1>{SECTIONS[group]}</h1>{body}</section>"""
+
+
+def topic(data: dict, page: dict, root: str, media: str) -> str:
+    group = page["group"]
+    side = []
+    for key, label in SECTIONS.items():
+        side.append(f'<a class="category" href="{root}{key}/">{label}</a>')
+        for item in data[key]:
+            current = ' aria-current="page"' if item is page else ""
+            side.append(f'<a{current} href="{root}{item["path"]}">{escape(item["title"])}</a>')
+    toc = "".join(
+        f'<a href="#{anchor}">{escape(heading)}</a>' for anchor, heading in page["headings"]
+    )
+    info = ""
+    if group == "tutorials":
+        info = f'<div class="lesson">{meta(page)}{download(page, media)}</div>'
+        if page.get("plot"):
+            info += f"""<figure class="result">
+<a href="{media}{page["plot"]}" class="zoom">
+<img src="{media}{page["plot"]}" alt="Top copper temperature relief for {escape(page["board"])}"></a>
+<figcaption><b>{escape(page["plot_title"])}</b>{escape(page["plot_note"])}</figcaption></figure>"""
+    items = data[group]
+    pos = items.index(page)
+    more = items[pos + 1] if pos + 1 < len(items) else None
+    next_label = escape(more["title"]) if more else "Documentation home"
+    href = root + (more["path"] if more else "")
+    return f"""<div class="reader">
+<nav class="side" aria-label="Documentation">{"".join(side)}</nav>
+<article class="{group}"><a class="back" href="{root}{group}/">← {SECTIONS[group]}</a>
+<h1>{escape(page["title"])}</h1><p class="summary">{escape(page["summary"])}</p>{info}
+<details class="mobile-toc"><summary>On this page</summary>{toc}</details>
+<div class="prose">{page["body"]}</div>
+<a class="next" href="{href}">{next_label} {build.ARROW}</a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b>{toc}</nav>
+</div>"""
+
+
+def render_page(key, data, path, *, page=None):
+    tool: dict[str, Any] = build.TOOLS[key]
+    root = "../" * path.count("/")
+    suite = root + "../../"
+    static = suite + "assets/docs/"
+    media = static + key + "/"
+    group = path.partition("/")[0]
+    title = page["title"] if page else SECTIONS.get(group, "Documentation")
+    description = page["summary"] if page else f"{tool['name']} {title} • {data['topic']}"
+    if page:
+        body = topic(data, page, root, media)
+    elif group:
+        body = collection(data, group, root, media)
+    else:
+        body = overview(data, media)
+
+    nav = []
+    for section, label in {"": "Overview", **SECTIONS}.items():
+        current = ' aria-current="page"' if group == section else ""
+        url = root + (section + "/" if section else "./")
+        nav.append(f'<a href="{url}"{current}>{label}</a>')
+    product = root + "../"
+    heading = escape(title) + " · " if path else ""
+    return f"""<!doctype html>
+<html lang="en-GB" style="{build.style_vars(tool)}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{heading}{tool["name"]} documentation</title>
+<meta name="description" content="{escape(description)}">
+<link rel="icon" href="{product}{tool["icon"]}" type="image/svg+xml">
+{build.THEME_HEAD}
+<style>{build.COMPARE_CSS}{build.B2_CSS}</style>
+<link rel="stylesheet" href="{static}docs.css">
+</head>
+<body data-root="{root or "./"}">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"></div><div class="wrap mast">
+<a class="identity" href="{product}" aria-label="{tool["name"]} overview">
+<img class="gem" src="{suite}assets/copperhead-gem.svg" alt="">
+<img class="on-light" src="{product}{tool["word"]}" alt="{tool["name"]}">
+<img class="on-dark" src="{product}{tool["word_dark"]}" alt="{tool["name"]}"></a>
+<a href="{root or "./"}" class="brand">Documentation</a>
+<nav aria-label="Main">{"".join(nav)}</nav>
+<button id="open-search" aria-label="Search documentation">{SEARCH_ICON}<span>Search</span>
+<kbd>Ctrl K</kbd></button>{build.TOGGLE}</div></header>
+<main id="main" class="wrap">{body}</main>
+<footer class="wrap"><a href="{suite}">Copperhead PCB Analysis Suite</a>
+<span>{tool["name"]} v{data["version"]}</span>
+<a href="{tool["cta"][1]}">{tool["cta"][0]} ↗</a></footer>
+<dialog aria-label="Search documentation">
+<div class="search-line">{SEARCH_ICON}
+<input type="search" id="query" aria-label="Search guides" placeholder="Search guides and tutorials" autofocus>
+<button id="close-search" aria-label="Close search">Esc</button></div>
+<div id="results"></div></dialog>
+{build.THEME_JS}{build.LOCAL_LINKS_JS}
+<script>{build.SHARED_JS}</script>
+<script src="{media}search.js"></script>
+<script src="{static}docs.js"></script>
+</body></html>
+"""
+
+
+def write(file: Path, content: str) -> None:
+    file.parent.mkdir(exist_ok=True, parents=True)
+    file.write_text(content, encoding="utf-8", newline="\n")
+
+
+def generate(source: Path) -> None:
+    key = source.name
+    dest = ROOT / key / "docs"
+    data = tomllib.loads((source / "catalogue.toml").read_text(encoding="utf-8"))
+    pages = []
+    search = []
+    for group in SECTIONS:
+        for entry in data[group]:
+            slug = entry["slug"]
+            if not re.fullmatch(r"[a-z0-9-]+", slug):
+                raise ValueError(f"Invalid page slug {slug}")
+            path = f"{group}/{slug}/"
+            html, headings = render_article(
+                source / group / f"{slug}.md", f"../../../../assets/docs/{key}/"
+            )
+            pages.append(entry)
+            entry.update(path=path, group=group, body=html, headings=headings)
+            # Index each section so a match can open the relevant paragraph directly.
+            parts = re.split(r'<h2 id="[^"]+">.*?</h2>', html)
+            if len(parts) != len(headings) + 1:
+                raise ValueError(f"Unrecognised heading in {path}")
+            search.append([path, entry["title"], "", entry["summary"] + " " + plain(parts[0])])
+            for (anchor, heading), content in zip(headings, parts[1:], strict=True):
+                search.append([path + "#" + anchor, entry["title"], heading, plain(content)])
+
+    static = ROOT / "assets" / "docs" / key
+    write(
+        static / "search.js", "const guideIndex = " + json.dumps(search, ensure_ascii=False) + ";\n"
+    )
+    for path in ["", "guide/", "tutorials/"]:
+        write(dest / path / "index.html", render_page(key, data, path))
+    for page in pages:
+        write(dest / page["path"] / "index.html", render_page(key, data, page["path"], page=page))
+    print(f"{key} — {len(pages) + 3} pages, {len(search)} search entries")
+
+
+if __name__ == "__main__":
+    build.build_site()
+    for catalogue in sorted((ROOT / "_docs").glob("*/catalogue.toml")):
+        generate(catalogue.parent)

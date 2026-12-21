@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en-GB" style="--accent:#A34532;--accent-hi:#db988a;--bright:#ff7a1a;--r1:#1b2a8c;--r2:#00a6d6;--r3:#ff7a1a;--r4:#e8261b;--ramp:linear-gradient(90deg,#1b2a8c,#00a6d6,#ffe14d,#ff7a1a,#e8261b);--ramp-text:linear-gradient(90deg,#00a6d6,#ffe14d,#ff7a1a,#e8261b);">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first thermal simulation · FYTA documentation</title>
+<meta name="description" content="Will a 2 m/s airflow keep a 10 W chip below its junction limit? Run the same board in still and moving air.">
+<link rel="icon" href="../../../../assets/ta-icon.svg" type="image/svg+xml">
+
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-color', dark ? 'dark' : 'light');
+  })();
+</script>
+<style>/* before / after */
+.ba{position:relative;overflow:hidden;user-select:none;line-height:0;border-radius:inherit}
+.ba>img,.ba-before img{display:block;width:100%;height:auto}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-before img{width:100%;height:100%}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}
+.ba-handle span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.ba-handle span::before{content:"\2039\00a0\203A";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 20px/1 system-ui;color:#111}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-tag{position:absolute;bottom:14px;font:600 12px/1 Inter,"Segoe UI",system-ui;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px}
+
+html[data-color="dark"]{--paper:#2a2b2f;--card:#323438;--ink:#ecebe6;--muted:#adaaa3;--line:#45474d;--tx-accent:var(--accent-hi);--hl:color-mix(in srgb,var(--accent-hi) 30%,transparent)}
+html[data-color="dark"] .pill{background:#3c3e43;color:#c6c3bb}
+html[data-color="dark"] .pill.released{background:#33473a;color:#a6dcb2}
+html[data-color="dark"] .pill.pre{background:#4a3d30;color:#f3c18a}
+html[data-color="dark"] .pill.early{background:#333e57;color:#bccafc}
+a.pill.version{text-decoration:none;font-variant-numeric:tabular-nums}
+a.pill.version:hover{color:var(--ink)}
+.pill.version[hidden]{display:none}
+.spec dd.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html[data-color="dark"] .fig .img,html[data-color="dark"] .feat .vis,html[data-color="dark"] .compare .vis{background:#1f2023}
+html[data-color="dark"] .vfig{background:#1f2023;border-color:var(--line)}
+html[data-color="dark"] .vfig img{filter:invert(.88) hue-rotate(180deg) saturate(1.3)}
+html[data-color="dark"] .btn.ghost{border-color:#6a6c72}
+html[data-color="dark"] .code{background:#1c1d20;border-color:var(--line)}
+html[data-color="dark"] table.v th{border-bottom-color:#73757b}
+html[data-color="dark"] .nav{background:rgba(42,43,47,.94);backdrop-filter:blur(10px)}
+html[data-color="dark"] .cta .btn{color:#121418}
+html[data-color="dark"] .cta .btn.ghost{color:#fff}
+html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display:none!important}
+.theme-toggle{width:38px;height:38px;flex:none;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.theme-toggle:hover{color:var(--ink);border-color:var(--ink)}
+.theme-toggle:focus-visible{outline:2px solid var(--tx-accent);outline-offset:2px}
+.theme-toggle svg{width:18px;height:18px}
+</style>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css">
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"></div><div class="wrap mast">
+<a class="identity" href="../../../" aria-label="FYTA overview">
+<img class="gem" src="../../../../assets/copperhead-gem.svg" alt="">
+<img class="on-light" src="../../../../assets/fyta-wordmark.svg" alt="FYTA">
+<img class="on-dark" src="../../../../assets/fyta-wordmark-dark.svg" alt="FYTA"></a>
+<a href="../../" class="brand">Documentation</a>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/" aria-current="page">Tutorials</a><a href="../../guide/">User guide</a></nav>
+<button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg><span>Search</span>
+<kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
+<main id="main" class="wrap"><div class="reader">
+<nav class="side" aria-label="Documentation"><a class="category" href="../../tutorials/">Tutorials</a><a aria-current="page" href="../../tutorials/first-simulation/">Your first thermal simulation</a><a href="../../tutorials/copper-or-vias/">More copper or thermal vias?</a><a href="../../tutorials/wind-tunnel/">Check a wind tunnel result</a><a class="category" href="../../guide/">User guide</a><a href="../../guide/set-up-a-board/">Set up your own board</a><a href="../../guide/temperatures/">Read the temperature results</a><a href="../../guide/troubleshooting/">Troubleshoot a run</a></nav>
+<article class="tutorials"><a class="back" href="../../tutorials/">← Tutorials</a>
+<h1>Your first thermal simulation</h1><p class="summary">Will a 2 m/s airflow keep a 10 W chip below its junction limit? Run the same board in still and moving air.</p><div class="lesson"><span class="meta"><span class="level beginner">Beginner</span><span>~10 min</span></span><a class="download" href="../../../../assets/docs/fyta/examples/KiCad_QFN_10W.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download QFN 10 W <small>ZIP</small></a></div><figure class="result">
+<a href="../../../../assets/docs/fyta/qfn-relief.png" class="zoom">
+<img src="../../../../assets/docs/fyta/qfn-relief.png" alt="Top copper temperature relief for QFN 10 W"></a>
+<figcaption><b>Still air · Top copper</b>The copper peaks at 166.2 °C near U1. The junction inside the chip reaches 173.4 °C. Which reading should you compare with the limit?</figcaption></figure>
+<details class="mobile-toc"><summary>On this page</summary><a href="#open-the-qfn-example">Open the QFN example</a><a href="#check-the-heat-load">Check the heat load</a><a href="#run-in-still-air">Run in still air</a><a href="#change-only-the-airflow">Change only the airflow</a><a href="#compare-the-two-runs">Compare the two runs</a><a href="#try-a-change-yourself">Try a change yourself</a></details>
+<div class="prose"><p>The square package at the centre of this four-layer board is <strong>U1</strong>. It dissipates <strong>10 W</strong> and its junction limit is <strong>125 °C</strong>. You'll find its temperature in still air, then repeat the run with air moving across the board. Keep a note of U1's <strong>Tj</strong> after each run.</p>
+<h2 id="open-the-qfn-example">Open the QFN example</h2>
+<ol>
+<li><a href="https://github.com/anarthrous-eda/FYTA/releases/tag/v1.5.0">Download FYTA for Windows</a>, extract the application ZIP and open <strong>FYTA.exe</strong> if you haven't already installed it.</li>
+<li>Under <strong>Design</strong>, choose <strong>Try an example board…</strong> and select <strong>QFN 10 W (KiCad)</strong>. If a design is already open, use <strong>File &gt; Open Example</strong>. You don't need KiCad installed.</li>
+<li>Press <strong>Ctrl+Shift+S</strong> and save a working copy in a folder you can write to. FYTA saves changes as you make them.</li>
+</ol>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/launcher.png" aria-label="Enlarge image. On the launcher, open the examples from the Design card."><img loading="lazy" src="../../../../assets/docs/fyta/launcher.png" alt="On the launcher, open the examples from the Design card."><i style="left:26.0%;top:85.0%;width:13.0%;height:5.0%"></i></a><figcaption>On the launcher, open the examples from the Design card.</figcaption></figure>
+<blockquote>
+<p><strong>Already experimented with this board?</strong> Extract a fresh copy from the example ZIP above. Use <strong>File &gt; Open Design</strong> to open <code>KiCad_QFN_10W.kicad_pcb</code> inside <code>ExampleDesigns/KiCad_QFN_10W</code>. Keep its neighbouring files together.</p>
+</blockquote>
+<h2 id="check-the-heat-load">Check the heat load</h2>
+<p>Open <strong>Parts</strong> and tick <strong>Parts with power only</strong>. There should be one row. U1's <strong>Power</strong> is <strong>10 W</strong> and <strong>Tj max</strong> is <strong>125 °C</strong>. These values come from the design. Leave the package values as supplied.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/parts.png" aria-label="Enlarge image. The highlighted cells give U1&#x27;s heat load and junction limit."><img loading="lazy" src="../../../../assets/docs/fyta/parts.png" alt="The highlighted cells give U1&#x27;s heat load and junction limit."><i style="left:33.0%;top:80.0%;width:6.0%;height:13.0%"></i><i style="left:66.0%;top:80.0%;width:6.0%;height:13.0%"></i></a><figcaption>The highlighted cells give U1&#x27;s heat load and junction limit.</figcaption></figure>
+<p>Open <strong>Checklist</strong>. The board uses assumed material and via properties. Keep them unchanged for both runs so that airflow is the only difference. On your own board, confirm these values against the fabrication details.</p>
+<h2 id="run-in-still-air">Run in still air</h2>
+<ol>
+<li>On <strong>Conditions &gt; Surroundings</strong>, check for <strong>25 °C</strong> and a horizontal board with components facing up. Leave radiation on.</li>
+<li>Under <strong>Air model</strong>, use <strong>Correlations (fast)</strong>. Under <strong>Mesh</strong>, use <strong>Standard</strong> quality. Under <strong>Convection</strong>, select <strong>Natural (still air)</strong>.</li>
+<li>Press <strong>Run</strong> or <strong>F5</strong>. When the run finishes, open <strong>Board</strong> and display the top copper layer, <strong>F.Cu</strong>, in 2D. The flame marks the hottest point on this layer, near U1.</li>
+<li>Switch to <strong>Temperatures</strong>. Find <strong>U1</strong> and read its <strong>Tj</strong> and <strong>Tj max</strong> in the same row.</li>
+</ol>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/temperatures-still.png" aria-label="Enlarge image. U1 is over its limit. Compare the 173.4 °C junction with the 125 °C limit."><img loading="lazy" src="../../../../assets/docs/fyta/temperatures-still.png" alt="U1 is over its limit. Compare the 173.4 °C junction with the 125 °C limit."><i style="left:36.0%;top:76.0%;width:24.0%;height:16.0%"></i></a><figcaption>U1 is over its limit. Compare the 173.4 °C junction with the 125 °C limit.</figcaption></figure>
+<p>The peak on the top copper is about <strong>166.2 °C</strong>. The chip inside U1 is hotter, at <strong>173.4 °C</strong>. Heat has to pass through the package to reach the board. That temperature difference is why the junction reading matters.</p>
+<h2 id="change-only-the-airflow">Change only the airflow</h2>
+<ol>
+<li>Return to <strong>Conditions &gt; Convection</strong>. Set <strong>Mode</strong> to <strong>Forced (moving air)</strong>.</li>
+<li>Under <strong>Moving air</strong>, set <strong>Air given as</strong> to <strong>Air speed</strong>. Enter <strong>2 m/s</strong> in <strong>Air speed</strong> near the top of the page.</li>
+<li>Keep <strong>Flow direction</strong> at <strong>0°</strong> along the positive X axis. Tick <strong>The bottom face sees the same air</strong>. Keep the ambient temperature at <strong>25 °C</strong>.</li>
+</ol>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/conditions-forced.png" aria-label="Enlarge image. Use the same 2 m/s air speed on both faces of the board."><img loading="lazy" src="../../../../assets/docs/fyta/conditions-forced.png" alt="Use the same 2 m/s air speed on both faces of the board."><i style="left:49.0%;top:9.0%;width:25.0%;height:11.0%"></i><i style="left:37.0%;top:94.0%;width:32.0%;height:5.0%"></i></a><figcaption>Use the same 2 m/s air speed on both faces of the board.</figcaption></figure>
+<p>Press <strong>F5</strong> again. Wait for the new result before reading <strong>Temperatures</strong>. If you see <em>out of date</em>, you're still looking at the previous run.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/temperatures-forced.png" aria-label="Enlarge image. With moving air, U1&#x27;s junction falls to 156.8 °C and its status is still Fail."><img loading="lazy" src="../../../../assets/docs/fyta/temperatures-forced.png" alt="With moving air, U1&#x27;s junction falls to 156.8 °C and its status is still Fail."><i style="left:36.0%;top:76.0%;width:24.0%;height:16.0%"></i></a><figcaption>With moving air, U1&#x27;s junction falls to 156.8 °C and its status is still Fail.</figcaption></figure>
+<h2 id="compare-the-two-runs">Compare the two runs</h2>
+<p>Drag the divider to compare the top copper on a fixed <strong>25–175 °C</strong> scale. Watch the area around U1 as well as the hot centre. The flame identifies the peak on the copper.</p>
+<figure><div class="comparison"><div class="ba" style="--pos:50%">
+  <img src="../../../../assets/docs/fyta/qfn-moving.png" alt="2 m/s" draggable="false">
+  <div class="ba-before"><img src="../../../../assets/docs/fyta/qfn-still.png" alt="Still air" draggable="false"></div>
+  <span class="ba-tag l">Still air</span><span class="ba-tag r">2 m/s</span>
+  <div class="ba-handle" aria-hidden="true"><span></span></div>
+  <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
+</div></div><figcaption>Top copper temperature in still air on the left and at 2 m/s on the right.</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Reading</th>
+<th style="text-align:right">Still air</th>
+<th style="text-align:right">2 m/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Top copper peak</td>
+<td style="text-align:right">166.2 °C</td>
+<td style="text-align:right">149.6 °C</td>
+</tr>
+<tr>
+<td>U1 junction</td>
+<td style="text-align:right">173.4 °C</td>
+<td style="text-align:right">156.8 °C</td>
+</tr>
+<tr>
+<td>Margin to 125 °C</td>
+<td style="text-align:right">−48.4 °C</td>
+<td style="text-align:right">−31.8 °C</td>
+</tr>
+<tr>
+<td>Budget used</td>
+<td style="text-align:right">148%</td>
+<td style="text-align:right">132%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Is the airflow enough?</strong> U1 cools by about <strong>16.5 °C</strong> using the unrounded readings, but it still exceeds its limit by <strong>31.8 °C</strong>. A cooler board can still have an overheated chip. These are model predictions for this example. Small differences in your last decimal place are normal.</p>
+<h2 id="try-a-change-yourself">Try a change yourself</h2>
+<p>Keep the airflow at 2 m/s. On <strong>Parts</strong>, change U1's <strong>Power</strong> to <strong>7 W</strong> and rerun. Before you check the result, predict whether the junction will fall below 125 °C. What happened to the margin? Clear the edited power cell to restore the design value of <strong>10 W</strong> when you finish.</p>
+<blockquote>
+<p><strong>Check your prediction.</strong> At 7 W the junction is about <strong>117.7 °C</strong>. That leaves <strong>7.3 °C</strong> of margin. The warning remains because U1 uses about <strong>93%</strong> of its thermal budget.</p>
+</blockquote>
+<p>For another way to remove heat, try <a href="../copper-or-vias/">comparing a copper pour with thermal vias</a>.</p>
+</div>
+<a class="next" href="../../tutorials/copper-or-vias/">More copper or thermal vias? <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#open-the-qfn-example">Open the QFN example</a><a href="#check-the-heat-load">Check the heat load</a><a href="#run-in-still-air">Run in still air</a><a href="#change-only-the-airflow">Change only the airflow</a><a href="#compare-the-two-runs">Compare the two runs</a><a href="#try-a-change-yourself">Try a change yourself</a></nav>
+</div></main>
+<footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
+<span>FYTA v1.5.0</span>
+<a href="https://github.com/anarthrous-eda/FYTA/releases/latest">Download for Windows ↗</a></footer>
+<dialog aria-label="Search documentation">
+<div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg>
+<input type="search" id="query" aria-label="Search guides" placeholder="Search guides and tutorials" autofocus>
+<button id="close-search" aria-label="Close search">Esc</button></div>
+<div id="results"></div></dialog>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    var label = function () {
+      btn.setAttribute('aria-label', root.getAttribute('data-color') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+    label();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-color') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-color', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-color', e.matches ? 'dark' : 'light'); label(); }
+    });
+  })();
+</script><script>
+  /* Opened from disk (file://), a link to a folder shows a file listing rather
+     than the page: point such links at the folder's index.html. Online,
+     where the server does that itself, this does nothing. */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!/^([a-z]+:|#|\/\/)/i.test(h) && /\/$/.test(h)) a.setAttribute('href', h + 'index.html');
+    });
+  }
+</script>
+<script>
+document.querySelectorAll('.ba').forEach(function (ba) {
+  var r = ba.querySelector('input');
+  var set = function () { ba.style.setProperty('--pos', r.value + '%'); };
+  r.addEventListener('input', set); set();
+});
+document.querySelectorAll('[data-tabs]').forEach(function (root) {
+  var tabs = root.querySelectorAll('[role=tab]'), panels = root.querySelectorAll('[role=tabpanel]');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x, j) { x.setAttribute('aria-selected', i === j); panels[j].hidden = i !== j; });
+    });
+  });
+});
+</script>
+<script src="../../../../assets/docs/fyta/search.js"></script>
+<script src="../../../../assets/docs/docs.js"></script>
+</body></html>

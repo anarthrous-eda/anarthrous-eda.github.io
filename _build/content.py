@@ -262,6 +262,7 @@ TOOLS = {
 
     # ------------------------------------------------------------------ FYTA
     "fyta": dict(
+        docs="docs/",
         name="FYTA", role="Thermal Analyser", expansion="FEM &Psi;-parameter Thermal Analyser",
         accent="#A34532", bright="#ff7a1a", ramp=["#1b2a8c", "#00a6d6", "#ffe14d", "#ff7a1a", "#e8261b"],
         mark="../assets/fyta-mark.svg", icon="../assets/ta-icon.svg",

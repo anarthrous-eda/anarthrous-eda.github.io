@@ -1,0 +1,59 @@
+version = "1.5.0"
+topic = "PCB thermal analysis"
+caption = "Top copper · Still air · 5 °C contours"
+hero = "qfn-relief.png"
+hero_alt = "Temperature relief of the QFN board in still air. The peak is centred on U1."
+
+[[tutorials]]
+slug = "first-simulation"
+title = "Your first thermal simulation"
+summary = "Will a 2 m/s airflow keep a 10 W chip below its junction limit? Run the same board in still and moving air."
+level = "Beginner"
+minutes = 10
+board = "QFN 10 W"
+image = "card-qfn.png"
+plot = "qfn-relief.png"
+plot_title = "Still air · Top copper"
+plot_note = "The copper peaks at 166.2 °C near U1. The junction inside the chip reaches 173.4 °C. Which reading should you compare with the limit?"
+download = "KiCad_QFN_10W.zip"
+
+[[tutorials]]
+slug = "copper-or-vias"
+title = "More copper or thermal vias?"
+summary = "Compare two ways to cool a buck regulator before you commit to a layout."
+level = "Intermediate"
+minutes = 10
+board = "Sandbox board"
+image = "card-sandbox-lagoon.png"
+plot = "sandbox-relief.png"
+plot_title = "Sandbox · Original layout"
+plot_note = "Each peak marks a warm patch of copper. Look for the change at U2, then check whether the other two parts benefit as well."
+download = "Sandbox_Board.zip"
+
+[[tutorials]]
+slug = "wind-tunnel"
+title = "Check a wind tunnel result"
+summary = "Compare a predicted junction temperature with a published measurement and account for the difference."
+level = "Advanced"
+minutes = 20
+board = "SEMI test board"
+image = "card-semi.png"
+plot = "semi-relief.png"
+plot_title = "SEMI board · Still air"
+plot_note = "The still-air measurement helped set the package model. Use the wind tunnel measurements to check how the model performs in moving air."
+download = "Validation_SEMI_PQFP.zip"
+
+[[guide]]
+slug = "set-up-a-board"
+title = "Set up your own board"
+summary = "Open a layout, check the stackup and enter the heat each part dissipates."
+
+[[guide]]
+slug = "temperatures"
+title = "Read the temperature results"
+summary = "Distinguish copper and junction temperatures, check margins and interpret the thermal budget."
+
+[[guide]]
+slug = "troubleshooting"
+title = "Troubleshoot a run"
+summary = "Check unexpected temperatures, missing parts and results that look out of date."

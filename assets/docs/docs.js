@@ -1,0 +1,102 @@
+// Use a local index so the same pages can be opened from disk and on GitHub Pages.
+(() => {
+  const root = document.body.dataset.root;
+  const dialog = document.querySelector("dialog");
+  const input = document.querySelector("#query");
+  const results = document.querySelector("#results");
+
+  function renderResults() {
+    const query = input.value.toLowerCase().trim();
+    const terms = query.split(/\s+/).filter(Boolean);
+    const matches = [];
+    for (const [path, title, heading, text] of guideIndex) {
+      if (!query && heading) continue;
+      const label = (heading + " " + title).toLowerCase();
+      const content = text.toLowerCase();
+      if (!terms.every(word => label.includes(word) || content.includes(word))) continue;
+      const score = terms.reduce((n, word) => n + Number(label.includes(word)), 0);
+      matches.push({path, title, heading, text, score});
+    }
+    matches.sort((a, b) => b.score - a.score);
+    results.replaceChildren();
+    for (const {path, title, heading, text} of matches.slice(0, 12)) {
+      const link = document.createElement("a");
+      const name = document.createElement("b");
+      const detail = document.createElement("span");
+      const url = new URL(root + path, location.href);
+      if (url.protocol === "file:") url.pathname += "index.html";
+      link.href = url;
+      link.addEventListener("click", () => dialog.close());
+      name.textContent = heading || title;
+      detail.textContent = heading ? title : text.split(". ")[0];
+      link.append(name, detail);
+      results.append(link);
+    }
+    results.scrollTop = 0;
+    if (!matches.length) {
+      const empty = document.createElement("p");
+      empty.textContent = "No matches. Try a component name, a menu item or a shorter search.";
+      results.append(empty);
+    }
+  }
+
+  function search() {
+    input.value = "";
+    renderResults();
+    dialog.showModal();
+    input.focus();
+  }
+
+  input.addEventListener("input", renderResults);
+  document.querySelector("#open-search").addEventListener("click", search);
+  document.querySelector("#close-search").addEventListener("click", () => dialog.close());
+  document.addEventListener("keydown", event => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      search();
+    }
+  });
+  dialog.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      dialog.close();
+      return;
+    }
+    if (event.key === "Enter" && event.target === input) {
+      event.preventDefault();
+      results.querySelector("a")?.click();
+    }
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      const next = event.key === "ArrowDown" ? "nextElementSibling" : "previousElementSibling";
+      if (event.target === input) results.querySelector("a")?.focus();
+      else (event.target[next] || input).focus();
+    }
+  });
+
+  const filters = document.querySelectorAll(".filters button");
+  for (const button of filters) {
+    button.addEventListener("click", () => {
+      filters.forEach(item => item.setAttribute("aria-pressed", item === button));
+      document.querySelectorAll("[data-level]").forEach(card => {
+        card.hidden = button.textContent !== "All" && card.dataset.level !== button.textContent;
+      });
+    });
+  }
+
+  const links = [...document.querySelectorAll(".toc a")];
+  if (links.length) {
+    const headings = links.map(link => document.getElementById(link.hash.slice(1)));
+    function highlightSection() {
+      const index = headings.findLastIndex(heading => heading.getBoundingClientRect().top <= 150);
+      const end = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const current = end ? links.length - 1 : index;
+      links.forEach((link, i) => {
+        if (i === current) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }
+    window.addEventListener("scroll", highlightSection, {passive: true});
+    highlightSection();
+  }
+})();
