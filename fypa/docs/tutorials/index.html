@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en-GB" style="--accent:#376C4B;--accent-hi:#90d5aa;--bright:#5ec962;--r1:#3b528b;--r2:#21918c;--r3:#5ec962;--r4:#fde725;--ramp:linear-gradient(90deg,#3b528b,#21918c,#5ec962,#fde725);--ramp-text:linear-gradient(90deg,#21918c,#5ec962,#fde725);">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutorials · FYPA documentation</title>
+<meta name="description" content="FYPA Tutorials • PCB power integrity">
+<link rel="icon" href="../../../assets/pa-icon.svg" type="image/svg+xml">
+
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-color', dark ? 'dark' : 'light');
+  })();
+</script>
+<style>/* before / after */
+.ba{position:relative;overflow:hidden;user-select:none;line-height:0;border-radius:inherit}
+.ba>img,.ba-before img{display:block;width:100%;height:auto}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-before img{width:100%;height:100%}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}
+.ba-handle span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.ba-handle span::before{content:"\2039\00a0\203A";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 20px/1 system-ui;color:#111}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-tag{position:absolute;bottom:14px;font:600 12px/1 Inter,"Segoe UI",system-ui;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px}
+
+html[data-color="dark"]{--paper:#2a2b2f;--card:#323438;--ink:#ecebe6;--muted:#adaaa3;--line:#45474d;--tx-accent:var(--accent-hi);--hl:color-mix(in srgb,var(--accent-hi) 30%,transparent)}
+html[data-color="dark"] .pill{background:#3c3e43;color:#c6c3bb}
+html[data-color="dark"] .pill.released{background:#33473a;color:#a6dcb2}
+html[data-color="dark"] .pill.pre{background:#4a3d30;color:#f3c18a}
+html[data-color="dark"] .pill.early{background:#333e57;color:#bccafc}
+a.pill.version{text-decoration:none;font-variant-numeric:tabular-nums}
+a.pill.version:hover{color:var(--ink)}
+.pill.version[hidden]{display:none}
+.spec dd.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html[data-color="dark"] .fig .img,html[data-color="dark"] .feat .vis,html[data-color="dark"] .compare .vis{background:#1f2023}
+html[data-color="dark"] .vfig{background:#1f2023;border-color:var(--line)}
+html[data-color="dark"] .vfig img{filter:invert(.88) hue-rotate(180deg) saturate(1.3)}
+html[data-color="dark"] .btn.ghost{border-color:#6a6c72}
+html[data-color="dark"] .code{background:#1c1d20;border-color:var(--line)}
+html[data-color="dark"] table.v th{border-bottom-color:#73757b}
+html[data-color="dark"] .nav{background:rgba(42,43,47,.94);backdrop-filter:blur(10px)}
+html[data-color="dark"] .cta .btn{color:#121418}
+html[data-color="dark"] .cta .btn.ghost{color:#fff}
+html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display:none!important}
+.theme-toggle{width:38px;height:38px;flex:none;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.theme-toggle:hover{color:var(--ink);border-color:var(--ink)}
+.theme-toggle:focus-visible{outline:2px solid var(--tx-accent);outline-offset:2px}
+.theme-toggle svg{width:18px;height:18px}
+</style>
+<link rel="stylesheet" href="../../../assets/docs/docs.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"></div><div class="wrap mast">
+<a class="identity" href="../../" aria-label="FYPA overview">
+<img class="gem" src="../../../assets/copperhead-gem.svg" alt="">
+<img class="on-light" src="../../../assets/fypa-wordmark.png" alt="FYPA">
+<img class="on-dark" src="../../../assets/fypa-wordmark-dark.png" alt="FYPA"></a>
+<a href="../" class="brand">Documentation</a>
+<nav aria-label="Main"><a href=".././">Overview</a><a href="../tutorials/" aria-current="page">Tutorials</a><a href="../guide/">User guide</a></nav>
+<button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg><span>Search</span>
+<kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
+<main id="main" class="wrap"><section class="band collection"><a class="back" href="../">← Documentation</a><h1>Tutorials</h1><div class="filters" role="group" aria-label="Difficulty"><button type="button" aria-pressed="true">All</button><button type="button" aria-pressed="false">Beginner</button><button type="button" aria-pressed="false">Intermediate</button><button type="button" aria-pressed="false">Advanced</button></div><div class="cards"><div class="card" data-level="Beginner">
+<a href="../tutorials/first-simulation/"><div class="thumb"><img src="../../../assets/docs/fypa/card-return.png" alt=""></div>
+<div class="details"><span class="meta"><span class="level beginner">Beginner</span><span>~10 min</span></span><h3>Your first IR drop simulation <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
+<p>A 5 V supply feeds a 1 A load. Follow the current out and back to find the voltage across the load.</p></div></a>
+<a class="download" href="../../../assets/docs/fypa/examples/KiCad_Sandbox.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download KiCad Sandbox <small>ZIP</small></a></div><div class="card" data-level="Beginner">
+<a href="../tutorials/load-step/"><div class="thumb"><img src="../../../assets/docs/fypa/card-loads.png" alt=""></div>
+<div class="details"><span class="meta"><span class="level beginner">Beginner</span><span>~12 min</span></span><h3>Can U2 draw 2 A? <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
+<p>Set a minimum supply voltage, double the current and find how much of the voltage budget remains.</p></div></a>
+<a class="download" href="../../../assets/docs/fypa/examples/KiCad_Sandbox.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download KiCad Sandbox <small>ZIP</small></a></div><div class="card" data-level="Beginner">
+<a href="../tutorials/return-vias/"><div class="thumb"><img src="../../../assets/docs/fypa/card-via.png" alt=""></div>
+<div class="details"><span class="meta"><span class="level beginner">Beginner</span><span>~12 min</span></span><h3>Where do the millivolts go? <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
+<p>Separate the two via barrels from the ground plane. See what thinner plating costs at 1 A.</p></div></a>
+<a class="download" href="../../../assets/docs/fypa/examples/KiCad_Sandbox.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download KiCad Sandbox <small>ZIP</small></a></div><div class="card" data-level="Intermediate">
+<a href="../tutorials/copper-weight/"><div class="thumb"><img src="../../../assets/docs/fypa/card-feed.png" alt=""></div>
+<div class="details"><span class="meta"><span class="level intermediate">Intermediate</span><span>~15 min</span></span><h3>Is heavier copper worth it? <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
+<p>Try a 70 µm feed without changing the return plane. Then check the original board in a warm enclosure.</p></div></a>
+<a class="download" href="../../../assets/docs/fypa/examples/KiCad_Sandbox.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download KiCad Sandbox <small>ZIP</small></a></div><div class="card" data-level="Intermediate">
+<a href="../tutorials/sheet-resistance/"><div class="thumb"><img src="../../../assets/docs/fypa/card-traces.png" alt=""></div>
+<div class="details"><span class="meta"><span class="level intermediate">Intermediate</span><span>~18 min</span></span><h3>Measure sheet resistance <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
+<p>Use three Altium test tracks to remove the effect of the pads. Predict a fourth result and explain the error.</p></div></a>
+<a class="download" href="../../../assets/docs/fypa/examples/Sandbox.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download Altium Sandbox <small>ZIP</small></a></div><div class="card" data-level="Intermediate">
+<a href="../tutorials/capacitor-loop/"><div class="thumb"><img src="../../../assets/docs/fypa/card-caps.png" alt=""></div>
+<div class="details"><span class="meta"><span class="level intermediate">Intermediate</span><span>~20 min</span></span><h3>Check a capacitor mounting <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
+<p>Add a test supply to a QFN board, trace the escape vias and estimate how mounting changes self-resonance.</p></div></a>
+<a class="download" href="../../../assets/docs/fypa/examples/KiCad_QFN_10W.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download KiCad QFN <small>ZIP</small></a></div><div class="card" data-level="Advanced">
+<a href="../tutorials/self-heating/"><div class="thumb"><img src="../../../assets/docs/fypa/card-coupling.png" alt=""></div>
+<div class="details"><span class="meta"><span class="level advanced">Advanced</span><span>~18 min</span></span><h3>Allow for self-heating <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
+<p>Couple copper loss back into resistance. Compare two cooling assumptions and decide whether either restores the voltage margin.</p></div></a>
+<a class="download" href="../../../assets/docs/fypa/examples/KiCad_Sandbox.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download KiCad Sandbox <small>ZIP</small></a></div><div class="card" data-level="Advanced">
+<a href="../tutorials/plane-drop/"><div class="thumb"><img src="../../../assets/docs/fypa/card-plane.png" alt=""></div>
+<div class="details"><span class="meta"><span class="level advanced">Advanced</span><span>~20 min</span></span><h3>Which pin limits the rail? <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
+<p>Trace a 1 V supply through an internal plane. Check two pins on the same load and test whether a finer mesh changes the decision.</p></div></a>
+<a class="download" href="../../../assets/docs/fypa/examples/Sandbox.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download Altium Sandbox <small>ZIP</small></a></div><div class="card" data-level="Advanced">
+<a href="../tutorials/impedance/"><div class="thumb"><img src="../../../assets/docs/fypa/card-sweep.png" alt=""></div>
+<div class="details"><span class="meta"><span class="level advanced">Advanced</span><span>~25 min</span></span><h3>Find an impedance peak <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
+<p>Derive a 100 mΩ target for U1. Compare lumped and quasi-static sweeps and locate the first frequency that fails.</p></div></a>
+<a class="download" href="../../../assets/docs/fypa/examples/KiCad_QFN_10W.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download KiCad QFN <small>ZIP</small></a></div></div></section></main>
+<footer class="wrap"><a href="../../../">Copperhead PCB Analysis Suite</a>
+<span>FYPA v2.8.0</span>
+<a href="https://github.com/anarthrous-eda/FYPA/releases/latest">Download for Windows ↗</a></footer>
+<dialog aria-label="Search documentation">
+<div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg>
+<input type="search" id="query" aria-label="Search guides" placeholder="Search guides and tutorials" autofocus>
+<button id="close-search" aria-label="Close search">Esc</button></div>
+<div id="results"></div></dialog>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    var label = function () {
+      btn.setAttribute('aria-label', root.getAttribute('data-color') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+    label();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-color') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-color', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-color', e.matches ? 'dark' : 'light'); label(); }
+    });
+  })();
+</script><script>
+  /* Opened from disk (file://), a link to a folder shows a file listing rather
+     than the page: point such links at the folder's index.html. Online,
+     where the server does that itself, this does nothing. */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!/^([a-z]+:|#|\/\/)/i.test(h) && /\/$/.test(h)) a.setAttribute('href', h + 'index.html');
+    });
+  }
+</script>
+<script>
+document.querySelectorAll('.ba').forEach(function (ba) {
+  var r = ba.querySelector('input');
+  var set = function () { ba.style.setProperty('--pos', r.value + '%'); };
+  r.addEventListener('input', set); set();
+});
+document.querySelectorAll('[data-tabs]').forEach(function (root) {
+  var tabs = root.querySelectorAll('[role=tab]'), panels = root.querySelectorAll('[role=tabpanel]');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x, j) { x.setAttribute('aria-selected', i === j); panels[j].hidden = i !== j; });
+    });
+  });
+});
+</script>
+<script src="../../../assets/docs/fypa/search.js"></script>
+<script src="../../../assets/docs/docs.js"></script>
+</body></html>

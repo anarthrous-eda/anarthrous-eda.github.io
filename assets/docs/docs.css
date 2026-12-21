@@ -256,7 +256,7 @@ dialog::backdrop {background:#11172394}
 @media print {
   header,.side,.toc,.mobile-toc,.back,footer,.next,.download {display:none!important}
   .reader {display:block}
-  html[data-color] {--ink:black;--paper:white;--card:white;--muted:#444;--tx-accent:#8c3928}
+  html[data-color] {--ink:black;--paper:white;--card:white;--muted:#444;--tx-accent:var(--accent)}
   .prose figure,.table-scroll,.prose blockquote {break-inside:avoid}
   .prose h2 {break-after:avoid}
 }
@@ -266,7 +266,7 @@ dialog::backdrop {background:#11172394}
 .result img {width:100%; max-height:225px; object-fit:contain}
 .result figcaption {padding:20px 24px 20px 6px}
 .result b {display:block; font:600 12px/1.4 var(--mono);
-  letter-spacing:.05em; margin-bottom:10px; color:#ffb293}
+  letter-spacing:.05em; margin-bottom:10px; color:var(--accent-hi)}
 @media(max-width:650px) {
   .result {display:block}
   .result figcaption {padding:0 18px 18px}

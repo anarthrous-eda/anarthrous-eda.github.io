@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en-GB" style="--accent:#376C4B;--accent-hi:#90d5aa;--bright:#5ec962;--r1:#3b528b;--r2:#21918c;--r3:#5ec962;--r4:#fde725;--ramp:linear-gradient(90deg,#3b528b,#21918c,#5ec962,#fde725);--ramp-text:linear-gradient(90deg,#21918c,#5ec962,#fde725);">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Define a supply and return · FYPA documentation</title>
+<meta name="description" content="Choose the reference node, identify the right pads and decide where the source regulates its voltage.">
+<link rel="icon" href="../../../../assets/pa-icon.svg" type="image/svg+xml">
+
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-color', dark ? 'dark' : 'light');
+  })();
+</script>
+<style>/* before / after */
+.ba{position:relative;overflow:hidden;user-select:none;line-height:0;border-radius:inherit}
+.ba>img,.ba-before img{display:block;width:100%;height:auto}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-before img{width:100%;height:100%}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}
+.ba-handle span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.ba-handle span::before{content:"\2039\00a0\203A";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 20px/1 system-ui;color:#111}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-tag{position:absolute;bottom:14px;font:600 12px/1 Inter,"Segoe UI",system-ui;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px}
+
+html[data-color="dark"]{--paper:#2a2b2f;--card:#323438;--ink:#ecebe6;--muted:#adaaa3;--line:#45474d;--tx-accent:var(--accent-hi);--hl:color-mix(in srgb,var(--accent-hi) 30%,transparent)}
+html[data-color="dark"] .pill{background:#3c3e43;color:#c6c3bb}
+html[data-color="dark"] .pill.released{background:#33473a;color:#a6dcb2}
+html[data-color="dark"] .pill.pre{background:#4a3d30;color:#f3c18a}
+html[data-color="dark"] .pill.early{background:#333e57;color:#bccafc}
+a.pill.version{text-decoration:none;font-variant-numeric:tabular-nums}
+a.pill.version:hover{color:var(--ink)}
+.pill.version[hidden]{display:none}
+.spec dd.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html[data-color="dark"] .fig .img,html[data-color="dark"] .feat .vis,html[data-color="dark"] .compare .vis{background:#1f2023}
+html[data-color="dark"] .vfig{background:#1f2023;border-color:var(--line)}
+html[data-color="dark"] .vfig img{filter:invert(.88) hue-rotate(180deg) saturate(1.3)}
+html[data-color="dark"] .btn.ghost{border-color:#6a6c72}
+html[data-color="dark"] .code{background:#1c1d20;border-color:var(--line)}
+html[data-color="dark"] table.v th{border-bottom-color:#73757b}
+html[data-color="dark"] .nav{background:rgba(42,43,47,.94);backdrop-filter:blur(10px)}
+html[data-color="dark"] .cta .btn{color:#121418}
+html[data-color="dark"] .cta .btn.ghost{color:#fff}
+html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display:none!important}
+.theme-toggle{width:38px;height:38px;flex:none;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.theme-toggle:hover{color:var(--ink);border-color:var(--ink)}
+.theme-toggle:focus-visible{outline:2px solid var(--tx-accent);outline-offset:2px}
+.theme-toggle svg{width:18px;height:18px}
+</style>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css">
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"></div><div class="wrap mast">
+<a class="identity" href="../../../" aria-label="FYPA overview">
+<img class="gem" src="../../../../assets/copperhead-gem.svg" alt="">
+<img class="on-light" src="../../../../assets/fypa-wordmark.png" alt="FYPA">
+<img class="on-dark" src="../../../../assets/fypa-wordmark-dark.png" alt="FYPA"></a>
+<a href="../../" class="brand">Documentation</a>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/">Tutorials</a><a href="../../guide/" aria-current="page">User guide</a></nav>
+<button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg><span>Search</span>
+<kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
+<main id="main" class="wrap"><div class="reader">
+<nav class="side" aria-label="User guide"><span class="category">Board and stackup</span><a href="../../guide/set-up-a-board/">Set up your own board</a><a href="../../guide/design-files/">Read KiCad and Altium designs</a><a href="../../guide/gerber/">Work from Gerber files</a><a href="../../guide/stackup/">Check copper and plating</a><span class="category">Power network</span><a aria-current="page" href="../../guide/sources/">Define a supply and return</a><a href="../../guide/loads/">Set loads and voltage limits</a><a href="../../guide/series/">Model links and series parts</a><a href="../../guide/regulators/">Connect a regulator</a><span class="category">DC results</span><a href="../../guide/solve/">Run and check the mesh</a><a href="../../guide/board/">Read the board maps</a><a href="../../guide/nodes-and-vias/">Trace losses through pads and vias</a><a href="../../guide/what-if/">Compare design changes</a><span class="category">AC analysis and review</span><a href="../../guide/capacitors/">Review capacitor models</a><a href="../../guide/impedance/">Set probes and targets</a><a href="../../guide/reports/">Report and export results</a><a href="../../guide/troubleshooting/">Troubleshoot a run</a></nav>
+<article class="guide"><a class="back" href="../../guide/">← User guide</a>
+<h1>Define a supply and return</h1><p class="summary">Choose the reference node, identify the right pads and decide where the source regulates its voltage.</p><div class="lesson"><a class="worked" href="../../tutorials/first-simulation/"><span>Tutorial</span> Your first IR drop simulation</a><a class="download" href="../../../../assets/docs/fypa/examples/KiCad_Sandbox.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download KiCad Sandbox <small>ZIP</small></a></div>
+<details class="mobile-toc"><summary>On this page</summary><a href="#choose-where-to-work">Choose where to work</a><a href="#define-the-return">Define the return</a><a href="#move-the-sense-point">Move the sense point</a></details>
+<div class="prose"><p>A <strong>SOURCE</strong> holds a voltage between two reference points. Current depends on what the loads draw and on how they are connected. Establish both ends of the electrical measurement before entering a number.</p>
+<h2 id="choose-where-to-work">Choose where to work</h2>
+<p>On a board with a schematic netlist, open <strong>Sources &amp; Sinks &gt; Sources &amp; regulators</strong>. Select the part and check the output net. Choose <strong>Add</strong> to create an entry or override an existing schematic instruction. <strong>Topology</strong> is useful when you need to follow a rail through several parts.</p>
+<p>To work directly from a footprint, select <strong>Board</strong>, press <strong>E</strong> and click the part. Use the component name at the top of the editor to verify the selection. If you only have copper, follow the <a href="../gerber/">free marker procedure</a>.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fypa/nav.png" aria-label="Enlarge image. Board gives access to Edit. Topology and Sources &amp; Sinks provide two other views of the same setup."><img loading="lazy" src="../../../../assets/docs/fypa/nav.png" alt="Board gives access to Edit. Topology and Sources &amp; Sinks provide two other views of the same setup."><i style="left:21.0%;top:12.0%;width:44.0%;height:34.0%"></i><i style="left:67.0%;top:61.0%;width:9.0%;height:37.0%"></i></a><figcaption>Board gives access to Edit. Topology and Sources &amp; Sinks provide two other views of the same setup.</figcaption></figure>
+<p>For a large design, <strong>Auto setup…</strong> can propose sources, loads and regulators. Review the proposed net names and roles against the circuit. Confirm the values at the operating point before applying them. A connector on a supply net could be feeding another board or receiving power from it.</p>
+<h2 id="define-the-return">Define the return</h2>
+<p>Open the KiCad Sandbox and select U1 in the editor. Choose <strong>Unlock to edit</strong> to inspect the fields. <strong>Voltage</strong> is 5 V, <strong>P net</strong> is <code>+5V</code> and <strong>N net</strong> is <code>GND</code>. Check that pad 1 sources the current and pad 2 takes the return. Apply only the changes you intend to keep.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fypa/source.png" aria-label="Enlarge image. In Two nets mode the supply and return each have a physical connection to U1."><img loading="lazy" src="../../../../assets/docs/fypa/source.png" alt="In Two nets mode the supply and return each have a physical connection to U1."><i style="left:28.0%;top:15.0%;width:70.0%;height:17.0%"></i><i style="left:2.0%;top:55.0%;width:96.0%;height:26.0%"></i></a><figcaption>In Two nets mode the supply and return each have a physical connection to U1.</figcaption></figure>
+<ul>
+<li><strong>Single net</strong> uses an ideal return. It is useful for a test strip when you only want the loss on the conductor between two contacts.</li>
+<li><strong>Two nets</strong> includes the return copper. Use it when the voltage at a connector, amplifier or processor depends on the local ground.</li>
+</ul>
+<p>Keep the return convention consistent across the circuit. An ideal-return source cannot collect current from an isolated physical ground plane. If the positive and negative connections are on different connectors, use the P and N designator fields to identify their respective parts.</p>
+<h2 id="move-the-sense-point">Move the sense point</h2>
+<p>Run the 1 A example once with <strong>Sense DES</strong> and <strong>Sense N DES</strong> blank. A blank field keeps regulation at the source. The source holds <strong>5.000 V</strong> locally and U2 sees about <strong>4.98226 V</strong>.</p>
+<p>On a separate copy, select U1. Enter <code>U2</code> in <strong>both</strong> sense designator fields. Select its supply and return pads if prompted. Keep the current-carrying P and N connections on U1. Apply and re-run.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fypa/sense.png" aria-label="Enlarge image. The two sense entries choose the measurement points independently of the supply terminals."><img loading="lazy" src="../../../../assets/docs/fypa/sense.png" alt="The two sense entries choose the measurement points independently of the supply terminals."><i style="left:2.0%;top:35.0%;width:96.0%;height:30.0%"></i></a><figcaption>The two sense entries choose the measurement points independently of the supply terminals.</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Sense points</th>
+<th style="text-align:right">Across U1</th>
+<th style="text-align:right">Across U2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local at U1</td>
+<td style="text-align:right">5.00000 V</td>
+<td style="text-align:right">4.98226 V</td>
+</tr>
+<tr>
+<td>Remote at U2</td>
+<td style="text-align:right">5.01774 V</td>
+<td style="text-align:right">5.00000 V</td>
+</tr>
+</tbody>
+</table></div>
+<figure><a class="zoom" href="../../../../assets/docs/fypa/sense-pads.png" aria-label="Enlarge image. The U2 positive pad now sits above 5 V relative to U1 ground. Subtract the U2 return to recover exactly 5 V."><img loading="lazy" src="../../../../assets/docs/fypa/sense-pads.png" alt="The U2 positive pad now sits above 5 V relative to U1 ground. Subtract the U2 return to recover exactly 5 V."><i style="left:74.0%;top:35.0%;width:14.0%;height:29.0%"></i><i style="left:74.0%;top:64.0%;width:14.0%;height:15.0%"></i></a><figcaption>The U2 positive pad now sits above 5 V relative to U1 ground. Subtract the U2 return to recover exactly 5 V.</figcaption></figure>
+<p>The supply compensates for the lost voltage. The same 1 A still heats the copper. Use remote sensing only if the real supply has that feedback connection, and check that the required output is attainable. Loads near U1 may now see a higher voltage.</p>
+</div>
+<a class="next" href="../../guide/loads/">Set loads and voltage limits <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#choose-where-to-work">Choose where to work</a><a href="#define-the-return">Define the return</a><a href="#move-the-sense-point">Move the sense point</a></nav>
+</div></main>
+<footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
+<span>FYPA v2.8.0</span>
+<a href="https://github.com/anarthrous-eda/FYPA/releases/latest">Download for Windows ↗</a></footer>
+<dialog aria-label="Search documentation">
+<div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg>
+<input type="search" id="query" aria-label="Search guides" placeholder="Search guides and tutorials" autofocus>
+<button id="close-search" aria-label="Close search">Esc</button></div>
+<div id="results"></div></dialog>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    var label = function () {
+      btn.setAttribute('aria-label', root.getAttribute('data-color') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+    label();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-color') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-color', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-color', e.matches ? 'dark' : 'light'); label(); }
+    });
+  })();
+</script><script>
+  /* Opened from disk (file://), a link to a folder shows a file listing rather
+     than the page: point such links at the folder's index.html. Online,
+     where the server does that itself, this does nothing. */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!/^([a-z]+:|#|\/\/)/i.test(h) && /\/$/.test(h)) a.setAttribute('href', h + 'index.html');
+    });
+  }
+</script>
+<script>
+document.querySelectorAll('.ba').forEach(function (ba) {
+  var r = ba.querySelector('input');
+  var set = function () { ba.style.setProperty('--pos', r.value + '%'); };
+  r.addEventListener('input', set); set();
+});
+document.querySelectorAll('[data-tabs]').forEach(function (root) {
+  var tabs = root.querySelectorAll('[role=tab]'), panels = root.querySelectorAll('[role=tabpanel]');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x, j) { x.setAttribute('aria-selected', i === j); panels[j].hidden = i !== j; });
+    });
+  });
+});
+</script>
+<script src="../../../../assets/docs/fypa/search.js"></script>
+<script src="../../../../assets/docs/docs.js"></script>
+</body></html>

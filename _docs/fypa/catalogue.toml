@@ -1,0 +1,235 @@
+version = "2.8.0"
+topic = "PCB power integrity"
+caption = "Return plane · 1 A · Voltage at the two vias"
+hero = "ground-relief.png"
+hero_alt = "Potential on the bottom copper rises from 0.881 mV at the source via to 1.818 mV at the load via."
+
+[[tutorials]]
+slug = "first-simulation"
+title = "Your first IR drop simulation"
+summary = "A 5 V supply feeds a 1 A load. Follow the current out and back to find the voltage across the load."
+level = "Beginner"
+minutes = 10
+board = "KiCad Sandbox"
+image = "card-return.png"
+plot = "ground-relief.png"
+plot_alt = "Bottom copper potential rises from the source via on the left to the load via on the right."
+plot_title = "The return path"
+plot_note = "Both vias connect to GND. Why does one end of the plane sit almost a millivolt above the other?"
+download = "KiCad_Sandbox.zip"
+
+[[tutorials]]
+slug = "load-step"
+title = "Can U2 draw 2 A?"
+summary = "Set a minimum supply voltage, double the current and find how much of the voltage budget remains."
+level = "Beginner"
+minutes = 12
+board = "KiCad Sandbox"
+image = "card-loads.png"
+plot = "load-lines.png"
+plot_alt = "At 0.5, 1 and 2 A the feed loses about 7.5, 15 and 30 mV over the same route."
+plot_title = "Along the feed"
+plot_note = "At 2 A the track alone uses almost the entire 30 mV allowance. Check both pins before deciding whether the load passes."
+download = "KiCad_Sandbox.zip"
+
+[[tutorials]]
+slug = "return-vias"
+title = "Where do the millivolts go?"
+summary = "Separate the two via barrels from the ground plane. See what thinner plating costs at 1 A."
+level = "Beginner"
+minutes = 12
+board = "KiCad Sandbox"
+image = "card-via.png"
+plot = "card-via.png"
+plot_alt = "The mesh tightens around the return via where current enters the plane."
+plot_title = "At the load via"
+plot_note = "The voltage changes fastest near the barrel. Use the two ends of the via to separate the vertical loss from the spreading loss."
+download = "KiCad_Sandbox.zip"
+
+[[tutorials]]
+slug = "copper-weight"
+title = "Is heavier copper worth it?"
+summary = "Try a 70 µm feed without changing the return plane. Then check the original board in a warm enclosure."
+level = "Intermediate"
+minutes = 15
+board = "KiCad Sandbox"
+image = "card-feed.png"
+plot = "foil-lines.png"
+plot_alt = "Doubling the feed thickness roughly halves its voltage drop over 20 mm."
+plot_title = "35 µm and 70 µm"
+plot_note = "The thicker track saves about 7.5 mV. Find out why the voltage loss around the whole loop falls by less than half."
+download = "KiCad_Sandbox.zip"
+
+[[tutorials]]
+slug = "sheet-resistance"
+title = "Measure sheet resistance"
+summary = "Use three Altium test tracks to remove the effect of the pads. Predict a fourth result and explain the error."
+level = "Intermediate"
+minutes = 18
+board = "Altium Sandbox"
+image = "card-traces.png"
+plot = "card-foil.png"
+plot_alt = "Current spreads out from a small pad into the 10 mm wide copper test track."
+plot_title = "Entering a wide track"
+plot_note = "A 10 mm wide strip has a tenth as many squares as a 1 mm strip of the same length. The source still feeds it through a small contact."
+download = "Sandbox.zip"
+
+[[tutorials]]
+slug = "capacitor-loop"
+title = "Check a capacitor mounting"
+summary = "Add a test supply to a QFN board, trace the escape vias and estimate how mounting changes self-resonance."
+level = "Intermediate"
+minutes = 20
+board = "KiCad QFN"
+image = "card-caps.png"
+plot = "mounted.png"
+plot_alt = "A series RLC estimate places the mounted minimum near 9.6 MHz and the package minimum near 25 MHz."
+plot_title = "One 100 nF capacitor"
+plot_note = "These two estimates use the same part. Adding the inductance of its connections shifts the minimum to a much lower frequency."
+download = "KiCad_QFN_10W.zip"
+
+[[tutorials]]
+slug = "self-heating"
+title = "Allow for self-heating"
+summary = "Couple copper loss back into resistance. Compare two cooling assumptions and decide whether either restores the voltage margin."
+level = "Advanced"
+minutes = 18
+board = "KiCad Sandbox"
+image = "card-coupling.png"
+plot = "thermal-relief.png"
+plot_alt = "Calculated temperature rise across the bottom plane beneath the loaded track at 2 A."
+plot_title = "Return plane · 2 A"
+plot_note = "The plane spreads heat from the track above it. The hottest copper is on the feed, so keep the layer name with each peak."
+download = "KiCad_Sandbox.zip"
+
+[[tutorials]]
+slug = "plane-drop"
+title = "Which pin limits the rail?"
+summary = "Trace a 1 V supply through an internal plane. Check two pins on the same load and test whether a finer mesh changes the decision."
+level = "Advanced"
+minutes = 20
+board = "Altium Sandbox"
+image = "card-plane.png"
+plot = "plane-relief.png"
+plot_alt = "Voltage drop on the right side of layer L2 rises towards the connection near J26."
+plot_title = "Inside the plane"
+plot_note = "The layer carries current between two small connections. The voltage difference between the load pins is several times the drop along the plane."
+download = "Sandbox.zip"
+
+[[tutorials]]
+slug = "impedance"
+title = "Find an impedance peak"
+summary = "Derive a 100 mΩ target for U1. Compare lumped and quasi-static sweeps and locate the first frequency that fails."
+level = "Advanced"
+minutes = 25
+board = "KiCad QFN"
+image = "card-sweep.png"
+plot = "z-curves.png"
+plot_alt = "Both impedance curves cross 100 mΩ near 600 kHz and rise to a peak above 3 Ω."
+plot_title = "VCC at U1"
+plot_note = "The impedance looks low at 10 MHz. Sweep the band and a peak near 1.2 MHz changes the verdict. The shaded regions lie outside the check."
+download = "KiCad_QFN_10W.zip"
+
+[[guide]]
+chapter = "Board and stackup"
+image = "card-return.png"
+slug = "set-up-a-board"
+title = "Set up your own board"
+summary = "Choose an import route, check the first solve and keep a record of the settings that produced it."
+example = "first-simulation"
+
+[[guide]]
+slug = "design-files"
+title = "Read KiCad and Altium designs"
+summary = "Find the schematic behind a board, select the assembly and check which electrical instructions survived import."
+example = "sheet-resistance"
+
+[[guide]]
+slug = "gerber"
+title = "Work from Gerber files"
+summary = "Reconstruct the stack, verify the drills and place a current path when the artwork has no schematic."
+example = "return-vias"
+
+[[guide]]
+slug = "stackup"
+title = "Check copper and plating"
+summary = "Translate a fabrication drawing into sheet resistance, barrel dimensions and temperature settings."
+example = "copper-weight"
+
+[[guide]]
+chapter = "Power network"
+image = "card-traces.png"
+slug = "sources"
+title = "Define a supply and return"
+summary = "Choose the reference node, identify the right pads and decide where the source regulates its voltage."
+example = "first-simulation"
+
+[[guide]]
+slug = "loads"
+title = "Set loads and voltage limits"
+summary = "Assign current to the right pins, allow for supply tolerance and distinguish pin margin from load margin."
+example = "load-step"
+
+[[guide]]
+slug = "series"
+title = "Model links and series parts"
+summary = "Decide whether a jumper, shunt or ferrite should join two nets, add resistance or leave an open circuit."
+example = "sheet-resistance"
+
+[[guide]]
+slug = "regulators"
+title = "Connect a regulator"
+summary = "Follow input current upstream through a linear regulator or a switcher and check the headroom at its pins."
+example = "load-step"
+
+[[guide]]
+chapter = "DC results"
+image = "card-plane.png"
+slug = "solve"
+title = "Run and check the mesh"
+summary = "Choose the loads to solve, recognise mesh-sensitive results and test a change of resolution."
+example = "plane-drop"
+
+[[guide]]
+slug = "board"
+title = "Read the board maps"
+summary = "Isolate a layer and a rail, choose a field and use the colour scale to find a restriction."
+example = "first-simulation"
+
+[[guide]]
+slug = "nodes-and-vias"
+title = "Trace losses through pads and vias"
+summary = "Rebuild a voltage budget from table rows and check how much power is dissipated in each barrel."
+example = "return-vias"
+
+[[guide]]
+slug = "what-if"
+title = "Compare design changes"
+summary = "Use Fixes to choose a change, test it against a saved base and separate copper loss from self-heating."
+example = "copper-weight"
+
+[[guide]]
+chapter = "AC analysis and review"
+image = "card-sweep.png"
+slug = "capacitors"
+title = "Review capacitor models"
+summary = "Check part detection, trace the mounting loop and choose values for capacitance, ESR and ESL."
+example = "capacitor-loop"
+
+[[guide]]
+slug = "impedance"
+title = "Set probes and targets"
+summary = "Choose a frequency range and a plane model, then read impedance at a specific load against its noise budget."
+example = "impedance"
+
+[[guide]]
+slug = "reports"
+title = "Report and export results"
+summary = "Prepare a reviewable report, export pin readings and take a solved field into ParaView."
+example = "plane-drop"
+
+[[guide]]
+slug = "troubleshooting"
+title = "Troubleshoot a run"
+summary = "Find a missing return, recover an unexpected result or explain an empty capacitor table."
+example = "first-simulation"

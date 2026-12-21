@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en-GB" style="--accent:#376C4B;--accent-hi:#90d5aa;--bright:#5ec962;--r1:#3b528b;--r2:#21918c;--r3:#5ec962;--r4:#fde725;--ramp:linear-gradient(90deg,#3b528b,#21918c,#5ec962,#fde725);--ramp-text:linear-gradient(90deg,#21918c,#5ec962,#fde725);">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can U2 draw 2 A? · FYPA documentation</title>
+<meta name="description" content="Set a minimum supply voltage, double the current and find how much of the voltage budget remains.">
+<link rel="icon" href="../../../../assets/pa-icon.svg" type="image/svg+xml">
+
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-color', dark ? 'dark' : 'light');
+  })();
+</script>
+<style>/* before / after */
+.ba{position:relative;overflow:hidden;user-select:none;line-height:0;border-radius:inherit}
+.ba>img,.ba-before img{display:block;width:100%;height:auto}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-before img{width:100%;height:100%}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}
+.ba-handle span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.ba-handle span::before{content:"\2039\00a0\203A";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 20px/1 system-ui;color:#111}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-tag{position:absolute;bottom:14px;font:600 12px/1 Inter,"Segoe UI",system-ui;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px}
+
+html[data-color="dark"]{--paper:#2a2b2f;--card:#323438;--ink:#ecebe6;--muted:#adaaa3;--line:#45474d;--tx-accent:var(--accent-hi);--hl:color-mix(in srgb,var(--accent-hi) 30%,transparent)}
+html[data-color="dark"] .pill{background:#3c3e43;color:#c6c3bb}
+html[data-color="dark"] .pill.released{background:#33473a;color:#a6dcb2}
+html[data-color="dark"] .pill.pre{background:#4a3d30;color:#f3c18a}
+html[data-color="dark"] .pill.early{background:#333e57;color:#bccafc}
+a.pill.version{text-decoration:none;font-variant-numeric:tabular-nums}
+a.pill.version:hover{color:var(--ink)}
+.pill.version[hidden]{display:none}
+.spec dd.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html[data-color="dark"] .fig .img,html[data-color="dark"] .feat .vis,html[data-color="dark"] .compare .vis{background:#1f2023}
+html[data-color="dark"] .vfig{background:#1f2023;border-color:var(--line)}
+html[data-color="dark"] .vfig img{filter:invert(.88) hue-rotate(180deg) saturate(1.3)}
+html[data-color="dark"] .btn.ghost{border-color:#6a6c72}
+html[data-color="dark"] .code{background:#1c1d20;border-color:var(--line)}
+html[data-color="dark"] table.v th{border-bottom-color:#73757b}
+html[data-color="dark"] .nav{background:rgba(42,43,47,.94);backdrop-filter:blur(10px)}
+html[data-color="dark"] .cta .btn{color:#121418}
+html[data-color="dark"] .cta .btn.ghost{color:#fff}
+html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display:none!important}
+.theme-toggle{width:38px;height:38px;flex:none;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.theme-toggle:hover{color:var(--ink);border-color:var(--ink)}
+.theme-toggle:focus-visible{outline:2px solid var(--tx-accent);outline-offset:2px}
+.theme-toggle svg{width:18px;height:18px}
+</style>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css">
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"></div><div class="wrap mast">
+<a class="identity" href="../../../" aria-label="FYPA overview">
+<img class="gem" src="../../../../assets/copperhead-gem.svg" alt="">
+<img class="on-light" src="../../../../assets/fypa-wordmark.png" alt="FYPA">
+<img class="on-dark" src="../../../../assets/fypa-wordmark-dark.png" alt="FYPA"></a>
+<a href="../../" class="brand">Documentation</a>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/" aria-current="page">Tutorials</a><a href="../../guide/">User guide</a></nav>
+<button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg><span>Search</span>
+<kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
+<main id="main" class="wrap"><div class="reader">
+<nav class="side" aria-label="Tutorials"><a class="category" href="../../tutorials/">Tutorials</a><span class="level beginner">Beginner</span><a href="../../tutorials/first-simulation/">Your first IR drop simulation</a><a aria-current="page" href="../../tutorials/load-step/">Can U2 draw 2 A?</a><a href="../../tutorials/return-vias/">Where do the millivolts go?</a><span class="level intermediate">Intermediate</span><a href="../../tutorials/copper-weight/">Is heavier copper worth it?</a><a href="../../tutorials/sheet-resistance/">Measure sheet resistance</a><a href="../../tutorials/capacitor-loop/">Check a capacitor mounting</a><span class="level advanced">Advanced</span><a href="../../tutorials/self-heating/">Allow for self-heating</a><a href="../../tutorials/plane-drop/">Which pin limits the rail?</a><a href="../../tutorials/impedance/">Find an impedance peak</a></nav>
+<article class="tutorials"><a class="back" href="../../tutorials/">← Tutorials</a>
+<h1>Can U2 draw 2 A?</h1><p class="summary">Set a minimum supply voltage, double the current and find how much of the voltage budget remains.</p><div class="lesson"><span class="meta"><span class="level beginner">Beginner</span><span>~12 min</span></span><a class="download" href="../../../../assets/docs/fypa/examples/KiCad_Sandbox.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download KiCad Sandbox <small>ZIP</small></a></div><figure class="result">
+<a href="../../../../assets/docs/fypa/load-lines.png" class="zoom">
+<img src="../../../../assets/docs/fypa/load-lines.png" alt="At 0.5, 1 and 2 A the feed loses about 7.5, 15 and 30 mV over the same route."></a>
+<figcaption><b>Along the feed</b>At 2 A the track alone uses almost the entire 30 mV allowance. Check both pins before deciding whether the load passes.</figcaption></figure>
+<details class="mobile-toc"><summary>On this page</summary><a href="#predict-the-limit">Predict the limit</a><a href="#override-u2">Override U2</a><a href="#check-the-voltage-at-the-load">Check the voltage at the load</a><a href="#check-the-scaling">Check the scaling</a></details>
+<div class="prose"><p>Suppose the load must see at least <strong>4.970 V</strong>. A regulated 5 V supply leaves <strong>30 mV</strong> for the board. For this exercise the supply is exact and copper stays at 20 °C. You'll change the steady current between runs. This test measures DC loss, so it won't capture a switching transient.</p>
+<h2 id="predict-the-limit">Predict the limit</h2>
+<p>Open a fresh copy of <code>KiCad_Sandbox.kicad_pro</code> from the ZIP. Run at <strong>1 A</strong> with <strong>Standard</strong> quality and self-heating off. The <a href="../first-simulation/">first simulation</a> gives about <strong>17.74 mΩ</strong> around the loop.</p>
+<p>Divide the available voltage by that resistance. <strong>30 mV ÷ 17.74 mΩ ≈ 1.69 A</strong>. A 2 A load should therefore fail. Write down your prediction before changing the setup.</p>
+<h2 id="override-u2">Override U2</h2>
+<ol>
+<li>On <strong>Board</strong>, press <strong>E</strong> to enter the editor. Click the component at the right-hand end of the feed, <strong>U2</strong>. Check the name at the top of the panel.</li>
+<li>Choose <strong>Unlock to edit</strong>. A fresh copy of the KiCad board still contains the original 1 A setting.</li>
+</ol>
+<figure><a class="zoom" href="../../../../assets/docs/fypa/sch-U2.png" aria-label="Enlarge image. Unlock U2 to override its imported current in the FYPA setup."><img loading="lazy" src="../../../../assets/docs/fypa/sch-U2.png" alt="Unlock U2 to override its imported current in the FYPA setup."><i style="left:3.0%;top:79.0%;width:94.0%;height:15.0%"></i></a><figcaption>Unlock U2 to override its imported current in the FYPA setup.</figcaption></figure>
+<ol start="3">
+<li>Set <strong>Current (A)</strong> to <code>2</code> and <strong>Min V (V)</strong> to <code>4.97</code>. Keep <strong>Two nets</strong>, <code>+5V</code> and <code>GND</code>. Leave <strong>Max V</strong> blank.</li>
+<li>Choose <strong>Apply</strong>, leave the editor with <strong>E</strong> and press <strong>F5</strong>. Include U2 if prompted.</li>
+</ol>
+<figure><a class="zoom" href="../../../../assets/docs/fypa/limit.png" aria-label="Enlarge image. Set the current and minimum voltage together. Keep the return in the model."><img loading="lazy" src="../../../../assets/docs/fypa/limit.png" alt="Set the current and minimum voltage together. Keep the return in the model."><i style="left:24.0%;top:27.0%;width:73.0%;height:20.0%"></i><i style="left:2.0%;top:70.0%;width:88.0%;height:10.0%"></i></a><figcaption>Set the current and minimum voltage together. Keep the return in the model.</figcaption></figure>
+<h2 id="check-the-voltage-at-the-load">Check the voltage at the load</h2>
+<p><strong>Topology</strong> shows about <strong>4.965 V</strong> at U2. The small bar shows a shortfall of about <strong>5.48 mV</strong>. Use the unrounded pad readings to check it.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fypa/high-loop.png" aria-label="Enlarge image. The marker falls to the left of the 4.97 V minimum on the U2 card."><img loading="lazy" src="../../../../assets/docs/fypa/high-loop.png" alt="The marker falls to the left of the 4.97 V minimum on the U2 card."><i style="left:45.0%;top:44.0%;width:11.0%;height:12.0%"></i><i style="left:57.0%;top:49.0%;width:26.0%;height:24.0%"></i></a><figcaption>The marker falls to the left of the 4.97 V minimum on the U2 card.</figcaption></figure>
+<p>In <strong>Nodes</strong>, read the two U2 voltages. The positive pin sits near <strong>4.96992 V</strong> and the return near <strong>0.00540 V</strong>. Their difference is <strong>4.96452 V</strong>.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fypa/high-nodes.png" aria-label="Enlarge image. The two pad voltages on the 2 A run use the same reference."><img loading="lazy" src="../../../../assets/docs/fypa/high-nodes.png" alt="The two pad voltages on the 2 A run use the same reference."><i style="left:74.0%;top:35.0%;width:14.0%;height:32.0%"></i></a><figcaption>The two pad voltages on the 2 A run use the same reference.</figcaption></figure>
+<p>Scroll right. The positive pin's own <strong>Margin</strong> is only about <strong>−0.08 mV</strong>. That column checks the pad voltage. The load also loses the <strong>5.40 mV</strong> rise of its return. This distinction matters whenever a data sheet specifies voltage between two device pins.</p>
+<h2 id="check-the-scaling">Check the scaling</h2>
+<p>Drag across the same bottom copper at 1 A and 2 A. Both maps use the same voltage scale. The circles mark the vias.</p>
+<figure><div class="comparison"><div class="ba" style="--pos:50%">
+  <img src="../../../../assets/docs/fypa/ground-two.png" alt="2 A" draggable="false">
+  <div class="ba-before"><img src="../../../../assets/docs/fypa/ground-one.png" alt="1 A" draggable="false"></div>
+  <span class="ba-tag l">1 A</span><span class="ba-tag r">2 A</span>
+  <div class="ba-handle" aria-hidden="true"><span></span></div>
+  <input type="range" min="0" max="100" value="50" aria-label="Compare 1 A and 2 A">
+</div></div><figcaption>Ground potential doubles at each point when the current doubles and the copper temperature stays fixed.</figcaption></figure>
+<p>Repeat with <strong>0.5 A</strong>. The current changes by a factor of four between the first and last rows below. The resistive power changes by a factor of sixteen.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align:right">Current</th>
+<th style="text-align:right">Voltage across U2</th>
+<th style="text-align:right">Loop loss, I × ΔV</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0.5 A</td>
+<td style="text-align:right">4.99113 V</td>
+<td style="text-align:right">4.44 mW</td>
+</tr>
+<tr>
+<td style="text-align:right">1 A</td>
+<td style="text-align:right">4.98226 V</td>
+<td style="text-align:right">17.74 mW</td>
+</tr>
+<tr>
+<td style="text-align:right">2 A</td>
+<td style="text-align:right">4.96452 V</td>
+<td style="text-align:right">70.96 mW</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 1.69 A estimate leaves no allowance for source tolerance or heating. Restore <strong>1 A</strong> or use a fresh extraction for the next exercise. FYPA remembers overrides beside the board.</p>
+</div>
+<a class="next" href="../../tutorials/return-vias/">Where do the millivolts go? <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#predict-the-limit">Predict the limit</a><a href="#override-u2">Override U2</a><a href="#check-the-voltage-at-the-load">Check the voltage at the load</a><a href="#check-the-scaling">Check the scaling</a></nav>
+</div></main>
+<footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
+<span>FYPA v2.8.0</span>
+<a href="https://github.com/anarthrous-eda/FYPA/releases/latest">Download for Windows ↗</a></footer>
+<dialog aria-label="Search documentation">
+<div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg>
+<input type="search" id="query" aria-label="Search guides" placeholder="Search guides and tutorials" autofocus>
+<button id="close-search" aria-label="Close search">Esc</button></div>
+<div id="results"></div></dialog>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    var label = function () {
+      btn.setAttribute('aria-label', root.getAttribute('data-color') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+    label();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-color') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-color', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-color', e.matches ? 'dark' : 'light'); label(); }
+    });
+  })();
+</script><script>
+  /* Opened from disk (file://), a link to a folder shows a file listing rather
+     than the page: point such links at the folder's index.html. Online,
+     where the server does that itself, this does nothing. */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!/^([a-z]+:|#|\/\/)/i.test(h) && /\/$/.test(h)) a.setAttribute('href', h + 'index.html');
+    });
+  }
+</script>
+<script>
+document.querySelectorAll('.ba').forEach(function (ba) {
+  var r = ba.querySelector('input');
+  var set = function () { ba.style.setProperty('--pos', r.value + '%'); };
+  r.addEventListener('input', set); set();
+});
+document.querySelectorAll('[data-tabs]').forEach(function (root) {
+  var tabs = root.querySelectorAll('[role=tab]'), panels = root.querySelectorAll('[role=tabpanel]');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x, j) { x.setAttribute('aria-selected', i === j); panels[j].hidden = i !== j; });
+    });
+  });
+});
+</script>
+<script src="../../../../assets/docs/fypa/search.js"></script>
+<script src="../../../../assets/docs/docs.js"></script>
+</body></html>

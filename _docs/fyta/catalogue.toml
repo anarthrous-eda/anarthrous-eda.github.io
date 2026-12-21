@@ -1,5 +1,6 @@
 version = "1.5.0"
 topic = "PCB thermal analysis"
+plot_description = "Top copper temperature relief"
 caption = "Top copper · Still air · 5 °C contours"
 hero = "qfn-relief.png"
 hero_alt = "Temperature relief of the QFN board in still air. The peak is centred on U1."

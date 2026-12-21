@@ -4,11 +4,11 @@
   const dialog = document.querySelector("dialog");
   const input = document.querySelector("#query");
   const results = document.querySelector("#results");
-  const photos = document.querySelectorAll(".prose .zoom");
+  const photos = document.querySelectorAll(".prose .zoom, .result .zoom");
   const viewer = document.createElement("dialog");
   if (photos.length && viewer.showModal) {
     viewer.className = "viewer";
-    viewer.setAttribute("aria-label", "Enlarged screenshot");
+    viewer.setAttribute("aria-label", "Enlarged image");
     viewer.innerHTML = `<div class="viewport"></div>
       <div class="caption"><p></p><button type="button">Zoom in</button>
       <button type="button" autofocus>Close</button></div>`;
@@ -16,7 +16,7 @@
     const viewport = viewer.querySelector(".viewport");
     viewport.tabIndex = 0;
     viewport.setAttribute("role", "region");
-    viewport.setAttribute("aria-label", "Screenshot. Use the arrow keys to pan when zoomed.");
+    viewport.setAttribute("aria-label", "Image. Use the arrow keys to pan when zoomed.");
     const [zoom, close] = viewer.querySelectorAll("button");
     function setSize(fit) {
       viewport.classList.toggle("fit", fit);
@@ -57,7 +57,8 @@
 
   // Engineers often type the Greek letters in a parameter name on a Latin keyboard.
   function searchable(text) {
-    return text.toLowerCase().replaceAll("ψ", "psi").replaceAll("θ", "theta");
+    return text.toLowerCase().replaceAll("ψ", "psi").replaceAll("θ", "theta")
+      .replaceAll("ω", "ohm").replace(/[μµ]/g, "u");
   }
 
   function renderResults() {

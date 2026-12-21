@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en-GB" style="--accent:#376C4B;--accent-hi:#90d5aa;--bright:#5ec962;--r1:#3b528b;--r2:#21918c;--r3:#5ec962;--r4:#fde725;--ramp:linear-gradient(90deg,#3b528b,#21918c,#5ec962,#fde725);--ramp-text:linear-gradient(90deg,#21918c,#5ec962,#fde725);">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check copper and plating · FYPA documentation</title>
+<meta name="description" content="Translate a fabrication drawing into sheet resistance, barrel dimensions and temperature settings.">
+<link rel="icon" href="../../../../assets/pa-icon.svg" type="image/svg+xml">
+
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-color', dark ? 'dark' : 'light');
+  })();
+</script>
+<style>/* before / after */
+.ba{position:relative;overflow:hidden;user-select:none;line-height:0;border-radius:inherit}
+.ba>img,.ba-before img{display:block;width:100%;height:auto}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-before img{width:100%;height:100%}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}
+.ba-handle span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.ba-handle span::before{content:"\2039\00a0\203A";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 20px/1 system-ui;color:#111}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-tag{position:absolute;bottom:14px;font:600 12px/1 Inter,"Segoe UI",system-ui;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px}
+
+html[data-color="dark"]{--paper:#2a2b2f;--card:#323438;--ink:#ecebe6;--muted:#adaaa3;--line:#45474d;--tx-accent:var(--accent-hi);--hl:color-mix(in srgb,var(--accent-hi) 30%,transparent)}
+html[data-color="dark"] .pill{background:#3c3e43;color:#c6c3bb}
+html[data-color="dark"] .pill.released{background:#33473a;color:#a6dcb2}
+html[data-color="dark"] .pill.pre{background:#4a3d30;color:#f3c18a}
+html[data-color="dark"] .pill.early{background:#333e57;color:#bccafc}
+a.pill.version{text-decoration:none;font-variant-numeric:tabular-nums}
+a.pill.version:hover{color:var(--ink)}
+.pill.version[hidden]{display:none}
+.spec dd.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html[data-color="dark"] .fig .img,html[data-color="dark"] .feat .vis,html[data-color="dark"] .compare .vis{background:#1f2023}
+html[data-color="dark"] .vfig{background:#1f2023;border-color:var(--line)}
+html[data-color="dark"] .vfig img{filter:invert(.88) hue-rotate(180deg) saturate(1.3)}
+html[data-color="dark"] .btn.ghost{border-color:#6a6c72}
+html[data-color="dark"] .code{background:#1c1d20;border-color:var(--line)}
+html[data-color="dark"] table.v th{border-bottom-color:#73757b}
+html[data-color="dark"] .nav{background:rgba(42,43,47,.94);backdrop-filter:blur(10px)}
+html[data-color="dark"] .cta .btn{color:#121418}
+html[data-color="dark"] .cta .btn.ghost{color:#fff}
+html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display:none!important}
+.theme-toggle{width:38px;height:38px;flex:none;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.theme-toggle:hover{color:var(--ink);border-color:var(--ink)}
+.theme-toggle:focus-visible{outline:2px solid var(--tx-accent);outline-offset:2px}
+.theme-toggle svg{width:18px;height:18px}
+</style>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css">
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"></div><div class="wrap mast">
+<a class="identity" href="../../../" aria-label="FYPA overview">
+<img class="gem" src="../../../../assets/copperhead-gem.svg" alt="">
+<img class="on-light" src="../../../../assets/fypa-wordmark.png" alt="FYPA">
+<img class="on-dark" src="../../../../assets/fypa-wordmark-dark.png" alt="FYPA"></a>
+<a href="../../" class="brand">Documentation</a>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/">Tutorials</a><a href="../../guide/" aria-current="page">User guide</a></nav>
+<button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg><span>Search</span>
+<kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
+<main id="main" class="wrap"><div class="reader">
+<nav class="side" aria-label="User guide"><span class="category">Board and stackup</span><a href="../../guide/set-up-a-board/">Set up your own board</a><a href="../../guide/design-files/">Read KiCad and Altium designs</a><a href="../../guide/gerber/">Work from Gerber files</a><a aria-current="page" href="../../guide/stackup/">Check copper and plating</a><span class="category">Power network</span><a href="../../guide/sources/">Define a supply and return</a><a href="../../guide/loads/">Set loads and voltage limits</a><a href="../../guide/series/">Model links and series parts</a><a href="../../guide/regulators/">Connect a regulator</a><span class="category">DC results</span><a href="../../guide/solve/">Run and check the mesh</a><a href="../../guide/board/">Read the board maps</a><a href="../../guide/nodes-and-vias/">Trace losses through pads and vias</a><a href="../../guide/what-if/">Compare design changes</a><span class="category">AC analysis and review</span><a href="../../guide/capacitors/">Review capacitor models</a><a href="../../guide/impedance/">Set probes and targets</a><a href="../../guide/reports/">Report and export results</a><a href="../../guide/troubleshooting/">Troubleshoot a run</a></nav>
+<article class="guide"><a class="back" href="../../guide/">← User guide</a>
+<h1>Check copper and plating</h1><p class="summary">Translate a fabrication drawing into sheet resistance, barrel dimensions and temperature settings.</p><div class="lesson"><a class="worked" href="../../tutorials/copper-weight/"><span>Tutorial</span> Is heavier copper worth it?</a><a class="download" href="../../../../assets/docs/fypa/examples/KiCad_Sandbox.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download KiCad Sandbox <small>ZIP</small></a></div>
+<details class="mobile-toc"><summary>On this page</summary><a href="#translate-the-drawing">Translate the drawing</a><a href="#check-the-units-by-hand">Check the units by hand</a><a href="#distinguish-plating-from-foil">Distinguish plating from foil</a><a href="#separate-temperature-from-construction">Separate temperature from construction</a></details>
+<div class="prose"><p>A board thickness of 1.6 mm alone tells you very little about DC loss. In-plane resistance depends on the finished copper. A via also depends on the depth, hole diameter and thickness of its conducting wall.</p>
+<h2 id="translate-the-drawing">Translate the drawing</h2>
+<p>Open <strong>Properties</strong>. Treat the editable base values on the left as inputs. Use the design report on the right to confirm what the solver used. If you change a base property, re-run before recording the new result.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Drawing or process value</th>
+<th>Where it matters</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Finished conductor thickness</td>
+<td>Sheet resistance of that layer</td>
+<td>35 µm</td>
+</tr>
+<tr>
+<td>Dielectric below a layer</td>
+<td>Vertical separation and barrel length</td>
+<td>1510 µm</td>
+</tr>
+<tr>
+<td>Through-hole wall plating</td>
+<td>Conducting annulus</td>
+<td>0.025 mm</td>
+</tr>
+<tr>
+<td>Copper temperature</td>
+<td>Resistivity</td>
+<td>20 °C</td>
+</tr>
+</tbody>
+</table></div>
+<figure><a class="zoom" href="../../../../assets/docs/fypa/stack.png" aria-label="Enlarge image. Check the thickness and dielectric below the first layer, then read the sheet resistance at the right."><img loading="lazy" src="../../../../assets/docs/fypa/stack.png" alt="Check the thickness and dielectric below the first layer, then read the sheet resistance at the right."><i style="left:15.0%;top:63.0%;width:13.0%;height:35.0%"></i><i style="left:46.0%;top:63.0%;width:14.0%;height:24.0%"></i><i style="left:77.0%;top:63.0%;width:13.0%;height:35.0%"></i></a><figcaption>Check the thickness and dielectric below the first layer, then read the sheet resistance at the right.</figcaption></figure>
+<p>Use the fabricator's finished values for outer and inner layers individually. For a tolerance study, keep the nominal design as the base and enter the minimum copper in a <a href="../what-if/">What-If</a>.</p>
+<h2 id="check-the-units-by-hand">Check the units by hand</h2>
+<p>At 20 °C, the example uses copper resistivity close to <strong>1.68 µΩ·cm</strong>. Convert it to <strong>1.68 × 10⁻⁸ Ω·m</strong> and divide by <strong>35 × 10⁻⁶ m</strong>. The result is <strong>0.00048 Ω/□</strong>, or <strong>0.48 mΩ/□</strong>. The inverse is about <strong>2080 S/□</strong>.</p>
+<p>The 20 mm by 0.6 mm feed has roughly 33 squares between pad centres. That suggests <strong>16 mΩ</strong>. The solved feed is nearer <strong>15 mΩ</strong> because the pads are wider than the track and the current enters over a finite area. A factor of a thousand would instead point to a unit error.</p>
+<h2 id="distinguish-plating-from-foil">Distinguish plating from foil</h2>
+<p>In <strong>Copper and via plating</strong>, check the value for the correct hole type. Through vias and plated component holes share a field. Blind, buried and microvia plating can differ. The diameter around the land is larger than the diameter of the drilled hole.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fypa/copper.png" aria-label="Enlarge image. The resistivity at 20 °C, its temperature coefficient and through plating use different units."><img loading="lazy" src="../../../../assets/docs/fypa/copper.png" alt="The resistivity at 20 °C, its temperature coefficient and through plating use different units."><i style="left:39.0%;top:29.0%;width:22.0%;height:16.0%"></i><i style="left:39.0%;top:54.0%;width:22.0%;height:16.0%"></i><i style="left:39.0%;top:79.0%;width:22.0%;height:16.0%"></i></a><figcaption>The resistivity at 20 °C, its temperature coefficient and through plating use different units.</figcaption></figure>
+<p>For the Sandbox, a <strong>0.4 mm</strong> drill and <strong>0.025 mm</strong> wall give a conducting area of roughly <strong>π × 0.4 × 0.025 ≈ 0.031 mm²</strong> in the thin-wall approximation. This is an order-of-magnitude check. The solver accounts for the annulus and connection span. A resin plug alone does not justify treating the entire hole as metal.</p>
+<h2 id="separate-temperature-from-construction">Separate temperature from construction</h2>
+<p>The temperature coefficient is about <strong>0.00393 per °C</strong>. At <strong>70 °C</strong> the same copper has about <strong>19.65%</strong> more resistance than at 20 °C. Enter the operating temperature once. Entering hot resistivity as the 20 °C value as well would apply the correction twice.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fypa/warm.png" aria-label="Enlarge image. The 20 °C material stays fixed. Only the board temperature changes in this trial."><img loading="lazy" src="../../../../assets/docs/fypa/warm.png" alt="The 20 °C material stays fixed. Only the board temperature changes in this trial."><i style="left:32.0%;top:65.0%;width:19.0%;height:14.0%"></i></a><figcaption>The 20 °C material stays fixed. Only the board temperature changes in this trial.</figcaption></figure>
+<p>On the KiCad example this moves the feed loss from about <strong>15 to 18 mV</strong> at 1 A. For a known uniform temperature use this approach. For an estimate of local temperature rise from the current itself, follow <a href="../../tutorials/self-heating/">Allow for self-heating</a>.</p>
+</div>
+<a class="next" href="../../guide/sources/">Define a supply and return <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#translate-the-drawing">Translate the drawing</a><a href="#check-the-units-by-hand">Check the units by hand</a><a href="#distinguish-plating-from-foil">Distinguish plating from foil</a><a href="#separate-temperature-from-construction">Separate temperature from construction</a></nav>
+</div></main>
+<footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
+<span>FYPA v2.8.0</span>
+<a href="https://github.com/anarthrous-eda/FYPA/releases/latest">Download for Windows ↗</a></footer>
+<dialog aria-label="Search documentation">
+<div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg>
+<input type="search" id="query" aria-label="Search guides" placeholder="Search guides and tutorials" autofocus>
+<button id="close-search" aria-label="Close search">Esc</button></div>
+<div id="results"></div></dialog>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    var label = function () {
+      btn.setAttribute('aria-label', root.getAttribute('data-color') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+    label();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-color') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-color', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-color', e.matches ? 'dark' : 'light'); label(); }
+    });
+  })();
+</script><script>
+  /* Opened from disk (file://), a link to a folder shows a file listing rather
+     than the page: point such links at the folder's index.html. Online,
+     where the server does that itself, this does nothing. */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!/^([a-z]+:|#|\/\/)/i.test(h) && /\/$/.test(h)) a.setAttribute('href', h + 'index.html');
+    });
+  }
+</script>
+<script>
+document.querySelectorAll('.ba').forEach(function (ba) {
+  var r = ba.querySelector('input');
+  var set = function () { ba.style.setProperty('--pos', r.value + '%'); };
+  r.addEventListener('input', set); set();
+});
+document.querySelectorAll('[data-tabs]').forEach(function (root) {
+  var tabs = root.querySelectorAll('[role=tab]'), panels = root.querySelectorAll('[role=tabpanel]');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x, j) { x.setAttribute('aria-selected', i === j); panels[j].hidden = i !== j; });
+    });
+  });
+});
+</script>
+<script src="../../../../assets/docs/fypa/search.js"></script>
+<script src="../../../../assets/docs/docs.js"></script>
+</body></html>

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en-GB" style="--accent:#376C4B;--accent-hi:#90d5aa;--bright:#5ec962;--r1:#3b528b;--r2:#21918c;--r3:#5ec962;--r4:#fde725;--ramp:linear-gradient(90deg,#3b528b,#21918c,#5ec962,#fde725);--ramp-text:linear-gradient(90deg,#21918c,#5ec962,#fde725);">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find an impedance peak · FYPA documentation</title>
+<meta name="description" content="Derive a 100 mΩ target for U1. Compare lumped and quasi-static sweeps and locate the first frequency that fails.">
+<link rel="icon" href="../../../../assets/pa-icon.svg" type="image/svg+xml">
+
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-color', dark ? 'dark' : 'light');
+  })();
+</script>
+<style>/* before / after */
+.ba{position:relative;overflow:hidden;user-select:none;line-height:0;border-radius:inherit}
+.ba>img,.ba-before img{display:block;width:100%;height:auto}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-before img{width:100%;height:100%}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}
+.ba-handle span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.ba-handle span::before{content:"\2039\00a0\203A";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 20px/1 system-ui;color:#111}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-tag{position:absolute;bottom:14px;font:600 12px/1 Inter,"Segoe UI",system-ui;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px}
+
+html[data-color="dark"]{--paper:#2a2b2f;--card:#323438;--ink:#ecebe6;--muted:#adaaa3;--line:#45474d;--tx-accent:var(--accent-hi);--hl:color-mix(in srgb,var(--accent-hi) 30%,transparent)}
+html[data-color="dark"] .pill{background:#3c3e43;color:#c6c3bb}
+html[data-color="dark"] .pill.released{background:#33473a;color:#a6dcb2}
+html[data-color="dark"] .pill.pre{background:#4a3d30;color:#f3c18a}
+html[data-color="dark"] .pill.early{background:#333e57;color:#bccafc}
+a.pill.version{text-decoration:none;font-variant-numeric:tabular-nums}
+a.pill.version:hover{color:var(--ink)}
+.pill.version[hidden]{display:none}
+.spec dd.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html[data-color="dark"] .fig .img,html[data-color="dark"] .feat .vis,html[data-color="dark"] .compare .vis{background:#1f2023}
+html[data-color="dark"] .vfig{background:#1f2023;border-color:var(--line)}
+html[data-color="dark"] .vfig img{filter:invert(.88) hue-rotate(180deg) saturate(1.3)}
+html[data-color="dark"] .btn.ghost{border-color:#6a6c72}
+html[data-color="dark"] .code{background:#1c1d20;border-color:var(--line)}
+html[data-color="dark"] table.v th{border-bottom-color:#73757b}
+html[data-color="dark"] .nav{background:rgba(42,43,47,.94);backdrop-filter:blur(10px)}
+html[data-color="dark"] .cta .btn{color:#121418}
+html[data-color="dark"] .cta .btn.ghost{color:#fff}
+html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display:none!important}
+.theme-toggle{width:38px;height:38px;flex:none;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.theme-toggle:hover{color:var(--ink);border-color:var(--ink)}
+.theme-toggle:focus-visible{outline:2px solid var(--tx-accent);outline-offset:2px}
+.theme-toggle svg{width:18px;height:18px}
+</style>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css">
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"></div><div class="wrap mast">
+<a class="identity" href="../../../" aria-label="FYPA overview">
+<img class="gem" src="../../../../assets/copperhead-gem.svg" alt="">
+<img class="on-light" src="../../../../assets/fypa-wordmark.png" alt="FYPA">
+<img class="on-dark" src="../../../../assets/fypa-wordmark-dark.png" alt="FYPA"></a>
+<a href="../../" class="brand">Documentation</a>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/" aria-current="page">Tutorials</a><a href="../../guide/">User guide</a></nav>
+<button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg><span>Search</span>
+<kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
+<main id="main" class="wrap"><div class="reader">
+<nav class="side" aria-label="Tutorials"><a class="category" href="../../tutorials/">Tutorials</a><span class="level beginner">Beginner</span><a href="../../tutorials/first-simulation/">Your first IR drop simulation</a><a href="../../tutorials/load-step/">Can U2 draw 2 A?</a><a href="../../tutorials/return-vias/">Where do the millivolts go?</a><span class="level intermediate">Intermediate</span><a href="../../tutorials/copper-weight/">Is heavier copper worth it?</a><a href="../../tutorials/sheet-resistance/">Measure sheet resistance</a><a href="../../tutorials/capacitor-loop/">Check a capacitor mounting</a><span class="level advanced">Advanced</span><a href="../../tutorials/self-heating/">Allow for self-heating</a><a href="../../tutorials/plane-drop/">Which pin limits the rail?</a><a aria-current="page" href="../../tutorials/impedance/">Find an impedance peak</a></nav>
+<article class="tutorials"><a class="back" href="../../tutorials/">← Tutorials</a>
+<h1>Find an impedance peak</h1><p class="summary">Derive a 100 mΩ target for U1. Compare lumped and quasi-static sweeps and locate the first frequency that fails.</p><div class="lesson"><span class="meta"><span class="level advanced">Advanced</span><span>~25 min</span></span><a class="download" href="../../../../assets/docs/fypa/examples/KiCad_QFN_10W.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download KiCad QFN <small>ZIP</small></a></div><figure class="result">
+<a href="../../../../assets/docs/fypa/z-curves.png" class="zoom">
+<img src="../../../../assets/docs/fypa/z-curves.png" alt="Both impedance curves cross 100 mΩ near 600 kHz and rise to a peak above 3 Ω."></a>
+<figcaption><b>VCC at U1</b>The impedance looks low at 10 MHz. Sweep the band and a peak near 1.2 MHz changes the verdict. The shaded regions lie outside the check.</figcaption></figure>
+<details class="mobile-toc"><summary>On this page</summary><a href="#prepare-a-probe-at-u1">Prepare a probe at U1</a><a href="#build-the-target">Build the target</a><a href="#compare-two-models">Compare two models</a><a href="#explain-the-failure">Explain the failure</a></details>
+<div class="prose"><p>An acceptable DC result says little about the voltage excursion when the load switches. Set a target for a <strong>0.5 A</strong> change in current and check the rail at U1 across a frequency band. The <strong>1 A</strong> DC load remains in the setup.</p>
+<h2 id="prepare-a-probe-at-u1">Prepare a probe at U1</h2>
+<p>Open the project from <a href="../capacitor-loop/">Check a capacitor mounting</a> in <strong>AC + DC</strong> mode. Starting from the ZIP instead? Open <code>KiCad_QFN_10W.kicad_pro</code>, press <strong>E</strong> and apply these two entries, each using <strong>Two nets</strong>, <code>VCC</code> and <code>GND</code> with all their pins.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Role</th>
+<th style="text-align:right">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1 pad pair</td>
+<td>External SOURCE connection</td>
+<td style="text-align:right">1 V</td>
+</tr>
+<tr>
+<td>U1</td>
+<td>SINK</td>
+<td style="text-align:right">1 A</td>
+</tr>
+</tbody>
+</table></div>
+<p>Exit the editor and run. On <strong>Capacitors</strong>, run the capacitor check and keep <strong>all eight</strong> 100 nF parts included with their library models. Leave C1 fitted. Open <strong>Impedance</strong>, choose <strong>VCC</strong> and look for the automatic <strong>U1</strong> probe.</p>
+<h2 id="build-the-target">Build the target</h2>
+<p>Allow <strong>5%</strong> of 1 V for ripple, with no allowance deducted for DC loss in this exercise. The voltage budget is <strong>50 mV</strong>. Divide by the transient current. <strong>50 mV ÷ 0.5 A = 100 mΩ</strong>.</p>
+<ol>
+<li>Set <strong>Ripple (%)</strong> to <code>5</code>, <strong>Transient current (A)</strong> to <code>0.5</code> and <strong>Cut-off (MHz)</strong> to <code>100</code>. Keep U1 on the rail default. Choose <strong>Apply &amp; Recompute</strong> and check that the probe displays <strong>100 mΩ to 100 MHz</strong>.</li>
+<li>Leave <strong>Case</strong> on <strong>As designed</strong>, <strong>Accuracy</strong> on <strong>Balanced</strong> and the sweep from <strong>1 kHz</strong> to <strong>1000 MHz</strong>. Use the default source model of <strong>1 mΩ</strong> in series with <strong>20 nH</strong>, with <strong>100 kHz</strong> bandwidth.</li>
+<li>Keep the assumed source preset for comparison. FYPA shades the low frequencies where this assumption dominates. Judge the example from <strong>100 kHz to 100 MHz</strong>.</li>
+</ol>
+<figure><a class="zoom" href="../../../../assets/docs/fypa/setupquasi.png" aria-label="Enlarge image. The probe and rail target should agree. The warning below identifies the assumed regulator at C1."><img loading="lazy" src="../../../../assets/docs/fypa/setupquasi.png" alt="The probe and rail target should agree. The warning below identifies the assumed regulator at C1."><i style="left:5.0%;top:42.0%;width:90.0%;height:6.0%"></i><i style="left:4.0%;top:67.0%;width:91.0%;height:20.0%"></i><i style="left:5.0%;top:91.0%;width:90.0%;height:8.0%"></i></a><figcaption>The probe and rail target should agree. The warning below identifies the assumed regulator at C1.</figcaption></figure>
+<h2 id="compare-two-models">Compare two models</h2>
+<p>Choose <strong>Lumped</strong> first. Record the first breach and the peak in the checked band. Then select <strong>Quasi-static</strong> and choose <strong>Run plane model</strong>. Keep the same target and the U1 probe.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fypa/impquasi.png" aria-label="Enlarge image. The quasi-static result marks a peak near 1.23 MHz. The dashed line is the target and the verdict appears beneath the plot."><img loading="lazy" src="../../../../assets/docs/fypa/impquasi.png" alt="The quasi-static result marks a peak near 1.23 MHz. The dashed line is the target and the verdict appears beneath the plot."><i style="left:52.0%;top:12.0%;width:13.0%;height:8.0%"></i><i style="left:0.0%;top:88.0%;width:76.0%;height:6.0%"></i></a><figcaption>The quasi-static result marks a peak near 1.23 MHz. The dashed line is the target and the verdict appears beneath the plot.</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Reading</th>
+<th style="text-align:right">Lumped</th>
+<th style="text-align:right">Quasi-static</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First sampled breach</td>
+<td style="text-align:right">617 kHz</td>
+<td style="text-align:right">603 kHz</td>
+</tr>
+<tr>
+<td>Largest peak in band</td>
+<td style="text-align:right">3.43 Ω</td>
+<td style="text-align:right">3.72 Ω</td>
+</tr>
+<tr>
+<td>Frequency of that peak</td>
+<td style="text-align:right">1.26 MHz</td>
+<td style="text-align:right">1.23 MHz</td>
+</tr>
+<tr>
+<td>At 10 MHz</td>
+<td style="text-align:right">4.16 mΩ</td>
+<td style="text-align:right">5.58 mΩ</td>
+</tr>
+<tr>
+<td>At 100 MHz</td>
+<td style="text-align:right">223 mΩ</td>
+<td style="text-align:right">210 mΩ</td>
+</tr>
+</tbody>
+</table></div>
+<p>Lumped puts the branches in parallel. Quasi-static adds the electrical separation between their connections on the planes. The frequency grid sets the precision of the first failing sample. Use the <strong>Export</strong> menu beneath the curve to inspect the points on either side.</p>
+<p><a href="../../../../assets/docs/fypa/qfn-impedance.csv" download="">Download the U1 reference sweeps (CSV)</a>. The first column is frequency in hertz. The other columns give impedance magnitude in milliohms. Use <strong>Quasi-static 8</strong> and find the first row above 100 mΩ between 100 kHz and 100 MHz. Check the row immediately before it too.</p>
+<h2 id="explain-the-failure">Explain the failure</h2>
+<p>At 10 MHz the capacitors are close to their mounted impedance minimum. A single reading there would miss the large peak. At a lower frequency, the inductive source path and the capacitive bank exchange energy. Their parallel combination can have a much higher impedance than either path alone.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fypa/z-curves.png" aria-label="Enlarge image. Sweep both models across the same frequency and impedance axes. The shaded ends lie outside the band used for this decision."><img loading="lazy" src="../../../../assets/docs/fypa/z-curves.png" alt="Sweep both models across the same frequency and impedance axes. The shaded ends lie outside the band used for this decision."></a><figcaption>Sweep both models across the same frequency and impedance axes. The shaded ends lie outside the band used for this decision.</figcaption></figure>
+<p>Both models fail the example target. Treat the exact peak as provisional. Replace the assumed source with regulator data before choosing damping or changing the capacitor bank. To investigate a possible plane resonance, use the <strong>Plane</strong> level and a fresh sweep. The quasi-static approximation omits those resonances.</p>
+</div>
+<a class="next" href="../../tutorials/">All tutorials <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#prepare-a-probe-at-u1">Prepare a probe at U1</a><a href="#build-the-target">Build the target</a><a href="#compare-two-models">Compare two models</a><a href="#explain-the-failure">Explain the failure</a></nav>
+</div></main>
+<footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
+<span>FYPA v2.8.0</span>
+<a href="https://github.com/anarthrous-eda/FYPA/releases/latest">Download for Windows ↗</a></footer>
+<dialog aria-label="Search documentation">
+<div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg>
+<input type="search" id="query" aria-label="Search guides" placeholder="Search guides and tutorials" autofocus>
+<button id="close-search" aria-label="Close search">Esc</button></div>
+<div id="results"></div></dialog>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    var label = function () {
+      btn.setAttribute('aria-label', root.getAttribute('data-color') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+    label();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-color') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-color', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-color', e.matches ? 'dark' : 'light'); label(); }
+    });
+  })();
+</script><script>
+  /* Opened from disk (file://), a link to a folder shows a file listing rather
+     than the page: point such links at the folder's index.html. Online,
+     where the server does that itself, this does nothing. */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!/^([a-z]+:|#|\/\/)/i.test(h) && /\/$/.test(h)) a.setAttribute('href', h + 'index.html');
+    });
+  }
+</script>
+<script>
+document.querySelectorAll('.ba').forEach(function (ba) {
+  var r = ba.querySelector('input');
+  var set = function () { ba.style.setProperty('--pos', r.value + '%'); };
+  r.addEventListener('input', set); set();
+});
+document.querySelectorAll('[data-tabs]').forEach(function (root) {
+  var tabs = root.querySelectorAll('[role=tab]'), panels = root.querySelectorAll('[role=tabpanel]');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x, j) { x.setAttribute('aria-selected', i === j); panels[j].hidden = i !== j; });
+    });
+  });
+});
+</script>
+<script src="../../../../assets/docs/fypa/search.js"></script>
+<script src="../../../../assets/docs/docs.js"></script>
+</body></html>

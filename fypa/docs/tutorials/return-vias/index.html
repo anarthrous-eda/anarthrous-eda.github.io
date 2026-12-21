@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en-GB" style="--accent:#376C4B;--accent-hi:#90d5aa;--bright:#5ec962;--r1:#3b528b;--r2:#21918c;--r3:#5ec962;--r4:#fde725;--ramp:linear-gradient(90deg,#3b528b,#21918c,#5ec962,#fde725);--ramp-text:linear-gradient(90deg,#21918c,#5ec962,#fde725);">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where do the millivolts go? · FYPA documentation</title>
+<meta name="description" content="Separate the two via barrels from the ground plane. See what thinner plating costs at 1 A.">
+<link rel="icon" href="../../../../assets/pa-icon.svg" type="image/svg+xml">
+
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-color', dark ? 'dark' : 'light');
+  })();
+</script>
+<style>/* before / after */
+.ba{position:relative;overflow:hidden;user-select:none;line-height:0;border-radius:inherit}
+.ba>img,.ba-before img{display:block;width:100%;height:auto}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-before img{width:100%;height:100%}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}
+.ba-handle span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.ba-handle span::before{content:"\2039\00a0\203A";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 20px/1 system-ui;color:#111}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-tag{position:absolute;bottom:14px;font:600 12px/1 Inter,"Segoe UI",system-ui;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px}
+
+html[data-color="dark"]{--paper:#2a2b2f;--card:#323438;--ink:#ecebe6;--muted:#adaaa3;--line:#45474d;--tx-accent:var(--accent-hi);--hl:color-mix(in srgb,var(--accent-hi) 30%,transparent)}
+html[data-color="dark"] .pill{background:#3c3e43;color:#c6c3bb}
+html[data-color="dark"] .pill.released{background:#33473a;color:#a6dcb2}
+html[data-color="dark"] .pill.pre{background:#4a3d30;color:#f3c18a}
+html[data-color="dark"] .pill.early{background:#333e57;color:#bccafc}
+a.pill.version{text-decoration:none;font-variant-numeric:tabular-nums}
+a.pill.version:hover{color:var(--ink)}
+.pill.version[hidden]{display:none}
+.spec dd.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html[data-color="dark"] .fig .img,html[data-color="dark"] .feat .vis,html[data-color="dark"] .compare .vis{background:#1f2023}
+html[data-color="dark"] .vfig{background:#1f2023;border-color:var(--line)}
+html[data-color="dark"] .vfig img{filter:invert(.88) hue-rotate(180deg) saturate(1.3)}
+html[data-color="dark"] .btn.ghost{border-color:#6a6c72}
+html[data-color="dark"] .code{background:#1c1d20;border-color:var(--line)}
+html[data-color="dark"] table.v th{border-bottom-color:#73757b}
+html[data-color="dark"] .nav{background:rgba(42,43,47,.94);backdrop-filter:blur(10px)}
+html[data-color="dark"] .cta .btn{color:#121418}
+html[data-color="dark"] .cta .btn.ghost{color:#fff}
+html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display:none!important}
+.theme-toggle{width:38px;height:38px;flex:none;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.theme-toggle:hover{color:var(--ink);border-color:var(--ink)}
+.theme-toggle:focus-visible{outline:2px solid var(--tx-accent);outline-offset:2px}
+.theme-toggle svg{width:18px;height:18px}
+</style>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css">
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"></div><div class="wrap mast">
+<a class="identity" href="../../../" aria-label="FYPA overview">
+<img class="gem" src="../../../../assets/copperhead-gem.svg" alt="">
+<img class="on-light" src="../../../../assets/fypa-wordmark.png" alt="FYPA">
+<img class="on-dark" src="../../../../assets/fypa-wordmark-dark.png" alt="FYPA"></a>
+<a href="../../" class="brand">Documentation</a>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/" aria-current="page">Tutorials</a><a href="../../guide/">User guide</a></nav>
+<button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg><span>Search</span>
+<kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
+<main id="main" class="wrap"><div class="reader">
+<nav class="side" aria-label="Tutorials"><a class="category" href="../../tutorials/">Tutorials</a><span class="level beginner">Beginner</span><a href="../../tutorials/first-simulation/">Your first IR drop simulation</a><a href="../../tutorials/load-step/">Can U2 draw 2 A?</a><a aria-current="page" href="../../tutorials/return-vias/">Where do the millivolts go?</a><span class="level intermediate">Intermediate</span><a href="../../tutorials/copper-weight/">Is heavier copper worth it?</a><a href="../../tutorials/sheet-resistance/">Measure sheet resistance</a><a href="../../tutorials/capacitor-loop/">Check a capacitor mounting</a><span class="level advanced">Advanced</span><a href="../../tutorials/self-heating/">Allow for self-heating</a><a href="../../tutorials/plane-drop/">Which pin limits the rail?</a><a href="../../tutorials/impedance/">Find an impedance peak</a></nav>
+<article class="tutorials"><a class="back" href="../../tutorials/">← Tutorials</a>
+<h1>Where do the millivolts go?</h1><p class="summary">Separate the two via barrels from the ground plane. See what thinner plating costs at 1 A.</p><div class="lesson"><span class="meta"><span class="level beginner">Beginner</span><span>~12 min</span></span><a class="download" href="../../../../assets/docs/fypa/examples/KiCad_Sandbox.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download KiCad Sandbox <small>ZIP</small></a></div><figure class="result">
+<a href="../../../../assets/docs/fypa/card-via.png" class="zoom">
+<img src="../../../../assets/docs/fypa/card-via.png" alt="The mesh tightens around the return via where current enters the plane."></a>
+<figcaption><b>At the load via</b>The voltage changes fastest near the barrel. Use the two ends of the via to separate the vertical loss from the spreading loss.</figcaption></figure>
+<details class="mobile-toc"><summary>On this page</summary><a href="#trace-the-return">Trace the return</a><a href="#read-the-two-ends-of-a-via">Read the two ends of a via</a><a href="#split-the-budget">Split the budget</a><a href="#try-a-thinner-via-wall">Try a thinner via wall</a></details>
+<div class="prose"><p>On the KiCad Sandbox the ground path loses about <strong>2.70 mV</strong> at <strong>1 A</strong>. A colleague suggests making the plane thicker. Before changing the stackup, find out how much of that loss actually occurs in the plane.</p>
+<h2 id="trace-the-return">Trace the return</h2>
+<p>Extract the ZIP. Open <code>KiCad_Sandbox.kicad_pro</code> in <strong>FYPA</strong> and press <strong>F5</strong>. Keep the <strong>1 A</strong> load, <strong>Standard</strong> quality and <strong>20 °C</strong> board temperature. In <strong>Properties</strong>, check for <strong>0.025 mm</strong> through plating.</p>
+<p>On <strong>Board</strong>, show <code>GND</code> on <code>B.Cu</code>. The current leaves U2 on the front, goes down to the back at <strong>X = 120 mm</strong>, crosses the plane and comes back up to U1 at <strong>X = 100 mm</strong>. Each barrel carries the full current.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fypa/via-sort.png" aria-label="Enlarge image. The two through vias are on GND at different X positions. Clear the warning filter to see both."><img loading="lazy" src="../../../../assets/docs/fypa/via-sort.png" alt="The two through vias are on GND at different X positions. Clear the warning filter to see both."><i style="left:22.0%;top:5.0%;width:35.0%;height:19.0%"></i><i style="left:48.0%;top:28.0%;width:15.0%;height:65.0%"></i></a><figcaption>The two through vias are on GND at different X positions. Clear the warning filter to see both.</figcaption></figure>
+<h2 id="read-the-two-ends-of-a-via">Read the two ends of a via</h2>
+<p>In <strong>Vias</strong>, leave <strong>Show only warnings</strong> off. Sort by <strong>X (mm)</strong> and scroll across to <strong>V top</strong> and <strong>V bottom</strong>. Use the X coordinate to identify the via if the order is reversed.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fypa/barrels.png" aria-label="Enlarge image. Each barrel carries about 1 A. The signed voltage changes have opposite signs because the current changes direction."><img loading="lazy" src="../../../../assets/docs/fypa/barrels.png" alt="Each barrel carries about 1 A. The signed voltage changes have opposite signs because the current changes direction."><i style="left:0.0%;top:7.0%;width:35.0%;height:86.0%"></i><i style="left:35.0%;top:7.0%;width:33.0%;height:86.0%"></i></a><figcaption>Each barrel carries about 1 A. The signed voltage changes have opposite signs because the current changes direction.</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Via</th>
+<th style="text-align:right">Front potential</th>
+<th style="text-align:right">Back potential</th>
+<th style="text-align:right">Loss along current</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>By U2</td>
+<td style="text-align:right">2.699 mV</td>
+<td style="text-align:right">1.818 mV</td>
+<td style="text-align:right">0.881 mV</td>
+</tr>
+<tr>
+<td>By U1</td>
+<td style="text-align:right">0.000 mV</td>
+<td style="text-align:right">0.881 mV</td>
+<td style="text-align:right">0.881 mV</td>
+</tr>
+</tbody>
+</table></div>
+<p>Keep the <strong>units in the column headings</strong> in view. The two potentials are in volts. The difference is already in millivolts. To find the heating in one barrel, multiply the magnitude of its drop by its current. <strong>0.881 mV × 1 A = 0.881 mW</strong>.</p>
+<h2 id="split-the-budget">Split the budget</h2>
+<p>The difference between the <strong>bottom</strong> readings is <strong>1.818 − 0.881 = 0.937 mV</strong>. Add the two barrel losses to get about <strong>2.70 mV</strong> from U2 back to U1. Small differences in the last digit come from rounding.</p>
+<p>The barrels account for about <strong>65%</strong> of the return loss. Even a perfectly conducting plane would still leave both barrels in the circuit.</p>
+<h2 id="try-a-thinner-via-wall">Try a thinner via wall</h2>
+<ol>
+<li>Return to <strong>Board</strong>, leave <strong>Edit</strong> and press <strong>W</strong>. Choose <strong>New…</strong> and call the What-If <code>Thin plating</code>.</li>
+<li>Under <strong>Via plating: through / PTH</strong>, enter <code>0.015</code>. This is <strong>15 µm</strong>. Leave the copper layers unchanged and choose <strong>Save and Run</strong>.</li>
+<li>Select <strong>What-if</strong> and read <strong>Vias</strong> again. Each barrel now loses about <strong>1.43 mV</strong>. Check <strong>Nodes</strong> for a return rise of <strong>3.80 mV</strong> at U2.</li>
+</ol>
+<figure><a class="zoom" href="../../../../assets/docs/fypa/plate.png" aria-label="Enlarge image. The through plating field takes millimetres. The other via types retain their base values."><img loading="lazy" src="../../../../assets/docs/fypa/plate.png" alt="The through plating field takes millimetres. The other via types retain their base values."><i style="left:32.0%;top:65.0%;width:19.0%;height:13.0%"></i></a><figcaption>The through plating field takes millimetres. The other via types retain their base values.</figcaption></figure><figure><div class="comparison"><div class="ba" style="--pos:52%">
+  <img src="../../../../assets/docs/fypa/wall-15.png" alt="15 µm" draggable="false">
+  <div class="ba-before"><img src="../../../../assets/docs/fypa/wall-25.png" alt="25 µm" draggable="false"></div>
+  <span class="ba-tag l">25 µm</span><span class="ba-tag r">15 µm</span>
+  <div class="ba-handle" aria-hidden="true"><span></span></div>
+  <input type="range" min="0" max="100" value="52" aria-label="Compare 25 µm and 15 µm">
+</div></div><figcaption>The thinner barrels raise both ends of the bottom plane relative to U1. The potential difference across the plane hardly changes.</figcaption></figure>
+<p>The plane still loses about <strong>0.94 mV</strong>. Its colour changed because the via beside U1 now raises the whole plane further above the reference. Compare the endpoints before attributing the change to the copper sheet.</p>
+</div>
+<a class="next" href="../../tutorials/copper-weight/">Is heavier copper worth it? <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#trace-the-return">Trace the return</a><a href="#read-the-two-ends-of-a-via">Read the two ends of a via</a><a href="#split-the-budget">Split the budget</a><a href="#try-a-thinner-via-wall">Try a thinner via wall</a></nav>
+</div></main>
+<footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
+<span>FYPA v2.8.0</span>
+<a href="https://github.com/anarthrous-eda/FYPA/releases/latest">Download for Windows ↗</a></footer>
+<dialog aria-label="Search documentation">
+<div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg>
+<input type="search" id="query" aria-label="Search guides" placeholder="Search guides and tutorials" autofocus>
+<button id="close-search" aria-label="Close search">Esc</button></div>
+<div id="results"></div></dialog>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    var label = function () {
+      btn.setAttribute('aria-label', root.getAttribute('data-color') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+    label();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-color') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-color', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-color', e.matches ? 'dark' : 'light'); label(); }
+    });
+  })();
+</script><script>
+  /* Opened from disk (file://), a link to a folder shows a file listing rather
+     than the page: point such links at the folder's index.html. Online,
+     where the server does that itself, this does nothing. */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!/^([a-z]+:|#|\/\/)/i.test(h) && /\/$/.test(h)) a.setAttribute('href', h + 'index.html');
+    });
+  }
+</script>
+<script>
+document.querySelectorAll('.ba').forEach(function (ba) {
+  var r = ba.querySelector('input');
+  var set = function () { ba.style.setProperty('--pos', r.value + '%'); };
+  r.addEventListener('input', set); set();
+});
+document.querySelectorAll('[data-tabs]').forEach(function (root) {
+  var tabs = root.querySelectorAll('[role=tab]'), panels = root.querySelectorAll('[role=tabpanel]');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x, j) { x.setAttribute('aria-selected', i === j); panels[j].hidden = i !== j; });
+    });
+  });
+});
+</script>
+<script src="../../../../assets/docs/fypa/search.js"></script>
+<script src="../../../../assets/docs/docs.js"></script>
+</body></html>

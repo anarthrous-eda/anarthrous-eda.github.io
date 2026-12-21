@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en-GB" style="--accent:#376C4B;--accent-hi:#90d5aa;--bright:#5ec962;--r1:#3b528b;--r2:#21918c;--r3:#5ec962;--r4:#fde725;--ramp:linear-gradient(90deg,#3b528b,#21918c,#5ec962,#fde725);--ramp-text:linear-gradient(90deg,#21918c,#5ec962,#fde725);">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is heavier copper worth it? · FYPA documentation</title>
+<meta name="description" content="Try a 70 µm feed without changing the return plane. Then check the original board in a warm enclosure.">
+<link rel="icon" href="../../../../assets/pa-icon.svg" type="image/svg+xml">
+
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-color', dark ? 'dark' : 'light');
+  })();
+</script>
+<style>/* before / after */
+.ba{position:relative;overflow:hidden;user-select:none;line-height:0;border-radius:inherit}
+.ba>img,.ba-before img{display:block;width:100%;height:auto}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-before img{width:100%;height:100%}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}
+.ba-handle span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.ba-handle span::before{content:"\2039\00a0\203A";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 20px/1 system-ui;color:#111}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-tag{position:absolute;bottom:14px;font:600 12px/1 Inter,"Segoe UI",system-ui;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px}
+
+html[data-color="dark"]{--paper:#2a2b2f;--card:#323438;--ink:#ecebe6;--muted:#adaaa3;--line:#45474d;--tx-accent:var(--accent-hi);--hl:color-mix(in srgb,var(--accent-hi) 30%,transparent)}
+html[data-color="dark"] .pill{background:#3c3e43;color:#c6c3bb}
+html[data-color="dark"] .pill.released{background:#33473a;color:#a6dcb2}
+html[data-color="dark"] .pill.pre{background:#4a3d30;color:#f3c18a}
+html[data-color="dark"] .pill.early{background:#333e57;color:#bccafc}
+a.pill.version{text-decoration:none;font-variant-numeric:tabular-nums}
+a.pill.version:hover{color:var(--ink)}
+.pill.version[hidden]{display:none}
+.spec dd.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html[data-color="dark"] .fig .img,html[data-color="dark"] .feat .vis,html[data-color="dark"] .compare .vis{background:#1f2023}
+html[data-color="dark"] .vfig{background:#1f2023;border-color:var(--line)}
+html[data-color="dark"] .vfig img{filter:invert(.88) hue-rotate(180deg) saturate(1.3)}
+html[data-color="dark"] .btn.ghost{border-color:#6a6c72}
+html[data-color="dark"] .code{background:#1c1d20;border-color:var(--line)}
+html[data-color="dark"] table.v th{border-bottom-color:#73757b}
+html[data-color="dark"] .nav{background:rgba(42,43,47,.94);backdrop-filter:blur(10px)}
+html[data-color="dark"] .cta .btn{color:#121418}
+html[data-color="dark"] .cta .btn.ghost{color:#fff}
+html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display:none!important}
+.theme-toggle{width:38px;height:38px;flex:none;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.theme-toggle:hover{color:var(--ink);border-color:var(--ink)}
+.theme-toggle:focus-visible{outline:2px solid var(--tx-accent);outline-offset:2px}
+.theme-toggle svg{width:18px;height:18px}
+</style>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css">
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"></div><div class="wrap mast">
+<a class="identity" href="../../../" aria-label="FYPA overview">
+<img class="gem" src="../../../../assets/copperhead-gem.svg" alt="">
+<img class="on-light" src="../../../../assets/fypa-wordmark.png" alt="FYPA">
+<img class="on-dark" src="../../../../assets/fypa-wordmark-dark.png" alt="FYPA"></a>
+<a href="../../" class="brand">Documentation</a>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/" aria-current="page">Tutorials</a><a href="../../guide/">User guide</a></nav>
+<button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg><span>Search</span>
+<kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
+<main id="main" class="wrap"><div class="reader">
+<nav class="side" aria-label="Tutorials"><a class="category" href="../../tutorials/">Tutorials</a><span class="level beginner">Beginner</span><a href="../../tutorials/first-simulation/">Your first IR drop simulation</a><a href="../../tutorials/load-step/">Can U2 draw 2 A?</a><a href="../../tutorials/return-vias/">Where do the millivolts go?</a><span class="level intermediate">Intermediate</span><a aria-current="page" href="../../tutorials/copper-weight/">Is heavier copper worth it?</a><a href="../../tutorials/sheet-resistance/">Measure sheet resistance</a><a href="../../tutorials/capacitor-loop/">Check a capacitor mounting</a><span class="level advanced">Advanced</span><a href="../../tutorials/self-heating/">Allow for self-heating</a><a href="../../tutorials/plane-drop/">Which pin limits the rail?</a><a href="../../tutorials/impedance/">Find an impedance peak</a></nav>
+<article class="tutorials"><a class="back" href="../../tutorials/">← Tutorials</a>
+<h1>Is heavier copper worth it?</h1><p class="summary">Try a 70 µm feed without changing the return plane. Then check the original board in a warm enclosure.</p><div class="lesson"><span class="meta"><span class="level intermediate">Intermediate</span><span>~15 min</span></span><a class="download" href="../../../../assets/docs/fypa/examples/KiCad_Sandbox.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download KiCad Sandbox <small>ZIP</small></a></div><figure class="result">
+<a href="../../../../assets/docs/fypa/foil-lines.png" class="zoom">
+<img src="../../../../assets/docs/fypa/foil-lines.png" alt="Doubling the feed thickness roughly halves its voltage drop over 20 mm."></a>
+<figcaption><b>35 µm and 70 µm</b>The thicker track saves about 7.5 mV. Find out why the voltage loss around the whole loop falls by less than half.</figcaption></figure>
+<details class="mobile-toc"><summary>On this page</summary><a href="#establish-the-base">Establish the base</a><a href="#double-the-front-copper">Double the front copper</a><a href="#test-the-original-board-at-70-c">Test the original board at 70 °C</a><a href="#decide-what-to-specify">Decide what to specify</a></details>
+<div class="prose"><p>The purchasing team can specify a heavier front layer. How much extra voltage will it buy? Set a simple design goal for this exercise. At <strong>1 A</strong> the complete path should lose no more than <strong>12 mV</strong>. Keep the supply at <strong>5 V</strong>.</p>
+<h2 id="establish-the-base">Establish the base</h2>
+<p>Open a fresh <code>KiCad_Sandbox.kicad_pro</code>. Run with <strong>Standard</strong> quality, a <strong>20 °C</strong> board and self-heating off. In <strong>Properties</strong>, confirm that both layers are <strong>35 µm</strong>. On <strong>Nodes</strong>, record <strong>U2-1</strong> and <strong>U2-2</strong>.</p>
+<p>The feed loses <strong>15.04 mV</strong> and the return adds <strong>2.70 mV</strong>. If only the feed resistance halves, expect about <strong>7.52 + 2.70 = 10.22 mV</strong>. That would meet the goal with less than 2 mV to spare.</p>
+<h2 id="double-the-front-copper">Double the front copper</h2>
+<ol>
+<li>On <strong>Board</strong>, exit the editor. Press <strong>W</strong> and select <strong>New…</strong>. Name the trial <code>Thicker feed</code>.</li>
+<li>Scroll to <strong>Stackup</strong>. In the <code>F.Cu</code> row, type <code>70</code> in the <strong>µm</strong> field. Leave <code>B.Cu</code> blank so it keeps the base value.</li>
+<li>Choose <strong>Save and Run</strong>. Select <strong>What-if</strong> to inspect the result. Switch back to <strong>Base</strong> to check the original readings.</li>
+</ol>
+<figure><a class="zoom" href="../../../../assets/docs/fypa/thick.png" aria-label="Enlarge image. Only the front layer has an override. Save and Run solves the new thickness against the base."><img loading="lazy" src="../../../../assets/docs/fypa/thick.png" alt="Only the front layer has an override. Save and Run solves the new thickness against the base."><i style="left:13.0%;top:36.0%;width:19.0%;height:14.0%"></i><i style="left:71.0%;top:85.0%;width:15.0%;height:13.0%"></i></a><figcaption>Only the front layer has an override. Save and Run solves the new thickness against the base.</figcaption></figure>
+<p>Read the pins again. U2-1 is near <strong>4.99248 V</strong>, U2-2 near <strong>0.00272 V</strong>. The difference is <strong>4.98976 V</strong>. That leaves <strong>10.24 mV</strong> of loss, close to the prediction.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fypa/what-double.png" aria-label="Enlarge image. The feed improves by about 7.52 mV. The return changes slightly in the opposite direction."><img loading="lazy" src="../../../../assets/docs/fypa/what-double.png" alt="The feed improves by about 7.52 mV. The return changes slightly in the opposite direction."><i style="left:73.0%;top:22.0%;width:25.0%;height:6.0%"></i><i style="left:74.0%;top:53.0%;width:24.0%;height:11.0%"></i></a><figcaption>The feed improves by about 7.52 mV. The return changes slightly in the opposite direction.</figcaption></figure>
+<p>The plating stays the same. The via now spans a slightly different stack, which explains the small change on GND. The entire loop improves by about <strong>42%</strong>.</p>
+<h2 id="test-the-original-board-at-70-c">Test the original board at 70 °C</h2>
+<p>Create a <strong>new</strong> What-If called <code>Warm board</code>. Change <strong>Board temperature</strong> to <code>70</code> and leave <strong>both</strong> layer thicknesses blank. Keep self-heating off. This tests a specified copper temperature uniformly across the board.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fypa/warm.png" aria-label="Enlarge image. The board temperature changes the resistivity of the copper. Leave the 20 °C material value alone."><img loading="lazy" src="../../../../assets/docs/fypa/warm.png" alt="The board temperature changes the resistivity of the copper. Leave the 20 °C material value alone."><i style="left:32.0%;top:65.0%;width:20.0%;height:15.0%"></i></a><figcaption>The board temperature changes the resistivity of the copper. Leave the 20 °C material value alone.</figcaption></figure>
+<p>Use the default coefficient <strong>0.00393 per °C</strong>. From 20 to 70 °C the resistance multiplier is <strong>1 + 0.00393 × 50 = 1.1965</strong>. The predicted feed drop is <strong>15.04 × 1.1965 ≈ 18.00 mV</strong>.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fypa/warm-lines.png" aria-label="Enlarge image. Voltage lost along the front track from the centre of the U1 pad to the centre of U2."><img loading="lazy" src="../../../../assets/docs/fypa/warm-lines.png" alt="Voltage lost along the front track from the centre of the U1 pad to the centre of U2."></a><figcaption>Voltage lost along the front track from the centre of the U1 pad to the centre of U2.</figcaption></figure>
+<h2 id="decide-what-to-specify">Decide what to specify</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Independent run</th>
+<th style="text-align:right">Feed loss</th>
+<th style="text-align:right">Voltage across U2</th>
+<th>12 mV goal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>35 µm at 20 °C</td>
+<td style="text-align:right">15.04 mV</td>
+<td style="text-align:right">4.98226 V</td>
+<td>Miss</td>
+</tr>
+<tr>
+<td>70 µm at 20 °C</td>
+<td style="text-align:right">7.52 mV</td>
+<td style="text-align:right">4.98976 V</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>35 µm at 70 °C</td>
+<td style="text-align:right">18.00 mV</td>
+<td style="text-align:right">4.97877 V</td>
+<td>Miss</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two What-Ifs each start from the base. To check the purchase at <strong>70 °C</strong>, create one more with <strong>both</strong> overrides. A first estimate is <strong>10.24 × 1.1965 ≈ 12.25 mV</strong>.</p>
+<p>The combined run gives <strong>4.99100 − 0.00325 = 4.98775 V</strong>. It misses the 12 mV goal by <strong>0.25 mV</strong>. The heavier front layer alone is too close to the limit. Check the minimum finished thickness and the return path before specifying the foil.</p>
+</div>
+<a class="next" href="../../tutorials/sheet-resistance/">Measure sheet resistance <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#establish-the-base">Establish the base</a><a href="#double-the-front-copper">Double the front copper</a><a href="#test-the-original-board-at-70-c">Test the original board at 70 °C</a><a href="#decide-what-to-specify">Decide what to specify</a></nav>
+</div></main>
+<footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
+<span>FYPA v2.8.0</span>
+<a href="https://github.com/anarthrous-eda/FYPA/releases/latest">Download for Windows ↗</a></footer>
+<dialog aria-label="Search documentation">
+<div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg>
+<input type="search" id="query" aria-label="Search guides" placeholder="Search guides and tutorials" autofocus>
+<button id="close-search" aria-label="Close search">Esc</button></div>
+<div id="results"></div></dialog>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    var label = function () {
+      btn.setAttribute('aria-label', root.getAttribute('data-color') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+    label();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-color') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-color', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-color', e.matches ? 'dark' : 'light'); label(); }
+    });
+  })();
+</script><script>
+  /* Opened from disk (file://), a link to a folder shows a file listing rather
+     than the page: point such links at the folder's index.html. Online,
+     where the server does that itself, this does nothing. */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!/^([a-z]+:|#|\/\/)/i.test(h) && /\/$/.test(h)) a.setAttribute('href', h + 'index.html');
+    });
+  }
+</script>
+<script>
+document.querySelectorAll('.ba').forEach(function (ba) {
+  var r = ba.querySelector('input');
+  var set = function () { ba.style.setProperty('--pos', r.value + '%'); };
+  r.addEventListener('input', set); set();
+});
+document.querySelectorAll('[data-tabs]').forEach(function (root) {
+  var tabs = root.querySelectorAll('[role=tab]'), panels = root.querySelectorAll('[role=tabpanel]');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x, j) { x.setAttribute('aria-selected', i === j); panels[j].hidden = i !== j; });
+    });
+  });
+});
+</script>
+<script src="../../../../assets/docs/fypa/search.js"></script>
+<script src="../../../../assets/docs/docs.js"></script>
+</body></html>

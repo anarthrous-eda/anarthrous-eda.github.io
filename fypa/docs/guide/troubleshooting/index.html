@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en-GB" style="--accent:#376C4B;--accent-hi:#90d5aa;--bright:#5ec962;--r1:#3b528b;--r2:#21918c;--r3:#5ec962;--r4:#fde725;--ramp:linear-gradient(90deg,#3b528b,#21918c,#5ec962,#fde725);--ramp-text:linear-gradient(90deg,#21918c,#5ec962,#fde725);">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshoot a run · FYPA documentation</title>
+<meta name="description" content="Find a missing return, recover an unexpected result or explain an empty capacitor table.">
+<link rel="icon" href="../../../../assets/pa-icon.svg" type="image/svg+xml">
+
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-color', dark ? 'dark' : 'light');
+  })();
+</script>
+<style>/* before / after */
+.ba{position:relative;overflow:hidden;user-select:none;line-height:0;border-radius:inherit}
+.ba>img,.ba-before img{display:block;width:100%;height:auto}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-before img{width:100%;height:100%}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}
+.ba-handle span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.ba-handle span::before{content:"\2039\00a0\203A";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 20px/1 system-ui;color:#111}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-tag{position:absolute;bottom:14px;font:600 12px/1 Inter,"Segoe UI",system-ui;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px}
+
+html[data-color="dark"]{--paper:#2a2b2f;--card:#323438;--ink:#ecebe6;--muted:#adaaa3;--line:#45474d;--tx-accent:var(--accent-hi);--hl:color-mix(in srgb,var(--accent-hi) 30%,transparent)}
+html[data-color="dark"] .pill{background:#3c3e43;color:#c6c3bb}
+html[data-color="dark"] .pill.released{background:#33473a;color:#a6dcb2}
+html[data-color="dark"] .pill.pre{background:#4a3d30;color:#f3c18a}
+html[data-color="dark"] .pill.early{background:#333e57;color:#bccafc}
+a.pill.version{text-decoration:none;font-variant-numeric:tabular-nums}
+a.pill.version:hover{color:var(--ink)}
+.pill.version[hidden]{display:none}
+.spec dd.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html[data-color="dark"] .fig .img,html[data-color="dark"] .feat .vis,html[data-color="dark"] .compare .vis{background:#1f2023}
+html[data-color="dark"] .vfig{background:#1f2023;border-color:var(--line)}
+html[data-color="dark"] .vfig img{filter:invert(.88) hue-rotate(180deg) saturate(1.3)}
+html[data-color="dark"] .btn.ghost{border-color:#6a6c72}
+html[data-color="dark"] .code{background:#1c1d20;border-color:var(--line)}
+html[data-color="dark"] table.v th{border-bottom-color:#73757b}
+html[data-color="dark"] .nav{background:rgba(42,43,47,.94);backdrop-filter:blur(10px)}
+html[data-color="dark"] .cta .btn{color:#121418}
+html[data-color="dark"] .cta .btn.ghost{color:#fff}
+html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display:none!important}
+.theme-toggle{width:38px;height:38px;flex:none;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.theme-toggle:hover{color:var(--ink);border-color:var(--ink)}
+.theme-toggle:focus-visible{outline:2px solid var(--tx-accent);outline-offset:2px}
+.theme-toggle svg{width:18px;height:18px}
+</style>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css">
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"></div><div class="wrap mast">
+<a class="identity" href="../../../" aria-label="FYPA overview">
+<img class="gem" src="../../../../assets/copperhead-gem.svg" alt="">
+<img class="on-light" src="../../../../assets/fypa-wordmark.png" alt="FYPA">
+<img class="on-dark" src="../../../../assets/fypa-wordmark-dark.png" alt="FYPA"></a>
+<a href="../../" class="brand">Documentation</a>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/">Tutorials</a><a href="../../guide/" aria-current="page">User guide</a></nav>
+<button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg><span>Search</span>
+<kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
+<main id="main" class="wrap"><div class="reader">
+<nav class="side" aria-label="User guide"><span class="category">Board and stackup</span><a href="../../guide/set-up-a-board/">Set up your own board</a><a href="../../guide/design-files/">Read KiCad and Altium designs</a><a href="../../guide/gerber/">Work from Gerber files</a><a href="../../guide/stackup/">Check copper and plating</a><span class="category">Power network</span><a href="../../guide/sources/">Define a supply and return</a><a href="../../guide/loads/">Set loads and voltage limits</a><a href="../../guide/series/">Model links and series parts</a><a href="../../guide/regulators/">Connect a regulator</a><span class="category">DC results</span><a href="../../guide/solve/">Run and check the mesh</a><a href="../../guide/board/">Read the board maps</a><a href="../../guide/nodes-and-vias/">Trace losses through pads and vias</a><a href="../../guide/what-if/">Compare design changes</a><span class="category">AC analysis and review</span><a href="../../guide/capacitors/">Review capacitor models</a><a href="../../guide/impedance/">Set probes and targets</a><a href="../../guide/reports/">Report and export results</a><a aria-current="page" href="../../guide/troubleshooting/">Troubleshoot a run</a></nav>
+<article class="guide"><a class="back" href="../../guide/">← User guide</a>
+<h1>Troubleshoot a run</h1><p class="summary">Find a missing return, recover an unexpected result or explain an empty capacitor table.</p><div class="lesson"><a class="worked" href="../../tutorials/first-simulation/"><span>Tutorial</span> Your first IR drop simulation</a><a class="download" href="../../../../assets/docs/fypa/examples/KiCad_Sandbox.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download KiCad Sandbox <small>ZIP</small></a></div>
+<details class="mobile-toc"><summary>On this page</summary><a href="#the-board-opens-with-no-results">The board opens with no results</a><a href="#a-rail-or-a-return-is-missing">A rail or a return is missing</a><a href="#the-voltage-looks-wrong">The voltage looks wrong</a><a href="#the-capacitor-table-or-probe-is-empty">The capacitor table or probe is empty</a><a href="#the-solve-is-unreliable">The solve is unreliable</a></details>
+<div class="prose"><p>Start with the first unexpected observation. Keep a copy of the project and note the last change. An empty tab, an excluded rail and a failed numerical solve need different remedies.</p>
+<h2 id="the-board-opens-with-no-results">The board opens with no results</h2>
+<ol>
+<li>Open <strong>Design issues</strong> at the bottom of the window. Read the first error and expand the related warnings. Use <strong>Messages</strong> for the sequence of events.</li>
+<li>Check <strong>Topology</strong> for a supply and a load on the intended rail. Check the return connection at both ends. Apply any pending editor changes and press <strong>F5</strong>.</li>
+<li>If a load chooser appears, include the failing load. A run of an unrelated rail cannot populate its pin voltages.</li>
+</ol>
+<figure><a class="zoom" href="../../../../assets/docs/fypa/loop.png" aria-label="Enlarge image. Topology shows the source, load and rail together. In this solved reference the U2 card reads about 4.982 V."><img loading="lazy" src="../../../../assets/docs/fypa/loop.png" alt="Topology shows the source, load and rail together. In this solved reference the U2 card reads about 4.982 V."><i style="left:4.0%;top:26.0%;width:31.0%;height:50.0%"></i><i style="left:62.0%;top:26.0%;width:31.0%;height:50.0%"></i></a><figcaption>Topology shows the source, load and rail together. In this solved reference the U2 card reads about 4.982 V.</figcaption></figure>
+<p>A KiCad board without its matching schematic can still show copper. Inspect the assignments rather than assuming the design has no loads. A Gerber import needs named copper and free markers. On either route, check that source and load are on connected conductors, including vias where the path changes layers.</p>
+<h2 id="a-rail-or-a-return-is-missing">A rail or a return is missing</h2>
+<p>Clear <strong>Global Focus</strong> in the menu bar, then clear the rail and role filters on the active tab. On <strong>Board</strong>, check the first eye beside both the layer and the rail. <strong>Show only warnings</strong> can hide every via in a perfectly usable result.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fypa/focus.png" aria-label="Enlarge image. Global Focus applies across tabs. The adjacent mode control determines whether AC tools are available."><img loading="lazy" src="../../../../assets/docs/fypa/focus.png" alt="Global Focus applies across tabs. The adjacent mode control determines whether AC tools are available."><i style="left:9.0%;top:4.0%;width:34.0%;height:27.0%"></i><i style="left:44.0%;top:4.0%;width:23.0%;height:28.0%"></i></a><figcaption>Global Focus applies across tabs. The adjacent mode control determines whether AC tools are available.</figcaption></figure>
+<p>If FYPA says a load has an ideal return on a rail supplied through copper, select <strong>Two nets</strong> and choose the correct return at the load. If two supposedly separate nets have already been joined, inspect <strong>Bridges</strong> for a parallel zero-ohm option or net tie. Check the selected assembly before changing any link.</p>
+<h2 id="the-voltage-looks-wrong">The voltage looks wrong</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Observation</th>
+<th>First check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every pad reads the setpoint</td>
+<td>Load value, units, exclusions and selected result</td>
+</tr>
+<tr>
+<td>The positive pin passes but the component fails</td>
+<td>Local ground rise and the limit reference</td>
+</tr>
+<tr>
+<td>An unexpected FAIL at nominal current</td>
+<td>Source tolerance, V low and V high</td>
+</tr>
+<tr>
+<td>A very large change after an import</td>
+<td>Copper units, layer order, filled pours and plated holes</td>
+</tr>
+<tr>
+<td>A chart shows changes while Nodes looks unchanged</td>
+<td>Choose What-if instead of Difference for absolute trial values</td>
+</tr>
+</tbody>
+</table></div>
+<p>Open a fresh <strong>KiCad Sandbox</strong> and run at 1 A. Check for <strong>U2-1 ≈ 4.985 V</strong>, <strong>U2-2 ≈ 0.00270 V</strong> and <strong>two GND vias</strong>. A source ground displayed as a tiny value such as <code>1e-15 V</code> is effectively zero at this scale.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fypa/pins.png" aria-label="Enlarge image. Restore All roles and All rails to compare the four reference readings."><img loading="lazy" src="../../../../assets/docs/fypa/pins.png" alt="Restore All roles and All rails to compare the four reference readings."><i style="left:5.0%;top:3.0%;width:31.0%;height:15.0%"></i><i style="left:74.0%;top:34.0%;width:14.0%;height:59.0%"></i></a><figcaption>Restore All roles and All rails to compare the four reference readings.</figcaption></figure>
+<p>If the problem follows a PCB edit, save the existing analysis and reload the layout with <strong>Ctrl+R</strong>. Check for a remembered local override or a What-If marked out of date. Use a separate working folder for a clean comparison.</p>
+<h2 id="the-capacitor-table-or-probe-is-empty">The capacitor table or probe is empty</h2>
+<p>Switch to <strong>AC + DC</strong>, clear the filters and run the capacitor check. Confirm a fitted capacitor spans the supply and return nets and has a recognised value. Check for a sink on the selected rail if there is no automatic probe. The small KiCad Sandbox contains no capacitor bank. Use the <a href="../../tutorials/capacitor-loop/">QFN exercise</a> to test these controls.</p>
+<h2 id="the-solve-is-unreliable">The solve is unreliable</h2>
+<p>Treat a failed mesh or convergence warning as a reason to withhold the result. Locate the reported copper or terminal, inspect small isolated islands and check the return. For a coupled run, repeat the same electrical case at fixed temperature to separate a connection problem from thermal feedback.</p>
+<p>Once the issue is corrected, re-run and compare the limiting pad at two <a href="../solve/">mesh settings</a>. Keep the application version, input revision, active loads and relevant messages with the review. Avoid including unrelated board data.</p>
+</div>
+<a class="next" href="../../guide/">All guide topics <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#the-board-opens-with-no-results">The board opens with no results</a><a href="#a-rail-or-a-return-is-missing">A rail or a return is missing</a><a href="#the-voltage-looks-wrong">The voltage looks wrong</a><a href="#the-capacitor-table-or-probe-is-empty">The capacitor table or probe is empty</a><a href="#the-solve-is-unreliable">The solve is unreliable</a></nav>
+</div></main>
+<footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
+<span>FYPA v2.8.0</span>
+<a href="https://github.com/anarthrous-eda/FYPA/releases/latest">Download for Windows ↗</a></footer>
+<dialog aria-label="Search documentation">
+<div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg>
+<input type="search" id="query" aria-label="Search guides" placeholder="Search guides and tutorials" autofocus>
+<button id="close-search" aria-label="Close search">Esc</button></div>
+<div id="results"></div></dialog>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    var label = function () {
+      btn.setAttribute('aria-label', root.getAttribute('data-color') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+    label();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-color') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-color', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-color', e.matches ? 'dark' : 'light'); label(); }
+    });
+  })();
+</script><script>
+  /* Opened from disk (file://), a link to a folder shows a file listing rather
+     than the page: point such links at the folder's index.html. Online,
+     where the server does that itself, this does nothing. */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!/^([a-z]+:|#|\/\/)/i.test(h) && /\/$/.test(h)) a.setAttribute('href', h + 'index.html');
+    });
+  }
+</script>
+<script>
+document.querySelectorAll('.ba').forEach(function (ba) {
+  var r = ba.querySelector('input');
+  var set = function () { ba.style.setProperty('--pos', r.value + '%'); };
+  r.addEventListener('input', set); set();
+});
+document.querySelectorAll('[data-tabs]').forEach(function (root) {
+  var tabs = root.querySelectorAll('[role=tab]'), panels = root.querySelectorAll('[role=tabpanel]');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x, j) { x.setAttribute('aria-selected', i === j); panels[j].hidden = i !== j; });
+    });
+  });
+});
+</script>
+<script src="../../../../assets/docs/fypa/search.js"></script>
+<script src="../../../../assets/docs/docs.js"></script>
+</body></html>

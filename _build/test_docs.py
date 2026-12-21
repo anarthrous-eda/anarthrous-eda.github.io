@@ -6,6 +6,7 @@ import stat
 import tomllib
 import unittest
 from html.parser import HTMLParser
+from itertools import pairwise
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urljoin, urlsplit
 from zipfile import ZipFile
@@ -13,7 +14,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 
 # Explicit file lists keep local project settings, caches and unrelated designs out of downloads.
-EXAMPLES = {
+FYTA_EXAMPLES = {
     "KiCad_QFN_10W": {
         "3dmodels/C_0402_body.step",
         "3dmodels/QFN-68_10x10x0.9mm_body.step",
@@ -53,6 +54,21 @@ EXAMPLES = {
         "Vented_Module.kicad_pro",
     },
 }
+FYPA_EXAMPLES = {
+    "KiCad_Sandbox": {
+        "KiCad_Sandbox.kicad_pcb",
+        "KiCad_Sandbox.kicad_pro",
+        "KiCad_Sandbox.kicad_sch",
+    },
+    "Sandbox": {
+        "Main.SchDoc",
+        "Sandbox.PcbDoc",
+        "Sandbox.PrjPcb",
+        "Sandbox.PrjPcbStructure",
+    },
+    "KiCad_QFN_10W": FYTA_EXAMPLES["KiCad_QFN_10W"],
+}
+EXAMPLES = {"fyta": FYTA_EXAMPLES, "fypa": FYPA_EXAMPLES}
 
 
 class Page(HTMLParser):
@@ -68,6 +84,7 @@ class Page(HTMLParser):
         self.cards = []
         self.topics = []
         self.highlights = 0
+        self.image_alts = []
         self.downloads = []
         self.feed(path.read_text(encoding="utf-8"))
         self.close()
@@ -96,6 +113,8 @@ class Page(HTMLParser):
             self.links.append(attr["href"])
         if tag == "img" or "src" in attr:
             self.links.append(attr.get("src"))
+        if tag == "img":
+            self.image_alts.append(attr.get("alt"))
 
     def handle_data(self, data):
         if self.in_title:
@@ -128,7 +147,8 @@ class DocumentationTests(unittest.TestCase):
             product = catalogue.parent.name
             with self.subTest(product=product):
                 self.check_product(product, tomllib.loads(catalogue.read_text(encoding="utf-8")))
-        self.assertTrue((ROOT / "_docs/fyta/catalogue.toml").is_file())
+        for product in EXAMPLES:
+            self.assertTrue((ROOT / "_docs" / product / "catalogue.toml").is_file())
 
     def check_product(self, product, catalogue):
         landing = ROOT / product / "index.html"
@@ -164,9 +184,9 @@ class DocumentationTests(unittest.TestCase):
                 if target.suffix == ".zip":
                     downloads.add(target)
         self.assertEqual(visited, set(pages), "Unreachable documentation pages")
-        if product == "fyta":
-            folder = ROOT / "assets/docs/fyta/examples"
-            expected = {folder / f"{name}.zip" for name in EXAMPLES}
+        if product in EXAMPLES:
+            folder = ROOT / "assets/docs" / product / "examples"
+            expected = {folder / f"{name}.zip" for name in EXAMPLES[product]}
             self.assertEqual(downloads, expected)
             self.assertEqual(set(folder.rglob("*.zip")), expected)
 
@@ -179,8 +199,11 @@ class DocumentationTests(unittest.TestCase):
             self.assertEqual(Page(docs / "tutorials/index.html").cards, levels)
             for lesson in lessons:
                 path = docs / "tutorials" / lesson["slug"] / "index.html"
-                files = [p.name for p, _ in local_links(path, Page(path)) if p.suffix == ".zip"]
+                page = Page(path)
+                files = [p.name for p, _ in local_links(path, page) if p.suffix == ".zip"]
                 self.assertEqual(files, [lesson["download"]], path)
+                if lesson.get("plot_alt"):
+                    self.assertIn(lesson["plot_alt"], page.image_alts, path)
 
     def test_guide_directory_and_examples(self):
         for source in (ROOT / "_docs").glob("*/catalogue.toml"):
@@ -194,7 +217,7 @@ class DocumentationTests(unittest.TestCase):
             for entry in data["guide"]:
                 path = docs / "guide" / entry["slug"] / "index.html"
                 page = Page(path)
-                if source.parent.name == "fyta":
+                if source.parent.name in EXAMPLES:
                     self.assertGreater(page.highlights, 0, path)
                     self.assertIn("example", entry, path)
                 if example := entry.get("example"):
@@ -212,6 +235,33 @@ class DocumentationTests(unittest.TestCase):
         self.assertEqual(rows[0], ["Designator", "Power (mW)"])
         self.assertCountEqual(rows[1:], [["U1", "5000"], ["U2", "600"], ["Q1", "1000"]])
 
+    def test_fypa_reference_sweeps(self):
+        path = ROOT / "assets/docs/fypa/qfn-impedance.csv"
+        for section in ("tutorials", "guide"):
+            page = Page(ROOT / "fypa/docs" / section / "impedance/index.html")
+            self.assertIn(path.name, page.downloads)
+        with path.open(encoding="utf-8", newline="") as file:
+            reader = csv.reader(file)
+            self.assertEqual(
+                next(reader),
+                [
+                    "Frequency (Hz)",
+                    "Lumped 8 (mΩ)",
+                    "Quasi-static 8 (mΩ)",
+                    "Plane 8 (mΩ)",
+                    "Quasi-static 4 (mΩ)",
+                ],
+            )
+            rows = [list(map(float, row)) for row in reader]
+        self.assertEqual(len(rows), 601)
+        self.assertTrue(all(a[0] < b[0] for a, b in pairwise(rows)))
+        # Verify the quoted first breaches and peaks only inside the assessed band.
+        band = [row for row in rows if 1e5 <= row[0] <= 1e8]
+        for i, khz, ohms in [(1, 617, 3.43), (2, 603, 3.72), (3, 603, 3.72), (4, 661, 4.31)]:
+            first = next(row[0] for row in band if row[i] > 100)
+            self.assertEqual(round(first / 1000), khz)
+            self.assertEqual(round(max(row[i] for row in band) / 1000, 2), ohms)
+
     def test_search_index(self):
         for source in (ROOT / "_docs").glob("*/catalogue.toml"):
             product = source.parent.name
@@ -228,11 +278,21 @@ class DocumentationTests(unittest.TestCase):
             entries = json.loads(data.removeprefix("const guideIndex = ").removesuffix(";"))
             self.assertCountEqual([entry[0] for entry in entries], expected)
 
-    def test_fyta_example_contents(self):
-        for name, files in EXAMPLES.items():
+    def test_example_contents(self):
+        qfn = "examples/KiCad_QFN_10W.zip"
+        self.assertEqual(
+            (ROOT / "assets/docs/fypa" / qfn).read_bytes(),
+            (ROOT / "assets/docs/fyta" / qfn).read_bytes(),
+        )
+        for product, examples in EXAMPLES.items():
+            with self.subTest(product=product):
+                self.check_examples(product, examples)
+
+    def check_examples(self, product, examples):
+        for name, files in examples.items():
             expected = {f"ExampleDesigns/{name}/{file}" for file in files} | {"LICENSE", "NOTICE"}
             folders = {str(p) + "/" for f in expected for p in PurePosixPath(f).parents if p.parts}
-            archive = ROOT / f"assets/docs/fyta/examples/{name}.zip"
+            archive = ROOT / f"assets/docs/{product}/examples/{name}.zip"
             with self.subTest(name=name), ZipFile(archive) as z:
                 self.assertEqual(len(z.namelist()), len(set(z.namelist())))
                 self.assertEqual({f.filename for f in z.infolist() if not f.is_dir()}, expected)

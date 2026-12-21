@@ -136,14 +136,14 @@ def guide_list(items: list[dict], root: str, media: str, *, compact: bool = Fals
                 image = f'<img src="{media}{escape(first["image"])}" alt="">'
             title = (
                 f'<div class="chapter">{image}<div><span>Chapter {number:02}</span>'
-                f'<{heading}>{escape(first["chapter"])}</{heading}></div></div>'
+                f"<{heading}>{escape(first['chapter'])}</{heading}></div></div>"
             )
         rows = []
         for page in pages:
             detail = "" if compact else f"<span>{escape(page['summary'])}</span>"
             rows.append(
                 f'<a class="row" href="{root}{page["path"]}"><span>'
-                f'<b>{escape(page["title"])}</b>{detail}</span>{build.ARROW}</a>'
+                f"<b>{escape(page['title'])}</b>{detail}</span>{build.ARROW}</a>"
             )
         blocks.append(f'<section>{title}<div class="rows">{"".join(rows)}</div></section>')
     style = "chapters compact" if compact else "chapters"
@@ -212,15 +212,17 @@ def topic(data: dict, page: dict, root: str, media: str) -> str:
     if group == "tutorials":
         info = f'<div class="lesson">{meta(page)}{download(page, media)}</div>'
         if page.get("plot"):
+            description = data.get("plot_description", page["plot_title"])
+            alt = page.get("plot_alt", f"{description} for {page['board']}")
             info += f"""<figure class="result">
 <a href="{media}{page["plot"]}" class="zoom">
-<img src="{media}{page["plot"]}" alt="Top copper temperature relief for {escape(page["board"])}"></a>
+<img src="{media}{page["plot"]}" alt="{escape(alt)}"></a>
 <figcaption><b>{escape(page["plot_title"])}</b>{escape(page["plot_note"])}</figcaption></figure>"""
     elif page.get("example"):
         example = next(t for t in data["tutorials"] if t["slug"] == page["example"])
         info = (
             f'<div class="lesson"><a class="worked" href="{root}{example["path"]}">'
-            f'<span>Tutorial</span> {escape(example["title"])}</a>{download(example, media)}</div>'
+            f"<span>Tutorial</span> {escape(example['title'])}</a>{download(example, media)}</div>"
         )
     items = data[group]
     pos = items.index(page)

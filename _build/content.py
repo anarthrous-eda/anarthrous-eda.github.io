@@ -66,6 +66,7 @@ SANDBOX = """
 TOOLS = {
     # ------------------------------------------------------------------ FYPA
     "fypa": dict(
+        docs="docs/",
         name="FYPA", role="Power Analyser", expansion="FEM Y-parameter Power Analyser",
         accent="#376C4B", bright="#5ec962", ramp=["#3b528b", "#21918c", "#5ec962", "#fde725"],
         mark="../assets/fypa-mark.png", icon="../assets/pa-icon.svg",

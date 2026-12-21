@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en-GB" style="--accent:#376C4B;--accent-hi:#90d5aa;--bright:#5ec962;--r1:#3b528b;--r2:#21918c;--r3:#5ec962;--r4:#fde725;--ramp:linear-gradient(90deg,#3b528b,#21918c,#5ec962,#fde725);--ramp-text:linear-gradient(90deg,#21918c,#5ec962,#fde725);">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run and check the mesh · FYPA documentation</title>
+<meta name="description" content="Choose the loads to solve, recognise mesh-sensitive results and test a change of resolution.">
+<link rel="icon" href="../../../../assets/pa-icon.svg" type="image/svg+xml">
+
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-color', dark ? 'dark' : 'light');
+  })();
+</script>
+<style>/* before / after */
+.ba{position:relative;overflow:hidden;user-select:none;line-height:0;border-radius:inherit}
+.ba>img,.ba-before img{display:block;width:100%;height:auto}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-before img{width:100%;height:100%}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}
+.ba-handle span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.ba-handle span::before{content:"\2039\00a0\203A";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 20px/1 system-ui;color:#111}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-tag{position:absolute;bottom:14px;font:600 12px/1 Inter,"Segoe UI",system-ui;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px}
+
+html[data-color="dark"]{--paper:#2a2b2f;--card:#323438;--ink:#ecebe6;--muted:#adaaa3;--line:#45474d;--tx-accent:var(--accent-hi);--hl:color-mix(in srgb,var(--accent-hi) 30%,transparent)}
+html[data-color="dark"] .pill{background:#3c3e43;color:#c6c3bb}
+html[data-color="dark"] .pill.released{background:#33473a;color:#a6dcb2}
+html[data-color="dark"] .pill.pre{background:#4a3d30;color:#f3c18a}
+html[data-color="dark"] .pill.early{background:#333e57;color:#bccafc}
+a.pill.version{text-decoration:none;font-variant-numeric:tabular-nums}
+a.pill.version:hover{color:var(--ink)}
+.pill.version[hidden]{display:none}
+.spec dd.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html[data-color="dark"] .fig .img,html[data-color="dark"] .feat .vis,html[data-color="dark"] .compare .vis{background:#1f2023}
+html[data-color="dark"] .vfig{background:#1f2023;border-color:var(--line)}
+html[data-color="dark"] .vfig img{filter:invert(.88) hue-rotate(180deg) saturate(1.3)}
+html[data-color="dark"] .btn.ghost{border-color:#6a6c72}
+html[data-color="dark"] .code{background:#1c1d20;border-color:var(--line)}
+html[data-color="dark"] table.v th{border-bottom-color:#73757b}
+html[data-color="dark"] .nav{background:rgba(42,43,47,.94);backdrop-filter:blur(10px)}
+html[data-color="dark"] .cta .btn{color:#121418}
+html[data-color="dark"] .cta .btn.ghost{color:#fff}
+html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display:none!important}
+.theme-toggle{width:38px;height:38px;flex:none;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.theme-toggle:hover{color:var(--ink);border-color:var(--ink)}
+.theme-toggle:focus-visible{outline:2px solid var(--tx-accent);outline-offset:2px}
+.theme-toggle svg{width:18px;height:18px}
+</style>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css">
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"></div><div class="wrap mast">
+<a class="identity" href="../../../" aria-label="FYPA overview">
+<img class="gem" src="../../../../assets/copperhead-gem.svg" alt="">
+<img class="on-light" src="../../../../assets/fypa-wordmark.png" alt="FYPA">
+<img class="on-dark" src="../../../../assets/fypa-wordmark-dark.png" alt="FYPA"></a>
+<a href="../../" class="brand">Documentation</a>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/">Tutorials</a><a href="../../guide/" aria-current="page">User guide</a></nav>
+<button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg><span>Search</span>
+<kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
+<main id="main" class="wrap"><div class="reader">
+<nav class="side" aria-label="User guide"><span class="category">Board and stackup</span><a href="../../guide/set-up-a-board/">Set up your own board</a><a href="../../guide/design-files/">Read KiCad and Altium designs</a><a href="../../guide/gerber/">Work from Gerber files</a><a href="../../guide/stackup/">Check copper and plating</a><span class="category">Power network</span><a href="../../guide/sources/">Define a supply and return</a><a href="../../guide/loads/">Set loads and voltage limits</a><a href="../../guide/series/">Model links and series parts</a><a href="../../guide/regulators/">Connect a regulator</a><span class="category">DC results</span><a aria-current="page" href="../../guide/solve/">Run and check the mesh</a><a href="../../guide/board/">Read the board maps</a><a href="../../guide/nodes-and-vias/">Trace losses through pads and vias</a><a href="../../guide/what-if/">Compare design changes</a><span class="category">AC analysis and review</span><a href="../../guide/capacitors/">Review capacitor models</a><a href="../../guide/impedance/">Set probes and targets</a><a href="../../guide/reports/">Report and export results</a><a href="../../guide/troubleshooting/">Troubleshoot a run</a></nav>
+<article class="guide"><a class="back" href="../../guide/">← User guide</a>
+<h1>Run and check the mesh</h1><p class="summary">Choose the loads to solve, recognise mesh-sensitive results and test a change of resolution.</p><div class="lesson"><a class="worked" href="../../tutorials/plane-drop/"><span>Tutorial</span> Which pin limits the rail?</a><a class="download" href="../../../../assets/docs/fypa/examples/Sandbox.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download Altium Sandbox <small>ZIP</small></a></div>
+<details class="mobile-toc"><summary>On this page</summary><a href="#decide-which-loads-belong-together">Decide which loads belong together</a><a href="#select-a-starting-mesh">Select a starting mesh</a><a href="#test-a-decision-on-two-meshes">Test a decision on two meshes</a><a href="#interpret-difficult-results">Interpret difficult results</a></details>
+<div class="prose"><p>The solver divides the copper into triangles and calculates how current flows between the terminals. A useful mesh resolves the features that control the quantity you care about. A pad voltage can settle long before the highest current density at a sharp corner.</p>
+<h2 id="decide-which-loads-belong-together">Decide which loads belong together</h2>
+<p>Before running, check <strong>Topology</strong> for the supply, branch currents and return of each active rail. In <strong>Settings &gt; Solver</strong>, <strong>Choose which loads to solve when Run is pressed</strong> lets you select a group for a run. Include every load that uses a shared path at the operating point you want to check.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fypa/defaults.png" aria-label="Enlarge image. The solver defaults include load selection and the sensitivity calculation used by Fixes."><img loading="lazy" src="../../../../assets/docs/fypa/defaults.png" alt="The solver defaults include load selection and the sensitivity calculation used by Fixes."><i style="left:12.0%;top:11.0%;width:26.0%;height:14.0%"></i><i style="left:0.0%;top:75.0%;width:60.0%;height:24.0%"></i></a><figcaption>The solver defaults include load selection and the sensitivity calculation used by Fixes.</figcaption></figure>
+<p>For example, two 1 A loads on a shared 10 mΩ feed cause <strong>20 mV</strong> of common loss with both active. Solving either in isolation gives <strong>10 mV</strong> on the common section. Record any exclusions so that a faster test cannot be mistaken for the fully loaded case.</p>
+<h2 id="select-a-starting-mesh">Select a starting mesh</h2>
+<p>Use <strong>Properties &gt; Solve quality</strong> for the current board. <strong>Settings &gt; Solver</strong> controls defaults for new designs. Keep mesh changes separate from changes to the electrical model.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fypa/quality.png" aria-label="Enlarge image. The active design is using Standard quality. Check this selector when repeating a run."><img loading="lazy" src="../../../../assets/docs/fypa/quality.png" alt="The active design is using Standard quality. Check this selector when repeating a run."><i style="left:5.0%;top:30.0%;width:24.0%;height:21.0%"></i></a><figcaption>The active design is using Standard quality. Check this selector when repeating a run.</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Quality</th>
+<th style="text-align:right">Usual maximum element size</th>
+<th>Useful first question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Draft</td>
+<td style="text-align:right">1.2 mm</td>
+<td>Are the right rails and loads present?</td>
+</tr>
+<tr>
+<td>Standard</td>
+<td style="text-align:right">0.6 mm by default</td>
+<td>How much voltage reaches each load?</td>
+</tr>
+<tr>
+<td>Accurate</td>
+<td style="text-align:right">0.3 mm</td>
+<td>Does a finer mesh change the decision?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Local refinement can make triangles much smaller than these values. <strong>Standard</strong> also uses the advanced mesh settings. Check them if two installations give different results. Press <strong>Run</strong> or <strong>F5</strong> and inspect <strong>Design issues</strong> at completion.</p>
+<h2 id="test-a-decision-on-two-meshes">Test a decision on two meshes</h2>
+<p>Open the Altium Sandbox and solve with all loads. On <strong>Nodes</strong>, choose <code>P1V_PLANE_TEST</code>. Record both J26 voltages. Change only the quality to <strong>Accurate</strong> and solve again. Keep the assembly, temperature and load selection fixed.</p>
+<figure><div class="comparison"><div class="ba" style="--pos:43%">
+  <img src="../../../../assets/docs/fypa/mesh-fine.png" alt="Accurate" draggable="false">
+  <div class="ba-before"><img src="../../../../assets/docs/fypa/mesh-normal.png" alt="Standard" draggable="false"></div>
+  <span class="ba-tag l">Standard</span><span class="ba-tag r">Accurate</span>
+  <div class="ba-handle" aria-hidden="true"><span></span></div>
+  <input type="range" min="0" max="100" value="43" aria-label="Compare Standard and Accurate">
+</div></div><figcaption>Compare the triangular meshes near the L2 connection. Both images show the magnitude of drop from the same 1 V source.</figcaption></figure>
+<p>The J26-1 drop moves from about <strong>22.644 to 22.653 mV</strong>. The change is under <strong>0.01 mV</strong>. For a <strong>20 mV</strong> allowance, both runs lead to the same decision. If the margin were only a few microvolts, you would need a tighter check and a realistic tolerance study.</p>
+<h2 id="interpret-difficult-results">Interpret difficult results</h2>
+<p>A bright spot at a pad corner may rise as the triangles get smaller. Compare voltage between fixed points, current through a complete connection and the extent of any high-density region. Record a local peak with the mesh that produced it.</p>
+<p>For a missing rail, check the schematic and load selection before trying a finer mesh. If FYPA reports <strong>Solve unreliable</strong>, stop using that run for voltage checks. Inspect the reported connection or convergence problem and <a href="../troubleshooting/">correct it at the source</a>.</p>
+</div>
+<a class="next" href="../../guide/board/">Read the board maps <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#decide-which-loads-belong-together">Decide which loads belong together</a><a href="#select-a-starting-mesh">Select a starting mesh</a><a href="#test-a-decision-on-two-meshes">Test a decision on two meshes</a><a href="#interpret-difficult-results">Interpret difficult results</a></nav>
+</div></main>
+<footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
+<span>FYPA v2.8.0</span>
+<a href="https://github.com/anarthrous-eda/FYPA/releases/latest">Download for Windows ↗</a></footer>
+<dialog aria-label="Search documentation">
+<div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg>
+<input type="search" id="query" aria-label="Search guides" placeholder="Search guides and tutorials" autofocus>
+<button id="close-search" aria-label="Close search">Esc</button></div>
+<div id="results"></div></dialog>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    var label = function () {
+      btn.setAttribute('aria-label', root.getAttribute('data-color') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+    label();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-color') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-color', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-color', e.matches ? 'dark' : 'light'); label(); }
+    });
+  })();
+</script><script>
+  /* Opened from disk (file://), a link to a folder shows a file listing rather
+     than the page: point such links at the folder's index.html. Online,
+     where the server does that itself, this does nothing. */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!/^([a-z]+:|#|\/\/)/i.test(h) && /\/$/.test(h)) a.setAttribute('href', h + 'index.html');
+    });
+  }
+</script>
+<script>
+document.querySelectorAll('.ba').forEach(function (ba) {
+  var r = ba.querySelector('input');
+  var set = function () { ba.style.setProperty('--pos', r.value + '%'); };
+  r.addEventListener('input', set); set();
+});
+document.querySelectorAll('[data-tabs]').forEach(function (root) {
+  var tabs = root.querySelectorAll('[role=tab]'), panels = root.querySelectorAll('[role=tabpanel]');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x, j) { x.setAttribute('aria-selected', i === j); panels[j].hidden = i !== j; });
+    });
+  });
+});
+</script>
+<script src="../../../../assets/docs/fypa/search.js"></script>
+<script src="../../../../assets/docs/docs.js"></script>
+</body></html>

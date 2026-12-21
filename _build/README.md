@@ -29,7 +29,7 @@ uses the standard library. The guides also need the Markdown parser listed in
     python _build/build_docs.py
     python _build/test_docs.py
 
-Open `fyta/docs/index.html` from disk or serve the site root locally.
+Open `fyta/docs/index.html` or `fypa/docs/index.html` from disk, or serve the site root locally.
 Search uses a local index and Ctrl+K opens it. Check the generated HTML and
 search index in alongside the corresponding Markdown. No additional service
 or GitHub Pages configuration is needed for the generated pages.
@@ -41,6 +41,10 @@ home page. Group tutorials by difficulty in the order readers should follow.
 The overview features the first tutorial at each of the first three levels.
 Use the same slug for a catalogue entry and its Markdown filename. Keep
 existing slugs stable. Remove obsolete generated pages when retiring a slug.
+
+Use `plot_alt` to describe the physical result in a tutorial's opening
+figure. For a series of similar plots, set `plot_description` once at the
+top of the catalogue. The builder appends the board name to that description.
 
 Start a guide chapter by setting `chapter` and an optional thumbnail `image`
 on its first `[[guide]]` entry. Subsequent topics belong to that chapter
@@ -114,3 +118,33 @@ it on a fresh copy with Simple enabled for all three parts.
 Use only public example boards for new figures. Check the downloads against
 the allow-list in `test_docs.py` and keep images and downloads under version
 control so a clean checkout can build without the local mockups folder.
+
+### FYPA examples
+
+The controls, DC fields and AC curves use FYPA v2.8.0
+(`b06a78f841476aef2875f399b57a8f8cbdeb4637`). The KiCad Sandbox and Altium
+Sandbox ZIPs contain the tracked project files listed in `FYPA_EXAMPLES`,
+plus LICENSE and NOTICE from that tag. FYPA reads the fitted Altium parts
+from the board and schematic. The optional editing libraries are omitted.
+The QFN archive is the same public KiCad example as in FYTA v1.5.0.
+Add the two electrical roles in FYPA as described in the capacitor tutorial.
+
+For the DC reference readings use the desktop solver settings, CPU,
+Standard quality, 20 °C, 1.68 µΩ·cm at 20 °C, 0.00393 per °C and 25 µm
+through plating. Apply those values before solving from source. The
+command-line default conductivity is rounded. Read full precision for
+differences, then round the displayed result. The maps use the solved copper
+triangles. The return maps cover the area between x = 96 and 124 mm with the
+two via centres marked. The temperature maps average the adjoining triangles
+at each vertex. The tables give the unsmoothed peaks. The Altium mesh trial
+uses Standard and Accurate on the same plane. The Gerber check uses KiCad 9
+plots of the saved two copper layers and outline with the matching drill file.
+
+For `qfn-impedance.csv`, run the U1 probe on VCC with the 1 V source at C1,
+1 A load at U1, supplied capacitor models, assumed 1 mΩ and 20 nH source
+and a 100 kHz loop bandwidth. Sweep 1 kHz to 1 GHz at 100 points per decade.
+Export the magnitude in mΩ on the same frequency grid for the three levels
+with all eight fitted, then for Quasi-static with C2, C4, C6 and C8 omitted.
+The plotted target uses 5% ripple and a 0.5 A step up to 100 MHz.
+The single-capacitor plot is a separate series RLC estimate using C1's
+effective capacitance, 28 mΩ ESR and the package ESL with and without L1.
