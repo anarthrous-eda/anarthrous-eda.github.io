@@ -18,6 +18,32 @@ plot_note = "The copper peaks at 166.2 °C near U1. The junction inside the chip
 download = "KiCad_QFN_10W.zip"
 
 [[tutorials]]
+slug = "regulator-loss"
+title = "Calculate regulator losses"
+summary = "Turn two supply rail readings into a heat load. How much cooler does U2 run when it delivers the same power more efficiently?"
+level = "Beginner"
+minutes = 10
+board = "Sandbox board"
+image = "card-regulator.png"
+plot = "regulator-relief.png"
+plot_title = "Sandbox · Lower loss"
+plot_note = "The processor makes the tallest peak. Look for the much smaller peak at the regulator, U2. Can you cool U2 without changing its output?"
+download = "Sandbox_Board.zip"
+
+[[tutorials]]
+slug = "junction-to-ambient"
+title = "Check a data sheet’s θJA"
+summary = "Run a JEDEC test board at two power levels. How closely does a single thermal resistance predict the junction temperature?"
+level = "Beginner"
+minutes = 10
+board = "JEDEC board"
+image = "card-jedec.png"
+plot = "jedec-relief.png"
+plot_title = "PowerPAD · 988 mW"
+plot_note = "The centre of the top copper is much hotter than the edges. The data sheet’s junction-to-ambient figure includes this board and the air around it."
+download = "Validation_JEDEC_PowerPAD.zip"
+
+[[tutorials]]
 slug = "copper-or-vias"
 title = "More copper or thermal vias?"
 summary = "Compare two ways to cool a buck regulator before you commit to a layout."
@@ -31,6 +57,32 @@ plot_note = "Each peak marks a warm patch of copper. Look for the change at U2, 
 download = "Sandbox_Board.zip"
 
 [[tutorials]]
+slug = "heatsink-size"
+title = "Size a heatsink for U1"
+summary = "You have room for a 25 mm square heatsink. Can it keep a 5 W processor below 85 °C in still air?"
+level = "Intermediate"
+minutes = 15
+board = "Sandbox board"
+image = "card-heatsink.png"
+plot = "heatsink-relief.png"
+plot_title = "Sandbox · 25 mm heatsink"
+plot_note = "A larger heatsink takes more heat out through U1’s case. Compare the junction temperatures of all three parts to see how far the benefit reaches."
+download = "Sandbox_Board.zip"
+
+[[tutorials]]
+slug = "estimate-junction"
+title = "Estimate Tj from a case or pad"
+summary = "Use ΨJT and ΨJB on the QFN board. See how choosing the wrong measurement point can put your estimate more than 60 °C out."
+level = "Intermediate"
+minutes = 15
+board = "QFN 10 W"
+image = "card-psi.png"
+plot = "psi-relief.png"
+plot_title = "QFN · Air at 2 m/s"
+plot_note = "The temperature falls sharply between the centre of the package and its leads. Where would you put a thermocouple to estimate the junction temperature?"
+download = "KiCad_QFN_10W.zip"
+
+[[tutorials]]
 slug = "wind-tunnel"
 title = "Check a wind tunnel result"
 summary = "Compare a predicted junction temperature with a published measurement and account for the difference."
@@ -42,6 +94,32 @@ plot = "semi-relief.png"
 plot_title = "SEMI board · Still air"
 plot_note = "The still-air measurement helped set the package model. Use the wind tunnel measurements to check how the model performs in moving air."
 download = "Validation_SEMI_PQFP.zip"
+
+[[tutorials]]
+slug = "populated-board"
+title = "Which row gets the fresh air?"
+summary = "Compare two air models on a vertical board with fifteen powered packages. Test which one reproduces the measured temperature pattern."
+level = "Advanced"
+minutes = 25
+board = "15 PQFPs"
+image = "card-row.png"
+plot = "populated-relief.png"
+plot_title = "Fifteen PQFPs · Solved air"
+plot_note = "Each part dissipates 3 W. Air enters at the foot of the board and warms as it rises past the three rows. Look for the coolest row before checking the hottest part."
+download = "Validation_Populated_15PQFP.zip"
+
+[[tutorials]]
+slug = "vented-module"
+title = "Test a vented board stack"
+summary = "Model one channel of an eight-board module. Find out why agreement at low power can be misleading at full load."
+level = "Advanced"
+minutes = 25
+board = "Vented module"
+image = "card-vent.png"
+plot = "vented-relief.png"
+plot_title = "Middle board · 13.2 W"
+plot_note = "The forty resistors share a narrow air channel. The slope across the copper shows how the board warms towards the outlet."
+download = "Validation_Vented_Module.zip"
 
 [[guide]]
 slug = "set-up-a-board"

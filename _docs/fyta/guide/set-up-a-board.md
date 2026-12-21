@@ -24,6 +24,8 @@ On **Parts**, enter each part's loss in the **Power** column. For example, a lin
 - Check the total against your expected board losses.
 - Select a package or enter its junction-to-board and junction-to-case thermal resistances. Use the component data sheet for **Tj max**.
 
+If you know the input and output currents, [calculate the regulator’s loss from its supply rails](../../tutorials/regulator-loss/). If the data sheet gives only θJA, [check what the test board contributes](../../tutorials/junction-to-ambient/) before choosing a package model.
+
 ## Choose the cooling conditions
 
 On **Conditions**, set the ambient temperature and orientation under **Surroundings**. Choose still or moving air under **Convection**. Start with **Correlations (fast)** on the **Air model** page.

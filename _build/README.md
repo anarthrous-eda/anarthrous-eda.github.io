@@ -37,7 +37,8 @@ or GitHub Pages configuration is needed for the generated pages.
 Each product with documentation has a `docs="docs/"` entry in `content.py`,
 a `_docs/<product>/catalogue.toml` and its own `assets/docs/<product>/`.
 The first tutorial and guide are the starting points on the documentation
-home page. The first three tutorials appear there in catalogue order.
+home page. Group tutorials by difficulty in the order readers should follow.
+The overview features the first tutorial at each of the first three levels.
 Use the same slug for a catalogue entry and its Markdown filename. Keep
 existing slugs stable. Remove obsolete generated pages when retiring a slug.
 
@@ -48,10 +49,14 @@ A standalone Markdown image uses the product's asset directory.
 
     ![Caption](parts.png "33 80 6 13,66 80 6 13")
     ![Caption](qfn-still.png "compare|qfn-moving.png|Still air|2 m/s")
+    ![Caption](pq-correlations.png "compare|pq-solved.png|Correlations|Solved air|41")
 
 The first example draws two highlight rectangles. Each group is the left,
 top, width and height as percentages of the original image. The second
 creates a comparison slider. Use matching views and a fixed colour scale.
+The optional final number places the divider at a percentage of the width.
+The third example starts between two columns of components so all their
+labels are visible.
 
 ### FYTA examples
 
@@ -61,12 +66,23 @@ only its tracked ExampleDesigns folder, LICENSE and NOTICE. The Sandbox ZIP
 corrects the README to match the saved U1 heat load and heatsink. Its NOTICE
 records that change. The board files are unchanged.
 
-The thumbnails and relief plots use the top copper results with Correlations
-(fast) for the supplied still-air boards. The height represents temperature.
-Each thumbnail uses its own colour scale. The QFN comparison uses the same
-25–175 °C scale for both solves. Check the quoted readings again on release
-changes. The wind tunnel reference numbers come from the measured-board
-section of FYTA's `docs/validation-report.md`.
+The thumbnails and relief plots show top copper. Height represents temperature.
+Each thumbnail and relief uses its own scale. Each comparison pair shares
+one view and one scale. The annotated panels come from the FYTA controls
+with the examples loaded. Check the quoted readings again on release changes.
+
+For the regulator and heatsink tutorials, use Correlations (fast) on the
+horizontal Sandbox board at 25 °C. The regulator relief uses the 450 mA input
+case. The heatsink relief uses the 25 mm square heatsink at 5 W. The JEDEC relief
+uses 988 mW. The Ψ exercise uses the QFN in 2 m/s air for its relief and the
+four edge pad regions for its board reference. The populated and vented
+reliefs use the supplied Standard solved-air setups at full power.
+
+The wind tunnel and vented module study figures come from sections 6 and 8
+of FYTA's `docs/validation-report.md`. Use the populated board README for
+the fifteen measurements. Its tutorial solves the supplied 1 mm air grid.
+The module's F.Cu mean is an area average, distinct from the study's
+temperature samples.
 
 Use only public example boards for new figures. Check the downloads against
 the allow-list in `test_docs.py` and keep images and downloads under version

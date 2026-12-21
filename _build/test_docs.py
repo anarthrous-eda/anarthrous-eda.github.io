@@ -1,5 +1,6 @@
 """Check the generated documentation without a running server or a network connection."""
 
+import json
 import stat
 import tomllib
 import unittest
@@ -25,12 +26,30 @@ EXAMPLES = {
         "sym-lib-table",
     },
     "Sandbox_Board": {"README.md", "Sandbox_Board.fyta"},
+    "Validation_JEDEC_PowerPAD": {
+        "README.md",
+        "JEDEC_PowerPAD.fyta",
+        "JEDEC_PowerPAD.kicad_pcb",
+        "JEDEC_PowerPAD.kicad_pro",
+    },
+    "Validation_Populated_15PQFP": {
+        "README.md",
+        "Populated_15PQFP.fyta",
+        "Populated_15PQFP.kicad_pcb",
+        "Populated_15PQFP.kicad_pro",
+    },
     "Validation_SEMI_PQFP": {
         "README.md",
         "SEMI_PQFP.fyta",
         "SEMI_PQFP.kicad_pcb",
         "SEMI_PQFP.kicad_pro",
         "SEMI_PQFP_wind_tunnel.fyta",
+    },
+    "Validation_Vented_Module": {
+        "README.md",
+        "Vented_Module.fyta",
+        "Vented_Module.kicad_pcb",
+        "Vented_Module.kicad_pro",
     },
 }
 
@@ -44,6 +63,8 @@ class Page(HTMLParser):
         self.in_title = False
         self.viewport = ""
         self.headings = 0
+        self.sections = []
+        self.cards = []
         self.feed(path.read_text(encoding="utf-8"))
         self.close()
 
@@ -55,6 +76,10 @@ class Page(HTMLParser):
             self.in_title = True
         if tag == "h1":
             self.headings += 1
+        if tag == "h2" and "id" in attr:
+            self.sections.append(attr["id"])
+        if "data-level" in attr:
+            self.cards.append(attr["data-level"])
         if tag == "meta" and attr.get("name") == "viewport":
             self.viewport = attr.get("content", "")
         if "href" in attr:
@@ -134,6 +159,34 @@ class DocumentationTests(unittest.TestCase):
             expected = {folder / f"{name}.zip" for name in EXAMPLES}
             self.assertEqual(downloads, expected)
             self.assertEqual(set(folder.rglob("*.zip")), expected)
+
+    def test_tutorial_library(self):
+        for source in (ROOT / "_docs").glob("*/catalogue.toml"):
+            docs = ROOT / source.parent.name / "docs"
+            lessons = tomllib.loads(source.read_text(encoding="utf-8"))["tutorials"]
+            levels = [lesson["level"] for lesson in lessons]
+            self.assertEqual(Page(docs / "index.html").cards, list(dict.fromkeys(levels))[:3])
+            self.assertEqual(Page(docs / "tutorials/index.html").cards, levels)
+            for lesson in lessons:
+                path = docs / "tutorials" / lesson["slug"] / "index.html"
+                files = [p.name for p, _ in local_links(path, Page(path)) if p.suffix == ".zip"]
+                self.assertEqual(files, [lesson["download"]], path)
+
+    def test_search_index(self):
+        for source in (ROOT / "_docs").glob("*/catalogue.toml"):
+            product = source.parent.name
+            catalogue = tomllib.loads(source.read_text(encoding="utf-8"))
+            expected = set()
+            for group in ("tutorials", "guide"):
+                for entry in catalogue[group]:
+                    url = f"{group}/{entry['slug']}/"
+                    page = Page(ROOT / product / "docs" / url / "index.html")
+                    expected.add(url)
+                    expected.update(url + "#" + anchor for anchor in page.sections)
+            index = ROOT / "assets/docs" / product / "search.js"
+            data = index.read_text(encoding="utf-8").strip()
+            entries = json.loads(data.removeprefix("const guideIndex = ").removesuffix(";"))
+            self.assertCountEqual([entry[0] for entry in entries], expected)
 
     def test_fyta_example_contents(self):
         for name, files in EXAMPLES.items():

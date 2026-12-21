@@ -10,6 +10,8 @@ Open **Temperatures** after a run. Look for parts marked **Fail**, then check th
 | Tj | Estimated junction temperature inside the part |
 | Tj max | Junction limit supplied for that part |
 
+To compare with a thermocouple, [estimate Tj from the case top or a lead pad](../../tutorials/estimate-junction/). Hover over **ΨJB** for the pad or board position used in the calculation.
+
 ## Work out the margin
 
 Subtract **Tj** from **Tj max**. A negative result tells you how far the part is over its limit. On the [QFN example](../../tutorials/first-simulation/) the junction reaches 156.8 °C with air moving at 2 m/s. With a 125 °C limit the margin is **−31.8 °C**.

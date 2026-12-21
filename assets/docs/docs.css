@@ -98,6 +98,8 @@ footer a:first-child {font-weight:620; color:var(--ink)}
 .side a {border-left:3px solid transparent}
 .side .category,.toc b {font-size:12px; color:var(--ink); padding-top:5px; display:block; margin-bottom:6px}
 .side a+.category {margin-top:27px}
+.side .level {margin:10px 0 3px 15px; font-size:13px; font-weight:650}
+.side .level:before {width:7px; height:7px}
 .side a:hover,.side [aria-current],.toc a:hover,.toc [aria-current],.mobile-toc a:hover {color:var(--tx-accent)}
 .side [aria-current] {background:color-mix(in srgb,var(--tx-accent) 9%,transparent); font-weight:650; border-color:currentColor}
 .toc a {border-left:1px solid var(--line); padding:6px 0 6px 14px; font-size:13px}
@@ -130,6 +132,9 @@ article h1 {font-size:clamp(36px,3.65vw,52px); margin:14px 0 16px; line-height:1
 .comparison .ba-tag {top:12px; bottom:auto}
 .comparison .ba-handle {bottom:11.6%}
 .comparison .ba-handle span {top:76%}
+@media(max-width:480px) {
+  .comparison .ba-tag {font-size:10px; letter-spacing:.03em; padding:6px}
+}
 .table-scroll {max-width:100%; overflow-x:auto; margin:22px 0}
 table {width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:16px; text-align:left}
 td,th {padding:10px 12px; border-bottom:1px solid var(--line)}

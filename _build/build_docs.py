@@ -31,13 +31,18 @@ def figure(asset: str, name: str, caption: str, options: str) -> str:
     alt = escape(caption)
     src = asset + escape(name)
     if options.startswith("compare|"):
-        _, image, left, right = options.split("|")
+        _, image, left, labels = options.split("|", 3)
+        right, _, start = labels.partition("|")
+        position = int(start) if start else 50
+        if not 0 < position < 100:
+            raise ValueError(f"Divider outside {name}")
         visual = build.compare_html(
-            {"compare": {"before": src, "after": asset + escape(image)}},
+            {"compare": {"before": src, "after": asset + escape(image), "pos": position}},
             escape(left),
             escape(right),
             escape(left),
             escape(right),
+            label=escape(f"Compare {left} and {right}"),
         )
         visual = f'<div class="comparison">{visual}</div>'
     else:
@@ -120,7 +125,13 @@ def guide_list(items: list[dict], root: str) -> str:
 
 
 def overview(data: dict, media: str) -> str:
-    lead = data["tutorials"][0]
+    lessons = data["tutorials"]
+    lead = lessons[0]
+    # Keep each difficulty visible as the introductory collection grows.
+    first: dict[str, dict] = {}
+    for lesson in lessons:
+        first.setdefault(lesson["level"], lesson)
+    featured = list(first.values())[:3]
     return f"""<div class="intro">
 <div class="intro-copy"><div class="eyebrow">{escape(data["topic"])}</div>
 <h1>{escape(lead["title"])}</h1>
@@ -130,8 +141,8 @@ def overview(data: dict, media: str) -> str:
 <figure class="relief"><img src="{media}{data["hero"]}" alt="{escape(data["hero_alt"])}">
 <figcaption>{escape(data["caption"])}</figcaption></figure></div>
 <section class="band"><div class="heading"><h2>Tutorials</h2>
-<a href="tutorials/">Browse all {build.ARROW}</a></div>
-{cards(data["tutorials"][:3], "", media)}</section>
+<a href="tutorials/">Browse all {len(lessons)} {build.ARROW}</a></div>
+{cards(featured, "", media)}</section>
 <section class="band"><div class="heading"><h2>User guide</h2>
 <a href="guide/">View guide {build.ARROW}</a></div>
 {guide_list(data["guide"], "")}</section>"""
@@ -159,7 +170,11 @@ def topic(data: dict, page: dict, root: str, media: str) -> str:
     side = []
     for key, label in SECTIONS.items():
         side.append(f'<a class="category" href="{root}{key}/">{label}</a>')
+        level = None
         for item in data[key]:
+            if item.get("level") != level:
+                level = item["level"]
+                side.append(f'<span class="level {level.lower()}">{escape(level)}</span>')
             current = ' aria-current="page"' if item is page else ""
             side.append(f'<a{current} href="{root}{item["path"]}">{escape(item["title"])}</a>')
     toc = "".join(
@@ -176,8 +191,12 @@ def topic(data: dict, page: dict, root: str, media: str) -> str:
     items = data[group]
     pos = items.index(page)
     more = items[pos + 1] if pos + 1 < len(items) else None
-    next_label = escape(more["title"]) if more else "Documentation home"
-    href = root + (more["path"] if more else "")
+    if more:
+        next_label, href = escape(more["title"]), root + more["path"]
+    elif group == "tutorials":
+        next_label, href = "All tutorials", root + "tutorials/"
+    else:
+        next_label, href = "Documentation home", root
     return f"""<div class="reader">
 <nav class="side" aria-label="Documentation">{"".join(side)}</nav>
 <article class="{group}"><a class="back" href="{root}{group}/">← {SECTIONS[group]}</a>

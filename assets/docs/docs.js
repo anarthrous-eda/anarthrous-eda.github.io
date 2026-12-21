@@ -5,16 +5,24 @@
   const input = document.querySelector("#query");
   const results = document.querySelector("#results");
 
+  // Engineers often type the Greek letters in a parameter name on a Latin keyboard.
+  function searchable(text) {
+    return text.toLowerCase().replaceAll("ψ", "psi").replaceAll("θ", "theta");
+  }
+
   function renderResults() {
-    const query = input.value.toLowerCase().trim();
+    const query = searchable(input.value).trim();
     const terms = query.split(/\s+/).filter(Boolean);
     const matches = [];
     for (const [path, title, heading, text] of guideIndex) {
       if (!query && heading) continue;
-      const label = (heading + " " + title).toLowerCase();
-      const content = text.toLowerCase();
+      const label = searchable(heading + " " + title);
+      const content = searchable(text);
       if (!terms.every(word => label.includes(word) || content.includes(word))) continue;
-      const score = terms.reduce((n, word) => n + Number(label.includes(word)), 0);
+      // A rail name such as VIN should outrank the same letters inside “moving”.
+      const words = new Set((label + " " + content).split(/[^\p{L}\p{N}]+/u));
+      const score = terms.reduce((n, word) =>
+        n + 2 * Number(words.has(word)) + Number(label.includes(word)), 0);
       matches.push({path, title, heading, text, score});
     }
     matches.sort((a, b) => b.score - a.score);
@@ -82,6 +90,12 @@
         card.hidden = button.textContent !== "All" && card.dataset.level !== button.textContent;
       });
     });
+  }
+
+  const side = document.querySelector(".side");
+  const currentPage = side?.querySelector('[aria-current="page"]');
+  if (currentPage && currentPage.offsetTop + currentPage.offsetHeight > side.clientHeight) {
+    side.scrollTop = currentPage.offsetTop - side.clientHeight / 2;
   }
 
   const links = [...document.querySelectorAll(".toc a")];

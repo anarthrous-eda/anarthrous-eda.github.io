@@ -15,6 +15,8 @@ Clear the filters on **Parts**, including **Parts with power only** and **ICs on
 
 If the board seems plausible but one junction is unusually hot, check the part's package data, its exposed pad and the thermal resistance assigned to that pad.
 
+For a part with a heatsink, [check how much heat goes into the heatsink](../../tutorials/heatsink-size/). If a whole row of parts looks wrong, [compare the air models on a populated board](../../tutorials/populated-board/).
+
 ## My results differ from a tutorial
 
 Open a clean copy from the ZIP on the tutorial page. Check the FYTA version, air model, solver quality, mesh and board orientation. Make sure you're comparing the same quantity. A flame on a copper layer and a junction reading describe different temperatures.

@@ -85,7 +85,8 @@ def visual(p, t):
     return f'<img src="{p["img"]}" alt="{p["cap"]}" loading="lazy">'
 
 
-def compare_html(t, before="Before", after="After", low_alt="Before", high_alt="After"):
+def compare_html(t, before="Before", after="After", low_alt="Before", high_alt="After",
+                 *, label="Compare before and after"):
     c = t["compare"]
     pos = c.get("pos", 50)
     return f'''<div class="ba" style="--pos:{pos}%">
@@ -93,7 +94,7 @@ def compare_html(t, before="Before", after="After", low_alt="Before", high_alt="
   <div class="ba-before"><img src="{c["before"]}" alt="{low_alt}" draggable="false"></div>
   <span class="ba-tag l">{before}</span><span class="ba-tag r">{after}</span>
   <div class="ba-handle" aria-hidden="true"><span></span></div>
-  <input type="range" min="0" max="100" value="{pos}" aria-label="Compare before and after">
+  <input type="range" min="0" max="100" value="{pos}" aria-label="{label}">
 </div>'''
 
 

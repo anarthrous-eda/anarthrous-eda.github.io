@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en-GB" style="--accent:#A34532;--accent-hi:#db988a;--bright:#ff7a1a;--r1:#1b2a8c;--r2:#00a6d6;--r3:#ff7a1a;--r4:#e8261b;--ramp:linear-gradient(90deg,#1b2a8c,#00a6d6,#ffe14d,#ff7a1a,#e8261b);--ramp-text:linear-gradient(90deg,#00a6d6,#ffe14d,#ff7a1a,#e8261b);">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimate Tj from a case or pad · FYTA documentation</title>
+<meta name="description" content="Use ΨJT and ΨJB on the QFN board. See how choosing the wrong measurement point can put your estimate more than 60 °C out.">
+<link rel="icon" href="../../../../assets/ta-icon.svg" type="image/svg+xml">
+
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-color', dark ? 'dark' : 'light');
+  })();
+</script>
+<style>/* before / after */
+.ba{position:relative;overflow:hidden;user-select:none;line-height:0;border-radius:inherit}
+.ba>img,.ba-before img{display:block;width:100%;height:auto}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-before img{width:100%;height:100%}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}
+.ba-handle span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.ba-handle span::before{content:"\2039\00a0\203A";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 20px/1 system-ui;color:#111}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-tag{position:absolute;bottom:14px;font:600 12px/1 Inter,"Segoe UI",system-ui;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px}
+
+html[data-color="dark"]{--paper:#2a2b2f;--card:#323438;--ink:#ecebe6;--muted:#adaaa3;--line:#45474d;--tx-accent:var(--accent-hi);--hl:color-mix(in srgb,var(--accent-hi) 30%,transparent)}
+html[data-color="dark"] .pill{background:#3c3e43;color:#c6c3bb}
+html[data-color="dark"] .pill.released{background:#33473a;color:#a6dcb2}
+html[data-color="dark"] .pill.pre{background:#4a3d30;color:#f3c18a}
+html[data-color="dark"] .pill.early{background:#333e57;color:#bccafc}
+a.pill.version{text-decoration:none;font-variant-numeric:tabular-nums}
+a.pill.version:hover{color:var(--ink)}
+.pill.version[hidden]{display:none}
+.spec dd.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html[data-color="dark"] .fig .img,html[data-color="dark"] .feat .vis,html[data-color="dark"] .compare .vis{background:#1f2023}
+html[data-color="dark"] .vfig{background:#1f2023;border-color:var(--line)}
+html[data-color="dark"] .vfig img{filter:invert(.88) hue-rotate(180deg) saturate(1.3)}
+html[data-color="dark"] .btn.ghost{border-color:#6a6c72}
+html[data-color="dark"] .code{background:#1c1d20;border-color:var(--line)}
+html[data-color="dark"] table.v th{border-bottom-color:#73757b}
+html[data-color="dark"] .nav{background:rgba(42,43,47,.94);backdrop-filter:blur(10px)}
+html[data-color="dark"] .cta .btn{color:#121418}
+html[data-color="dark"] .cta .btn.ghost{color:#fff}
+html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display:none!important}
+.theme-toggle{width:38px;height:38px;flex:none;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.theme-toggle:hover{color:var(--ink);border-color:var(--ink)}
+.theme-toggle:focus-visible{outline:2px solid var(--tx-accent);outline-offset:2px}
+.theme-toggle svg{width:18px;height:18px}
+</style>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css">
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"></div><div class="wrap mast">
+<a class="identity" href="../../../" aria-label="FYTA overview">
+<img class="gem" src="../../../../assets/copperhead-gem.svg" alt="">
+<img class="on-light" src="../../../../assets/fyta-wordmark.svg" alt="FYTA">
+<img class="on-dark" src="../../../../assets/fyta-wordmark-dark.svg" alt="FYTA"></a>
+<a href="../../" class="brand">Documentation</a>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/" aria-current="page">Tutorials</a><a href="../../guide/">User guide</a></nav>
+<button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg><span>Search</span>
+<kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
+<main id="main" class="wrap"><div class="reader">
+<nav class="side" aria-label="Documentation"><a class="category" href="../../tutorials/">Tutorials</a><span class="level beginner">Beginner</span><a href="../../tutorials/first-simulation/">Your first thermal simulation</a><a href="../../tutorials/regulator-loss/">Calculate regulator losses</a><a href="../../tutorials/junction-to-ambient/">Check a data sheet’s θJA</a><span class="level intermediate">Intermediate</span><a href="../../tutorials/copper-or-vias/">More copper or thermal vias?</a><a href="../../tutorials/heatsink-size/">Size a heatsink for U1</a><a aria-current="page" href="../../tutorials/estimate-junction/">Estimate Tj from a case or pad</a><span class="level advanced">Advanced</span><a href="../../tutorials/wind-tunnel/">Check a wind tunnel result</a><a href="../../tutorials/populated-board/">Which row gets the fresh air?</a><a href="../../tutorials/vented-module/">Test a vented board stack</a><a class="category" href="../../guide/">User guide</a><a href="../../guide/set-up-a-board/">Set up your own board</a><a href="../../guide/temperatures/">Read the temperature results</a><a href="../../guide/troubleshooting/">Troubleshoot a run</a></nav>
+<article class="tutorials"><a class="back" href="../../tutorials/">← Tutorials</a>
+<h1>Estimate Tj from a case or pad</h1><p class="summary">Use ΨJT and ΨJB on the QFN board. See how choosing the wrong measurement point can put your estimate more than 60 °C out.</p><div class="lesson"><span class="meta"><span class="level intermediate">Intermediate</span><span>~15 min</span></span><a class="download" href="../../../../assets/docs/fyta/examples/KiCad_QFN_10W.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download QFN 10 W <small>ZIP</small></a></div><figure class="result">
+<a href="../../../../assets/docs/fyta/psi-relief.png" class="zoom">
+<img src="../../../../assets/docs/fyta/psi-relief.png" alt="Top copper temperature relief for QFN 10 W"></a>
+<figcaption><b>QFN · Air at 2 m/s</b>The temperature falls sharply between the centre of the package and its leads. Where would you put a thermocouple to estimate the junction temperature?</figcaption></figure>
+<details class="mobile-toc"><summary>On this page</summary><a href="#run-the-qfn-in-still-air">Run the QFN in still air</a><a href="#start-at-the-case-top">Start at the case top</a><a href="#find-the-board-reference">Find the board reference</a><a href="#repeat-in-moving-air">Repeat in moving air</a></details>
+<div class="prose"><p>A thermocouple can reach the top of a package or a pad at its edge. The junction is hidden. In this exercise you’ll use FYTA’s own temperatures as stand-ins for measurements, then check whether two routes give the same junction estimate.</p>
+<h2 id="run-the-qfn-in-still-air">Run the QFN in still air</h2>
+<ol>
+<li>Choose <strong>File &gt; Open Example &gt; QFN 10 W (KiCad)</strong>. From the ZIP, open <code>KiCad_QFN_10W.kicad_pcb</code> in the extracted <strong>ExampleDesigns &gt; KiCad_QFN_10W</strong> folder. Save a working copy with <strong>Ctrl+Shift+S</strong>.</li>
+<li>Check that U1 dissipates <strong>10 W</strong>. Use the <a href="../first-simulation/">first tutorial’s still-air setup</a> with <strong>25 °C</strong> ambient, components facing up, <strong>Correlations (fast)</strong>, radiation on and <strong>Standard</strong> mesh quality.</li>
+<li>Press <strong>F5</strong> and open <strong>Temperatures</strong>. Scroll across the U1 row to <strong>ΨJT</strong> and <strong>ΨJB</strong>. Hover over each value to see the temperatures FYTA used.</li>
+</ol>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/qfn-tab.png" aria-label="Enlarge image. The two Ψ columns describe this mounting and cooling arrangement. Hover over ΨJB to find its board reference temperature."><img loading="lazy" src="../../../../assets/docs/fyta/qfn-tab.png" alt="The two Ψ columns describe this mounting and cooling arrangement. Hover over ΨJB to find its board reference temperature."><i style="left:70.5%;top:67.0%;width:19.8%;height:29.0%"></i><i style="left:41.2%;top:67.0%;width:9.8%;height:29.0%"></i></a><figcaption>The two Ψ columns describe this mounting and cooling arrangement. Hover over ΨJB to find its board reference temperature.</figcaption></figure>
+<h2 id="start-at-the-case-top">Start at the case top</h2>
+<p><strong>ΨJT</strong> tells you the difference between the junction and the top of the case per watt dissipated by the part. Use the part’s full power, even though some heat leaves through the board.</p>
+<ul>
+<li>Read <strong>T case = 171.2 °C</strong> and <strong>ΨJT = 0.221 °C/W</strong>.</li>
+<li>Multiply 0.221 by 10 W to get a rise of about <strong>2.2 °C</strong>.</li>
+<li>Add it to the case reading. The junction estimate is <strong>173.4 °C</strong>.</li>
+</ul>
+<p>That agrees with the displayed Tj. This checks the calculation. A real case reading also depends on sensor placement and on how well the package model represents the case top.</p>
+<h2 id="find-the-board-reference">Find the board reference</h2>
+<p>Hover over <strong>ΨJB</strong>. For this square QFN, FYTA samples the lead pads nearest the middle of the four sides. The tooltip gives a board reference of <strong>102.5 °C</strong>. Use that with <strong>ΨJB = 7.09 °C/W</strong>.</p>
+<p><strong>102.5 + 7.09 × 10 = 173.4 °C</strong>.</p>
+<p>Now try the <strong>T board</strong> column instead. Its <strong>163.8 °C</strong> is the temperature beneath the part. Using it with ΨJB gives <strong>234.7 °C</strong>, an error of <strong>61.3 °C</strong>. The heat map shows why the two board readings differ so much.</p>
+<figure><div class="comparison"><div class="ba" style="--pos:40%">
+  <img src="../../../../assets/docs/fyta/psi-moving.png" alt="2 m/s" draggable="false">
+  <div class="ba-before"><img src="../../../../assets/docs/fyta/psi-still.png" alt="Still air" draggable="false"></div>
+  <span class="ba-tag l">Still air</span><span class="ba-tag r">2 m/s</span>
+  <div class="ba-handle" aria-hidden="true"><span></span></div>
+  <input type="range" min="0" max="100" value="40" aria-label="Compare Still air and 2 m/s">
+</div></div><figcaption>The circles mark the four pad locations used for ΨJB. The bright centre is under the exposed pad. Drag to compare the same locations in moving air.</figcaption></figure>
+<h2 id="repeat-in-moving-air">Repeat in moving air</h2>
+<p>Under <strong>Conditions &gt; Convection</strong>, select <strong>Forced (moving air)</strong>. Enter <strong>2 m/s</strong>, keep <strong>Flow direction</strong> at <strong>0°</strong> and tick <strong>The bottom face sees the same air</strong>. Rerun, then read both parameters again before estimating Tj.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>U1 reading</th>
+<th style="text-align:right">Still air</th>
+<th style="text-align:right">2 m/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Case top</td>
+<td style="text-align:right">171.2 °C</td>
+<td style="text-align:right">154.9 °C</td>
+</tr>
+<tr>
+<td>ΨJT</td>
+<td style="text-align:right">0.221 °C/W</td>
+<td style="text-align:right">0.197 °C/W</td>
+</tr>
+<tr>
+<td>Board reference in the tooltip</td>
+<td style="text-align:right">102.5 °C</td>
+<td style="text-align:right">85.9 °C</td>
+</tr>
+<tr>
+<td>ΨJB</td>
+<td style="text-align:right">7.09 °C/W</td>
+<td style="text-align:right">7.10 °C/W</td>
+</tr>
+<tr>
+<td>Junction</td>
+<td style="text-align:right">173.4 °C</td>
+<td style="text-align:right">156.8 °C</td>
+</tr>
+</tbody>
+</table></div>
+<p>The rounded inputs may put your answer a tenth of a degree away from Tj. Both estimates come from the same model. To check hardware, record the sensor position, power and cooling conditions alongside the reading. Recalculate the parameters when you change the mounting or airflow.</p>
+</div>
+<a class="next" href="../../tutorials/wind-tunnel/">Check a wind tunnel result <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#run-the-qfn-in-still-air">Run the QFN in still air</a><a href="#start-at-the-case-top">Start at the case top</a><a href="#find-the-board-reference">Find the board reference</a><a href="#repeat-in-moving-air">Repeat in moving air</a></nav>
+</div></main>
+<footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
+<span>FYTA v1.5.0</span>
+<a href="https://github.com/anarthrous-eda/FYTA/releases/latest">Download for Windows ↗</a></footer>
+<dialog aria-label="Search documentation">
+<div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg>
+<input type="search" id="query" aria-label="Search guides" placeholder="Search guides and tutorials" autofocus>
+<button id="close-search" aria-label="Close search">Esc</button></div>
+<div id="results"></div></dialog>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    var label = function () {
+      btn.setAttribute('aria-label', root.getAttribute('data-color') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+    label();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-color') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-color', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-color', e.matches ? 'dark' : 'light'); label(); }
+    });
+  })();
+</script><script>
+  /* Opened from disk (file://), a link to a folder shows a file listing rather
+     than the page: point such links at the folder's index.html. Online,
+     where the server does that itself, this does nothing. */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!/^([a-z]+:|#|\/\/)/i.test(h) && /\/$/.test(h)) a.setAttribute('href', h + 'index.html');
+    });
+  }
+</script>
+<script>
+document.querySelectorAll('.ba').forEach(function (ba) {
+  var r = ba.querySelector('input');
+  var set = function () { ba.style.setProperty('--pos', r.value + '%'); };
+  r.addEventListener('input', set); set();
+});
+document.querySelectorAll('[data-tabs]').forEach(function (root) {
+  var tabs = root.querySelectorAll('[role=tab]'), panels = root.querySelectorAll('[role=tabpanel]');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x, j) { x.setAttribute('aria-selected', i === j); panels[j].hidden = i !== j; });
+    });
+  });
+});
+</script>
+<script src="../../../../assets/docs/fyta/search.js"></script>
+<script src="../../../../assets/docs/docs.js"></script>
+</body></html>
