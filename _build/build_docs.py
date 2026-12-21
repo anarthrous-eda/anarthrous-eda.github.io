@@ -64,6 +64,9 @@ def render_article(path: Path, asset: str) -> tuple[str, list[tuple[str, str]]]:
     tokens = MD.parse(path.read_text(encoding="utf-8"))
     headings = []
     for i, token in enumerate(tokens):
+        for child in token.children or []:
+            if child.type == "link_open" and str(child.attrs.get("href", "")).endswith(".csv"):
+                child.attrSet("download", "")
         if token.type == "heading_open" and token.tag == "h2":
             heading = tokens[i + 1].content
             anchor = re.sub("[^a-z0-9]+", "-", heading.lower()).strip("-")
@@ -115,13 +118,36 @@ def cards(items: list[dict], root: str, media: str) -> str:
     return '<div class="cards">' + "".join(result) + "</div>"
 
 
-def guide_list(items: list[dict], root: str) -> str:
-    rows = "".join(
-        f'<a class="row" href="{root}{page["path"]}"><span><b>{escape(page["title"])}</b>'
-        f"<span>{escape(page['summary'])}</span></span>{build.ARROW}</a>"
-        for page in items
-    )
-    return f'<div class="rows">{rows}</div>'
+def guide_list(items: list[dict], root: str, media: str, *, compact: bool = False) -> str:
+    """A chapter starts at its first article. List the same topics in both directories."""
+    chapters: list[list[dict]] = []
+    for page in items:
+        if page.get("chapter") or not chapters:
+            chapters.append([])
+        chapters[-1].append(page)
+    blocks = []
+    heading = "h3" if compact else "h2"
+    for number, pages in enumerate(chapters, 1):
+        first = pages[0]
+        title = ""
+        if first.get("chapter"):
+            image = ""
+            if first.get("image"):
+                image = f'<img src="{media}{escape(first["image"])}" alt="">'
+            title = (
+                f'<div class="chapter">{image}<div><span>Chapter {number:02}</span>'
+                f'<{heading}>{escape(first["chapter"])}</{heading}></div></div>'
+            )
+        rows = []
+        for page in pages:
+            detail = "" if compact else f"<span>{escape(page['summary'])}</span>"
+            rows.append(
+                f'<a class="row" href="{root}{page["path"]}"><span>'
+                f'<b>{escape(page["title"])}</b>{detail}</span>{build.ARROW}</a>'
+            )
+        blocks.append(f'<section>{title}<div class="rows">{"".join(rows)}</div></section>')
+    style = "chapters compact" if compact else "chapters"
+    return f'<div class="{style}">{"".join(blocks)}</div>'
 
 
 def overview(data: dict, media: str) -> str:
@@ -144,15 +170,15 @@ def overview(data: dict, media: str) -> str:
 <a href="tutorials/">Browse all {len(lessons)} {build.ARROW}</a></div>
 {cards(featured, "", media)}</section>
 <section class="band"><div class="heading"><h2>User guide</h2>
-<a href="guide/">View guide {build.ARROW}</a></div>
-{guide_list(data["guide"], "")}</section>"""
+<a href="guide/">View all {len(data["guide"])} topics {build.ARROW}</a></div>
+{guide_list(data["guide"], "", media, compact=True)}</section>"""
 
 
 def collection(data: dict, group: str, root: str, media: str) -> str:
     items = data[group]
     crumb = f'<a class="back" href="{root}">← Documentation</a>'
     if group == "guide":
-        body = guide_list(items, root)
+        body = guide_list(items, root, media)
     else:
         levels = dict.fromkeys(["All"] + [p["level"] for p in items])
         buttons = "".join(
@@ -168,15 +194,17 @@ def collection(data: dict, group: str, root: str, media: str) -> str:
 def topic(data: dict, page: dict, root: str, media: str) -> str:
     group = page["group"]
     side = []
-    for key, label in SECTIONS.items():
-        side.append(f'<a class="category" href="{root}{key}/">{label}</a>')
-        level = None
-        for item in data[key]:
-            if item.get("level") != level:
-                level = item["level"]
-                side.append(f'<span class="level {level.lower()}">{escape(level)}</span>')
-            current = ' aria-current="page"' if item is page else ""
-            side.append(f'<a{current} href="{root}{item["path"]}">{escape(item["title"])}</a>')
+    if group == "tutorials":
+        side.append(f'<a class="category" href="{root}tutorials/">Tutorials</a>')
+    level = None
+    for item in data[group]:
+        if item.get("chapter"):
+            side.append(f'<span class="category">{escape(item["chapter"])}</span>')
+        if item.get("level") != level:
+            level = item["level"]
+            side.append(f'<span class="level {level.lower()}">{escape(level)}</span>')
+        current = ' aria-current="page"' if item is page else ""
+        side.append(f'<a{current} href="{root}{item["path"]}">{escape(item["title"])}</a>')
     toc = "".join(
         f'<a href="#{anchor}">{escape(heading)}</a>' for anchor, heading in page["headings"]
     )
@@ -188,6 +216,12 @@ def topic(data: dict, page: dict, root: str, media: str) -> str:
 <a href="{media}{page["plot"]}" class="zoom">
 <img src="{media}{page["plot"]}" alt="Top copper temperature relief for {escape(page["board"])}"></a>
 <figcaption><b>{escape(page["plot_title"])}</b>{escape(page["plot_note"])}</figcaption></figure>"""
+    elif page.get("example"):
+        example = next(t for t in data["tutorials"] if t["slug"] == page["example"])
+        info = (
+            f'<div class="lesson"><a class="worked" href="{root}{example["path"]}">'
+            f'<span>Tutorial</span> {escape(example["title"])}</a>{download(example, media)}</div>'
+        )
     items = data[group]
     pos = items.index(page)
     more = items[pos + 1] if pos + 1 < len(items) else None
@@ -196,9 +230,9 @@ def topic(data: dict, page: dict, root: str, media: str) -> str:
     elif group == "tutorials":
         next_label, href = "All tutorials", root + "tutorials/"
     else:
-        next_label, href = "Documentation home", root
+        next_label, href = "All guide topics", root + "guide/"
     return f"""<div class="reader">
-<nav class="side" aria-label="Documentation">{"".join(side)}</nav>
+<nav class="side" aria-label="{SECTIONS[group]}">{"".join(side)}</nav>
 <article class="{group}"><a class="back" href="{root}{group}/">← {SECTIONS[group]}</a>
 <h1>{escape(page["title"])}</h1><p class="summary">{escape(page["summary"])}</p>{info}
 <details class="mobile-toc"><summary>On this page</summary>{toc}</details>

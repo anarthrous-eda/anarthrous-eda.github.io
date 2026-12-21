@@ -1,5 +1,6 @@
 """Check the generated documentation without a running server or a network connection."""
 
+import csv
 import json
 import stat
 import tomllib
@@ -65,6 +66,9 @@ class Page(HTMLParser):
         self.headings = 0
         self.sections = []
         self.cards = []
+        self.topics = []
+        self.highlights = 0
+        self.downloads = []
         self.feed(path.read_text(encoding="utf-8"))
         self.close()
 
@@ -80,6 +84,12 @@ class Page(HTMLParser):
             self.sections.append(attr["id"])
         if "data-level" in attr:
             self.cards.append(attr["data-level"])
+        if tag == "a" and attr.get("class") == "row":
+            self.topics.append(attr["href"])
+        if tag == "i" and "style" in attr:
+            self.highlights += 1
+        if tag == "a" and "download" in attr:
+            self.downloads.append(PurePosixPath(attr["href"]).name)
         if tag == "meta" and attr.get("name") == "viewport":
             self.viewport = attr.get("content", "")
         if "href" in attr:
@@ -171,6 +181,36 @@ class DocumentationTests(unittest.TestCase):
                 path = docs / "tutorials" / lesson["slug"] / "index.html"
                 files = [p.name for p, _ in local_links(path, Page(path)) if p.suffix == ".zip"]
                 self.assertEqual(files, [lesson["download"]], path)
+
+    def test_guide_directory_and_examples(self):
+        for source in (ROOT / "_docs").glob("*/catalogue.toml"):
+            docs = ROOT / source.parent.name / "docs"
+            data = tomllib.loads(source.read_text(encoding="utf-8"))
+            topics = [f"guide/{page['slug']}/" for page in data["guide"]]
+            self.assertEqual(Page(docs / "index.html").topics, topics)
+            directory = Page(docs / "guide/index.html")
+            self.assertEqual(directory.topics, ["../" + topic for topic in topics])
+            lessons = {lesson["slug"]: lesson for lesson in data["tutorials"]}
+            for entry in data["guide"]:
+                path = docs / "guide" / entry["slug"] / "index.html"
+                page = Page(path)
+                if source.parent.name == "fyta":
+                    self.assertGreater(page.highlights, 0, path)
+                    self.assertIn("example", entry, path)
+                if example := entry.get("example"):
+                    tutorial = docs / "tutorials" / example / "index.html"
+                    self.assertIn((tutorial, ""), local_links(path, page))
+                    archives = [f for f in page.downloads if f.endswith(".zip")]
+                    self.assertEqual(archives, [lessons[example]["download"]], path)
+
+    def test_fyta_loss_sheet(self):
+        path = ROOT / "assets/docs/fyta/sandbox-losses.csv"
+        page = Page(ROOT / "fyta/docs/guide/import-part-data/index.html")
+        self.assertIn(path.name, page.downloads)
+        with path.open(encoding="utf-8", newline="") as file:
+            rows = list(csv.reader(file))
+        self.assertEqual(rows[0], ["Designator", "Power (mW)"])
+        self.assertCountEqual(rows[1:], [["U1", "5000"], ["U2", "600"], ["Q1", "1000"]])
 
     def test_search_index(self):
         for source in (ROOT / "_docs").glob("*/catalogue.toml"):

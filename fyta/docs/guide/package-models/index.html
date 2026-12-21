@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en-GB" style="--accent:#A34532;--accent-hi:#db988a;--bright:#ff7a1a;--r1:#1b2a8c;--r2:#00a6d6;--r3:#ff7a1a;--r4:#e8261b;--ramp:linear-gradient(90deg,#1b2a8c,#00a6d6,#ffe14d,#ff7a1a,#e8261b);--ramp-text:linear-gradient(90deg,#00a6d6,#ffe14d,#ff7a1a,#e8261b);">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose a package model · FYTA documentation</title>
+<meta name="description" content="Match the thermal data to the case, leads or exposed pad and set a junction limit.">
+<link rel="icon" href="../../../../assets/ta-icon.svg" type="image/svg+xml">
+
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-color', dark ? 'dark' : 'light');
+  })();
+</script>
+<style>/* before / after */
+.ba{position:relative;overflow:hidden;user-select:none;line-height:0;border-radius:inherit}
+.ba>img,.ba-before img{display:block;width:100%;height:auto}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-before img{width:100%;height:100%}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}
+.ba-handle span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.ba-handle span::before{content:"\2039\00a0\203A";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 20px/1 system-ui;color:#111}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-tag{position:absolute;bottom:14px;font:600 12px/1 Inter,"Segoe UI",system-ui;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px}
+
+html[data-color="dark"]{--paper:#2a2b2f;--card:#323438;--ink:#ecebe6;--muted:#adaaa3;--line:#45474d;--tx-accent:var(--accent-hi);--hl:color-mix(in srgb,var(--accent-hi) 30%,transparent)}
+html[data-color="dark"] .pill{background:#3c3e43;color:#c6c3bb}
+html[data-color="dark"] .pill.released{background:#33473a;color:#a6dcb2}
+html[data-color="dark"] .pill.pre{background:#4a3d30;color:#f3c18a}
+html[data-color="dark"] .pill.early{background:#333e57;color:#bccafc}
+a.pill.version{text-decoration:none;font-variant-numeric:tabular-nums}
+a.pill.version:hover{color:var(--ink)}
+.pill.version[hidden]{display:none}
+.spec dd.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html[data-color="dark"] .fig .img,html[data-color="dark"] .feat .vis,html[data-color="dark"] .compare .vis{background:#1f2023}
+html[data-color="dark"] .vfig{background:#1f2023;border-color:var(--line)}
+html[data-color="dark"] .vfig img{filter:invert(.88) hue-rotate(180deg) saturate(1.3)}
+html[data-color="dark"] .btn.ghost{border-color:#6a6c72}
+html[data-color="dark"] .code{background:#1c1d20;border-color:var(--line)}
+html[data-color="dark"] table.v th{border-bottom-color:#73757b}
+html[data-color="dark"] .nav{background:rgba(42,43,47,.94);backdrop-filter:blur(10px)}
+html[data-color="dark"] .cta .btn{color:#121418}
+html[data-color="dark"] .cta .btn.ghost{color:#fff}
+html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display:none!important}
+.theme-toggle{width:38px;height:38px;flex:none;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.theme-toggle:hover{color:var(--ink);border-color:var(--ink)}
+.theme-toggle:focus-visible{outline:2px solid var(--tx-accent);outline-offset:2px}
+.theme-toggle svg{width:18px;height:18px}
+</style>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css">
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"></div><div class="wrap mast">
+<a class="identity" href="../../../" aria-label="FYTA overview">
+<img class="gem" src="../../../../assets/copperhead-gem.svg" alt="">
+<img class="on-light" src="../../../../assets/fyta-wordmark.svg" alt="FYTA">
+<img class="on-dark" src="../../../../assets/fyta-wordmark-dark.svg" alt="FYTA"></a>
+<a href="../../" class="brand">Documentation</a>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/">Tutorials</a><a href="../../guide/" aria-current="page">User guide</a></nav>
+<button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg><span>Search</span>
+<kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
+<main id="main" class="wrap"><div class="reader">
+<nav class="side" aria-label="User guide"><span class="category">Board and stackup</span><a href="../../guide/set-up-a-board/">Set up your own board</a><a href="../../guide/sandbox-board/">Build a sandbox board</a><a href="../../guide/stackup/">Check the stackup and vias</a><a href="../../guide/board-view/">Inspect the board</a><span class="category">Parts and power</span><a href="../../guide/heat-loads/">Enter heat loads</a><a href="../../guide/import-part-data/">Import part data</a><a aria-current="page" href="../../guide/package-models/">Choose a package model</a><a href="../../guide/heatsinks/">Fit a heatsink</a><span class="category">Cooling and solver</span><a href="../../guide/surroundings/">Set the cooling conditions</a><a href="../../guide/enclosures/">Model a box or cold plate</a><a href="../../guide/air-models/">Choose an air model</a><a href="../../guide/run/">Check the mesh and run</a><span class="category">Results and review</span><a href="../../guide/temperatures/">Read the temperature results</a><a href="../../guide/scenarios/">Compare scenarios</a><a href="../../guide/reports/">Prepare a report</a><a href="../../guide/troubleshooting/">Troubleshoot a run</a></nav>
+<article class="guide"><a class="back" href="../../guide/">← User guide</a>
+<h1>Choose a package model</h1><p class="summary">Match the thermal data to the case, leads or exposed pad and set a junction limit.</p><div class="lesson"><a class="worked" href="../../tutorials/first-simulation/"><span>Tutorial</span> Your first thermal simulation</a><a class="download" href="../../../../assets/docs/fyta/examples/KiCad_QFN_10W.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download QFN 10 W <small>ZIP</small></a></div>
+<details class="mobile-toc"><summary>On this page</summary><a href="#match-the-part-and-package">Match the part and package</a><a href="#choose-the-right-resistance">Choose the right resistance</a><a href="#confirm-which-model-ran">Confirm which model ran</a></details>
+<div class="prose"><p>The board calculation tells you how hot the copper gets. To estimate the temperature inside a component, FYTA needs a path from its junction to the board and another to the top of the case. The thermal table in the component data sheet is the place to start.</p>
+<h2 id="match-the-part-and-package">Match the part and package</h2>
+<p>Open <strong>QFN 10 W (KiCad)</strong>. On <strong>Parts</strong>, tick <strong>Parts with power only</strong> and find U1. Values in grey italics come from the design or the library. Hover over a cell to check where it came from. Typing a replacement overrides that value. Clear the edited cell to recover the underlying value.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/parts.png" aria-label="Enlarge image. U1 has thermal values in the design even though the Package cell is empty. Read the three resistance columns in order and check Tj max."><img loading="lazy" src="../../../../assets/docs/fyta/parts.png" alt="U1 has thermal values in the design even though the Package cell is empty. Read the three resistance columns in order and check Tj max."><i style="left:38.9%;top:70.5%;width:5.9%;height:22.7%"></i><i style="left:44.9%;top:70.5%;width:20.7%;height:22.7%"></i><i style="left:65.7%;top:70.5%;width:6.4%;height:22.7%"></i></a><figcaption>U1 has thermal values in the design even though the Package cell is empty. Read the three resistance columns in order and check Tj max.</figcaption></figure>
+<p>For your own part, use <strong>Package</strong> to select a starting model. The library represents an example device in that package. Check the manufacturer's exact part number, package suffix and exposed pad before keeping its values. <strong>Auto Setup</strong> can suggest values from the design and matching data sheets. Review the selected package column and the quoted text before applying them.</p>
+<h2 id="choose-the-right-resistance">Choose the right resistance</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Parts column</th>
+<th>Physical path</th>
+<th style="text-align:right">QFN example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>θJC</td>
+<td>Junction to the top of the case, including the path towards a case-mounted heatsink</td>
+<td style="text-align:right">5 °C/W</td>
+</tr>
+<tr>
+<td>θJB</td>
+<td>Junction to the board through the leads</td>
+<td style="text-align:right">3 °C/W</td>
+</tr>
+<tr>
+<td>θJC bot</td>
+<td>Junction to the underside tab or exposed pad</td>
+<td style="text-align:right">1 °C/W</td>
+</tr>
+<tr>
+<td>Tj max</td>
+<td>Junction limit for the component</td>
+<td style="text-align:right">125 °C</td>
+</tr>
+</tbody>
+</table></div>
+<p>Read the data sheet’s definition of <strong>case</strong>. For a power device it may mean the drain tab underneath. Entering that figure in the top column gives a case-mounted heatsink an unrealistically easy path to the junction.</p>
+<p>If you only have <strong>θJA</strong>, check <a href="../../tutorials/junction-to-ambient/">the JEDEC board exercise</a>. That figure includes the test board and its surroundings. Substituting it for θJB would count part of the board path again.</p>
+<h2 id="confirm-which-model-ran">Confirm which model ran</h2>
+<p>Run the QFN in 25 °C still air, horizontal with components up, radiation on, <strong>Correlations (fast)</strong> and <strong>Standard</strong> mesh. On <strong>Temperatures</strong>, scroll right to <strong>Model</strong>.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/heat-routes.png" aria-label="Enlarge image. FEM + 2R (exposed pad) confirms the underside path. About 7.31 W of U1’s 10 W travels through vias in the footprint."><img loading="lazy" src="../../../../assets/docs/fyta/heat-routes.png" alt="FEM + 2R (exposed pad) confirms the underside path. About 7.31 W of U1’s 10 W travels through vias in the footprint."><i style="left:32.5%;top:3.2%;width:9.0%;height:91.0%"></i><i style="left:75.6%;top:3.2%;width:23.7%;height:91.0%"></i></a><figcaption>FEM + 2R (exposed pad) confirms the underside path. About 7.31 W of U1’s 10 W travels through vias in the footprint.</figcaption></figure>
+<p>With the large centre pad and a bottom resistance, FYTA uses <strong>θJC bot</strong> in place of the path through all the leads. Check the result numerically. The part loses about <strong>0.44 W</strong> through its case, leaving <strong>9.56 W</strong> for the board. Across <strong>1 °C/W</strong> that gives a drop close to <strong>9.6 °C</strong>. The displayed junction and board temperatures differ by <strong>173.4 − 163.8 = 9.6 °C</strong>.</p>
+<p>If <strong>Model</strong> says <strong>FEM + pad tie</strong>, FYTA can spread heat between the pads but lacks a junction model. Check the package values before assessing a limit. For a physical case or lead measurement, use the <a href="../../tutorials/estimate-junction/">Ψ parameters for this installation</a>.</p>
+</div>
+<a class="next" href="../../guide/heatsinks/">Fit a heatsink <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#match-the-part-and-package">Match the part and package</a><a href="#choose-the-right-resistance">Choose the right resistance</a><a href="#confirm-which-model-ran">Confirm which model ran</a></nav>
+</div></main>
+<footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
+<span>FYTA v1.5.0</span>
+<a href="https://github.com/anarthrous-eda/FYTA/releases/latest">Download for Windows ↗</a></footer>
+<dialog aria-label="Search documentation">
+<div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg>
+<input type="search" id="query" aria-label="Search guides" placeholder="Search guides and tutorials" autofocus>
+<button id="close-search" aria-label="Close search">Esc</button></div>
+<div id="results"></div></dialog>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    var label = function () {
+      btn.setAttribute('aria-label', root.getAttribute('data-color') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+    label();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-color') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-color', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-color', e.matches ? 'dark' : 'light'); label(); }
+    });
+  })();
+</script><script>
+  /* Opened from disk (file://), a link to a folder shows a file listing rather
+     than the page: point such links at the folder's index.html. Online,
+     where the server does that itself, this does nothing. */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!/^([a-z]+:|#|\/\/)/i.test(h) && /\/$/.test(h)) a.setAttribute('href', h + 'index.html');
+    });
+  }
+</script>
+<script>
+document.querySelectorAll('.ba').forEach(function (ba) {
+  var r = ba.querySelector('input');
+  var set = function () { ba.style.setProperty('--pos', r.value + '%'); };
+  r.addEventListener('input', set); set();
+});
+document.querySelectorAll('[data-tabs]').forEach(function (root) {
+  var tabs = root.querySelectorAll('[role=tab]'), panels = root.querySelectorAll('[role=tabpanel]');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x, j) { x.setAttribute('aria-selected', i === j); panels[j].hidden = i !== j; });
+    });
+  });
+});
+</script>
+<script src="../../../../assets/docs/fyta/search.js"></script>
+<script src="../../../../assets/docs/docs.js"></script>
+</body></html>

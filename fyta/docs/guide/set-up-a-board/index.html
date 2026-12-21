@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Set up your own board · FYTA documentation</title>
-<meta name="description" content="Open a layout, check the stackup and enter the heat each part dissipates.">
+<meta name="description" content="Open a design, check the import and save a working copy for your first run.">
 <link rel="icon" href="../../../../assets/ta-icon.svg" type="image/svg+xml">
 
 <meta name="color-scheme" content="light dark">
@@ -67,59 +67,71 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <path d="m15 15 6 6"/></svg><span>Search</span>
 <kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
 <main id="main" class="wrap"><div class="reader">
-<nav class="side" aria-label="Documentation"><a class="category" href="../../tutorials/">Tutorials</a><span class="level beginner">Beginner</span><a href="../../tutorials/first-simulation/">Your first thermal simulation</a><a href="../../tutorials/regulator-loss/">Calculate regulator losses</a><a href="../../tutorials/junction-to-ambient/">Check a data sheet’s θJA</a><span class="level intermediate">Intermediate</span><a href="../../tutorials/copper-or-vias/">More copper or thermal vias?</a><a href="../../tutorials/heatsink-size/">Size a heatsink for U1</a><a href="../../tutorials/estimate-junction/">Estimate Tj from a case or pad</a><span class="level advanced">Advanced</span><a href="../../tutorials/wind-tunnel/">Check a wind tunnel result</a><a href="../../tutorials/populated-board/">Which row gets the fresh air?</a><a href="../../tutorials/vented-module/">Test a vented board stack</a><a class="category" href="../../guide/">User guide</a><a aria-current="page" href="../../guide/set-up-a-board/">Set up your own board</a><a href="../../guide/temperatures/">Read the temperature results</a><a href="../../guide/troubleshooting/">Troubleshoot a run</a></nav>
+<nav class="side" aria-label="User guide"><span class="category">Board and stackup</span><a aria-current="page" href="../../guide/set-up-a-board/">Set up your own board</a><a href="../../guide/sandbox-board/">Build a sandbox board</a><a href="../../guide/stackup/">Check the stackup and vias</a><a href="../../guide/board-view/">Inspect the board</a><span class="category">Parts and power</span><a href="../../guide/heat-loads/">Enter heat loads</a><a href="../../guide/import-part-data/">Import part data</a><a href="../../guide/package-models/">Choose a package model</a><a href="../../guide/heatsinks/">Fit a heatsink</a><span class="category">Cooling and solver</span><a href="../../guide/surroundings/">Set the cooling conditions</a><a href="../../guide/enclosures/">Model a box or cold plate</a><a href="../../guide/air-models/">Choose an air model</a><a href="../../guide/run/">Check the mesh and run</a><span class="category">Results and review</span><a href="../../guide/temperatures/">Read the temperature results</a><a href="../../guide/scenarios/">Compare scenarios</a><a href="../../guide/reports/">Prepare a report</a><a href="../../guide/troubleshooting/">Troubleshoot a run</a></nav>
 <article class="guide"><a class="back" href="../../guide/">← User guide</a>
-<h1>Set up your own board</h1><p class="summary">Open a layout, check the stackup and enter the heat each part dissipates.</p>
-<details class="mobile-toc"><summary>On this page</summary><a href="#open-the-layout">Open the layout</a><a href="#check-the-stackup">Check the stackup</a><a href="#enter-the-heat-load">Enter the heat load</a><a href="#choose-the-cooling-conditions">Choose the cooling conditions</a></details>
-<div class="prose"><h2 id="open-the-layout">Open the layout</h2>
-<p>Extract the <a href="https://github.com/anarthrous-eda/FYTA/releases/latest">Windows release</a> to a writable folder and run <strong>FYTA.exe</strong>. Keep the application files together. Open a copy of your layout in a folder where FYTA can save its project file.</p>
+<h1>Set up your own board</h1><p class="summary">Open a design, check the import and save a working copy for your first run.</p><div class="lesson"><a class="worked" href="../../tutorials/first-simulation/"><span>Tutorial</span> Your first thermal simulation</a><a class="download" href="../../../../assets/docs/fyta/examples/KiCad_QFN_10W.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download QFN 10 W <small>ZIP</small></a></div>
+<details class="mobile-toc"><summary>On this page</summary><a href="#open-the-layout">Open the layout</a><a href="#keep-the-starting-setup">Keep the starting setup</a><a href="#check-the-stackup">Check the stackup</a><a href="#enter-the-heat-load">Enter the heat load</a><a href="#choose-the-cooling-conditions">Choose the cooling conditions</a></details>
+<div class="prose"><p>FYTA estimates the temperatures a board reaches when the heat it loses balances the heat it generates. Pick an operating condition you can describe in watts and degrees. A useful first question is whether U1 can dissipate <strong>10 W continuously</strong> in still air at <strong>25 °C</strong>. A short start-up pulse needs a different analysis.</p>
+<h2 id="open-the-layout">Open the layout</h2>
+<p>Extract the <a href="https://github.com/anarthrous-eda/FYTA/releases/tag/v1.5.0">Windows release for this guide</a> to a writable folder, keep its files together and run <strong>FYTA.exe</strong>. Extract the example ZIP separately. For the worked check, use <strong>Open Design</strong> and select <code>ExampleDesigns/KiCad_QFN_10W/KiCad_QFN_10W.kicad_pcb</code>.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/launcher.png" aria-label="Enlarge image. Open Design reads an existing layout. Use New Sandbox Board when you only have a mechanical outline and a power estimate."><img loading="lazy" src="../../../../assets/docs/fyta/launcher.png" alt="Open Design reads an existing layout. Use New Sandbox Board when you only have a mechanical outline and a power estimate."><i style="left:26.4%;top:81.0%;width:8.5%;height:4.5%"></i><i style="left:53.0%;top:81.0%;width:11.8%;height:4.5%"></i></a><figcaption>Open Design reads an existing layout. Use New Sandbox Board when you only have a mechanical outline and a power estimate.</figcaption></figure>
 <div class="table-scroll"><table>
 <thead>
 <tr>
-<th>What you have</th>
-<th>Where to start</th>
+<th>Starting point</th>
+<th>What to open</th>
+<th>First check</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Altium</td>
-<td><strong>File &gt; Open Design</strong> and select the <code>.PrjPcb</code> or <code>.PcbDoc</code>.</td>
+<td><strong>File &gt; Open Design</strong> with a <code>.PrjPcb</code> or <code>.PcbDoc</code></td>
+<td>Check the fitted parts for the intended variant.</td>
 </tr>
 <tr>
 <td>KiCad</td>
-<td><strong>File &gt; Open Design</strong> and select the <code>.kicad_pro</code> or <code>.kicad_pcb</code>.</td>
+<td><strong>File &gt; Open Design</strong> with a <code>.kicad_pro</code> or <code>.kicad_pcb</code></td>
+<td>Keep the schematic and models with the board.</td>
 </tr>
 <tr>
 <td>Allegro</td>
-<td><strong>File &gt; Open Design</strong> and select the <code>.brd</code>. Check the default stackup against the fabrication drawing.</td>
+<td><strong>File &gt; Open Design</strong> with a 16.0–17.5 <code>.brd</code></td>
+<td>Replace assumed layer thicknesses and materials using fabrication data.</td>
 </tr>
 <tr>
 <td>Gerber and drill files</td>
-<td><strong>File &gt; Open Gerber Design</strong> then <strong>File &gt; Import &gt; Pick-and-Place</strong> for the parts.</td>
+<td><strong>File &gt; Open Gerber Design</strong></td>
+<td>Check each layer assignment, plated holes, outline and stackup before saving.</td>
 </tr>
 <tr>
-<td>No layout yet</td>
-<td><strong>File &gt; New Sandbox Board</strong>. Press <strong>E</strong> for editor mode and <strong>P</strong> to place a part.</td>
+<td>No layout</td>
+<td><a href="../sandbox-board/">Build a sandbox board</a></td>
+<td>Estimate the size, plane coverage and positions of the hot parts.</td>
 </tr>
 </tbody>
 </table></div>
-<p>FYTA saves the setup beside the board in a <code>.fyta</code> file. Use <strong>File &gt; Save Project As</strong> to keep a separate version before making changes.</p>
-<h2 id="check-the-stackup">Check the stackup</h2>
-<p>Open <strong>Stackup</strong>. Check the layer order, copper thicknesses and distances between layers. Use the fabricator's figures where available. A plane close to a hot part can spread heat very differently from an identical plane further away.</p>
-<h2 id="enter-the-heat-load">Enter the heat load</h2>
-<p>On <strong>Parts</strong>, enter each part's loss in the <strong>Power</strong> column. For example, a linear regulator delivering 0.5 A at 5 V from a 12 V supply dissipates approximately <strong>3.5 W</strong>. Its load receives another 2.5 W. Enter only the 3.5 W in the regulator's row.</p>
+<p>If the Gerbers contain no components, use <strong>File &gt; Import &gt; Pick-and-Place</strong>. Check a connector near one corner and a part on the opposite face against the drawing. If one lines up but the other does not, check units, origin, rotation and side before assigning any watts.</p>
+<h2 id="keep-the-starting-setup">Keep the starting setup</h2>
+<p>FYTA saves edits as you make them. For a CAD layout the default <code>.fyta</code> file sits beside the design. A sandbox board lives in its <code>.fyta</code> file.</p>
 <ul>
-<li>Type <code>350mW</code> or <code>0.35</code> for a 350 mW loss.</li>
-<li>Check the total against your expected board losses.</li>
-<li>Select a package or enter its junction-to-board and junction-to-case thermal resistances. Use the component data sheet for <strong>Tj max</strong>.</li>
+<li><strong>Save Project As</strong> (<strong>Ctrl+Shift+S</strong>) moves your work into a new setup. Give the QFN trial a name such as <code>U1-still-air.fyta</code>. The CAD layout stays where it is.</li>
+<li><strong>Save a Copy</strong> takes a snapshot and leaves the current setup open.</li>
+<li><strong>Save</strong> (<strong>Ctrl+S</strong>) tells you where the active setup was saved. Reopen that file to resume the trial.</li>
 </ul>
-<p>If you know the input and output currents, <a href="../../tutorials/regulator-loss/">calculate the regulator’s loss from its supply rails</a>. If the data sheet gives only θJA, <a href="../../tutorials/junction-to-ambient/">check what the test board contributes</a> before choosing a package model.</p>
+<h2 id="check-the-stackup">Check the stackup</h2>
+<p>On <strong>Board</strong>, confirm the outline and layer order. The QFN has four copper layers, starting at <strong>F.Cu</strong> and ending at <strong>B.Cu</strong>. On <strong>Stackup</strong>, compare the spacing to the fabrication drawing. A thin dielectric between the package and a plane can change the result even when the total thickness is correct.</p>
+<h2 id="enter-the-heat-load">Enter the heat load</h2>
+<p>On <strong>Parts</strong>, clear the filters. This board has nine parts. U1 alone dissipates <strong>10 W</strong> and has a <strong>125 °C</strong> junction limit. The capacitors have no assigned loss.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/qfn-parts.png" aria-label="Enlarge image. The count includes C1 to C8. The power total at the top counts only U1. Check both before filtering the table."><img loading="lazy" src="../../../../assets/docs/fyta/qfn-parts.png" alt="The count includes C1 to C8. The power total at the top counts only U1. Check both before filtering the table."><i style="left:84.5%;top:1.5%;width:15.0%;height:8.0%"></i><i style="left:84.9%;top:17.7%;width:5.5%;height:7.0%"></i><i style="left:40.1%;top:25.0%;width:7.9%;height:13.0%"></i></a><figcaption>The count includes C1 to C8. The power total at the top counts only U1. Check both before filtering the table.</figcaption></figure>
+<p>For your own design, <a href="../heat-loads/">enter the losses</a> at the operating point you chose. A regulator that supplies a load can pass much more power than it dissipates.</p>
 <h2 id="choose-the-cooling-conditions">Choose the cooling conditions</h2>
-<p>On <strong>Conditions</strong>, set the ambient temperature and orientation under <strong>Surroundings</strong>. Choose still or moving air under <strong>Convection</strong>. Start with <strong>Correlations (fast)</strong> on the <strong>Air model</strong> page.</p>
-<p>Open <strong>Checklist</strong>. Follow <strong>Fix on</strong> for each high-priority issue and review assumptions about materials, vias and cooling. Press <strong>F5</strong> and <a href="../temperatures/">check the results</a>.</p>
+<p>On <strong>Conditions</strong>, choose <strong>Correlations (fast)</strong>, horizontal with the components up, natural convection at <strong>25 °C</strong>, radiation on and <strong>Standard</strong> mesh quality. Review <strong>Checklist</strong> and press <strong>F5</strong>. For the example, keep the assumed materials and plating unchanged.</p>
+<p>On <strong>Temperatures</strong>, expect a junction near <strong>173.4 °C</strong>. That exceeds the limit by <strong>48.4 °C</strong>. Keep this result as a reference for <a href="../surroundings/">changing the cooling</a>.</p>
 </div>
-<a class="next" href="../../guide/temperatures/">Read the temperature results <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#open-the-layout">Open the layout</a><a href="#check-the-stackup">Check the stackup</a><a href="#enter-the-heat-load">Enter the heat load</a><a href="#choose-the-cooling-conditions">Choose the cooling conditions</a></nav>
+<a class="next" href="../../guide/sandbox-board/">Build a sandbox board <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#open-the-layout">Open the layout</a><a href="#keep-the-starting-setup">Keep the starting setup</a><a href="#check-the-stackup">Check the stackup</a><a href="#enter-the-heat-load">Enter the heat load</a><a href="#choose-the-cooling-conditions">Choose the cooling conditions</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
 <span>FYTA v1.5.0</span>

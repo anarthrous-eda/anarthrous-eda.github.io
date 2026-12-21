@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en-GB" style="--accent:#A34532;--accent-hi:#db988a;--bright:#ff7a1a;--r1:#1b2a8c;--r2:#00a6d6;--r3:#ff7a1a;--r4:#e8261b;--ramp:linear-gradient(90deg,#1b2a8c,#00a6d6,#ffe14d,#ff7a1a,#e8261b);--ramp-text:linear-gradient(90deg,#00a6d6,#ffe14d,#ff7a1a,#e8261b);">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check the mesh and run · FYTA documentation</title>
+<meta name="description" content="Review assumptions and see how mesh quality affects the result.">
+<link rel="icon" href="../../../../assets/ta-icon.svg" type="image/svg+xml">
+
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-color', dark ? 'dark' : 'light');
+  })();
+</script>
+<style>/* before / after */
+.ba{position:relative;overflow:hidden;user-select:none;line-height:0;border-radius:inherit}
+.ba>img,.ba-before img{display:block;width:100%;height:auto}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-before img{width:100%;height:100%}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}
+.ba-handle span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.ba-handle span::before{content:"\2039\00a0\203A";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 20px/1 system-ui;color:#111}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-tag{position:absolute;bottom:14px;font:600 12px/1 Inter,"Segoe UI",system-ui;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px}
+
+html[data-color="dark"]{--paper:#2a2b2f;--card:#323438;--ink:#ecebe6;--muted:#adaaa3;--line:#45474d;--tx-accent:var(--accent-hi);--hl:color-mix(in srgb,var(--accent-hi) 30%,transparent)}
+html[data-color="dark"] .pill{background:#3c3e43;color:#c6c3bb}
+html[data-color="dark"] .pill.released{background:#33473a;color:#a6dcb2}
+html[data-color="dark"] .pill.pre{background:#4a3d30;color:#f3c18a}
+html[data-color="dark"] .pill.early{background:#333e57;color:#bccafc}
+a.pill.version{text-decoration:none;font-variant-numeric:tabular-nums}
+a.pill.version:hover{color:var(--ink)}
+.pill.version[hidden]{display:none}
+.spec dd.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html[data-color="dark"] .fig .img,html[data-color="dark"] .feat .vis,html[data-color="dark"] .compare .vis{background:#1f2023}
+html[data-color="dark"] .vfig{background:#1f2023;border-color:var(--line)}
+html[data-color="dark"] .vfig img{filter:invert(.88) hue-rotate(180deg) saturate(1.3)}
+html[data-color="dark"] .btn.ghost{border-color:#6a6c72}
+html[data-color="dark"] .code{background:#1c1d20;border-color:var(--line)}
+html[data-color="dark"] table.v th{border-bottom-color:#73757b}
+html[data-color="dark"] .nav{background:rgba(42,43,47,.94);backdrop-filter:blur(10px)}
+html[data-color="dark"] .cta .btn{color:#121418}
+html[data-color="dark"] .cta .btn.ghost{color:#fff}
+html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display:none!important}
+.theme-toggle{width:38px;height:38px;flex:none;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.theme-toggle:hover{color:var(--ink);border-color:var(--ink)}
+.theme-toggle:focus-visible{outline:2px solid var(--tx-accent);outline-offset:2px}
+.theme-toggle svg{width:18px;height:18px}
+</style>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css">
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"></div><div class="wrap mast">
+<a class="identity" href="../../../" aria-label="FYTA overview">
+<img class="gem" src="../../../../assets/copperhead-gem.svg" alt="">
+<img class="on-light" src="../../../../assets/fyta-wordmark.svg" alt="FYTA">
+<img class="on-dark" src="../../../../assets/fyta-wordmark-dark.svg" alt="FYTA"></a>
+<a href="../../" class="brand">Documentation</a>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/">Tutorials</a><a href="../../guide/" aria-current="page">User guide</a></nav>
+<button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg><span>Search</span>
+<kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
+<main id="main" class="wrap"><div class="reader">
+<nav class="side" aria-label="User guide"><span class="category">Board and stackup</span><a href="../../guide/set-up-a-board/">Set up your own board</a><a href="../../guide/sandbox-board/">Build a sandbox board</a><a href="../../guide/stackup/">Check the stackup and vias</a><a href="../../guide/board-view/">Inspect the board</a><span class="category">Parts and power</span><a href="../../guide/heat-loads/">Enter heat loads</a><a href="../../guide/import-part-data/">Import part data</a><a href="../../guide/package-models/">Choose a package model</a><a href="../../guide/heatsinks/">Fit a heatsink</a><span class="category">Cooling and solver</span><a href="../../guide/surroundings/">Set the cooling conditions</a><a href="../../guide/enclosures/">Model a box or cold plate</a><a href="../../guide/air-models/">Choose an air model</a><a aria-current="page" href="../../guide/run/">Check the mesh and run</a><span class="category">Results and review</span><a href="../../guide/temperatures/">Read the temperature results</a><a href="../../guide/scenarios/">Compare scenarios</a><a href="../../guide/reports/">Prepare a report</a><a href="../../guide/troubleshooting/">Troubleshoot a run</a></nav>
+<article class="guide"><a class="back" href="../../guide/">← User guide</a>
+<h1>Check the mesh and run</h1><p class="summary">Review assumptions and see how mesh quality affects the result.</p><div class="lesson"><a class="worked" href="../../tutorials/first-simulation/"><span>Tutorial</span> Your first thermal simulation</a><a class="download" href="../../../../assets/docs/fyta/examples/KiCad_QFN_10W.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download QFN 10 W <small>ZIP</small></a></div>
+<details class="mobile-toc"><summary>On this page</summary><a href="#review-the-checklist">Review the Checklist</a><a href="#size-the-board-mesh">Size the board mesh</a><a href="#run-and-check-convergence">Run and check convergence</a><a href="#test-the-mesh-against-the-decision">Test the mesh against the decision</a></details>
+<div class="prose"><p>A completed solve answers the question you set up. Before relying on the answer, check the assumptions in the inputs, whether the calculation settled and how much a finer board mesh changes the quantity you care about.</p>
+<h2 id="review-the-checklist">Review the Checklist</h2>
+<p>Open <strong>QFN 10 W (KiCad)</strong> in a fresh working copy. Select <strong>Checklist</strong>. Read <strong>Affects</strong> before deciding how to handle an item. An unknown package can prevent a junction check even when the copper temperature remains useful.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/checklist.png" aria-label="Enlarge image. The QFN uses assumed laminate and via plating. The Fix on buttons lead to Stackup and Conditions. Read the details for the selected item below the table."><img loading="lazy" src="../../../../assets/docs/fyta/checklist.png" alt="The QFN uses assumed laminate and via plating. The Fix on buttons lead to Stackup and Conditions. Read the details for the selected item below the table."><i style="left:1.0%;top:29.4%;width:57.6%;height:18.1%"></i><i style="left:78.3%;top:29.4%;width:11.6%;height:18.1%"></i><i style="left:1.2%;top:72.1%;width:97.4%;height:25.3%"></i></a><figcaption>The QFN uses assumed laminate and via plating. The Fix on buttons lead to Stackup and Conditions. Read the details for the selected item below the table.</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>How to proceed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>High</td>
+<td>Resolve missing inputs such as heat loads before interpreting the affected result.</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>Check the assumption against the assembly. For unknown laminate, try plausible alternatives and record the range.</td>
+</tr>
+<tr>
+<td>Low</td>
+<td>Check refinements, especially where they affect a dominant heat path.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use <strong>Fix on</strong> to go to the relevant controls, then <strong>Check again</strong>. <strong>Dismiss</strong> records that you accept an item. It leaves the underlying physical input unchanged. Use <strong>Show dismissed</strong> to review earlier decisions. For this example leave the supplied assumptions in place so you can reproduce the numbers below.</p>
+<h2 id="size-the-board-mesh">Size the board mesh</h2>
+<p>On <strong>Conditions &gt; Mesh</strong>, start at <strong>Standard</strong> with <strong>Copper in the mesh</strong> set to <strong>Automatic</strong>. A finite element mesh divides the board into small triangles. FYTA can follow copper boundaries directly or use the share of copper inside each triangle on dense layers.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/page-mesh.png" aria-label="Enlarge image. Quality controls the solid board. Leave Largest triangle at automatic and keep the copper simplification unchanged for this comparison."><img loading="lazy" src="../../../../assets/docs/fyta/page-mesh.png" alt="Quality controls the solid board. Leave Largest triangle at automatic and keep the copper simplification unchanged for this comparison."><i style="left:42.4%;top:19.9%;width:55.6%;height:11.9%"></i><i style="left:42.4%;top:33.1%;width:55.6%;height:22.1%"></i></a><figcaption>Quality controls the solid board. Leave Largest triangle at automatic and keep the copper simplification unchanged for this comparison.</figcaption></figure>
+<p>A smaller <strong>Largest triangle</strong> can resolve more detail. <strong>Simplify copper by</strong> controls how much detail the geometry retains before solving. A finer mesh cannot put back a small feature that is missing from the geometry. Inspect the relevant pad, gap and vias on <a href="../board-view/">Board</a> first.</p>
+<h2 id="run-and-check-convergence">Run and check convergence</h2>
+<p>Use <strong>Correlations (fast)</strong>, <strong>10 W</strong> at U1, <strong>25 °C</strong> still air, components facing up, radiation on. Press <strong>Run</strong> or <strong>F5</strong>. Follow the stages in the progress window. <strong>Stop</strong> takes effect after the current step.</p>
+<p>On <strong>Temperatures</strong>, read <strong>Model</strong>. Check the mesh description, solver status and energy balance error. Review the listed assumptions and check <strong>Messages</strong> if an iteration limit was reached.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/model-notes.png" aria-label="Enlarge image. The solver reports convergence and a small energy balance error. The final line of the bottom-face calculation also flags a correlation outside its range."><img loading="lazy" src="../../../../assets/docs/fyta/model-notes.png" alt="The solver reports convergence and a small energy balance error. The final line of the bottom-face calculation also flags a correlation outside its range."><i style="left:2.0%;top:21.6%;width:92.5%;height:11.8%"></i><i style="left:2.0%;top:33.4%;width:92.5%;height:17.0%"></i></a><figcaption>The solver reports convergence and a small energy balance error. The final line of the bottom-face calculation also flags a correlation outside its range.</figcaption></figure>
+<p>Here the numerical solution has settled, but the bottom-face correlation is outside its stated range. Treat that as uncertainty in the cooling prediction. Increasing the number of triangles will not extend the range of a convection formula.</p>
+<h2 id="test-the-mesh-against-the-decision">Test the mesh against the decision</h2>
+<p>Record the two temperatures, change only <strong>Mesh &gt; Quality</strong> to <strong>Fine</strong> and run again.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Board mesh</th>
+<th style="text-align:right">F.Cu maximum</th>
+<th style="text-align:right">U1 junction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standard</td>
+<td style="text-align:right">166.2 °C</td>
+<td style="text-align:right">173.4 °C</td>
+</tr>
+<tr>
+<td>Fine</td>
+<td style="text-align:right">166.5 °C</td>
+<td style="text-align:right">173.7 °C</td>
+</tr>
+</tbody>
+</table></div>
+<p>The unrounded junction change is about <strong>0.35 K</strong>. Both runs exceed the <strong>125 °C</strong> limit by more than 48 °C. Further mesh refinement is unlikely to reverse that decision. If your available margin were only 0.3 K, the same change would merit investigation.</p>
+<p>Restore <strong>Standard</strong> for the other examples. For a solved air run, check the <a href="../air-models/">air grid and solve quality</a> as a separate test.</p>
+</div>
+<a class="next" href="../../guide/temperatures/">Read the temperature results <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#review-the-checklist">Review the Checklist</a><a href="#size-the-board-mesh">Size the board mesh</a><a href="#run-and-check-convergence">Run and check convergence</a><a href="#test-the-mesh-against-the-decision">Test the mesh against the decision</a></nav>
+</div></main>
+<footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
+<span>FYTA v1.5.0</span>
+<a href="https://github.com/anarthrous-eda/FYTA/releases/latest">Download for Windows ↗</a></footer>
+<dialog aria-label="Search documentation">
+<div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg>
+<input type="search" id="query" aria-label="Search guides" placeholder="Search guides and tutorials" autofocus>
+<button id="close-search" aria-label="Close search">Esc</button></div>
+<div id="results"></div></dialog>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    var label = function () {
+      btn.setAttribute('aria-label', root.getAttribute('data-color') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+    label();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-color') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-color', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-color', e.matches ? 'dark' : 'light'); label(); }
+    });
+  })();
+</script><script>
+  /* Opened from disk (file://), a link to a folder shows a file listing rather
+     than the page: point such links at the folder's index.html. Online,
+     where the server does that itself, this does nothing. */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!/^([a-z]+:|#|\/\/)/i.test(h) && /\/$/.test(h)) a.setAttribute('href', h + 'index.html');
+    });
+  }
+</script>
+<script>
+document.querySelectorAll('.ba').forEach(function (ba) {
+  var r = ba.querySelector('input');
+  var set = function () { ba.style.setProperty('--pos', r.value + '%'); };
+  r.addEventListener('input', set); set();
+});
+document.querySelectorAll('[data-tabs]').forEach(function (root) {
+  var tabs = root.querySelectorAll('[role=tab]'), panels = root.querySelectorAll('[role=tabpanel]');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x, j) { x.setAttribute('aria-selected', i === j); panels[j].hidden = i !== j; });
+    });
+  });
+});
+</script>
+<script src="../../../../assets/docs/fyta/search.js"></script>
+<script src="../../../../assets/docs/docs.js"></script>
+</body></html>

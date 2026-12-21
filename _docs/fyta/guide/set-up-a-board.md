@@ -1,33 +1,43 @@
+FYTA estimates the temperatures a board reaches when the heat it loses balances the heat it generates. Pick an operating condition you can describe in watts and degrees. A useful first question is whether U1 can dissipate **10 W continuously** in still air at **25 °C**. A short start-up pulse needs a different analysis.
+
 ## Open the layout
 
-Extract the [Windows release](https://github.com/anarthrous-eda/FYTA/releases/latest) to a writable folder and run **FYTA.exe**. Keep the application files together. Open a copy of your layout in a folder where FYTA can save its project file.
+Extract the [Windows release for this guide](https://github.com/anarthrous-eda/FYTA/releases/tag/v1.5.0) to a writable folder, keep its files together and run **FYTA.exe**. Extract the example ZIP separately. For the worked check, use **Open Design** and select `ExampleDesigns/KiCad_QFN_10W/KiCad_QFN_10W.kicad_pcb`.
 
-| What you have | Where to start |
-| --- | --- |
-| Altium | **File > Open Design** and select the `.PrjPcb` or `.PcbDoc`. |
-| KiCad | **File > Open Design** and select the `.kicad_pro` or `.kicad_pcb`. |
-| Allegro | **File > Open Design** and select the `.brd`. Check the default stackup against the fabrication drawing. |
-| Gerber and drill files | **File > Open Gerber Design** then **File > Import > Pick-and-Place** for the parts. |
-| No layout yet | **File > New Sandbox Board**. Press **E** for editor mode and **P** to place a part. |
+![Open Design reads an existing layout. Use New Sandbox Board when you only have a mechanical outline and a power estimate.](launcher.png "26.4 81 8.5 4.5,53 81 11.8 4.5")
 
-FYTA saves the setup beside the board in a `.fyta` file. Use **File > Save Project As** to keep a separate version before making changes.
+| Starting point | What to open | First check |
+| --- | --- | --- |
+| Altium | **File > Open Design** with a `.PrjPcb` or `.PcbDoc` | Check the fitted parts for the intended variant. |
+| KiCad | **File > Open Design** with a `.kicad_pro` or `.kicad_pcb` | Keep the schematic and models with the board. |
+| Allegro | **File > Open Design** with a 16.0–17.5 `.brd` | Replace assumed layer thicknesses and materials using fabrication data. |
+| Gerber and drill files | **File > Open Gerber Design** | Check each layer assignment, plated holes, outline and stackup before saving. |
+| No layout | [Build a sandbox board](../sandbox-board/) | Estimate the size, plane coverage and positions of the hot parts. |
+
+If the Gerbers contain no components, use **File > Import > Pick-and-Place**. Check a connector near one corner and a part on the opposite face against the drawing. If one lines up but the other does not, check units, origin, rotation and side before assigning any watts.
+
+## Keep the starting setup
+
+FYTA saves edits as you make them. For a CAD layout the default `.fyta` file sits beside the design. A sandbox board lives in its `.fyta` file.
+
+- **Save Project As** (**Ctrl+Shift+S**) moves your work into a new setup. Give the QFN trial a name such as `U1-still-air.fyta`. The CAD layout stays where it is.
+- **Save a Copy** takes a snapshot and leaves the current setup open.
+- **Save** (**Ctrl+S**) tells you where the active setup was saved. Reopen that file to resume the trial.
 
 ## Check the stackup
 
-Open **Stackup**. Check the layer order, copper thicknesses and distances between layers. Use the fabricator's figures where available. A plane close to a hot part can spread heat very differently from an identical plane further away.
+On **Board**, confirm the outline and layer order. The QFN has four copper layers, starting at **F.Cu** and ending at **B.Cu**. On **Stackup**, compare the spacing to the fabrication drawing. A thin dielectric between the package and a plane can change the result even when the total thickness is correct.
 
 ## Enter the heat load
 
-On **Parts**, enter each part's loss in the **Power** column. For example, a linear regulator delivering 0.5 A at 5 V from a 12 V supply dissipates approximately **3.5 W**. Its load receives another 2.5 W. Enter only the 3.5 W in the regulator's row.
+On **Parts**, clear the filters. This board has nine parts. U1 alone dissipates **10 W** and has a **125 °C** junction limit. The capacitors have no assigned loss.
 
-- Type `350mW` or `0.35` for a 350 mW loss.
-- Check the total against your expected board losses.
-- Select a package or enter its junction-to-board and junction-to-case thermal resistances. Use the component data sheet for **Tj max**.
+![The count includes C1 to C8. The power total at the top counts only U1. Check both before filtering the table.](qfn-parts.png "84.5 1.5 15 8,84.9 17.7 5.5 7,40.1 25 7.9 13")
 
-If you know the input and output currents, [calculate the regulator’s loss from its supply rails](../../tutorials/regulator-loss/). If the data sheet gives only θJA, [check what the test board contributes](../../tutorials/junction-to-ambient/) before choosing a package model.
+For your own design, [enter the losses](../heat-loads/) at the operating point you chose. A regulator that supplies a load can pass much more power than it dissipates.
 
 ## Choose the cooling conditions
 
-On **Conditions**, set the ambient temperature and orientation under **Surroundings**. Choose still or moving air under **Convection**. Start with **Correlations (fast)** on the **Air model** page.
+On **Conditions**, choose **Correlations (fast)**, horizontal with the components up, natural convection at **25 °C**, radiation on and **Standard** mesh quality. Review **Checklist** and press **F5**. For the example, keep the assumed materials and plating unchanged.
 
-Open **Checklist**. Follow **Fix on** for each high-priority issue and review assumptions about materials, vias and cooling. Press **F5** and [check the results](../temperatures/).
+On **Temperatures**, expect a junction near **173.4 °C**. That exceeds the limit by **48.4 °C**. Keep this result as a reference for [changing the cooling](../surroundings/).

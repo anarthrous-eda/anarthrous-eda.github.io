@@ -51,7 +51,8 @@ HOTPARTS = """
 # top layer changed from bare to partial, as a user would for a routed layer.
 SANDBOX = """
 <div class="w-cap">
-  <div class="w-head"><span>Sandbox board</span><span>80 &times; 60 mm &middot; 4-layer, 1.6 mm</span></div>
+  <div class="w-head"><span>Sandbox board</span>
+    <span style="text-transform:none">80 &times; 60 mm &middot; 4-layer, 1.6 mm</span></div>
   <table>
     <tr><th>Layer</th><th>Copper</th><th>Fill</th><th>Net</th></tr>
     <tr><td>Top</td><td>35 &micro;m</td><td><span class="st warn">Partial 30 %</span></td><td>GND</td></tr>

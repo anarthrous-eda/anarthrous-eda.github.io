@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Read the temperature results · FYTA documentation</title>
-<meta name="description" content="Distinguish copper and junction temperatures, check margins and interpret the thermal budget.">
+<meta name="description" content="Check the junction margin, thermal budget and heat balance.">
 <link rel="icon" href="../../../../assets/ta-icon.svg" type="image/svg+xml">
 
 <meta name="color-scheme" content="light dark">
@@ -67,54 +67,92 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <path d="m15 15 6 6"/></svg><span>Search</span>
 <kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
 <main id="main" class="wrap"><div class="reader">
-<nav class="side" aria-label="Documentation"><a class="category" href="../../tutorials/">Tutorials</a><span class="level beginner">Beginner</span><a href="../../tutorials/first-simulation/">Your first thermal simulation</a><a href="../../tutorials/regulator-loss/">Calculate regulator losses</a><a href="../../tutorials/junction-to-ambient/">Check a data sheet’s θJA</a><span class="level intermediate">Intermediate</span><a href="../../tutorials/copper-or-vias/">More copper or thermal vias?</a><a href="../../tutorials/heatsink-size/">Size a heatsink for U1</a><a href="../../tutorials/estimate-junction/">Estimate Tj from a case or pad</a><span class="level advanced">Advanced</span><a href="../../tutorials/wind-tunnel/">Check a wind tunnel result</a><a href="../../tutorials/populated-board/">Which row gets the fresh air?</a><a href="../../tutorials/vented-module/">Test a vented board stack</a><a class="category" href="../../guide/">User guide</a><a href="../../guide/set-up-a-board/">Set up your own board</a><a aria-current="page" href="../../guide/temperatures/">Read the temperature results</a><a href="../../guide/troubleshooting/">Troubleshoot a run</a></nav>
+<nav class="side" aria-label="User guide"><span class="category">Board and stackup</span><a href="../../guide/set-up-a-board/">Set up your own board</a><a href="../../guide/sandbox-board/">Build a sandbox board</a><a href="../../guide/stackup/">Check the stackup and vias</a><a href="../../guide/board-view/">Inspect the board</a><span class="category">Parts and power</span><a href="../../guide/heat-loads/">Enter heat loads</a><a href="../../guide/import-part-data/">Import part data</a><a href="../../guide/package-models/">Choose a package model</a><a href="../../guide/heatsinks/">Fit a heatsink</a><span class="category">Cooling and solver</span><a href="../../guide/surroundings/">Set the cooling conditions</a><a href="../../guide/enclosures/">Model a box or cold plate</a><a href="../../guide/air-models/">Choose an air model</a><a href="../../guide/run/">Check the mesh and run</a><span class="category">Results and review</span><a aria-current="page" href="../../guide/temperatures/">Read the temperature results</a><a href="../../guide/scenarios/">Compare scenarios</a><a href="../../guide/reports/">Prepare a report</a><a href="../../guide/troubleshooting/">Troubleshoot a run</a></nav>
 <article class="guide"><a class="back" href="../../guide/">← User guide</a>
-<h1>Read the temperature results</h1><p class="summary">Distinguish copper and junction temperatures, check margins and interpret the thermal budget.</p>
+<h1>Read the temperature results</h1><p class="summary">Check the junction margin, thermal budget and heat balance.</p><div class="lesson"><a class="worked" href="../../tutorials/estimate-junction/"><span>Tutorial</span> Estimate Tj from a case or pad</a><a class="download" href="../../../../assets/docs/fyta/examples/KiCad_QFN_10W.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download QFN 10 W <small>ZIP</small></a></div>
 <details class="mobile-toc"><summary>On this page</summary><a href="#find-the-hot-part">Find the hot part</a><a href="#work-out-the-margin">Work out the margin</a><a href="#understand-budget-used">Understand budget used</a><a href="#check-the-model">Check the model</a></details>
-<div class="prose"><h2 id="find-the-hot-part">Find the hot part</h2>
-<p>Open <strong>Temperatures</strong> after a run. Look for parts marked <strong>Fail</strong>, then check the parts using at least <strong>85%</strong> of their budget. The row with the highest budget use can be different from the part with the highest temperature because each part can have its own limit.</p>
+<div class="prose"><p>Read <strong>Temperatures</strong> in two passes. First find the part closest to its limit. Then trace how the heat leaves the assembly. The first check tells you where to act. The second helps you choose what to change.</p>
+<h2 id="find-the-hot-part">Find the hot part</h2>
+<p>Start with the <a href="../set-up-a-board/">QFN still-air result</a>. Check the <strong>RESULTS</strong> caption for the air model and make sure the run is current. Look for <strong>Fail</strong> and <strong>Warn</strong> on <strong>Temperatures</strong>. Check unchecked parts separately. A missing limit or junction model leaves a question open.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Reading</th>
-<th>What it tells you</th>
+<th>Location in this example</th>
+<th style="text-align:right">Still air</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Flame on the 2D board</td>
-<td>Hottest point on the displayed layer</td>
+<td>F.Cu maximum</td>
+<td>Hottest point anywhere on the top layer</td>
+<td style="text-align:right">166.2 °C</td>
 </tr>
 <tr>
 <td>T board</td>
-<td>Board temperature under the part</td>
+<td>Board beneath U1</td>
+<td style="text-align:right">163.8 °C</td>
 </tr>
 <tr>
 <td>T case</td>
-<td>Estimated case temperature</td>
+<td>U1 case top</td>
+<td style="text-align:right">171.2 °C</td>
 </tr>
 <tr>
 <td>Tj</td>
-<td>Estimated junction temperature inside the part</td>
+<td>Junction inside U1</td>
+<td style="text-align:right">173.4 °C</td>
 </tr>
 <tr>
 <td>Tj max</td>
-<td>Junction limit supplied for that part</td>
+<td>Specified junction limit</td>
+<td style="text-align:right">125 °C</td>
 </tr>
 </tbody>
 </table></div>
-<p>To compare with a thermocouple, <a href="../../tutorials/estimate-junction/">estimate Tj from the case top or a lead pad</a>. Hover over <strong>ΨJB</strong> for the pad or board position used in the calculation.</p>
+<p>The part with the highest <strong>Tj</strong> need not be the closest to failure. A 95 °C part with a 100 °C limit has less margin than a 110 °C part rated to 150 °C. Match the designator and limit within each row.</p>
 <h2 id="work-out-the-margin">Work out the margin</h2>
-<p>Subtract <strong>Tj</strong> from <strong>Tj max</strong>. A negative result tells you how far the part is over its limit. On the <a href="../../tutorials/first-simulation/">QFN example</a> the junction reaches 156.8 °C with air moving at 2 m/s. With a 125 °C limit the margin is <strong>−31.8 °C</strong>.</p>
-<figure><a class="zoom" href="../../../../assets/docs/fyta/temperatures-forced.png" aria-label="Enlarge image. After the airflow change, the U1 row still shows a failure."><img loading="lazy" src="../../../../assets/docs/fyta/temperatures-forced.png" alt="After the airflow change, the U1 row still shows a failure."><i style="left:10.0%;top:76.0%;width:26.0%;height:16.0%"></i></a><figcaption>After the airflow change, the U1 row still shows a failure.</figcaption></figure>
+<p>For a second run set <strong>Conditions &gt; Convection</strong> to <strong>Forced (moving air)</strong>, <strong>2 m/s</strong>, <strong>0°</strong>, same air on both faces. Leave ambient at <strong>25 °C</strong>, U1 at <strong>10 W</strong> and the air model on <strong>Correlations (fast)</strong>. Press <strong>F5</strong>.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/temperatures-forced.png" aria-label="Enlarge image. U1 uses 132% of its thermal budget. Compare the 156.8 °C junction directly with the 125 °C limit."><img loading="lazy" src="../../../../assets/docs/fyta/temperatures-forced.png" alt="U1 uses 132% of its thermal budget. Compare the 156.8 °C junction directly with the 125 °C limit."><i style="left:10.0%;top:76.0%;width:26.0%;height:16.0%"></i><i style="left:36.0%;top:76.0%;width:24.0%;height:16.0%"></i></a><figcaption>U1 uses 132% of its thermal budget. Compare the 156.8 °C junction directly with the 125 °C limit.</figcaption></figure>
+<p>Subtract <strong>Tj</strong> from <strong>Tj max</strong>. Here <strong>125 − 156.8 = −31.8 °C</strong>. The negative margin is the amount of cooling still required at this load and ambient. A temperature difference of 31.8 °C is also 31.8 K.</p>
 <h2 id="understand-budget-used">Understand budget used</h2>
-<p>FYTA compares the junction's rise above ambient with the rise the part can tolerate. At 25 °C ambient the QFN can rise by 100 °C before reaching 125 °C. Its predicted rise is 131.8 °C, so <strong>Budget used</strong> rounds to <strong>132%</strong>.</p>
-<p>A part above 100% exceeds its limit. A reading of 85–100% is a warning. Check the assumed power, ambient temperature, cooler and package data before making a design decision.</p>
+<p>Divide the actual junction rise by the allowable rise above the same ambient. In moving air the actual rise is <strong>156.8 − 25 = 131.8 K</strong>. The allowable rise is <strong>125 − 25 = 100 K</strong>. Their ratio gives <strong>131.8%</strong>, displayed as <strong>132%</strong>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>U1 in 2 m/s air</th>
+<th style="text-align:right">Tj</th>
+<th style="text-align:right">Margin</th>
+<th style="text-align:right">Budget used</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 W</td>
+<td style="text-align:right">156.8 °C</td>
+<td style="text-align:right">−31.8 °C</td>
+<td style="text-align:right">132%</td>
+<td>Fail</td>
+</tr>
+<tr>
+<td>7 W</td>
+<td style="text-align:right">117.7 °C</td>
+<td style="text-align:right">+7.3 °C</td>
+<td style="text-align:right">93%</td>
+<td>Warn</td>
+</tr>
+</tbody>
+</table></div>
+<p>Try the second row by typing <code>7</code> in <strong>Power</strong> and running again. FYTA warns from 85% up to the limit and fails above 100%. Near a boundary, use the status and temperatures together because the displayed percentage is rounded. Clear the power edit to restore <strong>10 W</strong>.</p>
 <h2 id="check-the-model">Check the model</h2>
-<p>On <strong>Temperatures</strong>, look at <strong>Where the heat goes</strong>. Compare the total heat leaving the assembly with the losses you entered. Review any remaining assumptions on <strong>Checklist</strong>. Agreement on total power alone cannot establish that a junction prediction is accurate.</p>
-<p>Use the <a href="../../tutorials/wind-tunnel/">wind tunnel exercise</a> to see how a model compares with measurements. Confirm important design decisions with measurements on your own hardware.</p>
+<p>Return to <strong>Natural (still air)</strong> and rerun for the following check. <strong>Where the heat goes</strong> lists net power leaving the assembly. Group the rows by physical route.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/heat-balance.png" aria-label="Enlarge image. Top and bottom radiation alone account for about 4.58 W. Include the edges and package surfaces when adding the rows."><img loading="lazy" src="../../../../assets/docs/fyta/heat-balance.png" alt="Top and bottom radiation alone account for about 4.58 W. Include the edges and package surfaces when adding the rows."><i style="left:0.7%;top:25.2%;width:98.2%;height:10.2%"></i><i style="left:0.7%;top:45.8%;width:98.2%;height:10.2%"></i></a><figcaption>Top and bottom radiation alone account for about 4.58 W. Include the edges and package surfaces when adding the rows.</figcaption></figure>
+<p>The faces lose <strong>2.86 + 1.49 = 4.35 W</strong> by convection and <strong>2.24 + 2.34 = 4.58 W</strong> by radiation. The edges and case account for about <strong>1.07 W</strong> more. That brings the total back to <strong>10 W</strong>, allowing for rounding.</p>
+<p>The part’s <strong>Vias (W)</strong> column describes heat travelling inside the assembly. Adding it to those external losses would count the same energy twice. A closed balance checks conservation. Use <a href="../../tutorials/estimate-junction/">measurements at a defined location</a> to check the temperature prediction.</p>
 </div>
-<a class="next" href="../../guide/troubleshooting/">Troubleshoot a run <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<a class="next" href="../../guide/scenarios/">Compare scenarios <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
 <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#find-the-hot-part">Find the hot part</a><a href="#work-out-the-margin">Work out the margin</a><a href="#understand-budget-used">Understand budget used</a><a href="#check-the-model">Check the model</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>

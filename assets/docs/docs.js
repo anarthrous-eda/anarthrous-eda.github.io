@@ -4,6 +4,56 @@
   const dialog = document.querySelector("dialog");
   const input = document.querySelector("#query");
   const results = document.querySelector("#results");
+  const photos = document.querySelectorAll(".prose .zoom");
+  const viewer = document.createElement("dialog");
+  if (photos.length && viewer.showModal) {
+    viewer.className = "viewer";
+    viewer.setAttribute("aria-label", "Enlarged screenshot");
+    viewer.innerHTML = `<div class="viewport"></div>
+      <div class="caption"><p></p><button type="button">Zoom in</button>
+      <button type="button" autofocus>Close</button></div>`;
+    document.body.append(viewer);
+    const viewport = viewer.querySelector(".viewport");
+    viewport.tabIndex = 0;
+    viewport.setAttribute("role", "region");
+    viewport.setAttribute("aria-label", "Screenshot. Use the arrow keys to pan when zoomed.");
+    const [zoom, close] = viewer.querySelectorAll("button");
+    function setSize(fit) {
+      viewport.classList.toggle("fit", fit);
+      zoom.textContent = fit ? "Zoom in" : "Fit image";
+      // Start over the first highlighted control on narrow screens.
+      const target = viewport.querySelector("i") || viewport.querySelector("img");
+      viewport.scrollLeft = target.offsetLeft + (target.offsetWidth - viewport.clientWidth) / 2;
+      viewport.scrollTop = target.offsetTop + (target.offsetHeight - viewport.clientHeight) / 2;
+    }
+    zoom.onclick = () => setSize(!viewport.classList.contains("fit"));
+    viewport.onclick = () => zoom.click();
+    close.onclick = () => viewer.close();
+    viewer.addEventListener("click", e => {
+      if (e.target === viewer) viewer.close();
+    });
+    for (const photo of photos) {
+      photo.setAttribute("aria-haspopup", "dialog");
+      photo.addEventListener("click", event => {
+        if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        const original = photo.querySelector("img");
+        if (!original.naturalWidth) return;
+        event.preventDefault();
+        const picture = document.createElement("div");
+        picture.className = "zoom";
+        picture.append(...Array.from(photo.children, child => child.cloneNode(true)));
+        const img = picture.querySelector("img");
+        img.loading = "eager";
+        img.width = original.naturalWidth;
+        img.height = original.naturalHeight;
+        img.style.setProperty("--zoom-width", Math.min(1800, original.naturalWidth * 1.5) + "px");
+        viewport.replaceChildren(picture);
+        viewer.querySelector("p").textContent = img.alt;
+        viewer.showModal();
+        setSize(innerWidth > 760 && original.width < original.naturalWidth * .85);
+      });
+    }
+  }
 
   // Engineers often type the Greek letters in a parameter name on a Latin keyboard.
   function searchable(text) {
@@ -49,6 +99,7 @@
   }
 
   function search() {
+    if (viewer.open) viewer.close();
     input.value = "";
     renderResults();
     dialog.showModal();

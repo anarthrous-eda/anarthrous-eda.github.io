@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Troubleshoot a run · FYTA documentation</title>
-<meta name="description" content="Check unexpected temperatures, missing parts and results that look out of date.">
+<meta name="description" content="Find missing parts, recognise stale results and investigate unexpected temperatures.">
 <link rel="icon" href="../../../../assets/ta-icon.svg" type="image/svg+xml">
 
 <meta name="color-scheme" content="light dark">
@@ -67,29 +67,70 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <path d="m15 15 6 6"/></svg><span>Search</span>
 <kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
 <main id="main" class="wrap"><div class="reader">
-<nav class="side" aria-label="Documentation"><a class="category" href="../../tutorials/">Tutorials</a><span class="level beginner">Beginner</span><a href="../../tutorials/first-simulation/">Your first thermal simulation</a><a href="../../tutorials/regulator-loss/">Calculate regulator losses</a><a href="../../tutorials/junction-to-ambient/">Check a data sheet’s θJA</a><span class="level intermediate">Intermediate</span><a href="../../tutorials/copper-or-vias/">More copper or thermal vias?</a><a href="../../tutorials/heatsink-size/">Size a heatsink for U1</a><a href="../../tutorials/estimate-junction/">Estimate Tj from a case or pad</a><span class="level advanced">Advanced</span><a href="../../tutorials/wind-tunnel/">Check a wind tunnel result</a><a href="../../tutorials/populated-board/">Which row gets the fresh air?</a><a href="../../tutorials/vented-module/">Test a vented board stack</a><a class="category" href="../../guide/">User guide</a><a href="../../guide/set-up-a-board/">Set up your own board</a><a href="../../guide/temperatures/">Read the temperature results</a><a aria-current="page" href="../../guide/troubleshooting/">Troubleshoot a run</a></nav>
+<nav class="side" aria-label="User guide"><span class="category">Board and stackup</span><a href="../../guide/set-up-a-board/">Set up your own board</a><a href="../../guide/sandbox-board/">Build a sandbox board</a><a href="../../guide/stackup/">Check the stackup and vias</a><a href="../../guide/board-view/">Inspect the board</a><span class="category">Parts and power</span><a href="../../guide/heat-loads/">Enter heat loads</a><a href="../../guide/import-part-data/">Import part data</a><a href="../../guide/package-models/">Choose a package model</a><a href="../../guide/heatsinks/">Fit a heatsink</a><span class="category">Cooling and solver</span><a href="../../guide/surroundings/">Set the cooling conditions</a><a href="../../guide/enclosures/">Model a box or cold plate</a><a href="../../guide/air-models/">Choose an air model</a><a href="../../guide/run/">Check the mesh and run</a><span class="category">Results and review</span><a href="../../guide/temperatures/">Read the temperature results</a><a href="../../guide/scenarios/">Compare scenarios</a><a href="../../guide/reports/">Prepare a report</a><a aria-current="page" href="../../guide/troubleshooting/">Troubleshoot a run</a></nav>
 <article class="guide"><a class="back" href="../../guide/">← User guide</a>
-<h1>Troubleshoot a run</h1><p class="summary">Check unexpected temperatures, missing parts and results that look out of date.</p>
+<h1>Troubleshoot a run</h1><p class="summary">Find missing parts, recognise stale results and investigate unexpected temperatures.</p><div class="lesson"><a class="worked" href="../../tutorials/first-simulation/"><span>Tutorial</span> Your first thermal simulation</a><a class="download" href="../../../../assets/docs/fyta/examples/KiCad_QFN_10W.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download QFN 10 W <small>ZIP</small></a></div>
 <details class="mobile-toc"><summary>On this page</summary><a href="#run-is-grey">Run is grey</a><a href="#parts-are-missing-or-show-no-power">Parts are missing or show no power</a><a href="#the-result-looks-too-hot">The result looks too hot</a><a href="#my-results-differ-from-a-tutorial">My results differ from a tutorial</a><a href="#a-calculation-did-not-settle">A calculation did not settle</a></details>
-<div class="prose"><h2 id="run-is-grey">Run is grey</h2>
-<p>FYTA keeps the last solution and disables <strong>Run</strong> while the inputs are unchanged. Look at the results caption. If the setup has changed, <strong>out of date</strong> means that the visible result still belongs to the previous run. Press <strong>F5</strong> to update it. To force a fresh calculation with unchanged inputs, hold <strong>Ctrl</strong> and click <strong>Run</strong>.</p>
+<div class="prose"><p>When a result surprises you, keep the current setup with <strong>File &gt; Save a Copy</strong>. Record the part, layer, power and results caption. Change one input at a time so you can tell which correction made the difference.</p>
+<h2 id="run-is-grey">Run is grey</h2>
+<p>FYTA disables <strong>Run</strong> and <strong>F5</strong> when the solution is current. Reopening a design can restore the last run for that variant. Hover over <strong>Run</strong> to check it. Hold <strong>Ctrl</strong> and click <strong>Run</strong> to solve again with unchanged inputs.</p>
+<p>After an edit the previous solution can stay visible. An amber <strong>out of date</strong> caption means those numbers belong to the earlier setup. The icon beside <strong>Run</strong> describes the next air model. The results caption names the previous one. Press <strong>F5</strong> and wait for the new result.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/out-of-date.png" aria-label="Enlarge image. After a change, the results caption turns amber and Run becomes available. A narrow tab strip can shorten the warning."><img loading="lazy" src="../../../../assets/docs/fyta/out-of-date.png" alt="After a change, the results caption turns amber and Run becomes available. A narrow tab strip can shorten the warning."><i style="left:40.2%;top:7.0%;width:16.3%;height:82.5%"></i><i style="left:89.5%;top:26.0%;width:10.1%;height:63.0%"></i></a><figcaption>After a change, the results caption turns amber and Run becomes available. A narrow tab strip can shorten the warning.</figcaption></figure>
 <h2 id="parts-are-missing-or-show-no-power">Parts are missing or show no power</h2>
-<p>Clear the filters on <strong>Parts</strong>, including <strong>Parts with power only</strong> and <strong>ICs only</strong>. For a Gerber design, import the placement file using <strong>File &gt; Import &gt; Pick-and-Place</strong>. Check the units and the side of the board. A footprint gives a location but rarely tells you how much heat the part dissipates.</p>
+<p>On <strong>Parts</strong>, clear <strong>Parts with power only</strong> and <strong>ICs only</strong>, then use <strong>Clear column filters</strong> if available. Check the count beside <strong>Export table</strong>.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/parts.png" aria-label="Enlarge image. This filter shows one of nine QFN parts. Clear it to find the eight unpowered capacitors."><img loading="lazy" src="../../../../assets/docs/fyta/parts.png" alt="This filter shows one of nine QFN parts. Clear it to find the eight unpowered capacitors."><i style="left:14.8%;top:35.4%;width:13.6%;height:11.5%"></i><i style="left:81.0%;top:58.0%;width:12.0%;height:12.7%"></i></a><figcaption>This filter shows one of nine QFN parts. Clear it to find the eight unpowered capacitors.</figcaption></figure>
+<p>If the count is still low, check the fitted variant. For plain Gerbers, use <strong>File &gt; Import &gt; Pick-and-Place</strong> and verify the units, side and position against the copper. For imported losses, check unmatched designators and the threshold for transferring small loads into <strong>Spread power</strong>.</p>
 <h2 id="the-result-looks-too-hot">The result looks too hot</h2>
-<ol>
-<li>Check the total watts on <strong>Parts</strong>. An entry of <code>500</code> means 500 watts. For half a watt type <code>500mW</code>.</li>
-<li>Check that a regulator's output power hasn't been counted as a loss.</li>
-<li>On <strong>Conditions</strong>, check the ambient temperature, orientation and air speed. Review any heatsink and contact assumptions.</li>
-<li>Look at <strong>Stackup</strong>. Confirm the thicknesses and materials of the copper and insulating layers.</li>
-</ol>
-<p>If the board seems plausible but one junction is unusually hot, check the part's package data, its exposed pad and the thermal resistance assigned to that pad.</p>
-<p>For a part with a heatsink, <a href="../../tutorials/heatsink-size/">check how much heat goes into the heatsink</a>. If a whole row of parts looks wrong, <a href="../../tutorials/populated-board/">compare the air models on a populated board</a>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check first</th>
+<th>Quick test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Whole board too hot</td>
+<td>Total dissipation and input units</td>
+<td>For half a watt type <code>500mW</code>. Typing <code>500</code> means 500 W.</td>
+</tr>
+<tr>
+<td>Regulator far too hot</td>
+<td>Output rail and <strong>Simple</strong></td>
+<td>The <a href="../heat-loads/">sandbox rail example</a> should give 1.2 W. A 10.8 W result adds the output.</td>
+</tr>
+<tr>
+<td>Copper plausible, one junction very hot</td>
+<td>Package, exposed pad and contact</td>
+<td>Read <strong>Model</strong>, compare <strong>Tj</strong> with <strong>T board</strong> and check <a href="../package-models/">which θJC value applies</a>.</td>
+</tr>
+<tr>
+<td>A whole row looks wrong</td>
+<td>Flow direction and air heating</td>
+<td>Compare the inlet and downstream rows with <a href="../air-models/">solved air</a>.</td>
+</tr>
+<tr>
+<td>Heatsink hardly helps</td>
+<td>Mounting and interface</td>
+<td>Check <strong>Heatsink (W)</strong> before changing the fin count.</td>
+</tr>
+</tbody>
+</table></div>
+<p>If the map appears uniformly hot or cold, check the scale endpoints and the active layer. Return <strong>Showing</strong> to the design before comparing with the results table.</p>
 <h2 id="my-results-differ-from-a-tutorial">My results differ from a tutorial</h2>
-<p>Open a clean copy from the ZIP on the tutorial page. Check the FYTA version, air model, solver quality, mesh and board orientation. Make sure you're comparing the same quantity. A flame on a copper layer and a junction reading describe different temperatures.</p>
+<p>Extract a clean copy from the tutorial ZIP. Keep its neighbouring files together and open the specified board. Check the FYTA version, orientation, ambient, radiation, power, air model and mesh. The sandbox exercises explicitly select <strong>Correlations (fast)</strong>.</p>
+<p>As a control, <a href="../set-up-a-board/">run the QFN example</a> in still air. <strong>166.2 °C</strong> on F.Cu, <strong>163.8 °C</strong> under U1 and <strong>173.4 °C</strong> at its junction are three compatible results from one run. Check the quantity before changing a setting to make two values agree.</p>
 <h2 id="a-calculation-did-not-settle">A calculation did not settle</h2>
-<p>Read the final entries in <strong>Messages</strong> and the run log. For solved air, check whether the grid captured the board, inspect <strong>Smallest cell</strong> and review any iteration-limit warning. Verify the run converges before comparing it with another design.</p>
+<ol>
+<li>Read the final entries in <strong>Messages</strong> and the solver details under <strong>Temperatures &gt; Model</strong>. An iteration limit means the requested stopping test may still be unmet.</li>
+<li>If a solved air grid missed the board, reduce <strong>Smallest cell</strong> or use <strong>Fine</strong> solve quality. Confirm that the warning clears. Changing only the board mesh leaves the air grid setting alone.</li>
+<li>If the board is captured and temperatures are still settling, increase the air iteration limit and rerun. Check the trend and compare the final readings at a tighter quality.</li>
+<li>If the result changes by an amount comparable to your margin, record the range and investigate before treating the part as passing.</li>
+</ol>
 </div>
-<a class="next" href="../../">Documentation home <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<a class="next" href="../../guide/">All guide topics <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
 <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#run-is-grey">Run is grey</a><a href="#parts-are-missing-or-show-no-power">Parts are missing or show no power</a><a href="#the-result-looks-too-hot">The result looks too hot</a><a href="#my-results-differ-from-a-tutorial">My results differ from a tutorial</a><a href="#a-calculation-did-not-settle">A calculation did not settle</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>

@@ -42,6 +42,12 @@ The overview features the first tutorial at each of the first three levels.
 Use the same slug for a catalogue entry and its Markdown filename. Keep
 existing slugs stable. Remove obsolete generated pages when retiring a slug.
 
+Start a guide chapter by setting `chapter` and an optional thumbnail `image`
+on its first `[[guide]]` entry. Subsequent topics belong to that chapter
+until the next chapter starts. Set `example` to a tutorial slug to show its
+worked example and download together. Link a sample CSV from Markdown using
+the path relative to the generated page. The renderer marks it for download.
+
 Begin the body with a paragraph or a level-two heading. The renderer adds
 the page title, navigation, downloads and section links. Use short, unique
 level-two headings. Refer to another topic with a relative folder link.
@@ -57,6 +63,12 @@ creates a comparison slider. Use matching views and a fixed colour scale.
 The optional final number places the divider at a percentage of the width.
 The third example starts between two columns of components so all their
 labels are visible.
+
+Keep engineering units in their original case in captions, chart labels
+and slider tags. When changing the stylesheet, check the visible labels
+in both themes, including 988 mW, 2 m/s and 25 mm. Open a screenshot on
+a narrow screen and check that the highlights stay on the same controls
+in both the fitted and zoomed views.
 
 ### FYTA examples
 
@@ -83,6 +95,21 @@ of FYTA's `docs/validation-report.md`. Use the populated board README for
 the fifteen measurements. Its tutorial solves the supplied 1 mm air grid.
 The module's F.Cu mean is an area average, distinct from the study's
 temperature samples.
+
+The guide's QFN comparisons use the KiCad example in 25 °C still air with
+components up, radiation on, correlations and a Standard board mesh. The
+front and back maps show the same 60 × 48 mm area centred on U1. The two
+enclosure cases start separately from that setup. One uses a sealed box
+with a 12 mm standoff. The other has a bottom contact at 35 °C. Use the
+dimensions and area resistance on the enclosure page. The sandbox via
+maps show a 40 × 32 mm region centred on U2 before and after the saved
+via scenario. Each pair plots the board's nodal temperatures at the same
+coordinates and contour levels. The dashed outline marks the part body.
+
+The report excerpt uses the two original sandbox scenarios. The combined
+case in the guide duplicates the U2 via array and fills the top layer.
+The sample CSV assigns the regulator exercise's lower loss to U2. Check
+it on a fresh copy with Simple enabled for all three parts.
 
 Use only public example boards for new figures. Check the downloads against
 the allow-list in `test_docs.py` and keep images and downloads under version
