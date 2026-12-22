@@ -48,7 +48,7 @@ def case(text: str, inline, figures: dict) -> str:
     titles = "".join(f'<th scope="col">{escape(cell)}</th>' for cell in head)
     chart = comparison(data) if "chart" in data else ""
     weak = data.get("weak")
-    note = f'<p class="case-weak"><b>Weak spot</b> {inline(weak)}</p>' if weak else ""
+    note = f'<p class="case-weak"><b>Limitation</b> {inline(weak)}</p>' if weak else ""
     return f"""<section class="case{" is-weak" if weak else ""} no-fig">
 <div class="case-body"><h3>{escape(data["title"])}</h3>
 <p class="case-ref"><span class="kind">{escape(data["kind"])}</span> {inline(data["reference"])}</p>

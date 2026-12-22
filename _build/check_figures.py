@@ -15,20 +15,20 @@ FOLDER = Path(__file__).resolve().parents[1] / "_docs/fyta/verification"
 ROWS = {
     "Temperature drop across the heat path": (["Bonded coin,", "Press-fit side wall, 0.5", "Press-fit side wall, 5"], [2, 1, 4]),
     "Spreading resistance": (["25 mm source on a 100 mm"], [2, 1]),
-    "Where does the temperature drop?": (["Slab,", "Two plies"], [2, 1]),
-    "Heat entering at the base": (["Fin, base heat (mesh " + a for a in ("0.5 ", "0.1 ", "0.02 ")], [1, 4]),
-    "Heat from a circular hub": (["Annular fin"], [2, 1, 4]),
-    "Centre or average?": (["Thin plate, mean", "Thin plate, centre"], [2, 1, 4]),
+    "Plate temperature rise and laminate temperature difference": (["Slab,", "Two plies"], [2, 1]),
+    "Base heat flow and mesh convergence": (["Fin, base heat (mesh " + a for a in ("0.5 ", "0.1 ", "0.02 ")], [1, 4]),
+    "Radial heat flow at the hub": (["Annular fin"], [2, 1, 4]),
+    "Centre and area-averaged temperature rise": (["Thin plate, mean", "Thin plate, centre"], [2, 1, 4]),
     "Mean rise at the first sheet": (["Thick disc, 1 sheet,", "Thick disc, 8 sheets, mesh 0.05",
                                       "Thick disc, 8 sheets, mesh 0.02", "Thick disc, 16"], [2, 1, 4]),
-    "One patch on a two-layer board": (["Top peak,", "Top mean,", "Bottom peak,"], [1, 2, 4]),
+    "Localised heating on a two-layer board": (["Top peak,", "Top mean,", "Bottom peak,"], [1, 2, 4]),
     "Vertical plate": (["Vertical plate 2 W"], [2, 1]),
     "Nusselt number": (["2D heated cavity", "3D laminar channel"], [1, 2]),
     "Leads, exposed pads and vias": (["SOT-23-5 |", "SOIC-8 |", "TSSOP-20 |", "HTSSOP-16",
                                       "WQFN-16", "TO-252 (DPAK), no", "TO-263 (D2PAK), no"], [1, 2, 3]),
     "Junction temperature at four air speeds": (["Still (", "1 m/s", "2 m/s", "4 m/s"], [1, 3, 2]),
     "Errors across all fifteen junctions": (["Solved air, 2 mm", "Solved air, 0.5 mm", "Correlations |"], [1, 2, 3]),
-    "Mean rise above the room": (["0.03 W", "0.09 W", "0.18 W", "0.33 W"], [1, 2, 2]),
+    "Mean board temperature rise above ambient": (["0.03 W", "0.09 W", "0.18 W", "0.33 W"], [1, 2, 2]),
 }
 
 
@@ -51,7 +51,7 @@ def expected(title, report):
         values = [numbers(cells[i])[0] for i in columns]
         if prefix == "2D heated cavity":
             values[0] = numbers(cells[3])[0]
-        elif title == "Mean rise above the room":
+        elif title == "Mean board temperature rise above ambient":
             values[-1] = numbers(cells[2])[-1]
         elif title == "Errors across all fifteen junctions":
             values.append(numbers(cells[3])[-1])

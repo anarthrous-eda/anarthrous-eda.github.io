@@ -1,6 +1,6 @@
-## Which board was the part tested on?
+## JEDEC test board and boundary conditions
 
-Divide junction rise by dissipated power to get θJA in K/W. Heat can leave through the board, so changing the copper under a package changes this number. The comparison uses a JESD51-7 board in still air.
+Junction-to-ambient thermal resistance (θJA) is the junction temperature rise above ambient divided by dissipated power. The copper layout beneath the package affects heat flow into the board and therefore θJA. This comparison uses a JESD51-7 board in still air.
 
 ```case
 title = "Leads, exposed pads and vias"
@@ -14,12 +14,12 @@ rows = [["SOT-23-5","181.9","170.5","-6.2 %"],
   ["WQFN-16 + vias","37.2","48.5","+30.5 %"],
   ["DPAK, no vias","45.1","53.5","+18.7 %"],
   ["D2PAK, no vias","41.3","30.9","-25.1 %"]]
-plain = "For the HTSSOP, routing the board path through all pads instead of the exposed pad changes 39.0 to 54.4 K/W. Check that path before adjusting convection."
+plain = "For the HTSSOP-16, distributing the junction-to-board thermal path across all pads increases the predicted θJA from 39.0 to 54.4 K/W relative to the exposed-pad model."
 mesh = "Selected packages from the JEDEC comparison."
 source = "docs/validation.md"
-weak = "The vendor may have simulated the result. The WQFN and D2PAK errors even point in opposite directions."
+weak = "Manufacturer values may be simulation results. The WQFN-16 prediction exceeds the reference by 30.5 %, while the D2PAK prediction falls below it by 25.1 %."
 ```
 
-## Apply it to your board
+## Applicability to other layouts
 
-Check the [package model](../../guide/package-models/) and exposed-pad connection first. Use the tutorial above to reproduce the PowerPAD example. For a comparison with a measured junction, try [the single-part board](../single-part/).
+Before applying these results to another layout, verify the [package model](../../guide/package-models/), exposed-pad connection and thermal via arrangement. The [single-PQFP study](../single-part/) provides a separate comparison with measured junction temperatures.

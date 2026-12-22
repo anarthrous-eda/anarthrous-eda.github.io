@@ -1,6 +1,6 @@
-## Set the package once
+## Test conditions and package calibration
 
-A test die measured the junction of a 28 mm PQFP dissipating 3 W on a vertical SEMI board. The board was reconstructed from Eveloy's drawing. The junction-to-board resistance of **13.2 K/W** was chosen to match the still-air reading with correlations. The moving-air tests keep it fixed.
+The test assembly comprised a 28 mm PQFP dissipating 3 W on a vertical SEMI board. A test die measured the junction temperature. The FYTA model uses the board geometry from Eveloy’s drawing. The junction-to-board thermal resistance was fitted to the still-air measurement using correlations and held at **13.2 K/W** for all subsequent simulations.
 
 ```case
 title = "Junction temperature at four air speeds"
@@ -11,13 +11,13 @@ rows = [["Still","80.6","76.7","80.6"],
   ["1 m/s","67.3","60.8","66.4"],
   ["2 m/s","58.8","52.4","60.4"],
   ["4 m/s","48.2","43.9","54.4"]]
-plain = "At 2 m/s the correlations read 1.6 K high and solved air reads 6.4 K low. At 4 m/s solved air comes closer."
+plain = "At 2 m/s, correlations overpredict junction temperature by 1.6 K and solved air underpredicts it by 6.4 K. At 4 m/s, the respective errors are +6.2 K and −4.3 K."
 mesh = "Solved air on the converged 0.5 mm grid."
 source = "docs/validation-report.md"
-weak = "The exact still-air match for correlations is a fitted point. Solved air starts 3.9 K low."
-chart = "Measured and solved junction temperatures in °C. Solved air reads low at every speed."
+weak = "The still-air measurement supplied the calibration point for the correlation model. At the same package resistance, solved air underpredicts the still-air junction temperature by 3.9 K."
+chart = "Measured junction temperature and solved-air prediction in °C. The model underpredicts temperature at all four air speeds."
 ```
 
-## Which model should I use?
+## Applicability to populated boards
 
-For this isolated part, correlations stay within 2 K at 1 and 2 m/s. If your board has several rows of parts, check [how the air warms between rows](../populated/) before applying that result.
+For the isolated PQFP, the correlation model agrees with measurements to within 2 K at 1 and 2 m/s. The [populated-board study](../populated/) assesses the additional effect of air heated by adjacent components.

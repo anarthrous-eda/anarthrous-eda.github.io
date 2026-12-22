@@ -170,7 +170,7 @@ def overview(data: dict, media: str) -> str:
     if data.get("verification"):
         checks = f"""
 <section class="band"><div class="heading"><h2>Verification</h2>
-<a href="verification/">See the results {build.ARROW}</a></div>
+<a href="verification/">Results summary {build.ARROW}</a></div>
 {guide_list(data["verification"], "", media, compact=True)}</section>"""
     for lesson in lessons:
         first.setdefault(lesson["level"], lesson)
@@ -249,7 +249,7 @@ def topic(data: dict, page: dict, root: str, media: str) -> str:
     elif group == "tutorials":
         next_label, href = "All tutorials", root + "tutorials/"
     elif group == "verification":
-        next_label, href = "Back to the results", root + "verification/"
+        next_label, href = "Verification summary", root + "verification/"
     else:
         next_label, href = "All guide topics", root + "guide/"
     back = f'<a class="back" href="{root}{group}/">← {SECTIONS[group]}</a>'

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Known limits · FYTA documentation</title>
-<meta name="description" content="Decide what to measure before relying on a predicted hot spot.">
+<title>Validation limits · FYTA documentation</title>
+<meta name="description" content="Observed errors, operating conditions outside the published studies and guidance for hardware validation.">
 <link rel="icon" href="../../../../assets/ta-icon.svg" type="image/svg+xml">
 
 <meta name="color-scheme" content="light dark">
@@ -67,27 +67,51 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <path d="m15 15 6 6"/></svg><span>Search</span>
 <kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
 <main id="main" class="wrap"><div class="reader">
-<nav class="side" aria-label="Verification"><span class="category">Checking the model</span><a href="../../verification/">How accurate is FYTA?</a><a href="../../verification/conduction/">Heat through a board</a><a href="../../verification/spreading/">Heat spreading from a small pad</a><a href="../../verification/air/">Convection and radiation</a><a href="../../verification/packages/">Package thermal resistance</a><a href="../../verification/cooling/">Copper coins, heatsinks and fans</a><span class="category">Comparisons with hardware</span><a href="../../verification/single-part/">One part in a wind tunnel</a><a href="../../verification/populated/">Fifteen parts in still air</a><a href="../../verification/module/">Eight boards in a vented chassis</a><span class="category">Your own checks</span><a href="../../verification/self-check/">Does the heat balance?</a><a href="../../verification/check-it-yourself/">Repeat the checks</a><a aria-current="page" href="../../verification/known-limits/">Known limits</a></nav>
+<nav class="side" aria-label="Verification"><span class="category">Solver benchmarks</span><a href="../../verification/">Solver verification and experimental validation</a><a href="../../verification/conduction/">Board conduction</a><a href="../../verification/spreading/">Spreading resistance</a><a href="../../verification/air/">Convection and radiation</a><a href="../../verification/packages/">Package thermal resistance</a><a href="../../verification/cooling/">Copper coins, heatsinks and fans</a><span class="category">Experimental validation</span><a href="../../verification/single-part/">Single PQFP in still and forced air</a><a href="../../verification/populated/">Populated board in natural convection</a><a href="../../verification/module/">Vented eight-board module</a><span class="category">Verification procedures and limitations</span><a href="../../verification/self-check/">Steady-state energy balance</a><a href="../../verification/check-it-yourself/">Reproducing the results</a><a aria-current="page" href="../../verification/known-limits/">Validation limits</a></nav>
 <article class="verification"><a class="back" href="../../verification/">← Verification</a>
-<h1>Known limits</h1><p class="summary">Decide what to measure before relying on a predicted hot spot.</p>
-<details class="mobile-toc"><summary>On this page</summary><a href="#where-fyta-can-read-low">Where FYTA can read low</a><a href="#where-fyta-can-read-high">Where FYTA can read high</a><a href="#what-remains-untested">What remains untested</a><a href="#check-your-own-board">Check your own board</a></details>
-<div class="prose"><h2 id="where-fyta-can-read-low">Where FYTA can read low</h2>
-<p>A low temperature prediction can hide a cooling problem. On the <a href="../single-part/">single PQFP</a> solved air missed the junction by up to 6.5 K. In the <a href="../module/">vented stack</a> it missed the hottest mean rise by 11.5 K. Those errors belong to different readings and different designs. Neither is a universal allowance.</p>
-<h2 id="where-fyta-can-read-high">Where FYTA can read high</h2>
-<p>On the <a href="../populated/">populated board</a>, correlations overpredicted one junction by 13.3 K. Before adding a heatsink, check the air path and the package resistance. For <a href="../air/">flow over a cube</a>, the LVEL model overpredicted heat transfer. That can make the predicted temperature too low.</p>
-<h2 id="what-remains-untested">What remains untested</h2>
-<p>The published comparisons leave several questions open.</p>
+<h1>Validation limits</h1><p class="summary">Observed errors, operating conditions outside the published studies and guidance for hardware validation.</p>
+<details class="mobile-toc"><summary>On this page</summary><a href="#observed-prediction-errors">Observed prediction errors</a><a href="#limits-of-experimental-coverage">Limits of experimental coverage</a><a href="#hardware-validation-procedure">Hardware validation procedure</a></details>
+<div class="prose"><h2 id="observed-prediction-errors">Observed prediction errors</h2>
+<p>The magnitude and direction of the error depend on the assembly, operating conditions and quantity under comparison.</p>
 <ul>
-<li><strong>Sealed enclosures.</strong> The stack had open vents. Check enclosure walls and internal air temperatures separately.</li>
-<li><strong>Heatsinks.</strong> Vendor ratings and correlations give a reference. The report has no measured heatsink comparison.</li>
-<li><strong>Forced flow across populated boards.</strong> The wind tunnel held a single part. The fifteen-part comparison used still air.</li>
-<li><strong>Turbulence and crowded hot channels.</strong> Repeat the test at full load with the actual obstructions in place.</li>
+<li><strong>Junction temperature.</strong> Solved air underpredicted the <a href="../single-part/">single PQFP</a> junction temperature by up to 6.5 K. On the <a href="../populated/">populated board</a>, correlations overpredicted one junction temperature by 13.3 K.</li>
+<li><strong>Mean board temperature rise.</strong> At maximum power, solved air underpredicted the mean rise in the <a href="../module/">vented module</a> by 11.5 K.</li>
+<li><strong>Heat transfer coefficient.</strong> The LVEL model overpredicted the mean coefficient for the <a href="../air/">heated cube</a> by 24 %. Overestimating convective cooling can lead to an underestimate of component temperature.</li>
 </ul>
-<h2 id="check-your-own-board">Check your own board</h2>
-<p>Record ambient, dissipated power, orientation and airflow. Match the sensor location to the <a href="../../guide/temperatures/">temperature you read</a>. If you fitted a package resistance at one load, keep it fixed and check another load. Refine the grid and record how far the predicted hot spot moves.</p>
+<p>These case-specific errors do not establish a general design margin.</p>
+<h2 id="limits-of-experimental-coverage">Limits of experimental coverage</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Configuration</th>
+<th>Available evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sealed enclosure</td>
+<td>The chassis study used open vents at the top and bottom.</td>
+</tr>
+<tr>
+<td>Heatsink assembly</td>
+<td>The published comparisons cover analytical models and manufacturer ratings. The report includes no measured heatsink temperatures.</td>
+</tr>
+<tr>
+<td>Forced airflow over a populated board</td>
+<td>The wind tunnel study used a single package. The fifteen-package study used still air.</td>
+</tr>
+<tr>
+<td>Turbulent flow and restricted channels</td>
+<td>The cube and vented module studies show substantial errors in local heat transfer and at high power respectively.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="hardware-validation-procedure">Hardware validation procedure</h2>
+<p>Record ambient temperature, dissipated power, board orientation and airflow. Compare the <a href="../../guide/temperatures/">simulated temperature</a> with the measurement at the same physical location. For a model calibrated at one load, retain the fitted parameters and validate at a second load.</p>
+<p>Refine the grid independently and record changes in both peak temperature and hot spot location. For restricted channels, include the installed obstructions and test at maximum operating power.</p>
 </div>
-<a class="next" href="../../verification/">Back to the results <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#where-fyta-can-read-low">Where FYTA can read low</a><a href="#where-fyta-can-read-high">Where FYTA can read high</a><a href="#what-remains-untested">What remains untested</a><a href="#check-your-own-board">Check your own board</a></nav>
+<a class="next" href="../../verification/">Verification summary <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#observed-prediction-errors">Observed prediction errors</a><a href="#limits-of-experimental-coverage">Limits of experimental coverage</a><a href="#hardware-validation-procedure">Hardware validation procedure</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
 <span>FYTA · Scenarios and Swipe</span>

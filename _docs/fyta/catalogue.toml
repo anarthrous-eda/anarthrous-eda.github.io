@@ -229,72 +229,72 @@ example = "first-simulation"
 
 [[verification]]
 slug = "index"
-title = "How accurate is FYTA?"
-summary = "Compare the board and air solvers with exact answers, then see how close they come to temperatures measured on hardware."
-chapter = "Checking the model"
+title = "Solver verification and experimental validation"
+summary = "FYTA results are compared with analytical solutions, numerical benchmarks, manufacturer data and published measurements."
+chapter = "Solver benchmarks"
 image = "card-qfn.png"
 
 [[verification]]
 slug = "conduction"
-title = "Heat through a board"
-summary = "Follow heat out of two faces, through a stack of plies and along a copper strip."
+title = "Board conduction"
+summary = "Steady-state temperature differences and heat flow in a uniform plate, a two-ply laminate and copper fins."
 
 [[verification]]
 slug = "spreading"
-title = "Heat spreading from a small pad"
-summary = "Compare the peak and average under a heat source, then see why mesh size matters."
+title = "Spreading resistance"
+summary = "Source temperature, spatial averaging and mesh sensitivity in thin plates and thick substrates."
 
 [[verification]]
 slug = "air"
 title = "Convection and radiation"
-summary = "Check a cooling plate and two flow benchmarks, then compare measured heat transfer on a cube."
+summary = "Natural convection, radiative heat loss and local heat transfer in channel flow."
 
 [[verification]]
 slug = "packages"
 title = "Package thermal resistance"
-summary = "Compare junction-to-ambient resistance on a standard board with vendor data."
+summary = "Junction-to-ambient thermal resistance on a JESD51-7 board compared with manufacturer data."
 example = "junction-to-ambient"
 
 [[verification]]
 slug = "cooling"
 title = "Copper coins, heatsinks and fans"
-summary = "Check the heat path through metal and the airflow available to cool it."
+summary = "Conduction through copper inserts, spreading resistance in a heatsink base and the fan operating point."
 example = "heatsink-size"
 
 [[verification]]
 slug = "single-part"
-title = "One part in a wind tunnel"
-summary = "See how a package characterised in still air behaves when the fan comes on."
-chapter = "Comparisons with hardware"
+title = "Single PQFP in still and forced air"
+summary = "Junction temperature of a 3 W PQFP at air velocities up to 4 m/s, using a package resistance fitted in still air."
+chapter = "Experimental validation"
 image = "card-semi.png"
 example = "wind-tunnel"
 
 [[verification]]
 slug = "populated"
-title = "Fifteen parts in still air"
-summary = "Compare the bottom row with the parts above it when all fifteen packages dissipate 3 W each."
+title = "Populated board in natural convection"
+summary = "Junction temperature errors across three rows of five PQFPs, each dissipating 3 W."
 example = "populated-board"
 
 [[verification]]
 slug = "module"
-title = "Eight boards in a vented chassis"
-summary = "Find out how the error changes as forty resistors on each board heat a narrow air channel."
+title = "Vented eight-board module"
+summary = "Mean board temperature rise at four power levels in a naturally ventilated chassis."
 example = "vented-module"
 
 [[verification]]
 slug = "self-check"
-title = "Does the heat balance?"
-summary = "Account for all 10 W on the example board and learn what a small balance error tells you."
+title = "Steady-state energy balance"
+summary = "Heat loss by convection and radiation for a 10 W QFN assembly in still air."
 example = "first-simulation"
-chapter = "Your own checks"
+chapter = "Verification procedures and limitations"
 image = "card-vent.png"
 
 [[verification]]
 slug = "check-it-yourself"
-title = "Repeat the checks"
-summary = "Start with a calculator, run a supplied board and trace the results back to source."
+title = "Reproducing the results"
+summary = "Analytical calculation, example board settings and commands for running the reference studies."
 
 [[verification]]
 slug = "known-limits"
-title = "Known limits"
-summary = "Decide what to measure before relying on a predicted hot spot."
+title = "Validation limits"
+summary = "Observed errors, operating conditions outside the published studies and guidance for hardware validation."

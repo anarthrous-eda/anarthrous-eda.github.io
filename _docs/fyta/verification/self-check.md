@@ -1,8 +1,8 @@
-## Add the outward routes
+## External heat transfer
 
-Run the 10 W QFN example in still air with **Base design** selected. Open **Temperatures** and find **Where the heat goes**.
+Solve the 10 W QFN example in still air with **Base design** selected. On **Temperatures**, the **Where the heat goes** table lists the net heat transfer to the surroundings.
 
-![Read both faces, the edges and the package surfaces in the heat balance.](heat-balance.png)
+![Heat loss from the board faces, edges and package surfaces in the 10 W QFN example.](heat-balance.png)
 
 | Route | Power leaving |
 | --- | ---: |
@@ -11,10 +11,10 @@ Run the 10 W QFN example in still air with **Base design** selected. Open **Temp
 | Edges and package | 1.07 W |
 | **Total** | **10.00 W** |
 
-The **Vias (W)** reading follows energy inside the board. Adding it again would count heat twice. If you have a cold plate or other fixed contact, include its signed contribution to the external balance.
+The **Vias (W)** column reports internal heat transfer. Including it in the external balance would count the same energy twice. For a cold plate or other fixed-temperature contact, include the signed heat flow through the interface.
 
-## Check the solver status
+## Convergence and interpretation
 
-Under **Model**, read the energy balance error and convergence status. If the solve hit an iteration limit, check **Messages** before trusting the result. Use full precision where available because the displayed routes are rounded.
+Under **Model**, review the energy balance error and convergence status. If the solver reaches an iteration limit, inspect **Messages** for details. Rounding of the displayed heat flows can introduce a small discrepancy in the total.
 
-A board can lose exactly 10 W and still run too hot in the model if you entered too little airflow. Compare a second operating point with [a measurement at a known location](../../tutorials/estimate-junction/).
+A closed energy balance establishes conservation of energy. An incorrect airflow assumption can still produce a significant temperature error. For independent validation, compare the prediction at a second operating point with [a measurement at a defined location](../../tutorials/estimate-junction/).

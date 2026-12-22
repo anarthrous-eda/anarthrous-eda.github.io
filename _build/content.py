@@ -283,8 +283,11 @@ TOOLS = {
                ("0.002 %", "fin heat flow at a 0.1 mm&sup2; mesh"),
                ("4.5 K", "mean absolute junction error for fifteen powered parts with solved air"),
                ("200+", "rated heatsinks, ready to drop on a part")],
-        stats_note="Errors against closed-form heat-transfer results and published measurements, from FYTA's validation report. <a href=\"docs/verification/\">See the results</a>",
+        stats_note="Errors against closed-form heat-transfer results and published measurements, from FYTA's validation report. <a href=\"docs/verification/\">Verification summary</a>",
         verify="docs/verification/",
+        validation_title="Solver verification",
+        limits_label="Scope of analysis",
+        limits_title="Model and operating limits",
         pillars=[
             dict(k="Temperatures", t="Every layer, as it is drawn",
                  b="A steady-state finite-element model of each copper layer, the laminate between them and "
@@ -353,7 +356,7 @@ TOOLS = {
               ("python FYTA.py gaps", "Board.PrjPcb"),
               ("# temperatures and margins", ""),
               ("python FYTA.py run", "Board.PrjPcb")],
-        vtable=dict(label="Against closed-form answers and benchmarks",
+        vtable=dict(label="Analytical solutions and numerical benchmarks",
                     cols=["Case", "Reference", "FYTA", "Expected", "Error"], rows=[
             ["Slab, uniform heat", "Closed form", "36.3636 K", "36.3636 K", "+0.000 %"],
             ["Fin, rise at 25 mm", "Fin equation", "3.85114 K", "3.85113 K", "+0.000 %"],
@@ -362,20 +365,20 @@ TOOLS = {
             ["Vertical plate, 2 W", "Churchill&ndash;Chu + radiation", "10.0715 K", "10.0715 K", "&minus;0.000 %"],
             ["Heated cavity, solved air", "de Vahl Davis", "Nu 8.8252", "Nu 8.825", "+0.002 %"],
             ["Laminar channel, solved air", "Shah &amp; London", "Nu 7.485", "Nu 7.541", "&minus;0.743 %"]]),
-        vtable2=dict(label="Against published measurements",
-                     cols=["Measured board", "Source", "Compared", "Error"], rows=[
+        vtable2=dict(label="Experimental validation",
+                     cols=["Test configuration", "Source", "Quantity", "Error"], rows=[
             ["Heated cube in a channel", "Meinders, TU Delft", "Heat transfer coefficient", "&minus;3 %"],
             ["One PQFP, still air to 4 m/s", "Eveloy, DCU", "Junction rise", "&minus;6 to &minus;15 %"],
             ["Fifteen PQFPs, all powered", "Eveloy, DCU", "Junctions, mean absolute error", "4.5 K"],
             ["Vented eight-board module", "Beckermann et al.", "Mean board rise", "+4 to &minus;17 %"]],
-                     note="Solved air. The single PQFP uses a package resistance fitted in still air. Rerun the boards under "
+                     note="Results use solved air. The single-PQFP study uses a package resistance fitted in still air. Board examples are available under "
                           "File &gt; Open Example &gt; Validation."),
         vimg=None,
         limits=["Steady state only.",
                 "The two-resistor package model is typically within 10&#8288;&ndash;&#8288;30&nbsp;% on the junction rise.",
-                "Solved air takes tens of seconds to minutes, not seconds; it is fastest on an NVIDIA card.",
-                "In a hot, crowded chimney solved air reads low: &minus;18&nbsp;% at the vented module's highest power.",
-                "LVEL turbulence reads high over parts, so laminar is the default.",
+                "Solved air typically takes tens of seconds to several minutes. NVIDIA GPUs can reduce solver time.",
+                "At maximum power, solved air underpredicts the mean board temperature rise in the vented module by 17&nbsp;%.",
+                "The LVEL model overpredicts heat transfer over the test cube. The default model uses laminar flow.",
                 "Windows build; on Linux and macOS, run it from source."],
         faq=[("Is there a download?", "Yes: a Windows build on the releases page. On Linux and macOS, run it from source."),
              ("Do I need FYPA or FYSA?", "No. FYTA reads designs itself and needs neither."),

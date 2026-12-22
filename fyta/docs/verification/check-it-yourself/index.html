@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Repeat the checks · FYTA documentation</title>
-<meta name="description" content="Start with a calculator, run a supplied board and trace the results back to source.">
+<title>Reproducing the results · FYTA documentation</title>
+<meta name="description" content="Analytical calculation, example board settings and commands for running the reference studies.">
 <link rel="icon" href="../../../../assets/ta-icon.svg" type="image/svg+xml">
 
 <meta name="color-scheme" content="light dark">
@@ -67,32 +67,32 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <path d="m15 15 6 6"/></svg><span>Search</span>
 <kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
 <main id="main" class="wrap"><div class="reader">
-<nav class="side" aria-label="Verification"><span class="category">Checking the model</span><a href="../../verification/">How accurate is FYTA?</a><a href="../../verification/conduction/">Heat through a board</a><a href="../../verification/spreading/">Heat spreading from a small pad</a><a href="../../verification/air/">Convection and radiation</a><a href="../../verification/packages/">Package thermal resistance</a><a href="../../verification/cooling/">Copper coins, heatsinks and fans</a><span class="category">Comparisons with hardware</span><a href="../../verification/single-part/">One part in a wind tunnel</a><a href="../../verification/populated/">Fifteen parts in still air</a><a href="../../verification/module/">Eight boards in a vented chassis</a><span class="category">Your own checks</span><a href="../../verification/self-check/">Does the heat balance?</a><a aria-current="page" href="../../verification/check-it-yourself/">Repeat the checks</a><a href="../../verification/known-limits/">Known limits</a></nav>
+<nav class="side" aria-label="Verification"><span class="category">Solver benchmarks</span><a href="../../verification/">Solver verification and experimental validation</a><a href="../../verification/conduction/">Board conduction</a><a href="../../verification/spreading/">Spreading resistance</a><a href="../../verification/air/">Convection and radiation</a><a href="../../verification/packages/">Package thermal resistance</a><a href="../../verification/cooling/">Copper coins, heatsinks and fans</a><span class="category">Experimental validation</span><a href="../../verification/single-part/">Single PQFP in still and forced air</a><a href="../../verification/populated/">Populated board in natural convection</a><a href="../../verification/module/">Vented eight-board module</a><span class="category">Verification procedures and limitations</span><a href="../../verification/self-check/">Steady-state energy balance</a><a aria-current="page" href="../../verification/check-it-yourself/">Reproducing the results</a><a href="../../verification/known-limits/">Validation limits</a></nav>
 <article class="verification"><a class="back" href="../../verification/">← Verification</a>
-<h1>Repeat the checks</h1><p class="summary">Start with a calculator, run a supplied board and trace the results back to source.</p>
-<details class="mobile-toc"><summary>On this page</summary><a href="#check-a-result-by-hand">Check a result by hand</a><a href="#repeat-a-measurement">Repeat a measurement</a><a href="#reproduce-the-tables-from-source">Reproduce the tables from source</a></details>
-<div class="prose"><h2 id="check-a-result-by-hand">Check a result by hand</h2>
-<p>For the <a href="../conduction/">two-ply stack</a>, divide 2 W by 0.04 × 0.04 m². Multiply the resulting 1,250 W/m² by (0.0015 / 0.3 + 0.0002 / 0.8) m²·K/W. The top should be <strong>6.5625 K</strong> warmer than the bottom. Ambient cancels from this calculation.</p>
-<h2 id="repeat-a-measurement">Repeat a measurement</h2>
+<h1>Reproducing the results</h1><p class="summary">Analytical calculation, example board settings and commands for running the reference studies.</p>
+<details class="mobile-toc"><summary>On this page</summary><a href="#analytical-reference-for-the-two-ply-laminate">Analytical reference for the two-ply laminate</a><a href="#vented-module-simulation">Vented module simulation</a><a href="#reference-calculations-and-test-commands">Reference calculations and test commands</a></details>
+<div class="prose"><h2 id="analytical-reference-for-the-two-ply-laminate">Analytical reference for the two-ply laminate</h2>
+<p>For the <a href="../conduction/">two-ply laminate</a>, the applied heat flux is 2 W / (0.04 m × 0.04 m) = 1,250 W/m². The combined area-specific thermal resistance is (0.0015 / 0.3 + 0.0002 / 0.8) m²·K/W. Their product gives a through-thickness temperature difference of <strong>6.5625 K</strong>, independent of ambient temperature.</p>
+<h2 id="vented-module-simulation">Vented module simulation</h2>
 <ol>
-<li>Open the <a href="../../tutorials/vented-module/">vented module tutorial</a> and download its example. Keep the air openings and 24 °C ambient unchanged.</li>
-<li>Solve the base design. On <strong>Temperatures</strong>, read the F.Cu mean and subtract ambient. Expect about 55.5 K.</li>
-<li>Select the 0.09 W scenario and repeat. Expect about 25.4 K. Compare with the <a href="../module/">sensor averages</a> separately.</li>
+<li>Download the example from the <a href="../../tutorials/vented-module/">vented module tutorial</a>. Retain the specified vent openings and ambient temperature of 24 °C.</li>
+<li>Solve the base design. On <strong>Temperatures</strong>, subtract ambient temperature from the F.Cu mean. The expected rise is approximately 55.5 K.</li>
+<li>Select the 0.09 W scenario and repeat the calculation. The expected rise is approximately 25.4 K. The <a href="../module/">sensor averages</a> use a different sampling method.</li>
 </ol>
-<h2 id="reproduce-the-tables-from-source">Reproduce the tables from source</h2>
-<p>Use the <a href="https://github.com/anarthrous-eda/FYTA/tree/91382874ecfe84c77bdbfcac9edba915fb0c85a8">FYTA revision behind these results</a>. From the FYTA checkout with its dependencies installed, run the following commands.</p>
+<h2 id="reference-calculations-and-test-commands">Reference calculations and test commands</h2>
+<p>Run the following commands from a local checkout of the <a href="https://github.com/anarthrous-eda/FYTA/tree/91382874ecfe84c77bdbfcac9edba915fb0c85a8">reference FYTA revision</a> with the project dependencies installed.</p>
 <pre><code class="language-text">uv run python tools/validation_numbers.py
 uv run pytest tests/test_fem_closed_form.py tests/test_convection.py tests/test_jedec.py
 </code></pre>
-<p>The first command includes a comparison with FYPA. For the measurement studies, the <a href="https://github.com/anarthrous-eda/FYTA/blob/91382874ecfe84c77bdbfcac9edba915fb0c85a8/docs/validation-report.md">validation report</a> lists the references and assumptions. Run each study separately in a working copy. The scripts can update their results files.</p>
+<p>The first command includes the FYPA cross-check. The <a href="https://github.com/anarthrous-eda/FYTA/blob/91382874ecfe84c77bdbfcac9edba915fb0c85a8/docs/validation-report.md">validation report</a> documents the experimental references and modelling assumptions. Run each study separately in a working copy because the scripts can update the stored results.</p>
 <pre><code class="language-text">uv run python -m studies.meinders_cube.run
 uv run python -m studies.eveloy_semi.run
 uv run python -m studies.eveloy_populated.run
 uv run python -m studies.vented_chassis.run
 </code></pre>
 </div>
-<a class="next" href="../../verification/known-limits/">Known limits <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#check-a-result-by-hand">Check a result by hand</a><a href="#repeat-a-measurement">Repeat a measurement</a><a href="#reproduce-the-tables-from-source">Reproduce the tables from source</a></nav>
+<a class="next" href="../../verification/known-limits/">Validation limits <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#analytical-reference-for-the-two-ply-laminate">Analytical reference for the two-ply laminate</a><a href="#vented-module-simulation">Vented module simulation</a><a href="#reference-calculations-and-test-commands">Reference calculations and test commands</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
 <span>FYTA · Scenarios and Swipe</span>

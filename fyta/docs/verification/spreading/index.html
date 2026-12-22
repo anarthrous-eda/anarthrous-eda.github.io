@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Heat spreading from a small pad · FYTA documentation</title>
-<meta name="description" content="Compare the peak and average under a heat source, then see why mesh size matters.">
+<title>Spreading resistance · FYTA documentation</title>
+<meta name="description" content="Source temperature, spatial averaging and mesh sensitivity in thin plates and thick substrates.">
 <link rel="icon" href="../../../../assets/ta-icon.svg" type="image/svg+xml">
 
 <meta name="color-scheme" content="light dark">
@@ -67,39 +67,39 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <path d="m15 15 6 6"/></svg><span>Search</span>
 <kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
 <main id="main" class="wrap"><div class="reader">
-<nav class="side" aria-label="Verification"><span class="category">Checking the model</span><a href="../../verification/">How accurate is FYTA?</a><a href="../../verification/conduction/">Heat through a board</a><a aria-current="page" href="../../verification/spreading/">Heat spreading from a small pad</a><a href="../../verification/air/">Convection and radiation</a><a href="../../verification/packages/">Package thermal resistance</a><a href="../../verification/cooling/">Copper coins, heatsinks and fans</a><span class="category">Comparisons with hardware</span><a href="../../verification/single-part/">One part in a wind tunnel</a><a href="../../verification/populated/">Fifteen parts in still air</a><a href="../../verification/module/">Eight boards in a vented chassis</a><span class="category">Your own checks</span><a href="../../verification/self-check/">Does the heat balance?</a><a href="../../verification/check-it-yourself/">Repeat the checks</a><a href="../../verification/known-limits/">Known limits</a></nav>
+<nav class="side" aria-label="Verification"><span class="category">Solver benchmarks</span><a href="../../verification/">Solver verification and experimental validation</a><a href="../../verification/conduction/">Board conduction</a><a aria-current="page" href="../../verification/spreading/">Spreading resistance</a><a href="../../verification/air/">Convection and radiation</a><a href="../../verification/packages/">Package thermal resistance</a><a href="../../verification/cooling/">Copper coins, heatsinks and fans</a><span class="category">Experimental validation</span><a href="../../verification/single-part/">Single PQFP in still and forced air</a><a href="../../verification/populated/">Populated board in natural convection</a><a href="../../verification/module/">Vented eight-board module</a><span class="category">Verification procedures and limitations</span><a href="../../verification/self-check/">Steady-state energy balance</a><a href="../../verification/check-it-yourself/">Reproducing the results</a><a href="../../verification/known-limits/">Validation limits</a></nav>
 <article class="verification"><a class="back" href="../../verification/">← Verification</a>
-<h1>Heat spreading from a small pad</h1><p class="summary">Compare the peak and average under a heat source, then see why mesh size matters.</p>
-<details class="mobile-toc"><summary>On this page</summary><a href="#what-does-the-probe-measure">What does the probe measure?</a><a href="#through-a-thick-layer">Through a thick layer</a><a href="#a-second-solver">A second solver</a></details>
-<div class="prose"><h2 id="what-does-the-probe-measure">What does the probe measure?</h2>
-<p>Put 1 W into a patch of radius 2 mm at the centre of a 35 µm copper disc of radius 40 mm. Both faces cool and the rim is insulated.</p>
+<h1>Spreading resistance</h1><p class="summary">Source temperature, spatial averaging and mesh sensitivity in thin plates and thick substrates.</p>
+<details class="mobile-toc"><summary>On this page</summary><a href="#circular-heat-source-on-a-thin-copper-plate">Circular heat source on a thin copper plate</a><a href="#through-thickness-resolution-in-a-thick-substrate">Through-thickness resolution in a thick substrate</a><a href="#comparison-with-the-fypa-finite-difference-solver">Comparison with the FYPA finite-difference solver</a></details>
+<div class="prose"><h2 id="circular-heat-source-on-a-thin-copper-plate">Circular heat source on a thin copper plate</h2>
+<p>A circular source of radius 2 mm dissipates 1 W at the centre of a copper disc of radius 40 mm and thickness 35 µm. Both faces transfer heat by convection. The outer rim is insulated.</p>
 <section class="case no-fig">
-<div class="case-body"><h3>Centre or average?</h3>
+<div class="case-body"><h3>Centre and area-averaged temperature rise</h3>
 <p class="case-ref"><span class="kind">Formula</span> Radial conduction with convection on both sides, solved using modified Bessel functions.</p>
 <div class="case-table"><div class="table-scroll"><table>
 <thead><tr><th scope="col">Rise</th><th scope="col">Exact (K)</th><th scope="col">FYTA (K)</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">Patch mean</th><td>37.3475</td><td>37.3182</td><td>-0.078 %</td></tr><tr><th scope="row">Centre</th><td>40.2336</td><td>40.2522</td><td>+0.046 %</td></tr></tbody></table></div></div>
-<p class="case-plain">The centre is almost 3 K hotter than the average. Using the wrong reading matters much more than the numerical error.</p>
+<p class="case-plain">The predicted temperature at the centre exceeds the area average by 2.93 K. This difference exceeds the numerical error in either result.</p>
 <p class="case-src">Both faces at 10 W/(m²·K). Source: <a href="https://github.com/anarthrous-eda/FYTA/blob/91382874ecfe84c77bdbfcac9edba915fb0c85a8/docs/validation.md">docs/validation.md</a></p></div></section>
-<h2 id="through-a-thick-layer">Through a thick layer</h2>
-<p>Now heat a 1 mm radius patch on a 1.6 mm thick disc of conductivity 1 W/(m·K). Only the bottom loses heat. The first node represents the middle of the first sheet, so the exact comparison depth changes with the sheet count.</p>
+<h2 id="through-thickness-resolution-in-a-thick-substrate">Through-thickness resolution in a thick substrate</h2>
+<p>A source of radius 1 mm heats the upper surface of a 1.6 mm thick disc with thermal conductivity 1 W/(m·K). Heat leaves through the lower surface only. FYTA places the first temperature node at the mid-plane of the first sheet. The analytical reference therefore depends on the number of sheets.</p>
 <section class="case is-weak no-fig">
 <div class="case-body"><h3>Mean rise at the first sheet</h3>
 <p class="case-ref"><span class="kind">Formula</span> Series solution for a disc of radius 20 mm.</p>
 <div class="case-table"><div class="table-scroll"><table>
 <thead><tr><th scope="col">Sheets / area (mm²)</th><th scope="col">Exact (K)</th><th scope="col">FYTA (K)</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">1 / 0.05</th><td>298.435</td><td>312.376</td><td>+4.671 %</td></tr><tr><th scope="row">8 / 0.05</th><td>399.368</td><td>396.063</td><td>-0.828 %</td></tr><tr><th scope="row">8 / 0.02</th><td>399.368</td><td>398.949</td><td>-0.105 %</td></tr><tr><th scope="row">16 / 0.02</th><td>412.443</td><td>411.519</td><td>-0.224 %</td></tr></tbody></table></div></div>
-<p class="case-plain">Compare the eight-sheet rows to isolate the effect of maximum triangle area.</p><p class="case-weak"><b>Weak spot</b> The one-sheet approximation reads high. Extra sheets alone cannot resolve a tiny source in the plane.</p>
+<p class="case-plain">With eight sheets, reducing the maximum triangle area from 0.05 to 0.02 mm² reduces the magnitude of the error from 0.828 % to 0.105 %.</p><p class="case-weak"><b>Limitation</b> A single sheet overpredicts the temperature rise by 4.671 %. Resolving a small heat source also requires sufficient in-plane mesh density.</p>
 <p class="case-src">1 W input, insulated sides. Source: <a href="https://github.com/anarthrous-eda/FYTA/blob/91382874ecfe84c77bdbfcac9edba915fb0c85a8/docs/validation.md">docs/validation.md</a></p></div></section>
-<h2 id="a-second-solver">A second solver</h2>
+<h2 id="comparison-with-the-fypa-finite-difference-solver">Comparison with the FYPA finite-difference solver</h2>
 <section class="case no-fig">
-<div class="case-body"><h3>One patch on a two-layer board</h3>
-<p class="case-ref"><span class="kind">Independent code</span> FYPA uses a square grid. FYTA uses triangles.</p>
+<div class="case-body"><h3>Localised heating on a two-layer board</h3>
+<p class="case-ref"><span class="kind">Independent code</span> FYPA uses a square finite-difference grid. FYTA uses a triangular finite-element mesh.</p>
 <div class="case-table"><div class="table-scroll"><table>
 <thead><tr><th scope="col">Rise (K)</th><th scope="col">FYTA</th><th scope="col">FYPA 1 mm</th><th scope="col">FYPA 0.25 mm</th></tr></thead><tbody><tr><th scope="row">Top peak</th><td>34.1415</td><td>36.4455</td><td>34.1531</td></tr><tr><th scope="row">Top mean</th><td>14.2390</td><td>14.2390</td><td>14.2390</td></tr><tr><th scope="row">Bottom peak</th><td>18.2039</td><td>18.3022</td><td>18.2018</td></tr></tbody></table></div></div>
-<p class="case-plain">The mean agrees even on the coarse grid. Refine the grid before relying on the peak.</p>
+<p class="case-plain">The mean temperature rise agrees at both grid spacings. Reducing the FYPA grid spacing from 1 mm to 0.25 mm reduces the difference in peak temperature rise on the top surface from 2.30 K to 0.012 K.</p>
 <p class="case-src">60 mm square board, central 5 mm square patch at 1 W. Source: <a href="https://github.com/anarthrous-eda/FYTA/blob/91382874ecfe84c77bdbfcac9edba915fb0c85a8/docs/validation.md">docs/validation.md</a></p></div></section>
 </div>
 <a class="next" href="../../verification/air/">Convection and radiation <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#what-does-the-probe-measure">What does the probe measure?</a><a href="#through-a-thick-layer">Through a thick layer</a><a href="#a-second-solver">A second solver</a></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#circular-heat-source-on-a-thin-copper-plate">Circular heat source on a thin copper plate</a><a href="#through-thickness-resolution-in-a-thick-substrate">Through-thickness resolution in a thick substrate</a><a href="#comparison-with-the-fypa-finite-difference-solver">Comparison with the FYPA finite-difference solver</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
 <span>FYTA · Scenarios and Swipe</span>

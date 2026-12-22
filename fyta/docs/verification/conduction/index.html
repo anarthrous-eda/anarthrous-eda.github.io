@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Heat through a board · FYTA documentation</title>
-<meta name="description" content="Follow heat out of two faces, through a stack of plies and along a copper strip.">
+<title>Board conduction · FYTA documentation</title>
+<meta name="description" content="Steady-state temperature differences and heat flow in a uniform plate, a two-ply laminate and copper fins.">
 <link rel="icon" href="../../../../assets/ta-icon.svg" type="image/svg+xml">
 
 <meta name="color-scheme" content="light dark">
@@ -67,39 +67,39 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <path d="m15 15 6 6"/></svg><span>Search</span>
 <kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
 <main id="main" class="wrap"><div class="reader">
-<nav class="side" aria-label="Verification"><span class="category">Checking the model</span><a href="../../verification/">How accurate is FYTA?</a><a aria-current="page" href="../../verification/conduction/">Heat through a board</a><a href="../../verification/spreading/">Heat spreading from a small pad</a><a href="../../verification/air/">Convection and radiation</a><a href="../../verification/packages/">Package thermal resistance</a><a href="../../verification/cooling/">Copper coins, heatsinks and fans</a><span class="category">Comparisons with hardware</span><a href="../../verification/single-part/">One part in a wind tunnel</a><a href="../../verification/populated/">Fifteen parts in still air</a><a href="../../verification/module/">Eight boards in a vented chassis</a><span class="category">Your own checks</span><a href="../../verification/self-check/">Does the heat balance?</a><a href="../../verification/check-it-yourself/">Repeat the checks</a><a href="../../verification/known-limits/">Known limits</a></nav>
+<nav class="side" aria-label="Verification"><span class="category">Solver benchmarks</span><a href="../../verification/">Solver verification and experimental validation</a><a aria-current="page" href="../../verification/conduction/">Board conduction</a><a href="../../verification/spreading/">Spreading resistance</a><a href="../../verification/air/">Convection and radiation</a><a href="../../verification/packages/">Package thermal resistance</a><a href="../../verification/cooling/">Copper coins, heatsinks and fans</a><span class="category">Experimental validation</span><a href="../../verification/single-part/">Single PQFP in still and forced air</a><a href="../../verification/populated/">Populated board in natural convection</a><a href="../../verification/module/">Vented eight-board module</a><span class="category">Verification procedures and limitations</span><a href="../../verification/self-check/">Steady-state energy balance</a><a href="../../verification/check-it-yourself/">Reproducing the results</a><a href="../../verification/known-limits/">Validation limits</a></nav>
 <article class="verification"><a class="back" href="../../verification/">← Verification</a>
-<h1>Heat through a board</h1><p class="summary">Follow heat out of two faces, through a stack of plies and along a copper strip.</p>
-<details class="mobile-toc"><summary>On this page</summary><a href="#through-the-faces">Through the faces</a><a href="#along-a-strip">Along a strip</a><a href="#around-a-hole">Around a hole</a></details>
-<div class="prose"><h2 id="through-the-faces">Through the faces</h2>
-<p>Heat a 50 mm square uniformly with 1 W. Each face has area 0.0025 m². With heat transfer coefficients of 7 and 4 W/(m²·K), the faces together lose 0.0275 W for every kelvin of rise. Divide 1 W by that figure to get <strong>36.36 K</strong>.</p>
+<h1>Board conduction</h1><p class="summary">Steady-state temperature differences and heat flow in a uniform plate, a two-ply laminate and copper fins.</p>
+<details class="mobile-toc"><summary>On this page</summary><a href="#uniform-heating-and-through-thickness-conduction">Uniform heating and through-thickness conduction</a><a href="#straight-fin-with-an-insulated-tip">Straight fin with an insulated tip</a><a href="#annular-fin-with-an-insulated-rim">Annular fin with an insulated rim</a></details>
+<div class="prose"><h2 id="uniform-heating-and-through-thickness-conduction">Uniform heating and through-thickness conduction</h2>
+<p>A uniform 1 W heat load is applied to a 50 mm square plate. Each face has an area of 0.0025 m². Heat transfer coefficients of 7 and 4 W/(m²·K) give a combined thermal conductance of 0.0275 W/K and a temperature rise of <strong>36.36 K</strong>.</p>
 <section class="case no-fig">
-<div class="case-body"><h3>Where does the temperature drop?</h3>
+<div class="case-body"><h3>Plate temperature rise and laminate temperature difference</h3>
 <p class="case-ref"><span class="kind">Formula</span> Uniform heat balance and thermal resistances in series.</p>
 <div class="case-table"><div class="table-scroll"><table>
 <thead><tr><th scope="col">Difference</th><th scope="col">Exact</th><th scope="col">FYTA</th></tr></thead><tbody><tr><th scope="row">Slab above air</th><td>36.3636 K</td><td>36.3636 K</td></tr><tr><th scope="row">Top to bottom</th><td>6.5625 K</td><td>6.5625 K</td></tr></tbody></table></div></div>
-<p class="case-plain">In the second check 2 W crosses a 40 mm square through 1.5 mm of material at 0.3 W/(m·K) and 0.2 mm at 0.8 W/(m·K). Multiply the heat flux of 1,250 W/m² by the sum of thickness divided by conductivity.</p>
+<p class="case-plain">The two-ply case applies 2 W to a 40 mm square laminate. The plies are 1.5 mm and 0.2 mm thick, with thermal conductivities of 0.3 and 0.8 W/(m·K) respectively. The temperature difference equals the heat flux of 1,250 W/m² multiplied by the sum of the two area-specific thermal resistances.</p>
 <p class="case-src">Only the bottom is cooled in the second case. Source: <a href="https://github.com/anarthrous-eda/FYTA/blob/91382874ecfe84c77bdbfcac9edba915fb0c85a8/docs/validation.md">docs/validation.md</a></p></div></section>
-<h2 id="along-a-strip">Along a strip</h2>
-<p>Hold one end of a 100 × 2 mm strip of 35 µm copper 10 K above ambient. Both faces lose heat at 10 W/(m²·K). The insulated tip still sits 0.435 K above ambient.</p>
+<h2 id="straight-fin-with-an-insulated-tip">Straight fin with an insulated tip</h2>
+<p>The base of a 100 × 2 mm copper strip, 35 µm thick, is held 10 K above ambient. Both faces have a heat transfer coefficient of 10 W/(m²·K). The temperature rise at the insulated tip is 0.435 K.</p>
 <section class="case no-fig">
-<div class="case-body"><h3>Heat entering at the base</h3>
+<div class="case-body"><h3>Base heat flow and mesh convergence</h3>
 <p class="case-ref"><span class="kind">Formula</span> Insulated-tip fin equation, Incropera and DeWitt, Table 3.4. The exact heat flow is 0.01044 W.</p>
 <div class="case-table"><div class="table-scroll"><table>
 <thead><tr><th scope="col">Triangle area</th><th scope="col">FYTA (W)</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">0.5 mm²</th><td>0.010442</td><td>+0.019 %</td></tr><tr><th scope="row">0.1 mm²</th><td>0.0104402</td><td>+0.002 %</td></tr><tr><th scope="row">0.02 mm²</th><td>0.01044</td><td>+0.000 %</td></tr></tbody></table></div></div>
-<p class="case-plain">The heat approaches the formula as the triangles shrink. At 25 mm the finest mesh gives a rise of 3.85114 K against 3.85113 K.</p>
+<p class="case-plain">Mesh refinement reduces the error in base heat flow. At 25 mm from the base, the finest mesh predicts a temperature rise of 3.85114 K compared with the analytical value of 3.85113 K.</p>
 <p class="case-src">Copper conductivity 390 W/(m·K). Source: <a href="https://github.com/anarthrous-eda/FYTA/blob/91382874ecfe84c77bdbfcac9edba915fb0c85a8/docs/validation.md">docs/validation.md</a></p></div></section>
-<h2 id="around-a-hole">Around a hole</h2>
+<h2 id="annular-fin-with-an-insulated-rim">Annular fin with an insulated rim</h2>
 <section class="case no-fig">
-<div class="case-body"><h3>Heat from a circular hub</h3>
+<div class="case-body"><h3>Radial heat flow at the hub</h3>
 <p class="case-ref"><span class="kind">Formula</span> Annular fin with an insulated outer rim and the inner edge held 10 K above ambient.</p>
 <div class="case-table"><div class="table-scroll"><table>
 <thead><tr><th scope="col">Reading</th><th scope="col">Exact (W)</th><th scope="col">FYTA (W)</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">Hub heat</th><td>0.358294</td><td>0.358671</td><td>+0.105 %</td></tr></tbody></table></div></div>
-<p class="case-plain">Heat spreads into a wider path as it moves away from the hub. The mesh approximates both circles with straight edges.</p>
+<p class="case-plain">The available conduction area increases with radius. The finite-element mesh represents the inner and outer circular boundaries with straight segments.</p>
 <p class="case-src">Radii 5 and 40 mm, maximum triangle area 0.5 mm². Source: <a href="https://github.com/anarthrous-eda/FYTA/blob/91382874ecfe84c77bdbfcac9edba915fb0c85a8/docs/validation.md">docs/validation.md</a></p></div></section>
 </div>
-<a class="next" href="../../verification/spreading/">Heat spreading from a small pad <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#through-the-faces">Through the faces</a><a href="#along-a-strip">Along a strip</a><a href="#around-a-hole">Around a hole</a></nav>
+<a class="next" href="../../verification/spreading/">Spreading resistance <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#uniform-heating-and-through-thickness-conduction">Uniform heating and through-thickness conduction</a><a href="#straight-fin-with-an-insulated-tip">Straight fin with an insulated tip</a><a href="#annular-fin-with-an-insulated-rim">Annular fin with an insulated rim</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
 <span>FYTA · Scenarios and Swipe</span>

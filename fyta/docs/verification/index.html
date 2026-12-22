@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How accurate is FYTA? · FYTA documentation</title>
-<meta name="description" content="Compare the board and air solvers with exact answers, then see how close they come to temperatures measured on hardware.">
+<title>Solver verification and experimental validation · FYTA documentation</title>
+<meta name="description" content="FYTA results are compared with analytical solutions, numerical benchmarks, manufacturer data and published measurements.">
 <link rel="icon" href="../../../assets/ta-icon.svg" type="image/svg+xml">
 
 <meta name="color-scheme" content="light dark">
@@ -67,70 +67,72 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <path d="m15 15 6 6"/></svg><span>Search</span>
 <kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
 <main id="main" class="wrap"><div class="reader">
-<nav class="side" aria-label="Verification"><span class="category">Checking the model</span><a aria-current="page" href="../verification/">How accurate is FYTA?</a><a href="../verification/conduction/">Heat through a board</a><a href="../verification/spreading/">Heat spreading from a small pad</a><a href="../verification/air/">Convection and radiation</a><a href="../verification/packages/">Package thermal resistance</a><a href="../verification/cooling/">Copper coins, heatsinks and fans</a><span class="category">Comparisons with hardware</span><a href="../verification/single-part/">One part in a wind tunnel</a><a href="../verification/populated/">Fifteen parts in still air</a><a href="../verification/module/">Eight boards in a vented chassis</a><span class="category">Your own checks</span><a href="../verification/self-check/">Does the heat balance?</a><a href="../verification/check-it-yourself/">Repeat the checks</a><a href="../verification/known-limits/">Known limits</a></nav>
+<nav class="side" aria-label="Verification"><span class="category">Solver benchmarks</span><a aria-current="page" href="../verification/">Solver verification and experimental validation</a><a href="../verification/conduction/">Board conduction</a><a href="../verification/spreading/">Spreading resistance</a><a href="../verification/air/">Convection and radiation</a><a href="../verification/packages/">Package thermal resistance</a><a href="../verification/cooling/">Copper coins, heatsinks and fans</a><span class="category">Experimental validation</span><a href="../verification/single-part/">Single PQFP in still and forced air</a><a href="../verification/populated/">Populated board in natural convection</a><a href="../verification/module/">Vented eight-board module</a><span class="category">Verification procedures and limitations</span><a href="../verification/self-check/">Steady-state energy balance</a><a href="../verification/check-it-yourself/">Reproducing the results</a><a href="../verification/known-limits/">Validation limits</a></nav>
 <article class="verification"><a class="back" href="../">← Documentation</a>
-<h1>How accurate is FYTA?</h1><p class="summary">Compare the board and air solvers with exact answers, then see how close they come to temperatures measured on hardware.</p>
-<details class="mobile-toc"><summary>On this page</summary><a href="#start-with-the-reading-you-need">Start with the reading you need</a><a href="#how-to-read-the-numbers">How to read the numbers</a></details>
-<div class="prose"><p>A 3 W part in a 2 m/s breeze reached <strong>58.8 °C</strong> in a wind tunnel. FYTA predicted <strong>60.4 °C</strong> with correlations and <strong>52.4 °C</strong> with solved air. Which would you trust on a board with fifteen parts? The answer changes when one part warms the air reaching the next.</p>
-<h2 id="start-with-the-reading-you-need">Start with the reading you need</h2>
+<h1>Solver verification and experimental validation</h1><p class="summary">FYTA results are compared with analytical solutions, numerical benchmarks, manufacturer data and published measurements.</p>
+<details class="mobile-toc"><summary>On this page</summary><a href="#summary-of-results">Summary of results</a><a href="#error-definitions">Error definitions</a><a href="#scope-and-reproducibility">Scope and reproducibility</a></details>
+<div class="prose"><p><strong>Verification</strong> assesses how closely the board and air solvers reproduce known solutions for specified geometries and boundary conditions. <strong>Validation</strong> compares predictions with measurements on physical assemblies. Manufacturer data provide a separate reference because published thermal resistances may themselves come from simulations.</p>
+<h2 id="summary-of-results">Summary of results</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
-<th>Reading</th>
-<th>Check</th>
-<th>Result</th>
+<th>Analysis</th>
+<th>Reference case</th>
+<th>Selected result</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a href="conduction/">Heat flow through copper and laminate</a></td>
-<td>Fin equation and two plies in series</td>
-<td>Fin heat within 0.002 % at 0.1 mm²</td>
+<td><a href="conduction/">Board conduction</a></td>
+<td>Straight copper fin, maximum triangle area 0.1 mm²</td>
+<td>Base heat flow error +0.002 %</td>
 </tr>
 <tr>
-<td><a href="spreading/">Temperature under a small source</a></td>
-<td>Exact disc solutions and a second solver</td>
-<td>Thin plate mean 0.078 % low</td>
+<td><a href="spreading/">Spreading resistance</a></td>
+<td>Circular source on a thin copper plate</td>
+<td>Mean source temperature rise error −0.078 %</td>
 </tr>
 <tr>
-<td><a href="air/">Heat carried by air</a></td>
-<td>Channel benchmark and a heated cube</td>
-<td>Laminar cube average 3 % low, top face 20 % high</td>
+<td><a href="air/">Convection and radiation</a></td>
+<td>Heated cube in channel flow, laminar model</td>
+<td>Heat transfer coefficient error −3 % overall and +20 % on the top face</td>
 </tr>
 <tr>
-<td><a href="packages/">Junction-to-ambient resistance</a></td>
-<td>Vendor figures on a standard board</td>
-<td>WQFN-16 reads 30.5 % high</td>
+<td><a href="packages/">Package thermal resistance</a></td>
+<td>WQFN-16 with thermal vias on a JESD51-7 board</td>
+<td>θJA 30.5 % above the manufacturer value</td>
 </tr>
 <tr>
-<td><a href="cooling/">Copper inserts and heatsinks</a></td>
-<td>Bonded coin with 10 W</td>
-<td>0.036 % low</td>
+<td><a href="cooling/">Copper coins, heatsinks and fans</a></td>
+<td>Bonded copper insert carrying 10 W</td>
+<td>Temperature drop error −0.036 %</td>
 </tr>
 <tr>
-<td><a href="single-part/">One junction in a wind tunnel</a></td>
-<td>Test die at four air speeds</td>
-<td>Solved air 3.9 to 6.5 K low</td>
+<td><a href="single-part/">Single PQFP</a></td>
+<td>Still air to 4 m/s</td>
+<td>Solved air underpredicts junction temperature by 3.9 to 6.5 K</td>
 </tr>
 <tr>
-<td><a href="populated/">Fifteen junctions in still air</a></td>
-<td>All parts powered</td>
-<td>Mean absolute error 4.5 K on the fine grid</td>
+<td><a href="populated/">Populated board</a></td>
+<td>Fifteen PQFPs at 3 W each</td>
+<td>Mean absolute junction temperature error 4.5 K on a 0.5 mm grid</td>
 </tr>
 <tr>
-<td><a href="module/">Mean board rise in a stack</a></td>
-<td>Nine sensors per board</td>
-<td>From 4 % high to 17 % low</td>
+<td><a href="module/">Vented module</a></td>
+<td>Nine sensor positions per board</td>
+<td>Mean temperature rise error ranges from +4 % at minimum load to −17 % at maximum load</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="how-to-read-the-numbers">How to read the numbers</h2>
-<p><strong>Verification</strong> asks whether the calculation gives the right answer for a specified model. <strong>Validation</strong> asks how well that model represents hardware. A vendor's thermal resistance is a useful comparison, though the vendor may also have calculated it.</p>
-<p>The signed error is FYTA minus the reference. For temperature, divide by the measured <strong>rise above ambient</strong> to get the percentage. A difference of 1 K equals a difference of 1 °C. Small errors in a table may round to zero.</p>
-<p><a href="self-check/">Check the heat balance</a>, <a href="check-it-yourself/">repeat a check</a> or <a href="known-limits/">see where the evidence runs out</a>. These figures use <a href="https://github.com/anarthrous-eda/FYTA/tree/91382874ecfe84c77bdbfcac9edba915fb0c85a8">FYTA source dated 22 December 2026</a>.</p>
+<h2 id="error-definitions">Error definitions</h2>
+<p>Signed error is the FYTA result minus the reference value. A positive value indicates overprediction. For temperature comparisons, the percentage error uses the reference <strong>temperature rise above ambient</strong> as the denominator. A temperature difference of 1 K is equivalent to 1 °C.</p>
+<p>Mean absolute error is the average of the absolute differences at individual measurement locations. Rounding can obscure small differences between the displayed values.</p>
+<h2 id="scope-and-reproducibility">Scope and reproducibility</h2>
+<p>Each result applies to the stated geometry, material properties and operating conditions. The <a href="known-limits/">validation limits</a> describe the main sources of uncertainty and gaps in experimental coverage.</p>
+<p>The <a href="self-check/">energy balance</a> provides a conservation check for an individual simulation. The <a href="check-it-yourself/">reproduction procedure</a> lists the example settings and commands for the <a href="https://github.com/anarthrous-eda/FYTA/tree/91382874ecfe84c77bdbfcac9edba915fb0c85a8">FYTA source revision of 22 December 2026</a>.</p>
 </div>
-<a class="next" href="../verification/conduction/">Heat through a board <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#start-with-the-reading-you-need">Start with the reading you need</a><a href="#how-to-read-the-numbers">How to read the numbers</a></nav>
+<a class="next" href="../verification/conduction/">Board conduction <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#summary-of-results">Summary of results</a><a href="#error-definitions">Error definitions</a><a href="#scope-and-reproducibility">Scope and reproducibility</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../">Copperhead PCB Analysis Suite</a>
 <span>FYTA · Scenarios and Swipe</span>

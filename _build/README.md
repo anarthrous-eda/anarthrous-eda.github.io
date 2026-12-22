@@ -91,7 +91,7 @@ Check the numeric cells of the comparison tables against the revision in
 
 When updating, check the labels, units, prose, summary and product page by
 hand too. The checker reads the cited reports from Git. It does not run the
-solver. The Check it yourself article lists the reproduction commands.
+solver. The Reproducing the results article lists the reproduction commands.
 Rebuild the site, run the documentation tests and include the generated
 pages and search index with the source changes.
 

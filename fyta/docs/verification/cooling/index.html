@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Copper coins, heatsinks and fans · FYTA documentation</title>
-<meta name="description" content="Check the heat path through metal and the airflow available to cool it.">
+<meta name="description" content="Conduction through copper inserts, spreading resistance in a heatsink base and the fan operating point.">
 <link rel="icon" href="../../../../assets/ta-icon.svg" type="image/svg+xml">
 
 <meta name="color-scheme" content="light dark">
@@ -67,34 +67,34 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <path d="m15 15 6 6"/></svg><span>Search</span>
 <kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
 <main id="main" class="wrap"><div class="reader">
-<nav class="side" aria-label="Verification"><span class="category">Checking the model</span><a href="../../verification/">How accurate is FYTA?</a><a href="../../verification/conduction/">Heat through a board</a><a href="../../verification/spreading/">Heat spreading from a small pad</a><a href="../../verification/air/">Convection and radiation</a><a href="../../verification/packages/">Package thermal resistance</a><a aria-current="page" href="../../verification/cooling/">Copper coins, heatsinks and fans</a><span class="category">Comparisons with hardware</span><a href="../../verification/single-part/">One part in a wind tunnel</a><a href="../../verification/populated/">Fifteen parts in still air</a><a href="../../verification/module/">Eight boards in a vented chassis</a><span class="category">Your own checks</span><a href="../../verification/self-check/">Does the heat balance?</a><a href="../../verification/check-it-yourself/">Repeat the checks</a><a href="../../verification/known-limits/">Known limits</a></nav>
+<nav class="side" aria-label="Verification"><span class="category">Solver benchmarks</span><a href="../../verification/">Solver verification and experimental validation</a><a href="../../verification/conduction/">Board conduction</a><a href="../../verification/spreading/">Spreading resistance</a><a href="../../verification/air/">Convection and radiation</a><a href="../../verification/packages/">Package thermal resistance</a><a aria-current="page" href="../../verification/cooling/">Copper coins, heatsinks and fans</a><span class="category">Experimental validation</span><a href="../../verification/single-part/">Single PQFP in still and forced air</a><a href="../../verification/populated/">Populated board in natural convection</a><a href="../../verification/module/">Vented eight-board module</a><span class="category">Verification procedures and limitations</span><a href="../../verification/self-check/">Steady-state energy balance</a><a href="../../verification/check-it-yourself/">Reproducing the results</a><a href="../../verification/known-limits/">Validation limits</a></nav>
 <article class="verification"><a class="back" href="../../verification/">← Verification</a>
-<h1>Copper coins, heatsinks and fans</h1><p class="summary">Check the heat path through metal and the airflow available to cool it.</p><div class="lesson"><a class="worked" href="../../tutorials/heatsink-size/"><span>Tutorial</span> Size a heatsink for U1</a><a class="download" href="../../../../assets/docs/fyta/examples/Sandbox_Board.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<h1>Copper coins, heatsinks and fans</h1><p class="summary">Conduction through copper inserts, spreading resistance in a heatsink base and the fan operating point.</p><div class="lesson"><a class="worked" href="../../tutorials/heatsink-size/"><span>Tutorial</span> Size a heatsink for U1</a><a class="download" href="../../../../assets/docs/fyta/examples/Sandbox_Board.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
 <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download Sandbox board <small>ZIP</small></a></div>
-<details class="mobile-toc"><summary>On this page</summary><a href="#through-a-copper-coin">Through a copper coin</a><a href="#across-a-heatsink-base">Across a heatsink base</a><a href="#how-much-air-does-a-fan-deliver">How much air does a fan deliver?</a></details>
-<div class="prose"><h2 id="through-a-copper-coin">Through a copper coin</h2>
-<p>A solid copper insert can carry heat through a board. The result depends on how heat enters the insert. The bonded case sends 10 W through a 10 mm square coin. The press-fit cases test contact at the side wall.</p>
+<details class="mobile-toc"><summary>On this page</summary><a href="#copper-insert-contact-resistance">Copper insert contact resistance</a><a href="#heat-spreading-in-a-heatsink-base">Heat spreading in a heatsink base</a><a href="#fan-operating-point">Fan operating point</a></details>
+<div class="prose"><h2 id="copper-insert-contact-resistance">Copper insert contact resistance</h2>
+<p>The bonded insert conducts 10 W through a 10 mm square copper section. The press-fit cases assess the temperature drop across the side-wall interface at two values of contact resistance.</p>
 <section class="case no-fig">
 <div class="case-body"><h3>Temperature drop across the heat path</h3>
 <p class="case-ref"><span class="kind">Formula</span> Conduction through a bonded insert and two side-wall contact resistances in K·cm²/W.</p>
 <div class="case-table"><div class="table-scroll"><table>
 <thead><tr><th scope="col">Contact</th><th scope="col">Exact (K)</th><th scope="col">FYTA (K)</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">Bonded</th><td>0.397668</td><td>0.397525</td><td>-0.036 %</td></tr><tr><th scope="row">Press-fit 0.5</th><td>0.796178</td><td>0.809064</td><td>+1.6 %</td></tr><tr><th scope="row">Press-fit 5</th><td>7.96178</td><td>8.04711</td><td>+1.1 %</td></tr></tbody></table></div></div>
-<p class="case-plain">Raising the contact resistance tenfold increases the drop by almost the same factor.</p>
+<p class="case-plain">Increasing the contact resistance by a factor of ten increases the predicted temperature drop from 0.809 K to 8.047 K.</p>
 <p class="case-src">30 mm square board, insulated faces and edges. The bonded case uses a conforming mesh. Source: <a href="https://github.com/anarthrous-eda/FYTA/blob/91382874ecfe84c77bdbfcac9edba915fb0c85a8/docs/validation.md">docs/validation.md</a></p></div></section>
-<h2 id="across-a-heatsink-base">Across a heatsink base</h2>
+<h2 id="heat-spreading-in-a-heatsink-base">Heat spreading in a heatsink base</h2>
 <section class="case is-weak no-fig">
 <div class="case-body"><h3>Spreading resistance</h3>
 <p class="case-ref"><span class="kind">Published value</span> Lee's 1998 worked example uses a 25 mm source on a 100 mm plate, 1.3 mm thick.</p>
 <div class="case-table"><div class="table-scroll"><table>
 <thead><tr><th scope="col">Reading</th><th scope="col">Published</th><th scope="col">FYTA</th></tr></thead><tbody><tr><th scope="row">Source centre</th><td>0.66 K/W</td><td>0.668 K/W</td></tr></tbody></table></div></div>
-<p class="case-plain">The source centre is hotter than its average. FYTA uses the average in the heatsink model.</p><p class="case-weak"><b>Weak spot</b> The calculation checks the base. Contact quality and airflow between fins still need checking.</p>
+<p class="case-plain">The published comparison uses the temperature at the source centre. FYTA uses the lower, area-averaged source temperature in the heatsink model.</p><p class="case-weak"><b>Limitation</b> The benchmark covers conduction in the base. It excludes contact resistance and airflow between fins.</p>
 <p class="case-src">Plate conductivity 200 W/(m·K). Source: <a href="https://github.com/anarthrous-eda/FYTA/blob/91382874ecfe84c77bdbfcac9edba915fb0c85a8/docs/validation.md">docs/validation.md</a></p></div></section>
-<h2 id="how-much-air-does-a-fan-deliver">How much air does a fan deliver?</h2>
-<p>Take a fan whose pressure falls in a straight line from 100 Pa at zero flow to zero at 50 m³/h. Suppose the system needs 25 Pa at 25 m³/h and pressure loss grows with the square of flow.</p>
-<p>Equate <strong>100 × (1 − Q/50)</strong> and <strong>25 × (Q/25)²</strong>. The positive solution is <strong>30.90 m³/h</strong>, the value checked in <a href="https://github.com/anarthrous-eda/FYTA/blob/91382874ecfe84c77bdbfcac9edba915fb0c85a8/tests/test_cooling_extras.py">FYTA's fan test</a>. Using the free-air rating of 50 m³/h would overstate cooling.</p>
+<h2 id="fan-operating-point">Fan operating point</h2>
+<p>The fan pressure decreases linearly from 100 Pa at zero flow to 0 Pa at 50 m³/h. System pressure loss varies with the square of the volumetric flow rate and reaches 25 Pa at 25 m³/h.</p>
+<p>The operating point is the intersection of the fan and system curves. With Q in m³/h, the equation <strong>100 × (1 − Q/50) = 25 × (Q/25)²</strong> gives <strong>Q = 30.90 m³/h</strong>. <a href="https://github.com/anarthrous-eda/FYTA/blob/91382874ecfe84c77bdbfcac9edba915fb0c85a8/tests/test_cooling_extras.py">FYTA’s fan test</a> checks this result. The free-air rating of 50 m³/h applies only at zero pressure loss.</p>
 </div>
-<a class="next" href="../../verification/single-part/">One part in a wind tunnel <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#through-a-copper-coin">Through a copper coin</a><a href="#across-a-heatsink-base">Across a heatsink base</a><a href="#how-much-air-does-a-fan-deliver">How much air does a fan deliver?</a></nav>
+<a class="next" href="../../verification/single-part/">Single PQFP in still and forced air <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#copper-insert-contact-resistance">Copper insert contact resistance</a><a href="#heat-spreading-in-a-heatsink-base">Heat spreading in a heatsink base</a><a href="#fan-operating-point">Fan operating point</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
 <span>FYTA · Scenarios and Swipe</span>

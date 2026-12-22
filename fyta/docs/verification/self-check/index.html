@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Does the heat balance? · FYTA documentation</title>
-<meta name="description" content="Account for all 10 W on the example board and learn what a small balance error tells you.">
+<title>Steady-state energy balance · FYTA documentation</title>
+<meta name="description" content="Heat loss by convection and radiation for a 10 W QFN assembly in still air.">
 <link rel="icon" href="../../../../assets/ta-icon.svg" type="image/svg+xml">
 
 <meta name="color-scheme" content="light dark">
@@ -67,14 +67,14 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <path d="m15 15 6 6"/></svg><span>Search</span>
 <kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
 <main id="main" class="wrap"><div class="reader">
-<nav class="side" aria-label="Verification"><span class="category">Checking the model</span><a href="../../verification/">How accurate is FYTA?</a><a href="../../verification/conduction/">Heat through a board</a><a href="../../verification/spreading/">Heat spreading from a small pad</a><a href="../../verification/air/">Convection and radiation</a><a href="../../verification/packages/">Package thermal resistance</a><a href="../../verification/cooling/">Copper coins, heatsinks and fans</a><span class="category">Comparisons with hardware</span><a href="../../verification/single-part/">One part in a wind tunnel</a><a href="../../verification/populated/">Fifteen parts in still air</a><a href="../../verification/module/">Eight boards in a vented chassis</a><span class="category">Your own checks</span><a aria-current="page" href="../../verification/self-check/">Does the heat balance?</a><a href="../../verification/check-it-yourself/">Repeat the checks</a><a href="../../verification/known-limits/">Known limits</a></nav>
+<nav class="side" aria-label="Verification"><span class="category">Solver benchmarks</span><a href="../../verification/">Solver verification and experimental validation</a><a href="../../verification/conduction/">Board conduction</a><a href="../../verification/spreading/">Spreading resistance</a><a href="../../verification/air/">Convection and radiation</a><a href="../../verification/packages/">Package thermal resistance</a><a href="../../verification/cooling/">Copper coins, heatsinks and fans</a><span class="category">Experimental validation</span><a href="../../verification/single-part/">Single PQFP in still and forced air</a><a href="../../verification/populated/">Populated board in natural convection</a><a href="../../verification/module/">Vented eight-board module</a><span class="category">Verification procedures and limitations</span><a aria-current="page" href="../../verification/self-check/">Steady-state energy balance</a><a href="../../verification/check-it-yourself/">Reproducing the results</a><a href="../../verification/known-limits/">Validation limits</a></nav>
 <article class="verification"><a class="back" href="../../verification/">← Verification</a>
-<h1>Does the heat balance?</h1><p class="summary">Account for all 10 W on the example board and learn what a small balance error tells you.</p><div class="lesson"><a class="worked" href="../../tutorials/first-simulation/"><span>Tutorial</span> Your first thermal simulation</a><a class="download" href="../../../../assets/docs/fyta/examples/KiCad_QFN_10W.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<h1>Steady-state energy balance</h1><p class="summary">Heat loss by convection and radiation for a 10 W QFN assembly in still air.</p><div class="lesson"><a class="worked" href="../../tutorials/first-simulation/"><span>Tutorial</span> Your first thermal simulation</a><a class="download" href="../../../../assets/docs/fyta/examples/KiCad_QFN_10W.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
 <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download QFN 10 W <small>ZIP</small></a></div>
-<details class="mobile-toc"><summary>On this page</summary><a href="#add-the-outward-routes">Add the outward routes</a><a href="#check-the-solver-status">Check the solver status</a></details>
-<div class="prose"><h2 id="add-the-outward-routes">Add the outward routes</h2>
-<p>Run the 10 W QFN example in still air with <strong>Base design</strong> selected. Open <strong>Temperatures</strong> and find <strong>Where the heat goes</strong>.</p>
-<figure><a class="zoom" href="../../../../assets/docs/fyta/heat-balance.png" aria-label="Enlarge image. Read both faces, the edges and the package surfaces in the heat balance."><img loading="lazy" src="../../../../assets/docs/fyta/heat-balance.png" alt="Read both faces, the edges and the package surfaces in the heat balance."></a><figcaption>Read both faces, the edges and the package surfaces in the heat balance.</figcaption></figure>
+<details class="mobile-toc"><summary>On this page</summary><a href="#external-heat-transfer">External heat transfer</a><a href="#convergence-and-interpretation">Convergence and interpretation</a></details>
+<div class="prose"><h2 id="external-heat-transfer">External heat transfer</h2>
+<p>Solve the 10 W QFN example in still air with <strong>Base design</strong> selected. On <strong>Temperatures</strong>, the <strong>Where the heat goes</strong> table lists the net heat transfer to the surroundings.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/heat-balance.png" aria-label="Enlarge image. Heat loss from the board faces, edges and package surfaces in the 10 W QFN example."><img loading="lazy" src="../../../../assets/docs/fyta/heat-balance.png" alt="Heat loss from the board faces, edges and package surfaces in the 10 W QFN example."></a><figcaption>Heat loss from the board faces, edges and package surfaces in the 10 W QFN example.</figcaption></figure>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -101,13 +101,13 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </tr>
 </tbody>
 </table></div>
-<p>The <strong>Vias (W)</strong> reading follows energy inside the board. Adding it again would count heat twice. If you have a cold plate or other fixed contact, include its signed contribution to the external balance.</p>
-<h2 id="check-the-solver-status">Check the solver status</h2>
-<p>Under <strong>Model</strong>, read the energy balance error and convergence status. If the solve hit an iteration limit, check <strong>Messages</strong> before trusting the result. Use full precision where available because the displayed routes are rounded.</p>
-<p>A board can lose exactly 10 W and still run too hot in the model if you entered too little airflow. Compare a second operating point with <a href="../../tutorials/estimate-junction/">a measurement at a known location</a>.</p>
+<p>The <strong>Vias (W)</strong> column reports internal heat transfer. Including it in the external balance would count the same energy twice. For a cold plate or other fixed-temperature contact, include the signed heat flow through the interface.</p>
+<h2 id="convergence-and-interpretation">Convergence and interpretation</h2>
+<p>Under <strong>Model</strong>, review the energy balance error and convergence status. If the solver reaches an iteration limit, inspect <strong>Messages</strong> for details. Rounding of the displayed heat flows can introduce a small discrepancy in the total.</p>
+<p>A closed energy balance establishes conservation of energy. An incorrect airflow assumption can still produce a significant temperature error. For independent validation, compare the prediction at a second operating point with <a href="../../tutorials/estimate-junction/">a measurement at a defined location</a>.</p>
 </div>
-<a class="next" href="../../verification/check-it-yourself/">Repeat the checks <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#add-the-outward-routes">Add the outward routes</a><a href="#check-the-solver-status">Check the solver status</a></nav>
+<a class="next" href="../../verification/check-it-yourself/">Reproducing the results <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#external-heat-transfer">External heat transfer</a><a href="#convergence-and-interpretation">Convergence and interpretation</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
 <span>FYTA · Scenarios and Swipe</span>

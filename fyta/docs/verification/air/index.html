@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Convection and radiation · FYTA documentation</title>
-<meta name="description" content="Check a cooling plate and two flow benchmarks, then compare measured heat transfer on a cube.">
+<meta name="description" content="Natural convection, radiative heat loss and local heat transfer in channel flow.">
 <link rel="icon" href="../../../../assets/ta-icon.svg" type="image/svg+xml">
 
 <meta name="color-scheme" content="light dark">
@@ -67,37 +67,37 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <path d="m15 15 6 6"/></svg><span>Search</span>
 <kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
 <main id="main" class="wrap"><div class="reader">
-<nav class="side" aria-label="Verification"><span class="category">Checking the model</span><a href="../../verification/">How accurate is FYTA?</a><a href="../../verification/conduction/">Heat through a board</a><a href="../../verification/spreading/">Heat spreading from a small pad</a><a aria-current="page" href="../../verification/air/">Convection and radiation</a><a href="../../verification/packages/">Package thermal resistance</a><a href="../../verification/cooling/">Copper coins, heatsinks and fans</a><span class="category">Comparisons with hardware</span><a href="../../verification/single-part/">One part in a wind tunnel</a><a href="../../verification/populated/">Fifteen parts in still air</a><a href="../../verification/module/">Eight boards in a vented chassis</a><span class="category">Your own checks</span><a href="../../verification/self-check/">Does the heat balance?</a><a href="../../verification/check-it-yourself/">Repeat the checks</a><a href="../../verification/known-limits/">Known limits</a></nav>
+<nav class="side" aria-label="Verification"><span class="category">Solver benchmarks</span><a href="../../verification/">Solver verification and experimental validation</a><a href="../../verification/conduction/">Board conduction</a><a href="../../verification/spreading/">Spreading resistance</a><a aria-current="page" href="../../verification/air/">Convection and radiation</a><a href="../../verification/packages/">Package thermal resistance</a><a href="../../verification/cooling/">Copper coins, heatsinks and fans</a><span class="category">Experimental validation</span><a href="../../verification/single-part/">Single PQFP in still and forced air</a><a href="../../verification/populated/">Populated board in natural convection</a><a href="../../verification/module/">Vented eight-board module</a><span class="category">Verification procedures and limitations</span><a href="../../verification/self-check/">Steady-state energy balance</a><a href="../../verification/check-it-yourself/">Reproducing the results</a><a href="../../verification/known-limits/">Validation limits</a></nav>
 <article class="verification"><a class="back" href="../../verification/">← Verification</a>
-<h1>Convection and radiation</h1><p class="summary">Check a cooling plate and two flow benchmarks, then compare measured heat transfer on a cube.</p>
-<details class="mobile-toc"><summary>On this page</summary><a href="#does-the-plate-shed-its-two-watts">Does the plate shed its two watts?</a><a href="#can-the-air-solver-reproduce-a-known-flow">Can the air solver reproduce a known flow?</a><a href="#what-happens-over-a-raised-part">What happens over a raised part?</a></details>
-<div class="prose"><h2 id="does-the-plate-shed-its-two-watts">Does the plate shed its two watts?</h2>
+<h1>Convection and radiation</h1><p class="summary">Natural convection, radiative heat loss and local heat transfer in channel flow.</p>
+<details class="mobile-toc"><summary>On this page</summary><a href="#natural-convection-and-radiation-from-a-vertical-plate">Natural convection and radiation from a vertical plate</a><a href="#airflow-benchmarks">Airflow benchmarks</a><a href="#forced-convection-over-a-wall-mounted-cube">Forced convection over a wall-mounted cube</a></details>
+<div class="prose"><h2 id="natural-convection-and-radiation-from-a-vertical-plate">Natural convection and radiation from a vertical plate</h2>
 <section class="case is-weak no-fig">
 <div class="case-body"><h3>Vertical plate</h3>
-<p class="case-ref"><span class="kind">Formula</span> Churchill–Chu natural convection plus radiation, balanced independently against 2 W.</p>
+<p class="case-ref"><span class="kind">Formula</span> An independent heat balance combines the Churchill–Chu correlation for natural convection with radiative heat loss at 2 W input.</p>
 <div class="case-table"><div class="table-scroll"><table>
 <thead><tr><th scope="col">Reading</th><th scope="col">Expected</th><th scope="col">FYTA</th></tr></thead><tbody><tr><th scope="row">Rise</th><td>10.0715 K</td><td>10.0715 K</td></tr></tbody></table></div></div>
-<p class="case-plain">As the plate warms, both heat loss rates change. Agreement checks that the iteration settles at the right temperature for these equations.</p><p class="case-weak"><b>Weak spot</b> This cannot establish how well the correlation describes air inside a case.</p>
+<p class="case-plain">Both heat loss terms depend on surface temperature. The predicted temperature rise agrees with the independent solution to the precision shown.</p><p class="case-weak"><b>Limitation</b> This comparison verifies convergence for the specified correlation. Its applicability to an enclosed board requires separate validation.</p>
 <p class="case-src">100 mm plate, 3 mm copper. Source: <a href="https://github.com/anarthrous-eda/FYTA/blob/91382874ecfe84c77bdbfcac9edba915fb0c85a8/docs/validation.md">docs/validation.md</a></p></div></section>
-<h2 id="can-the-air-solver-reproduce-a-known-flow">Can the air solver reproduce a known flow?</h2>
+<h2 id="airflow-benchmarks">Airflow benchmarks</h2>
 <section class="case no-fig">
 <div class="case-body"><h3>Nusselt number</h3>
-<p class="case-ref"><span class="kind">Published value</span> Nusselt number compares heat transfer with conduction through still fluid. Higher values mean more heat transfer.</p>
+<p class="case-ref"><span class="kind">Published value</span> The Nusselt number expresses the ratio of convective to conductive heat transfer across a fluid layer.</p>
 <div class="case-table"><div class="table-scroll"><table>
 <thead><tr><th scope="col">Flow</th><th scope="col">Reference</th><th scope="col">FYTA</th></tr></thead><tbody><tr><th scope="row">Square cavity</th><td>8.825</td><td>8.8252</td></tr><tr><th scope="row">Laminar channel</th><td>7.541</td><td>7.485</td></tr></tbody></table></div></div>
-<p class="case-plain">The buoyancy-driven cavity agrees closely with de Vahl Davis. The developed channel reads about 0.7 % below Shah and London.</p>
-<p class="case-src">Cavity Rayleigh number 10⁶ and a separate 3D channel. Source: <a href="https://github.com/anarthrous-eda/FYTA/blob/91382874ecfe84c77bdbfcac9edba915fb0c85a8/docs/validation-report.md">docs/validation-report.md</a></p></div></section>
-<h2 id="what-happens-over-a-raised-part">What happens over a raised part?</h2>
+<p class="case-plain">For the square cavity, FYTA predicts 8.8252 against the de Vahl Davis benchmark of 8.825. For fully developed channel flow, the prediction is 0.7 % below the Shah and London reference.</p>
+<p class="case-src">Two-dimensional cavity at a Rayleigh number of 10⁶ and a three-dimensional laminar channel. Source: <a href="https://github.com/anarthrous-eda/FYTA/blob/91382874ecfe84c77bdbfcac9edba915fb0c85a8/docs/validation-report.md">docs/validation-report.md</a></p></div></section>
+<h2 id="forced-convection-over-a-wall-mounted-cube">Forced convection over a wall-mounted cube</h2>
 <section class="case is-weak no-fig">
 <div class="case-body"><h3>Heat transfer by face</h3>
 <p class="case-ref"><span class="kind">Published measurement</span> Meinders measured a 15 mm cube with a copper core at 75 °C in a 51 mm channel. The last two columns give signed errors.</p>
 <div class="case-table"><div class="table-scroll"><table>
 <thead><tr><th scope="col">Face</th><th scope="col">Measured W/(m²·K)</th><th scope="col">Laminar</th><th scope="col">LVEL</th></tr></thead><tbody><tr><th scope="row">Front</th><td>84.1</td><td>-8 %</td><td>+24 %</td></tr><tr><th scope="row">Back</th><td>60.0</td><td>-12 %</td><td>-9 %</td></tr><tr><th scope="row">Top</th><td>55.2</td><td>+20 %</td><td>+72 %</td></tr><tr><th scope="row">Side</th><td>66.8</td><td>-6 %</td><td>+20 %</td></tr><tr><th scope="row">Whole cube</th><td>65.8</td><td>-3 %</td><td>+24 %</td></tr></tbody></table></div></div>
-<p class="case-plain">The laminar model comes closest overall. Errors on individual faces partly cancel.</p><p class="case-weak"><b>Weak spot</b> The LVEL turbulence model overestimates cooling on top by 72 %. A good whole-part result can hide a poor local one.</p>
+<p class="case-plain">The laminar model underpredicts the mean heat transfer coefficient by 3 %. Overprediction on the top face partly offsets underprediction on the other faces.</p><p class="case-weak"><b>Limitation</b> The LVEL turbulence model overpredicts the heat transfer coefficient by 72 % on the top face and 24 % over the whole cube.</p>
 <p class="case-src">Reynolds number 4,440 based on cube height. Meinders, TU Delft, 1998. Source: <a href="https://github.com/anarthrous-eda/FYTA/blob/91382874ecfe84c77bdbfcac9edba915fb0c85a8/docs/validation-report.md">docs/validation-report.md</a></p></div></section>
 </div>
 <a class="next" href="../../verification/packages/">Package thermal resistance <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#does-the-plate-shed-its-two-watts">Does the plate shed its two watts?</a><a href="#can-the-air-solver-reproduce-a-known-flow">Can the air solver reproduce a known flow?</a><a href="#what-happens-over-a-raised-part">What happens over a raised part?</a></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#natural-convection-and-radiation-from-a-vertical-plate">Natural convection and radiation from a vertical plate</a><a href="#airflow-benchmarks">Airflow benchmarks</a><a href="#forced-convection-over-a-wall-mounted-cube">Forced convection over a wall-mounted cube</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
 <span>FYTA · Scenarios and Swipe</span>

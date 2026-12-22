@@ -700,10 +700,13 @@ def build_b(key):
     vimg = (f'<div class="vfig">{tag("real")}<img src="{t["vimg"][0]}" alt="{t["vimg"][1]}"></div>'
             if t["vimg"] else "")
     # An optional second table (FYTA: against measured boards), under the first.
+    validation_title = t.get("validation_title", "The numbers, and where they come from.")
+    limits_label = t.get("limits_label", "Stated plainly")
+    limits_title = t.get("limits_title", f"What {t['name']} doesn't do (yet).")
     verify = ""
     if t.get("verify"):
         verify = (f'<div class="ctas" style="margin-top:26px"><a class="btn primary" href="{t["verify"]}">'
-                  f'See the checks and how to repeat them {ARROW}</a></div>')
+                  f'Verification results and procedures {ARROW}</a></div>')
     vt2 = t.get("vtable2")
     vtable2 = ""
     if vt2:
@@ -767,9 +770,9 @@ def build_b(key):
 
 <div class="sec-h" id="validation"><span>{n + 2:02d}</span>Validation &amp; limits<i></i></div>
 <section class="two val">
-  <div><span class="label">{vt.get("label", "Against closed-form answers")}</span><h3>The numbers, and where they come from.</h3>
+  <div><span class="label">{vt.get("label", "Against closed-form answers")}</span><h3>{validation_title}</h3>
     <table class="v"><thead><tr>{thead}</tr></thead><tbody>{tbody}</tbody></table>{vtable2}{verify}{vimg}</div>
-  <div><span class="label">Stated plainly</span><h3>What {t["name"]} doesn't do (yet).</h3><ul class="limits">{limits}</ul></div>
+  <div><span class="label">{limits_label}</span><h3>{limits_title}</h3><ul class="limits">{limits}</ul></div>
 </section>
 
 <div class="sec-h" id="start"><span>{n + 3:02d}</span>Get started<i></i></div>

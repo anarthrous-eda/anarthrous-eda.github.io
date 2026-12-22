@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fifteen parts in still air · FYTA documentation</title>
-<meta name="description" content="Compare the bottom row with the parts above it when all fifteen packages dissipate 3 W each.">
+<title>Populated board in natural convection · FYTA documentation</title>
+<meta name="description" content="Junction temperature errors across three rows of five PQFPs, each dissipating 3 W.">
 <link rel="icon" href="../../../../assets/ta-icon.svg" type="image/svg+xml">
 
 <meta name="color-scheme" content="light dark">
@@ -67,26 +67,26 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <path d="m15 15 6 6"/></svg><span>Search</span>
 <kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
 <main id="main" class="wrap"><div class="reader">
-<nav class="side" aria-label="Verification"><span class="category">Checking the model</span><a href="../../verification/">How accurate is FYTA?</a><a href="../../verification/conduction/">Heat through a board</a><a href="../../verification/spreading/">Heat spreading from a small pad</a><a href="../../verification/air/">Convection and radiation</a><a href="../../verification/packages/">Package thermal resistance</a><a href="../../verification/cooling/">Copper coins, heatsinks and fans</a><span class="category">Comparisons with hardware</span><a href="../../verification/single-part/">One part in a wind tunnel</a><a aria-current="page" href="../../verification/populated/">Fifteen parts in still air</a><a href="../../verification/module/">Eight boards in a vented chassis</a><span class="category">Your own checks</span><a href="../../verification/self-check/">Does the heat balance?</a><a href="../../verification/check-it-yourself/">Repeat the checks</a><a href="../../verification/known-limits/">Known limits</a></nav>
+<nav class="side" aria-label="Verification"><span class="category">Solver benchmarks</span><a href="../../verification/">Solver verification and experimental validation</a><a href="../../verification/conduction/">Board conduction</a><a href="../../verification/spreading/">Spreading resistance</a><a href="../../verification/air/">Convection and radiation</a><a href="../../verification/packages/">Package thermal resistance</a><a href="../../verification/cooling/">Copper coins, heatsinks and fans</a><span class="category">Experimental validation</span><a href="../../verification/single-part/">Single PQFP in still and forced air</a><a aria-current="page" href="../../verification/populated/">Populated board in natural convection</a><a href="../../verification/module/">Vented eight-board module</a><span class="category">Verification procedures and limitations</span><a href="../../verification/self-check/">Steady-state energy balance</a><a href="../../verification/check-it-yourself/">Reproducing the results</a><a href="../../verification/known-limits/">Validation limits</a></nav>
 <article class="verification"><a class="back" href="../../verification/">← Verification</a>
-<h1>Fifteen parts in still air</h1><p class="summary">Compare the bottom row with the parts above it when all fifteen packages dissipate 3 W each.</p><div class="lesson"><a class="worked" href="../../tutorials/populated-board/"><span>Tutorial</span> Which row gets the fresh air?</a><a class="download" href="../../../../assets/docs/fyta/examples/Validation_Populated_15PQFP.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<h1>Populated board in natural convection</h1><p class="summary">Junction temperature errors across three rows of five PQFPs, each dissipating 3 W.</p><div class="lesson"><a class="worked" href="../../tutorials/populated-board/"><span>Tutorial</span> Which row gets the fresh air?</a><a class="download" href="../../../../assets/docs/fyta/examples/Validation_Populated_15PQFP.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
 <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download 15 PQFPs <small>ZIP</small></a></div>
-<details class="mobile-toc"><summary>On this page</summary><a href="#follow-the-air-up-the-board">Follow the air up the board</a><a href="#repeat-the-comparison">Repeat the comparison</a></details>
-<div class="prose"><h2 id="follow-the-air-up-the-board">Follow the air up the board</h2>
-<p>Fresh air reaches the bottom row first. As it rises it carries heat to the upper rows. The bottom row runs about 15 K cooler. A separate correlation on each part misses much of that pattern.</p>
-<p>The study uses package resistances derived from single-part measurements, with 1.48 K/W added for the damaged die attachment reported in the thesis.</p>
+<details class="mobile-toc"><summary>On this page</summary><a href="#thermal-interaction-between-component-rows">Thermal interaction between component rows</a><a href="#comparison-procedure">Comparison procedure</a></details>
+<div class="prose"><h2 id="thermal-interaction-between-component-rows">Thermal interaction between component rows</h2>
+<p>Air enters at the bottom of the vertical board and warms as it passes successive rows. Junction temperatures in the bottom row are approximately 15 K lower than in the two upper rows. Applying a separate convection correlation to each component underestimates this gradient.</p>
+<p>The package model uses thermal resistances derived from single-component measurements. An additional 1.48 K/W accounts for the die-attach delamination reported by Eveloy.</p>
 <section class="case is-weak no-fig">
 <div class="case-body"><h3>Errors across all fifteen junctions</h3>
-<p class="case-ref"><span class="kind">Published measurement</span> Eveloy (2003), all parts powered at 13.2 °C ambient. The mean uses the absolute size of each error.</p>
+<p class="case-ref"><span class="kind">Published measurement</span> Eveloy (2003). All fifteen packages dissipate 3 W each at an ambient temperature of 13.2 °C. Mean absolute error is calculated across all junctions.</p>
 <div class="case-table"><div class="table-scroll"><table>
 <thead><tr><th scope="col">Air model</th><th scope="col">Mean absolute</th><th scope="col">Worst</th><th scope="col">Bottom row</th></tr></thead><tbody><tr><th scope="row">Solved, 2 mm</th><td>2.6 K</td><td>+4.2 K</td><td>-2.7 to +4.1 K</td></tr><tr><th scope="row">Solved, 0.5 mm</th><td>4.5 K</td><td>+7.8 K</td><td>+0.1 to +7.7 K</td></tr><tr><th scope="row">Correlations</th><td>5.7 K</td><td>+13.3 K</td><td>+6.5 to +13.3 K</td></tr></tbody></table></div></div>
-<p class="case-plain">The fine grid cuts the worst error by 5.5 K compared with correlations. The largest remaining errors cluster in one package design.</p><p class="case-weak"><b>Weak spot</b> The 2 mm grid happens to agree more closely. Choosing the grid by its fit to these measurements would overstate confidence on a new board.</p>
+<p class="case-plain">On the 0.5 mm grid, solved air reduces the maximum absolute error by 5.5 K relative to correlations. The largest remaining errors occur in one package design.</p><p class="case-weak"><b>Limitation</b> The 2 mm grid gives a smaller mean absolute error for this assembly. Agreement with one set of measurements does not establish grid convergence.</p>
 <p class="case-src">Three rows of five parts, 45 W total. Source: <a href="https://github.com/anarthrous-eda/FYTA/blob/91382874ecfe84c77bdbfcac9edba915fb0c85a8/docs/validation-report.md">docs/validation-report.md</a></p></div></section>
-<h2 id="repeat-the-comparison">Repeat the comparison</h2>
-<p>Use the example above with every part powered. Compare the same junction in each row before averaging. Then change only the <a href="../../guide/air-models/">air model</a> and see which row moves most.</p>
+<h2 id="comparison-procedure">Comparison procedure</h2>
+<p>With all components powered, record the junction temperature at each position and calculate the error for each row. Change only the <a href="../../guide/air-models/">air model</a> and repeat the comparison. Retain the individual errors alongside the board average to identify any position-dependent bias.</p>
 </div>
-<a class="next" href="../../verification/module/">Eight boards in a vented chassis <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#follow-the-air-up-the-board">Follow the air up the board</a><a href="#repeat-the-comparison">Repeat the comparison</a></nav>
+<a class="next" href="../../verification/module/">Vented eight-board module <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#thermal-interaction-between-component-rows">Thermal interaction between component rows</a><a href="#comparison-procedure">Comparison procedure</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
 <span>FYTA · Scenarios and Swipe</span>

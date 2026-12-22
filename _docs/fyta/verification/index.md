@@ -1,22 +1,26 @@
-A 3 W part in a 2 m/s breeze reached **58.8 °C** in a wind tunnel. FYTA predicted **60.4 °C** with correlations and **52.4 °C** with solved air. Which would you trust on a board with fifteen parts? The answer changes when one part warms the air reaching the next.
+**Verification** assesses how closely the board and air solvers reproduce known solutions for specified geometries and boundary conditions. **Validation** compares predictions with measurements on physical assemblies. Manufacturer data provide a separate reference because published thermal resistances may themselves come from simulations.
 
-## Start with the reading you need
+## Summary of results
 
-| Reading | Check | Result |
+| Analysis | Reference case | Selected result |
 | --- | --- | --- |
-| [Heat flow through copper and laminate](conduction/) | Fin equation and two plies in series | Fin heat within 0.002 % at 0.1 mm² |
-| [Temperature under a small source](spreading/) | Exact disc solutions and a second solver | Thin plate mean 0.078 % low |
-| [Heat carried by air](air/) | Channel benchmark and a heated cube | Laminar cube average 3 % low, top face 20 % high |
-| [Junction-to-ambient resistance](packages/) | Vendor figures on a standard board | WQFN-16 reads 30.5 % high |
-| [Copper inserts and heatsinks](cooling/) | Bonded coin with 10 W | 0.036 % low |
-| [One junction in a wind tunnel](single-part/) | Test die at four air speeds | Solved air 3.9 to 6.5 K low |
-| [Fifteen junctions in still air](populated/) | All parts powered | Mean absolute error 4.5 K on the fine grid |
-| [Mean board rise in a stack](module/) | Nine sensors per board | From 4 % high to 17 % low |
+| [Board conduction](conduction/) | Straight copper fin, maximum triangle area 0.1 mm² | Base heat flow error +0.002 % |
+| [Spreading resistance](spreading/) | Circular source on a thin copper plate | Mean source temperature rise error −0.078 % |
+| [Convection and radiation](air/) | Heated cube in channel flow, laminar model | Heat transfer coefficient error −3 % overall and +20 % on the top face |
+| [Package thermal resistance](packages/) | WQFN-16 with thermal vias on a JESD51-7 board | θJA 30.5 % above the manufacturer value |
+| [Copper coins, heatsinks and fans](cooling/) | Bonded copper insert carrying 10 W | Temperature drop error −0.036 % |
+| [Single PQFP](single-part/) | Still air to 4 m/s | Solved air underpredicts junction temperature by 3.9 to 6.5 K |
+| [Populated board](populated/) | Fifteen PQFPs at 3 W each | Mean absolute junction temperature error 4.5 K on a 0.5 mm grid |
+| [Vented module](module/) | Nine sensor positions per board | Mean temperature rise error ranges from +4 % at minimum load to −17 % at maximum load |
 
-## How to read the numbers
+## Error definitions
 
-**Verification** asks whether the calculation gives the right answer for a specified model. **Validation** asks how well that model represents hardware. A vendor's thermal resistance is a useful comparison, though the vendor may also have calculated it.
+Signed error is the FYTA result minus the reference value. A positive value indicates overprediction. For temperature comparisons, the percentage error uses the reference **temperature rise above ambient** as the denominator. A temperature difference of 1 K is equivalent to 1 °C.
 
-The signed error is FYTA minus the reference. For temperature, divide by the measured **rise above ambient** to get the percentage. A difference of 1 K equals a difference of 1 °C. Small errors in a table may round to zero.
+Mean absolute error is the average of the absolute differences at individual measurement locations. Rounding can obscure small differences between the displayed values.
 
-[Check the heat balance](self-check/), [repeat a check](check-it-yourself/) or [see where the evidence runs out](known-limits/). These figures use [FYTA source dated {{version.date}}](https://github.com/anarthrous-eda/FYTA/tree/{{version.commit}}).
+## Scope and reproducibility
+
+Each result applies to the stated geometry, material properties and operating conditions. The [validation limits](known-limits/) describe the main sources of uncertainty and gaps in experimental coverage.
+
+The [energy balance](self-check/) provides a conservation check for an individual simulation. The [reproduction procedure](check-it-yourself/) lists the example settings and commands for the [FYTA source revision of {{version.date}}](https://github.com/anarthrous-eda/FYTA/tree/{{version.commit}}).
