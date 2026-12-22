@@ -1,5 +1,8 @@
 # Tool page builder
 
+Follow the [website editorial style](../AGENTS.md#editorial-style) when
+writing or revising product pages and documentation.
+
 Builds the FYPA, FYSA and FYTA pages (`fypa/`, `fysa/`, `fyta/`). GitHub Pages
 does not publish this folder (its name starts with an underscore).
 
