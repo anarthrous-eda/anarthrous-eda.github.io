@@ -29,11 +29,11 @@ The barrels account for about **65%** of the return loss. Even a perfectly condu
 
 ## Try a thinner via wall
 
-1. Return to **Board**, leave **Edit** and press **W**. Choose **New…** and call the What-If `Thin plating`.
-2. Under **Via plating: through / PTH**, enter `0.015`. This is **15 µm**. Leave the copper layers unchanged and choose **Save and Run**.
-3. Select **What-if** and read **Vias** again. Each barrel now loses about **1.43 mV**. Check **Nodes** for a return rise of **3.80 mV** at U2.
+1. Return to **Board**, leave **Edit** and press **W**. Choose **New scenario…** and name it `Thin plating`. FYPA opens **Properties** for the new scenario.
+2. Under **Via plating: through / PTH**, enter `0.015`. This is **15 µm**. Leave the copper layers unchanged and choose **Run Scenario**.
+3. Read **Vias** again. The tab now shows the scenario. Each barrel now loses about **1.43 mV**. Check **Nodes** for a return rise of **3.80 mV** at U2.
 
-![The through plating field takes millimetres. The other via types retain their base values.](plate.png "32 65 19 13")
+![The through plating field takes millimetres. The other via types retain their base values.](plate.png "33 65 15 13")
 
 ![The thinner barrels raise both ends of the bottom plane relative to U1. The potential difference across the plane hardly changes.](wall-25.png "compare|wall-15.png|25 µm|15 µm|52")
 

@@ -28,8 +28,8 @@ A warning threshold is a screening value. Check the actual hole, wall thickness,
 
 ## Reconcile the power
 
-On this simple, single-load circuit, **1 A × 17.74 mV ≈ 17.74 mW** for the loop. The **Copper I²R loss** in the What-If summary is about **15.98 mW** for the sheets. The two barrels add about **1.76 mW**. The small remainder depends on rounding.
+On this simple, single-load circuit, **1 A × 17.74 mV ≈ 17.74 mW** for the loop. The **Copper I²R loss** in the scenario summary is about **15.98 mW** for the sheets. The two barrels add about **1.76 mW**. The small remainder depends on rounding.
 
-![With less plating, the sheet loss stays close to the base value even though ground rises at the load.](what-thin.png "1 30 97 9,1 52 97 13")
+![With less plating, the sheet loss stays close to the base value even though ground rises at the load.](what-thin.png "1 52 97 11,1 86 97 11")
 
 Use this check to catch missing return contributions. For several loads or a converter, start from the power entering and leaving each branch. Multiplying the total board current by the worst pin drop would assign that worst path to every load.

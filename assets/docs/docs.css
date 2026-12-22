@@ -25,6 +25,7 @@ header {position:sticky; top:0; background:var(--paper); z-index:10; border-bott
 .search-line,#open-search,.row,.next,footer.wrap {display:flex; align-items:center}
 .mast {gap:16px; height:74px; font-size:15px; font-weight:600}
 .identity {gap:16px}
+.identity a {display:flex}
 .identity img {height:23px}
 .identity .gem {height:26px; padding-right:16px; border-right:1px solid var(--line)}
 .brand {font-size:17px; font-weight:560; letter-spacing:-.02em}

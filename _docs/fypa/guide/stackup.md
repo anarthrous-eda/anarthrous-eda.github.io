@@ -13,7 +13,7 @@ Open **Properties**. Treat the editable base values on the left as inputs. Use t
 
 ![Check the thickness and dielectric below the first layer, then read the sheet resistance at the right.](stack.png "15 63 13 35,46 63 14 24,77 63 13 35")
 
-Use the fabricator's finished values for outer and inner layers individually. For a tolerance study, keep the nominal design as the base and enter the minimum copper in a [What-If](../what-if/).
+Use the fabricator's finished values for outer and inner layers individually. For a tolerance study, keep the nominal design as the base and enter the minimum copper in a [scenario](../what-if/).
 
 ## Check the units by hand
 

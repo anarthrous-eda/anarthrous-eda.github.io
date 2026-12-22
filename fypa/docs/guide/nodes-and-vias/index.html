@@ -57,10 +57,11 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <body data-root="../../">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="bar"></div><div class="wrap mast">
-<a class="identity" href="../../../" aria-label="FYPA overview">
-<img class="gem" src="../../../../assets/copperhead-gem.svg" alt="">
+<div class="identity">
+<a href="../../../../" aria-label="Copperhead PCB Analysis Suite home"><img class="gem" src="../../../../assets/copperhead-gem.svg" alt=""></a>
+<a href="../../../" aria-label="FYPA overview">
 <img class="on-light" src="../../../../assets/fypa-wordmark.png" alt="FYPA">
-<img class="on-dark" src="../../../../assets/fypa-wordmark-dark.png" alt="FYPA"></a>
+<img class="on-dark" src="../../../../assets/fypa-wordmark-dark.png" alt="FYPA"></a></div>
 <a href="../../" class="brand">Documentation</a>
 <nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/">Tutorials</a><a href="../../guide/" aria-current="page">User guide</a><a href="../../verification/">Verification</a></nav>
 <button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
@@ -110,8 +111,8 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <p>For the via at <strong>X = 120 mm</strong>, the top is about <strong>2.70 mV</strong> and the bottom <strong>1.82 mV</strong>. The magnitude of the difference is about <strong>0.88 mV</strong>. At 1 A that amounts to <strong>0.88 mW</strong> in the barrel. The other via has the opposite voltage direction and positive dissipation too.</p>
 <p>A warning threshold is a screening value. Check the actual hole, wall thickness, span and cooling of the highest-current via before deciding on a change. Two adjacent vias may share unequally.</p>
 <h2 id="reconcile-the-power">Reconcile the power</h2>
-<p>On this simple, single-load circuit, <strong>1 A × 17.74 mV ≈ 17.74 mW</strong> for the loop. The <strong>Copper I²R loss</strong> in the What-If summary is about <strong>15.98 mW</strong> for the sheets. The two barrels add about <strong>1.76 mW</strong>. The small remainder depends on rounding.</p>
-<figure><a class="zoom" href="../../../../assets/docs/fypa/what-thin.png" aria-label="Enlarge image. With less plating, the sheet loss stays close to the base value even though ground rises at the load."><img loading="lazy" src="../../../../assets/docs/fypa/what-thin.png" alt="With less plating, the sheet loss stays close to the base value even though ground rises at the load."><i style="left:1.0%;top:30.0%;width:97.0%;height:9.0%"></i><i style="left:1.0%;top:52.0%;width:97.0%;height:13.0%"></i></a><figcaption>With less plating, the sheet loss stays close to the base value even though ground rises at the load.</figcaption></figure>
+<p>On this simple, single-load circuit, <strong>1 A × 17.74 mV ≈ 17.74 mW</strong> for the loop. The <strong>Copper I²R loss</strong> in the scenario summary is about <strong>15.98 mW</strong> for the sheets. The two barrels add about <strong>1.76 mW</strong>. The small remainder depends on rounding.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fypa/what-thin.png" aria-label="Enlarge image. With less plating, the sheet loss stays close to the base value even though ground rises at the load."><img loading="lazy" src="../../../../assets/docs/fypa/what-thin.png" alt="With less plating, the sheet loss stays close to the base value even though ground rises at the load."><i style="left:1.0%;top:52.0%;width:97.0%;height:11.0%"></i><i style="left:1.0%;top:86.0%;width:97.0%;height:11.0%"></i></a><figcaption>With less plating, the sheet loss stays close to the base value even though ground rises at the load.</figcaption></figure>
 <p>Use this check to catch missing return contributions. For several loads or a converter, start from the power entering and leaving each branch. Multiplying the total board current by the worst pin drop would assign that worst path to every load.</p>
 </div>
 <a class="next" href="../../guide/what-if/">Compare design changes <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>

@@ -311,10 +311,11 @@ def render_page(key, data, path, *, page=None):
 <body data-root="{root or "./"}">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="bar"></div><div class="wrap mast">
-<a class="identity" href="{product}" aria-label="{tool["name"]} overview">
-<img class="gem" src="{suite}assets/copperhead-gem.svg" alt="">
+<div class="identity">
+<a href="{suite}" aria-label="Copperhead PCB Analysis Suite home"><img class="gem" src="{suite}assets/copperhead-gem.svg" alt=""></a>
+<a href="{product}" aria-label="{tool["name"]} overview">
 <img class="on-light" src="{product}{tool["word"]}" alt="{tool["name"]}">
-<img class="on-dark" src="{product}{tool["word_dark"]}" alt="{tool["name"]}"></a>
+<img class="on-dark" src="{product}{tool["word_dark"]}" alt="{tool["name"]}"></a></div>
 <a href="{root or "./"}" class="brand">Documentation</a>
 <nav aria-label="Main">{"".join(nav)}</nav>
 <button id="open-search" aria-label="Search documentation">{SEARCH_ICON}<span>Search</span>

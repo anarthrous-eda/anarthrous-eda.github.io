@@ -128,7 +128,7 @@ TOOLS = {
                  li=["Schematic PDN_* parameters still work, and travel with the design",
                      "Re-solves reuse the cached extraction, so they're quick"],
                  img="img/fypa-editor.png", kind="real", cap="Editor mode: the CM5 module set up as a 2.5 A sink."),
-            dict(k="What-If", t="Change the copper, not the board",
+            dict(k="Scenarios", t="Change the copper, not the board",
                  b="Re-solve with heavier copper, a hotter board, other via plating or fill, and compare "
                    "with the base: a difference heatmap, the headline per rail, and every pin marked better or worse.",
                  li=["Copper weight, temperature, via plating and fill",

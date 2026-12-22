@@ -57,10 +57,11 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <body data-root="../../">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="bar"></div><div class="wrap mast">
-<a class="identity" href="../../../" aria-label="FYPA overview">
-<img class="gem" src="../../../../assets/copperhead-gem.svg" alt="">
+<div class="identity">
+<a href="../../../../" aria-label="Copperhead PCB Analysis Suite home"><img class="gem" src="../../../../assets/copperhead-gem.svg" alt=""></a>
+<a href="../../../" aria-label="FYPA overview">
 <img class="on-light" src="../../../../assets/fypa-wordmark.png" alt="FYPA">
-<img class="on-dark" src="../../../../assets/fypa-wordmark-dark.png" alt="FYPA"></a>
+<img class="on-dark" src="../../../../assets/fypa-wordmark-dark.png" alt="FYPA"></a></div>
 <a href="../../" class="brand">Documentation</a>
 <nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/">Tutorials</a><a href="../../guide/" aria-current="page">User guide</a><a href="../../verification/">Verification</a></nav>
 <button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
@@ -90,7 +91,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <p>Even zero board resistance could only deliver <strong>4.95 V</strong> at the low supply setting. Fix the source allowance or revisit the requirement before widening copper.</p>
 <h2 id="record-the-operating-case">Record the operating case</h2>
 <p>Separate normal running, start-up and other credible combinations. Use the current at the condition under review. Document any conversion from watts to amperes and the voltage used for it. A constant-current DC solve will not automatically increase the current to maintain constant power when the voltage falls.</p>
-<p>Keep a record of the selected loads with the result. To change load current, edit the entry and re-run the base. Reserve a <a href="../what-if/">What-If</a> for a change such as copper thickness or temperature with the loads held fixed.</p>
+<p>Keep a record of the selected loads with the result. To change load current, edit the entry and re-run the base. Reserve a <a href="../what-if/">scenario</a> for a change such as copper thickness or temperature with the loads held fixed.</p>
 </div>
 <a class="next" href="../../guide/series/">Model links and series parts <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
 <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#enter-the-load-once">Enter the load once</a><a href="#check-the-two-references">Check the two references</a><a href="#allow-for-the-supply-range">Allow for the supply range</a><a href="#record-the-operating-case">Record the operating case</a></nav>

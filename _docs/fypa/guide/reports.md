@@ -2,7 +2,7 @@ A reviewer needs to know which circuit ran, which limits were applied and where 
 
 ## Prepare the result
 
-Return to **Base**. Generating a report switches the viewer back to the base, even when a What-If is on screen. If you need to report a proposed construction, apply its settings to a separate working copy and solve that copy first.
+Return to **Base**. Generating a report switches the viewer back to the base, even when a scenario is on screen. Tick **Include the scenarios** to add a comparison of every scenario. For a full report on a proposed construction, apply its settings to a separate working copy and solve that copy first.
 
 Check the revision, assembly, source range, active loads, copper thickness, plating and temperature. Clear Global Focus before reviewing all rails. Resolve any **Solve unreliable** message. If you are including AC results, run the required probe and case at the intended model level before exporting.
 

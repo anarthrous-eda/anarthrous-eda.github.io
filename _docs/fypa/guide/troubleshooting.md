@@ -26,13 +26,14 @@ If FYPA says a load has an ideal return on a rail supplied through copper, selec
 | The positive pin passes but the component fails | Local ground rise and the limit reference |
 | An unexpected FAIL at nominal current | Source tolerance, V low and V high |
 | A very large change after an import | Copper units, layer order, filled pours and plated holes |
-| A chart shows changes while Nodes looks unchanged | Choose What-if instead of Difference for absolute trial values |
+| The board map shows changes instead of values | Choose **Scenario** instead of **Change** in the **Scenarios** panel |
+| Every results tab differs from the base | A scenario is active. Click **×** beside its name in the menu bar |
 
 Open a fresh **KiCad Sandbox** and run at 1 A. Check for **U2-1 ≈ 4.985 V**, **U2-2 ≈ 0.00270 V** and **two GND vias**. A source ground displayed as a tiny value such as `1e-15 V` is effectively zero at this scale.
 
 ![Restore All roles and All rails to compare the four reference readings.](pins.png "5 3 31 15,74 34 14 59")
 
-If the problem follows a PCB edit, save the existing analysis and reload the layout with **Ctrl+R**. Check for a remembered local override or a What-If marked out of date. Use a separate working folder for a clean comparison.
+If the problem follows a PCB edit, save the existing analysis and reload the layout with **Ctrl+R**. Check for a remembered local override or a scenario marked out of date. Use a separate working folder for a clean comparison.
 
 ## The capacitor table or probe is empty
 

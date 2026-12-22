@@ -57,10 +57,11 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <body data-root="../../">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="bar"></div><div class="wrap mast">
-<a class="identity" href="../../../" aria-label="FYPA overview">
-<img class="gem" src="../../../../assets/copperhead-gem.svg" alt="">
+<div class="identity">
+<a href="../../../../" aria-label="Copperhead PCB Analysis Suite home"><img class="gem" src="../../../../assets/copperhead-gem.svg" alt=""></a>
+<a href="../../../" aria-label="FYPA overview">
 <img class="on-light" src="../../../../assets/fypa-wordmark.png" alt="FYPA">
-<img class="on-dark" src="../../../../assets/fypa-wordmark-dark.png" alt="FYPA"></a>
+<img class="on-dark" src="../../../../assets/fypa-wordmark-dark.png" alt="FYPA"></a></div>
 <a href="../../" class="brand">Documentation</a>
 <nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/" aria-current="page">Tutorials</a><a href="../../guide/">User guide</a><a href="../../verification/">Verification</a></nav>
 <button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
@@ -81,17 +82,17 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <p>The feed loses <strong>15.04 mV</strong> and the return adds <strong>2.70 mV</strong>. If only the feed resistance halves, expect about <strong>7.52 + 2.70 = 10.22 mV</strong>. That would meet the goal with less than 2 mV to spare.</p>
 <h2 id="double-the-front-copper">Double the front copper</h2>
 <ol>
-<li>On <strong>Board</strong>, exit the editor. Press <strong>W</strong> and select <strong>New…</strong>. Name the trial <code>Thicker feed</code>.</li>
+<li>On <strong>Board</strong>, exit the editor. Press <strong>W</strong> and select <strong>New scenario…</strong>. Name it <code>Thicker feed</code>. FYPA opens <strong>Properties</strong> for the new scenario.</li>
 <li>Scroll to <strong>Stackup</strong>. In the <code>F.Cu</code> row, type <code>70</code> in the <strong>µm</strong> field. Leave <code>B.Cu</code> blank so it keeps the base value.</li>
-<li>Choose <strong>Save and Run</strong>. Select <strong>What-if</strong> to inspect the result. Switch back to <strong>Base</strong> to check the original readings.</li>
+<li>Choose <strong>Run Scenario</strong> at the top right. The results tabs then show the scenario. Click <strong>×</strong> beside its name in the menu bar to check the original readings, then select <code>Thicker feed</code> again.</li>
 </ol>
-<figure><a class="zoom" href="../../../../assets/docs/fypa/thick.png" aria-label="Enlarge image. Only the front layer has an override. Save and Run solves the new thickness against the base."><img loading="lazy" src="../../../../assets/docs/fypa/thick.png" alt="Only the front layer has an override. Save and Run solves the new thickness against the base."><i style="left:13.0%;top:36.0%;width:19.0%;height:14.0%"></i><i style="left:71.0%;top:85.0%;width:15.0%;height:13.0%"></i></a><figcaption>Only the front layer has an override. Save and Run solves the new thickness against the base.</figcaption></figure>
+<figure><a class="zoom" href="../../../../assets/docs/fypa/thick.png" aria-label="Enlarge image. Only the front layer has an override. The base thickness of B.Cu stays greyed."><img loading="lazy" src="../../../../assets/docs/fypa/thick.png" alt="Only the front layer has an override. The base thickness of B.Cu stays greyed."><i style="left:14.0%;top:39.0%;width:15.0%;height:21.0%"></i></a><figcaption>Only the front layer has an override. The base thickness of B.Cu stays greyed.</figcaption></figure>
 <p>Read the pins again. U2-1 is near <strong>4.99248 V</strong>, U2-2 near <strong>0.00272 V</strong>. The difference is <strong>4.98976 V</strong>. That leaves <strong>10.24 mV</strong> of loss, close to the prediction.</p>
-<figure><a class="zoom" href="../../../../assets/docs/fypa/what-double.png" aria-label="Enlarge image. The feed improves by about 7.52 mV. The return changes slightly in the opposite direction."><img loading="lazy" src="../../../../assets/docs/fypa/what-double.png" alt="The feed improves by about 7.52 mV. The return changes slightly in the opposite direction."><i style="left:73.0%;top:22.0%;width:25.0%;height:6.0%"></i><i style="left:74.0%;top:53.0%;width:24.0%;height:11.0%"></i></a><figcaption>The feed improves by about 7.52 mV. The return changes slightly in the opposite direction.</figcaption></figure>
+<figure><a class="zoom" href="../../../../assets/docs/fypa/what-double.png" aria-label="Enlarge image. The feed improves by about 7.52 mV. The return changes slightly in the opposite direction."><img loading="lazy" src="../../../../assets/docs/fypa/what-double.png" alt="The feed improves by about 7.52 mV. The return changes slightly in the opposite direction."><i style="left:62.0%;top:32.0%;width:37.0%;height:10.0%"></i><i style="left:60.0%;top:80.0%;width:38.0%;height:18.0%"></i></a><figcaption>The feed improves by about 7.52 mV. The return changes slightly in the opposite direction.</figcaption></figure>
 <p>The plating stays the same. The via now spans a slightly different stack, which explains the small change on GND. The entire loop improves by about <strong>42%</strong>.</p>
 <h2 id="test-the-original-board-at-70-c">Test the original board at 70 °C</h2>
-<p>Create a <strong>new</strong> What-If called <code>Warm board</code>. Change <strong>Board temperature</strong> to <code>70</code> and leave <strong>both</strong> layer thicknesses blank. Keep self-heating off. This tests a specified copper temperature uniformly across the board.</p>
-<figure><a class="zoom" href="../../../../assets/docs/fypa/warm.png" aria-label="Enlarge image. The board temperature changes the resistivity of the copper. Leave the 20 °C material value alone."><img loading="lazy" src="../../../../assets/docs/fypa/warm.png" alt="The board temperature changes the resistivity of the copper. Leave the 20 °C material value alone."><i style="left:32.0%;top:65.0%;width:20.0%;height:15.0%"></i></a><figcaption>The board temperature changes the resistivity of the copper. Leave the 20 °C material value alone.</figcaption></figure>
+<p>Create a <strong>new</strong> scenario called <code>Warm board</code>. Change <strong>Board temperature</strong> to <code>70</code> and leave <strong>both</strong> layer thicknesses blank. Keep self-heating off. This tests a specified copper temperature uniformly across the board.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fypa/warm.png" aria-label="Enlarge image. The board temperature changes the resistivity of the copper. Leave the 20 °C material value alone."><img loading="lazy" src="../../../../assets/docs/fypa/warm.png" alt="The board temperature changes the resistivity of the copper. Leave the 20 °C material value alone."><i style="left:33.0%;top:42.0%;width:15.0%;height:10.0%"></i></a><figcaption>The board temperature changes the resistivity of the copper. Leave the 20 °C material value alone.</figcaption></figure>
 <p>Use the default coefficient <strong>0.00393 per °C</strong>. From 20 to 70 °C the resistance multiplier is <strong>1 + 0.00393 × 50 = 1.1965</strong>. The predicted feed drop is <strong>15.04 × 1.1965 ≈ 18.00 mV</strong>.</p>
 <figure><a class="zoom" href="../../../../assets/docs/fypa/warm-lines.png" aria-label="Enlarge image. Voltage lost along the front track from the centre of the U1 pad to the centre of U2."><img loading="lazy" src="../../../../assets/docs/fypa/warm-lines.png" alt="Voltage lost along the front track from the centre of the U1 pad to the centre of U2."></a><figcaption>Voltage lost along the front track from the centre of the U1 pad to the centre of U2.</figcaption></figure>
 <h2 id="decide-what-to-specify">Decide what to specify</h2>
@@ -125,7 +126,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </tr>
 </tbody>
 </table></div>
-<p>The two What-Ifs each start from the base. To check the purchase at <strong>70 °C</strong>, create one more with <strong>both</strong> overrides. A first estimate is <strong>10.24 × 1.1965 ≈ 12.25 mV</strong>.</p>
+<p>The two scenarios each start from the base. To check the purchase at <strong>70 °C</strong>, create one more with <strong>both</strong> overrides. A first estimate is <strong>10.24 × 1.1965 ≈ 12.25 mV</strong>.</p>
 <p>The combined run gives <strong>4.99100 − 0.00325 = 4.98775 V</strong>. It misses the 12 mV goal by <strong>0.25 mV</strong>. The heavier front layer alone is too close to the limit. Check the minimum finished thickness and the return path before specifying the foil.</p>
 </div>
 <a class="next" href="../../tutorials/sheet-resistance/">Measure sheet resistance <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>

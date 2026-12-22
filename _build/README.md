@@ -196,10 +196,17 @@ control so a clean checkout can build without the local mockups folder.
 
 ### FYPA examples
 
+The Scenarios panel and its Properties fields (`new`, `thick`, `warm`,
+`plate`, `heat`, `what-double` and `what-thin`) use FYPA 31298a6 and the
+corrected KiCad Sandbox at 1.68 µΩ·cm. The remaining captures are older.
+
 The controls, DC fields and AC curves use FYPA v2.8.0
 (`b06a78f841476aef2875f399b57a8f8cbdeb4637`). The KiCad Sandbox and Altium
 Sandbox ZIPs contain the tracked project files listed in `FYPA_EXAMPLES`,
-plus LICENSE and NOTICE from that tag. FYPA reads the fitted Altium parts
+plus LICENSE and NOTICE. The Altium Sandbox comes from that tag. The KiCad
+Sandbox comes from FYPA 31298a6, which gives the GND pour its outline. Its
+readings match the older board. Its load is set in the schematic and on
+the board, so change both when editing the files directly. FYPA reads the fitted Altium parts
 from the board and schematic. The optional editing libraries are omitted.
 The QFN archive is the same public KiCad example as in FYTA v1.5.0.
 Add the two electrical roles in FYPA as described in the capacitor tutorial.

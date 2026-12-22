@@ -57,10 +57,11 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <body data-root="../../">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="bar"></div><div class="wrap mast">
-<a class="identity" href="../../../" aria-label="FYPA overview">
-<img class="gem" src="../../../../assets/copperhead-gem.svg" alt="">
+<div class="identity">
+<a href="../../../../" aria-label="Copperhead PCB Analysis Suite home"><img class="gem" src="../../../../assets/copperhead-gem.svg" alt=""></a>
+<a href="../../../" aria-label="FYPA overview">
 <img class="on-light" src="../../../../assets/fypa-wordmark.png" alt="FYPA">
-<img class="on-dark" src="../../../../assets/fypa-wordmark-dark.png" alt="FYPA"></a>
+<img class="on-dark" src="../../../../assets/fypa-wordmark-dark.png" alt="FYPA"></a></div>
 <a href="../../" class="brand">Documentation</a>
 <nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/" aria-current="page">Tutorials</a><a href="../../guide/">User guide</a><a href="../../verification/">Verification</a></nav>
 <button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
@@ -83,14 +84,14 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <p>This is a useful lower bound on loss for the cooling cases below. If the copper stays at or above 20 °C, removing the extra heat alone cannot recover the missing voltage.</p>
 <h2 id="turn-on-feedback">Turn on feedback</h2>
 <ol>
-<li>From <strong>Board</strong>, press <strong>W</strong>, then <strong>New…</strong>. Call the scenario <code>Still air</code>.</li>
+<li>From <strong>Board</strong>, press <strong>W</strong>, then <strong>New scenario…</strong>. Name it <code>Still air</code>. FYPA opens <strong>Properties</strong> for the new scenario.</li>
 <li>Turn <strong>Coupled electro-thermal solve</strong> on. Set <strong>Board heat transfer coefficient</strong> to <code>20</code> in <strong>W/(m²·K)</strong>. This single coefficient represents both faces together.</li>
-<li>Keep <strong>Spread heat across the board</strong> on. Choose <strong>Save and Run</strong>. Use the What-If view to read the pins and look for <strong>Max temperature rise</strong> in the comparison.</li>
+<li>Keep <strong>Spread heat across the board</strong> on. Choose <strong>Run Scenario</strong>. Read the pins on <strong>Nodes</strong> and <strong>Max temperature rise</strong> in the <strong>Scenarios</strong> panel on <strong>Board</strong>.</li>
 </ol>
-<figure><a class="zoom" href="../../../../assets/docs/fypa/heat.png" aria-label="Enlarge image. Set the combined cooling coefficient once. Keep heat spreading on in both trials."><img loading="lazy" src="../../../../assets/docs/fypa/heat.png" alt="Set the combined cooling coefficient once. Keep heat spreading on in both trials."><i style="left:31.0%;top:16.0%;width:65.0%;height:22.0%"></i><i style="left:32.0%;top:41.0%;width:19.0%;height:22.0%"></i><i style="left:31.0%;top:70.0%;width:65.0%;height:24.0%"></i></a><figcaption>Set the combined cooling coefficient once. Keep heat spreading on in both trials.</figcaption></figure>
+<figure><a class="zoom" href="../../../../assets/docs/fypa/heat.png" aria-label="Enlarge image. Set the combined cooling coefficient once. Keep heat spreading on in both scenarios."><img loading="lazy" src="../../../../assets/docs/fypa/heat.png" alt="Set the combined cooling coefficient once. Keep heat spreading on in both scenarios."><i style="left:32.0%;top:5.0%;width:66.0%;height:25.0%"></i><i style="left:33.0%;top:36.0%;width:15.0%;height:25.0%"></i><i style="left:32.0%;top:68.0%;width:66.0%;height:25.0%"></i></a><figcaption>Set the combined cooling coefficient once. Keep heat spreading on in both scenarios.</figcaption></figure>
 <p>The peak rise is about <strong>7.76 °C</strong> above 20 °C. The feed loses about <strong>30.95 mV</strong>, up from <strong>30.08 mV</strong>. Using the peak temperature everywhere would overestimate the loss because the track ends run cooler.</p>
 <h2 id="improve-the-cooling">Improve the cooling</h2>
-<p>Create a second What-If from the same 2 A base. Turn coupling <strong>on again</strong>, leave spreading on and set the coefficient to <code>60</code>. These coefficients are two assumed operating conditions. Use measured or independently estimated cooling for your own board.</p>
+<p>Create a second scenario from the same 2 A base. Turn coupling <strong>on again</strong>, leave spreading on and set the coefficient to <code>60</code>. These coefficients are two assumed operating conditions. Use measured or independently estimated cooling for your own board.</p>
 <figure><div class="comparison"><div class="ba" style="--pos:50%">
   <img src="../../../../assets/docs/fypa/rise-60.png" alt="60 W/(m²·K)" draggable="false">
   <div class="ba-before"><img src="../../../../assets/docs/fypa/rise-20.png" alt="20 W/(m²·K)" draggable="false"></div>

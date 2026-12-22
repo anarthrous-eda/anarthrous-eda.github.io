@@ -57,10 +57,11 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <body data-root="../../">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="bar"></div><div class="wrap mast">
-<a class="identity" href="../../../" aria-label="FYPA overview">
-<img class="gem" src="../../../../assets/copperhead-gem.svg" alt="">
+<div class="identity">
+<a href="../../../../" aria-label="Copperhead PCB Analysis Suite home"><img class="gem" src="../../../../assets/copperhead-gem.svg" alt=""></a>
+<a href="../../../" aria-label="FYPA overview">
 <img class="on-light" src="../../../../assets/fypa-wordmark.png" alt="FYPA">
-<img class="on-dark" src="../../../../assets/fypa-wordmark-dark.png" alt="FYPA"></a>
+<img class="on-dark" src="../../../../assets/fypa-wordmark-dark.png" alt="FYPA"></a></div>
 <a href="../../" class="brand">Documentation</a>
 <nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/">Tutorials</a><a href="../../guide/" aria-current="page">User guide</a><a href="../../verification/">Verification</a></nav>
 <button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
@@ -71,16 +72,16 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <article class="guide"><a class="back" href="../../guide/">← User guide</a>
 <h1>Compare design changes</h1><p class="summary">Use Fixes to choose a change, test it against a saved base and separate copper loss from self-heating.</p><div class="lesson"><a class="worked" href="../../tutorials/copper-weight/"><span>Tutorial</span> Is heavier copper worth it?</a><a class="download" href="../../../../assets/docs/fypa/examples/KiCad_Sandbox.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
 <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download KiCad Sandbox <small>ZIP</small></a></div>
-<details class="mobile-toc"><summary>On this page</summary><a href="#choose-the-next-experiment">Choose the next experiment</a><a href="#create-a-controlled-trial">Create a controlled trial</a><a href="#read-the-right-result">Read the right result</a><a href="#try-a-via-or-a-cooling-change">Try a via or a cooling change</a></details>
-<div class="prose"><p>Use <strong>Fixes</strong> to identify a possible improvement and <strong>What-If</strong> to test a specific change. Keep the same current, voltage and mesh for both runs so that you can attribute the difference to the proposed change.</p>
+<details class="mobile-toc"><summary>On this page</summary><a href="#choose-the-next-experiment">Choose the next experiment</a><a href="#create-a-scenario">Create a scenario</a><a href="#read-the-right-result">Read the right result</a><a href="#try-a-via-or-a-cooling-change">Try a via or a cooling change</a></details>
+<div class="prose"><p>Use <strong>Fixes</strong> to identify a possible improvement and <strong>Scenarios</strong> to test a specific change. Keep the same current, voltage and mesh for both runs so that you can attribute the difference to the proposed change.</p>
 <h2 id="choose-the-next-experiment">Choose the next experiment</h2>
 <p>Solve the KiCad Sandbox at <strong>1 A</strong>. Open <strong>Fixes</strong> and select <strong>Run fixes report</strong>. You can also right-click a sink row in <strong>Nodes</strong> and choose <strong>Show fixes for…</strong>. Select U2. <strong>Go</strong> locates the proposed change on the board.</p>
 <figure><a class="zoom" href="../../../../assets/docs/fypa/fix-base.png" aria-label="Enlarge image. At 1 A the estimated gain from widening the feed is larger than the gain from a single extra return via."><img loading="lazy" src="../../../../assets/docs/fypa/fix-base.png" alt="At 1 A the estimated gain from widening the feed is larger than the gain from a single extra return via."><i style="left:12.0%;top:19.0%;width:88.0%;height:18.0%"></i><i style="left:12.0%;top:38.0%;width:88.0%;height:35.0%"></i></a><figcaption>At 1 A the estimated gain from widening the feed is larger than the gain from a single extra return via.</figcaption></figure>
 <p>The estimate for widening the feed by <strong>0.25 mm</strong> is around <strong>4.4 mV</strong>. Adding a ground via beside an existing one is estimated at about <strong>0.44 mV</strong>. These are sensitivity estimates. A proposed change to track width needs a revised PCB and a fresh solve. A thickness trial is possible directly in FYPA.</p>
-<h2 id="create-a-controlled-trial">Create a controlled trial</h2>
-<p>Return to <strong>Board</strong>. Leave editor mode, press <strong>W</strong> and choose <strong>New…</strong>. Name the trial <code>Thicker feed</code>. Under <strong>Stackup</strong>, set <strong>F.Cu</strong> to <strong>70 µm</strong>. Leave the other fields blank. Choose <strong>Save and Run</strong>.</p>
-<figure><a class="zoom" href="../../../../assets/docs/fypa/new.png" aria-label="Enlarge image. The New button starts another trial from the current base. A tick identifies a completed run."><img loading="lazy" src="../../../../assets/docs/fypa/new.png" alt="The New button starts another trial from the current base. A tick identifies a completed run."><i style="left:84.0%;top:6.0%;width:15.0%;height:25.0%"></i><i style="left:1.0%;top:34.0%;width:28.0%;height:19.0%"></i></a><figcaption>The New button starts another trial from the current base. A tick identifies a completed run.</figcaption></figure>
-<p>A new trial inherits the base, even if you were looking at another trial. To combine a hot enclosure with heavier copper, enter both changes in a single scenario. To change the supply voltage or load current, return to the base setup and solve again.</p>
+<h2 id="create-a-scenario">Create a scenario</h2>
+<p>Return to <strong>Board</strong>. Leave editor mode, press <strong>W</strong> to open the <strong>Scenarios</strong> panel and choose <strong>New scenario…</strong>. Name it <code>Thicker feed</code>. FYPA opens <strong>Properties</strong> with the new scenario selected beside <strong>Editing</strong>. Under <strong>Stackup</strong>, set <strong>F.Cu</strong> to <strong>70 µm</strong>. Leave the other fields blank. Choose <strong>Run Scenario</strong> at the top right, or press <strong>F5</strong>.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fypa/new.png" aria-label="Enlarge image. New scenario… starts another scenario from the base. Solved marks a completed run."><img loading="lazy" src="../../../../assets/docs/fypa/new.png" alt="New scenario… starts another scenario from the base. Solved marks a completed run."><i style="left:81.0%;top:3.0%;width:18.0%;height:21.0%"></i><i style="left:1.0%;top:46.0%;width:97.0%;height:24.0%"></i></a><figcaption>New scenario… starts another scenario from the base. Solved marks a completed run.</figcaption></figure>
+<p>A new scenario inherits the base, even if another scenario is selected. To copy a scenario, use <strong>More &gt; Duplicate…</strong>. To combine a hot enclosure with heavier copper, enter both changes in a single scenario. To change the supply voltage or load current, return to the base setup and solve again.</p>
 <h2 id="read-the-right-result">Read the right result</h2>
 <div class="table-scroll"><table>
 <thead>
@@ -97,22 +98,27 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <td>Original readings</td>
 </tr>
 <tr>
-<td>What-if</td>
-<td>Trial fields</td>
-<td>Trial readings</td>
+<td>Scenario</td>
+<td>Scenario fields</td>
+<td>Scenario readings</td>
 </tr>
 <tr>
-<td>Difference</td>
-<td>Trial minus base</td>
-<td>Base readings</td>
+<td>Swipe</td>
+<td>Base on the left, scenario on the right</td>
+<td>Scenario readings</td>
+</tr>
+<tr>
+<td>Change</td>
+<td>Scenario minus base</td>
+<td>Scenario readings</td>
 </tr>
 </tbody>
 </table></div>
-<p>The panel normally opens <strong>Difference</strong> after the solve. Blue marks improvement and red marks deterioration for the selected measure. A white region has little or no change. For absolute readings, explicitly choose <strong>What-if</strong>. The menu-bar indicator tells you which result is active.</p>
-<figure><a class="zoom" href="../../../../assets/docs/fypa/what-double.png" aria-label="Enlarge image. The top row of buttons selects the view. The summary and node changes use their own column units."><img loading="lazy" src="../../../../assets/docs/fypa/what-double.png" alt="The top row of buttons selects the view. The summary and node changes use their own column units."><i style="left:7.0%;top:9.0%;width:34.0%;height:8.0%"></i><i style="left:1.0%;top:18.0%;width:97.0%;height:21.0%"></i><i style="left:1.0%;top:48.0%;width:97.0%;height:16.0%"></i></a><figcaption>The top row of buttons selects the view. The summary and node changes use their own column units.</figcaption></figure>
-<p>For U2, the feed saves about <strong>7.52 mV</strong>. The return changes by only about <strong>0.02 mV</strong>. Switch to <strong>Nodes</strong> in the trial view to check the new pin difference of <strong>4.98976 V</strong>. Clear <strong>Changed only</strong> if a reference point disappears from the comparison.</p>
+<p>The buttons are in the <strong>Scenarios</strong> panel on <strong>Board</strong>. FYPA selects <strong>Scenario</strong> after the run, and every results tab then follows the scenario. <strong>Swipe</strong> divides the 2D board with a movable line. In <strong>Change</strong>, blue marks improvement and red marks deterioration for the selected measure. A white region has little or no change. The menu bar names the active scenario. Click <strong>×</strong> there to return to the base. The <strong>Scenarios</strong> tab compares every run in one table.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fypa/what-double.png" aria-label="Enlarge image. The top row of buttons selects the view. The summary and node changes use their own column units."><img loading="lazy" src="../../../../assets/docs/fypa/what-double.png" alt="The top row of buttons selects the view. The summary and node changes use their own column units."><i style="left:7.0%;top:12.0%;width:43.0%;height:10.0%"></i><i style="left:1.0%;top:23.0%;width:98.0%;height:38.0%"></i><i style="left:1.0%;top:71.0%;width:98.0%;height:26.0%"></i></a><figcaption>The top row of buttons selects the view. The summary and node changes use their own column units.</figcaption></figure>
+<p>For U2, the feed saves about <strong>7.52 mV</strong>. The return changes by only about <strong>0.02 mV</strong>. Switch to <strong>Nodes</strong> with the scenario active to check the new pin difference of <strong>4.98976 V</strong>. Clear <strong>Changed only</strong> if a reference point disappears from the comparison.</p>
 <h2 id="try-a-via-or-a-cooling-change">Try a via or a cooling change</h2>
-<p>For a via study, select a scenario and choose <strong>Punch vias</strong>. Work on the 2D base view. Check the selected via type, net, pitch and clearance before placing one via or dragging out an array. Solve again and inspect current sharing on <strong>Vias</strong> in the What-If view. Confirm manufacturability in the PCB design before adopting a proposal.</p>
+<p>For a via study, select a scenario and choose <strong>Punch vias</strong>. Work on the 2D base view. Check the selected via type, net, pitch and clearance before placing one via or dragging out an array. Solve again and inspect current sharing on <strong>Vias</strong> with the scenario active. Confirm manufacturability in the PCB design before adopting a proposal.</p>
 <p>For a temperature study, turn on the coupled solve and keep heat spreading consistent between cases.</p>
 <figure><div class="comparison"><div class="ba" style="--pos:46%">
   <img src="../../../../assets/docs/fypa/rise-60.png" alt="60 W/(m²·K)" draggable="false">
@@ -124,7 +130,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <p>Re-run any scenario marked out of date after changes to the base. Generating a report returns the viewer to <strong>Base</strong>. Keep the trial settings and measured changes with your review notes.</p>
 </div>
 <a class="next" href="../../guide/capacitors/">Review capacitor models <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#choose-the-next-experiment">Choose the next experiment</a><a href="#create-a-controlled-trial">Create a controlled trial</a><a href="#read-the-right-result">Read the right result</a><a href="#try-a-via-or-a-cooling-change">Try a via or a cooling change</a></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#choose-the-next-experiment">Choose the next experiment</a><a href="#create-a-scenario">Create a scenario</a><a href="#read-the-right-result">Read the right result</a><a href="#try-a-via-or-a-cooling-change">Try a via or a cooling change</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
 <span>FYPA v2.8.0</span>

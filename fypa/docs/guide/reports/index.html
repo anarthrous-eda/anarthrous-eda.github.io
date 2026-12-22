@@ -57,10 +57,11 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <body data-root="../../">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="bar"></div><div class="wrap mast">
-<a class="identity" href="../../../" aria-label="FYPA overview">
-<img class="gem" src="../../../../assets/copperhead-gem.svg" alt="">
+<div class="identity">
+<a href="../../../../" aria-label="Copperhead PCB Analysis Suite home"><img class="gem" src="../../../../assets/copperhead-gem.svg" alt=""></a>
+<a href="../../../" aria-label="FYPA overview">
 <img class="on-light" src="../../../../assets/fypa-wordmark.png" alt="FYPA">
-<img class="on-dark" src="../../../../assets/fypa-wordmark-dark.png" alt="FYPA"></a>
+<img class="on-dark" src="../../../../assets/fypa-wordmark-dark.png" alt="FYPA"></a></div>
 <a href="../../" class="brand">Documentation</a>
 <nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/">Tutorials</a><a href="../../guide/" aria-current="page">User guide</a><a href="../../verification/">Verification</a></nav>
 <button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
@@ -74,7 +75,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <details class="mobile-toc"><summary>On this page</summary><a href="#prepare-the-result">Prepare the result</a><a href="#choose-the-report-content">Choose the report content</a><a href="#verify-the-saved-report">Verify the saved report</a><a href="#export-the-underlying-numbers">Export the underlying numbers</a></details>
 <div class="prose"><p>A reviewer needs to know which circuit ran, which limits were applied and where to measure the result. Choose one solved operating condition per report and keep the numerical tables alongside it.</p>
 <h2 id="prepare-the-result">Prepare the result</h2>
-<p>Return to <strong>Base</strong>. Generating a report switches the viewer back to the base, even when a What-If is on screen. If you need to report a proposed construction, apply its settings to a separate working copy and solve that copy first.</p>
+<p>Return to <strong>Base</strong>. Generating a report switches the viewer back to the base, even when a scenario is on screen. Tick <strong>Include the scenarios</strong> to add a comparison of every scenario. For a full report on a proposed construction, apply its settings to a separate working copy and solve that copy first.</p>
 <p>Check the revision, assembly, source range, active loads, copper thickness, plating and temperature. Clear Global Focus before reviewing all rails. Resolve any <strong>Solve unreliable</strong> message. If you are including AC results, run the required probe and case at the intended model level before exporting.</p>
 <p>For practice, solve the Altium Sandbox and find <code>P1V_PLANE_TEST</code>. Record the <strong>J26-1</strong> drop of about <strong>22.64 mV</strong>. This is a useful value to check in the final report.</p>
 <h2 id="choose-the-report-content">Choose the report content</h2>

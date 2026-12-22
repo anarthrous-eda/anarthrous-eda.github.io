@@ -2,6 +2,7 @@
 
 import csv
 import json
+import re
 import stat
 import tomllib
 import unittest
@@ -151,6 +152,17 @@ def local_links(path, page):
 
 
 class DocumentationTests(unittest.TestCase):
+    def test_logo_links_to_the_suite_home(self):
+        logo = re.compile(r'<a [^>]*href="([^"]*)"[^>]*>\s*<img[^>]*copperhead-gem\.svg')
+        pages = [ROOT / "index.html", *(p for tool in ("fypa", "fysa", "fyta")
+                                       for p in (ROOT / tool).rglob("*.html"))]
+        for page in pages:
+            with self.subTest(page=page.relative_to(ROOT).as_posix()):
+                links = logo.findall(page.read_text(encoding="utf-8"))
+                self.assertTrue(links)
+                for link in links:
+                    self.assertEqual((page.parent / link).resolve(), ROOT.resolve())
+
     def test_pages_and_links(self):
         for catalogue in (ROOT / "_docs").glob("*/catalogue.toml"):
             product = catalogue.parent.name

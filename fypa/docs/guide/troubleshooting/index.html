@@ -57,10 +57,11 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <body data-root="../../">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="bar"></div><div class="wrap mast">
-<a class="identity" href="../../../" aria-label="FYPA overview">
-<img class="gem" src="../../../../assets/copperhead-gem.svg" alt="">
+<div class="identity">
+<a href="../../../../" aria-label="Copperhead PCB Analysis Suite home"><img class="gem" src="../../../../assets/copperhead-gem.svg" alt=""></a>
+<a href="../../../" aria-label="FYPA overview">
 <img class="on-light" src="../../../../assets/fypa-wordmark.png" alt="FYPA">
-<img class="on-dark" src="../../../../assets/fypa-wordmark-dark.png" alt="FYPA"></a>
+<img class="on-dark" src="../../../../assets/fypa-wordmark-dark.png" alt="FYPA"></a></div>
 <a href="../../" class="brand">Documentation</a>
 <nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/">Tutorials</a><a href="../../guide/" aria-current="page">User guide</a><a href="../../verification/">Verification</a></nav>
 <button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
@@ -111,14 +112,18 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <td>Copper units, layer order, filled pours and plated holes</td>
 </tr>
 <tr>
-<td>A chart shows changes while Nodes looks unchanged</td>
-<td>Choose What-if instead of Difference for absolute trial values</td>
+<td>The board map shows changes instead of values</td>
+<td>Choose <strong>Scenario</strong> instead of <strong>Change</strong> in the <strong>Scenarios</strong> panel</td>
+</tr>
+<tr>
+<td>Every results tab differs from the base</td>
+<td>A scenario is active. Click <strong>×</strong> beside its name in the menu bar</td>
 </tr>
 </tbody>
 </table></div>
 <p>Open a fresh <strong>KiCad Sandbox</strong> and run at 1 A. Check for <strong>U2-1 ≈ 4.985 V</strong>, <strong>U2-2 ≈ 0.00270 V</strong> and <strong>two GND vias</strong>. A source ground displayed as a tiny value such as <code>1e-15 V</code> is effectively zero at this scale.</p>
 <figure><a class="zoom" href="../../../../assets/docs/fypa/pins.png" aria-label="Enlarge image. Restore All roles and All rails to compare the four reference readings."><img loading="lazy" src="../../../../assets/docs/fypa/pins.png" alt="Restore All roles and All rails to compare the four reference readings."><i style="left:5.0%;top:3.0%;width:31.0%;height:15.0%"></i><i style="left:74.0%;top:34.0%;width:14.0%;height:59.0%"></i></a><figcaption>Restore All roles and All rails to compare the four reference readings.</figcaption></figure>
-<p>If the problem follows a PCB edit, save the existing analysis and reload the layout with <strong>Ctrl+R</strong>. Check for a remembered local override or a What-If marked out of date. Use a separate working folder for a clean comparison.</p>
+<p>If the problem follows a PCB edit, save the existing analysis and reload the layout with <strong>Ctrl+R</strong>. Check for a remembered local override or a scenario marked out of date. Use a separate working folder for a clean comparison.</p>
 <h2 id="the-capacitor-table-or-probe-is-empty">The capacitor table or probe is empty</h2>
 <p>Switch to <strong>AC + DC</strong>, clear the filters and run the capacitor check. Confirm a fitted capacitor spans the supply and return nets and has a recognised value. Check for a sink on the selected rail if there is no automatic probe. The small KiCad Sandbox contains no capacitor bank. Use the <a href="../../tutorials/capacitor-loop/">QFN exercise</a> to test these controls.</p>
 <h2 id="the-solve-is-unreliable">The solve is unreliable</h2>

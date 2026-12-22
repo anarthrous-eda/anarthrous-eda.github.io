@@ -12,17 +12,17 @@ This is a useful lower bound on loss for the cooling cases below. If the copper 
 
 ## Turn on feedback
 
-1. From **Board**, press **W**, then **New…**. Call the scenario `Still air`.
+1. From **Board**, press **W**, then **New scenario…**. Name it `Still air`. FYPA opens **Properties** for the new scenario.
 2. Turn **Coupled electro-thermal solve** on. Set **Board heat transfer coefficient** to `20` in **W/(m²·K)**. This single coefficient represents both faces together.
-3. Keep **Spread heat across the board** on. Choose **Save and Run**. Use the What-If view to read the pins and look for **Max temperature rise** in the comparison.
+3. Keep **Spread heat across the board** on. Choose **Run Scenario**. Read the pins on **Nodes** and **Max temperature rise** in the **Scenarios** panel on **Board**.
 
-![Set the combined cooling coefficient once. Keep heat spreading on in both trials.](heat.png "31 16 65 22,32 41 19 22,31 70 65 24")
+![Set the combined cooling coefficient once. Keep heat spreading on in both scenarios.](heat.png "32 5 66 25,33 36 15 25,32 68 66 25")
 
 The peak rise is about **7.76 °C** above 20 °C. The feed loses about **30.95 mV**, up from **30.08 mV**. Using the peak temperature everywhere would overestimate the loss because the track ends run cooler.
 
 ## Improve the cooling
 
-Create a second What-If from the same 2 A base. Turn coupling **on again**, leave spreading on and set the coefficient to `60`. These coefficients are two assumed operating conditions. Use measured or independently estimated cooling for your own board.
+Create a second scenario from the same 2 A base. Turn coupling **on again**, leave spreading on and set the coefficient to `60`. These coefficients are two assumed operating conditions. Use measured or independently estimated cooling for your own board.
 
 ![Temperature rise on B.Cu with the same 2 A load. Both views use the same 0 to 5 °C scale. The circles mark the return vias.](rise-20.png "compare|rise-60.png|20 W/(m²·K)|60 W/(m²·K)|50")
 

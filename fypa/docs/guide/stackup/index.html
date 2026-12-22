@@ -57,10 +57,11 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <body data-root="../../">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="bar"></div><div class="wrap mast">
-<a class="identity" href="../../../" aria-label="FYPA overview">
-<img class="gem" src="../../../../assets/copperhead-gem.svg" alt="">
+<div class="identity">
+<a href="../../../../" aria-label="Copperhead PCB Analysis Suite home"><img class="gem" src="../../../../assets/copperhead-gem.svg" alt=""></a>
+<a href="../../../" aria-label="FYPA overview">
 <img class="on-light" src="../../../../assets/fypa-wordmark.png" alt="FYPA">
-<img class="on-dark" src="../../../../assets/fypa-wordmark-dark.png" alt="FYPA"></a>
+<img class="on-dark" src="../../../../assets/fypa-wordmark-dark.png" alt="FYPA"></a></div>
 <a href="../../" class="brand">Documentation</a>
 <nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/">Tutorials</a><a href="../../guide/" aria-current="page">User guide</a><a href="../../verification/">Verification</a></nav>
 <button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
@@ -107,7 +108,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </tbody>
 </table></div>
 <figure><a class="zoom" href="../../../../assets/docs/fypa/stack.png" aria-label="Enlarge image. Check the thickness and dielectric below the first layer, then read the sheet resistance at the right."><img loading="lazy" src="../../../../assets/docs/fypa/stack.png" alt="Check the thickness and dielectric below the first layer, then read the sheet resistance at the right."><i style="left:15.0%;top:63.0%;width:13.0%;height:35.0%"></i><i style="left:46.0%;top:63.0%;width:14.0%;height:24.0%"></i><i style="left:77.0%;top:63.0%;width:13.0%;height:35.0%"></i></a><figcaption>Check the thickness and dielectric below the first layer, then read the sheet resistance at the right.</figcaption></figure>
-<p>Use the fabricator's finished values for outer and inner layers individually. For a tolerance study, keep the nominal design as the base and enter the minimum copper in a <a href="../what-if/">What-If</a>.</p>
+<p>Use the fabricator's finished values for outer and inner layers individually. For a tolerance study, keep the nominal design as the base and enter the minimum copper in a <a href="../what-if/">scenario</a>.</p>
 <h2 id="check-the-units-by-hand">Check the units by hand</h2>
 <p>At 20 °C, the example uses copper resistivity close to <strong>1.68 µΩ·cm</strong>. Convert it to <strong>1.68 × 10⁻⁸ Ω·m</strong> and divide by <strong>35 × 10⁻⁶ m</strong>. The result is <strong>0.00048 Ω/□</strong>, or <strong>0.48 mΩ/□</strong>. The inverse is about <strong>2080 S/□</strong>.</p>
 <p>The 20 mm by 0.6 mm feed has roughly 33 squares between pad centres. That suggests <strong>16 mΩ</strong>. The solved feed is nearer <strong>15 mΩ</strong> because the pads are wider than the track and the current enters over a finite area. A factor of a thousand would instead point to a unit error.</p>

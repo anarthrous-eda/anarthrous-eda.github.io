@@ -34,4 +34,4 @@ Even zero board resistance could only deliver **4.95 V** at the low supply setti
 
 Separate normal running, start-up and other credible combinations. Use the current at the condition under review. Document any conversion from watts to amperes and the voltage used for it. A constant-current DC solve will not automatically increase the current to maintain constant power when the voltage falls.
 
-Keep a record of the selected loads with the result. To change load current, edit the entry and re-run the base. Reserve a [What-If](../what-if/) for a change such as copper thickness or temperature with the loads held fixed.
+Keep a record of the selected loads with the result. To change load current, edit the entry and re-run the base. Reserve a [scenario](../what-if/) for a change such as copper thickness or temperature with the loads held fixed.
