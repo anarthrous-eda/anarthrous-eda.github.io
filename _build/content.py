@@ -375,7 +375,9 @@ TOOLS = {
                           "File &gt; Open Example &gt; Validation."),
         vimg=None,
         limits=["Steady state only.",
-                "The two-resistor package model is typically within 10&#8288;&ndash;&#8288;30&nbsp;% on the junction rise.",
+                "In the <a href=\"docs/verification/packages/\">WQFN-16 comparison</a>, FYTA predicted "
+                "a junction rise 30.5&nbsp;% above the data-sheet estimate with four thermal vias. "
+                "The manufacturer does not specify the via pattern used for that estimate.",
                 "Solved air typically takes tens of seconds to several minutes. NVIDIA GPUs can reduce solver time.",
                 "At maximum power, solved air underpredicts the mean board temperature rise in the vented module by 17&nbsp;%.",
                 "The LVEL model overpredicts heat transfer over the test cube. The default model uses laminar flow.",

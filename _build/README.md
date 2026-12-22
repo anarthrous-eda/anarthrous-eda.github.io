@@ -94,7 +94,16 @@ Check the numeric cells of the comparison tables against the revision in
 
 When updating, check the labels, units, prose, summary and product page by
 hand too. The checker reads the cited reports from Git. It does not run the
-solver. The Reproducing the results article lists the reproduction commands.
+solver. Run the WQFN-16 example in the Reproducing the results article at
+the cited FYTA revision. Check the four layout and mesh runs and the
+all-pads run against the package page, including θJA, ΨJB and the lead
+pad temperatures. Run the LM1117 tab check independently. Compare both
+packages with the sensitivity table, including the no-via baselines and
+the separate DPAK pour. The test board generator defaults to full arrays.
+Check the tab areas in `lm1117-tab-lands.svg` against the fixture and TI’s
+NDP0003B and KTT0003B example layouts when either source changes.
+The Ψ table at 9138287 predates changes to the laminate and package
+convection models. Recheck the notes when updating the revision.
 Rebuild the site, run the documentation tests and include the generated
 pages and search index with the source changes.
 

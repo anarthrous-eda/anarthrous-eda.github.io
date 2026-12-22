@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Package thermal resistance · FYTA documentation</title>
-<meta name="description" content="Junction-to-ambient thermal resistance on a JESD51-7 board compared with manufacturer data.">
+<meta name="description" content="How board layout and package heat paths affect comparisons of θJA and ΨJB with data-sheet values.">
 <link rel="icon" href="../../../../assets/ta-icon.svg" type="image/svg+xml">
 
 <meta name="color-scheme" content="light dark">
@@ -69,23 +69,170 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <main id="main" class="wrap"><div class="reader">
 <nav class="side" aria-label="Verification"><span class="category">Solver benchmarks</span><a href="../../verification/">Solver verification and experimental validation</a><a href="../../verification/conduction/">Board conduction</a><a href="../../verification/spreading/">Spreading resistance</a><a href="../../verification/air/">Convection and radiation</a><a aria-current="page" href="../../verification/packages/">Package thermal resistance</a><a href="../../verification/cooling/">Copper coins, heatsinks and fans</a><span class="category">Experimental validation</span><a href="../../verification/single-part/">Single PQFP in still and forced air</a><a href="../../verification/populated/">Populated board in natural convection</a><a href="../../verification/module/">Vented eight-board module</a><span class="category">Verification procedures and limitations</span><a href="../../verification/self-check/">Steady-state energy balance</a><a href="../../verification/check-it-yourself/">Reproducing the results</a><a href="../../verification/known-limits/">Validation limits</a></nav>
 <article class="verification"><a class="back" href="../../verification/">← Verification</a>
-<h1>Package thermal resistance</h1><p class="summary">Junction-to-ambient thermal resistance on a JESD51-7 board compared with manufacturer data.</p><div class="lesson"><a class="worked" href="../../tutorials/junction-to-ambient/"><span>Tutorial</span> Check a data sheet’s θJA</a><a class="download" href="../../../../assets/docs/fyta/examples/Validation_JEDEC_PowerPAD.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<h1>Package thermal resistance</h1><p class="summary">How board layout and package heat paths affect comparisons of θJA and ΨJB with data-sheet values.</p><div class="lesson"><a class="worked" href="../../tutorials/junction-to-ambient/"><span>Tutorial</span> Check a data sheet’s θJA</a><a class="download" href="../../../../assets/docs/fyta/examples/Validation_JEDEC_PowerPAD.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
 <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download JEDEC board <small>ZIP</small></a></div>
-<details class="mobile-toc"><summary>On this page</summary><a href="#jedec-test-board-and-boundary-conditions">JEDEC test board and boundary conditions</a><a href="#applicability-to-other-layouts">Applicability to other layouts</a></details>
+<details class="mobile-toc"><summary>On this page</summary><a href="#jedec-test-board-and-boundary-conditions">JEDEC test board and boundary conditions</a><a href="#wqfn-16-sensitivity-to-thermal-vias">WQFN-16 sensitivity to thermal vias</a><a href="#junction-and-lead-pad-temperatures">Junction and lead pad temperatures</a><a href="#effect-of-the-package-model">Effect of the package model</a><a href="#dpak-and-d2pak-tab-copper">DPAK and D2PAK tab copper</a><a href="#other-package-differences">Other package differences</a><a href="#applicability-to-other-layouts">Applicability to other layouts</a></details>
 <div class="prose"><h2 id="jedec-test-board-and-boundary-conditions">JEDEC test board and boundary conditions</h2>
-<p>Junction-to-ambient thermal resistance (θJA) is the junction temperature rise above ambient divided by dissipated power. The copper layout beneath the package affects heat flow into the board and therefore θJA. This comparison uses a JESD51-7 board in still air.</p>
+<p>Junction-to-ambient thermal resistance (θJA) is the junction temperature rise above ambient divided by dissipated power. Heat escapes through the board, so two boards following the same standard can give different results. The <a href="#wqfn-16-sensitivity-to-thermal-vias">WQFN-16 example</a> shows how the copper beneath the package affects the comparison.</p>
+<p>FYTA models one part at a time on a nominal JESD51-7 board, horizontal in still air at 25 °C. Each part dissipates the power that would give a 40 K rise at its data-sheet θJA.</p>
 <section class="case is-weak no-fig">
 <div class="case-body"><h3>Leads, exposed pads and vias</h3>
-<p class="case-ref"><span class="kind">Published value</span> Data-sheet θJA and FYTA's two-resistor package model.</p>
+<p class="case-ref"><span class="kind">Published value</span> Texas Instruments (TI) data sheets. Via counts describe the FYTA board.</p>
 <div class="case-table"><div class="table-scroll"><table>
-<thead><tr><th scope="col">Package</th><th scope="col">Vendor (K/W)</th><th scope="col">FYTA (K/W)</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">SOT-23-5</th><td>181.9</td><td>170.5</td><td>-6.2 %</td></tr><tr><th scope="row">SOIC-8</th><td>124.7</td><td>116.1</td><td>-6.9 %</td></tr><tr><th scope="row">TSSOP-20</th><td>99.7</td><td>83.0</td><td>-16.7 %</td></tr><tr><th scope="row">HTSSOP-16 + vias</th><td>40.5</td><td>39.0</td><td>-3.6 %</td></tr><tr><th scope="row">WQFN-16 + vias</th><td>37.2</td><td>48.5</td><td>+30.5 %</td></tr><tr><th scope="row">DPAK, no vias</th><td>45.1</td><td>53.5</td><td>+18.7 %</td></tr><tr><th scope="row">D2PAK, no vias</th><td>41.3</td><td>30.9</td><td>-25.1 %</td></tr></tbody></table></div></div>
-<p class="case-plain">For the HTSSOP-16, distributing the junction-to-board thermal path across all pads increases the predicted θJA from 39.0 to 54.4 K/W relative to the exposed-pad model.</p><p class="case-weak"><b>Limitation</b> Manufacturer values may be simulation results. The WQFN-16 prediction exceeds the reference by 30.5 %, while the D2PAK prediction falls below it by 25.1 %.</p>
-<p class="case-src">Selected packages from the JEDEC comparison. Source: <a href="https://github.com/anarthrous-eda/FYTA/blob/91382874ecfe84c77bdbfcac9edba915fb0c85a8/docs/validation.md">docs/validation.md</a></p></div></section>
+<thead><tr><th scope="col">Package and device</th><th scope="col">TI (K/W)</th><th scope="col">FYTA (K/W)</th><th scope="col">Difference</th></tr></thead><tbody><tr><th scope="row">SOT-23-5 · <a href="https://www.ti.com/lit/ds/symlink/tps7a02.pdf#page=5">TPS7A02</a></th><td>181.9</td><td>170.5</td><td>-6.2 %</td></tr><tr><th scope="row">SOIC-8 · <a href="https://www.ti.com/lit/ds/symlink/lm358b.pdf#page=5">LM358B</a></th><td>124.7</td><td>116.1</td><td>-6.9 %</td></tr><tr><th scope="row">TSSOP-20 · <a href="https://www.ti.com/lit/ds/symlink/sn74hc245.pdf#page=5">SN74HC245</a></th><td>99.7</td><td>83.0</td><td>-16.7 %</td></tr><tr><th scope="row">HTSSOP-16, 9 vias · <a href="https://www.ti.com/lit/ds/symlink/drv8833.pdf#page=5">DRV8833</a></th><td>40.5</td><td>39.0</td><td>-3.6 %</td></tr><tr><th scope="row">WQFN-16, 4 vias · <a href="https://www.ti.com/lit/ds/symlink/drv8833.pdf#page=5">DRV8833</a></th><td>37.2</td><td>48.5</td><td>+30.5 %</td></tr><tr><th scope="row">DPAK, no vias · <a href="https://www.ti.com/lit/ds/symlink/lm1117.pdf#page=4">LM1117</a></th><td>45.1</td><td>53.5</td><td>+18.7 %</td></tr><tr><th scope="row">D2PAK, no vias · <a href="https://www.ti.com/lit/ds/symlink/lm1117.pdf#page=4">LM1117</a></th><td>41.3</td><td>30.9</td><td>-25.1 %</td></tr></tbody></table></div></div>
+<p class="case-plain">Against the 40 K reference rise, FYTA predicts <strong>52.2 K for the WQFN-16</strong>, <strong>47.5 K for the DPAK</strong> and <strong>30.0 K for the D2PAK</strong>. The <a href="#dpak-and-d2pak-tab-copper">LM1117 tab comparison</a> shows why the two tab packages differ in opposite directions.</p><p class="case-weak"><b>Limitation</b> TI does not specify the via pattern behind the WQFN-16 value. Changing the assumed copper land and vias in FYTA shifts θJA by 11.5 K/W, about the size of the gap. The percentages compare the complete setups and cannot isolate numerical error in the solver.</p>
+<p class="case-src">Selected packages, Standard mesh, natural convection and radiation. Source: <a href="https://github.com/anarthrous-eda/FYTA/blob/91382874ecfe84c77bdbfcac9edba915fb0c85a8/docs/validation.md">docs/validation.md</a></p></div></section>
+<h2 id="wqfn-16-sensitivity-to-thermal-vias">WQFN-16 sensitivity to thermal vias</h2>
+<p>For the 4 × 4 mm DRV8833 (RTY), <a href="https://www.ti.com/lit/ds/symlink/drv8833.pdf#page=15">TI’s layout guidance</a> describes using vias to connect the exposed pad to a ground plane. The <a href="https://www.ti.com/lit/ds/symlink/drv8833.pdf#page=5">thermal table</a> gives θJA and ΨJB without identifying the exact board used to obtain them.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>TI thermal table</th>
+<th>FYTA baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Package</td>
+<td>θJC top 34.3 K/W and θJC bottom 3.5 K/W</td>
+<td>Both values, with the bottom path connected to the exposed pad</td>
+</tr>
+<tr>
+<td>Copper land</td>
+<td>Size and via pattern unspecified</td>
+<td>2.6 mm square with four 0.3 mm holes at 1.2 mm pitch. Vias connect to the upper internal plane</td>
+</tr>
+<tr>
+<td>Board</td>
+<td>Routing, plane depths and laminate properties unspecified</td>
+<td>Straight traces to 25 mm beyond the package, planes 0.525 mm below each face and generic FR-4</td>
+</tr>
+<tr>
+<td>Power</td>
+<td>Test power and temperature rise unspecified</td>
+<td>40 K ÷ 37.2 K/W ≈ 1.075 W in 25 °C still air</td>
+</tr>
+</tbody>
+</table></div>
+<p>FYTA’s <a href="https://github.com/anarthrous-eda/FYTA/blob/91382874ecfe84c77bdbfcac9edba915fb0c85a8/tests/jedec_board.py">test board generator</a> fits as many holes as the land allows. Three holes in a row span 2 × 1.2 + 0.3 = <strong>2.7 mm</strong>. A 2.6 mm square land therefore fits four vias. A 2.8 mm square fits nine at the same pitch. Both sizes are assumptions for this comparison.</p>
+<h2 id="junction-and-lead-pad-temperatures">Junction and lead pad temperatures</h2>
+<p>θJA uses the rise above ambient air. <a href="https://www.ti.com/lit/an/spra953d/spra953d.pdf#page=11">ΨJB</a> uses the difference between the junction and a central package pin, divided by the same total power. For this square package, FYTA averages the temperatures of <a href="../../tutorials/estimate-junction/index.html#find-the-board-reference">four lead pads, one near the middle of each side</a>. The exposed pad carries heat into the board and is excluded from that average.</p>
+<p>The four FYTA runs hold the package model, power and cooling fixed. The 2.8 mm run with four vias isolates the effect of the larger land.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Source or setup</th>
+<th>Vias</th>
+<th style="text-align:right">θJA (K/W)</th>
+<th style="text-align:right">ΨJB (K/W)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TI data sheet</td>
+<td>Unknown</td>
+<td style="text-align:right">37.2</td>
+<td style="text-align:right">15.4</td>
+</tr>
+<tr>
+<td>2.6 mm, Standard</td>
+<td>2 × 2</td>
+<td style="text-align:right">48.54</td>
+<td style="text-align:right">28.73</td>
+</tr>
+<tr>
+<td>2.6 mm, Fine</td>
+<td>2 × 2</td>
+<td style="text-align:right">48.75</td>
+<td style="text-align:right">28.96</td>
+</tr>
+<tr>
+<td>2.8 mm, Standard</td>
+<td>2 × 2</td>
+<td style="text-align:right">46.93</td>
+<td style="text-align:right">25.93</td>
+</tr>
+<tr>
+<td>2.8 mm, Standard</td>
+<td>3 × 3</td>
+<td style="text-align:right">37.01</td>
+<td style="text-align:right">17.60</td>
+</tr>
+</tbody>
+</table></div>
+<p>Refining the original mesh changes θJA by 0.21 K/W. On the Standard mesh, increasing the land alone reduces θJA by 1.6 K/W. The extra vias provide more copper paths to the plane and reduce θJA by another <strong>9.9 K/W</strong>.</p>
+<p>Moving from the baseline to nine vias cools the junction by 12.4 °C and the lead pads by only 0.4 °C. <strong>θJA moves from 30.5 % above TI’s value to 0.5 % below it. ΨJB falls from 86.6 % above TI’s value to 14.3 % above it.</strong> The four-via layout remains the baseline. The closer match shows how much the layout matters, without telling us which layout TI used.</p>
+<p>The <a href="../check-it-yourself/index.html#wqfn-16-via-and-mesh-check">reproduction procedure</a> explains why rerunning the baseline gives ΨJB of 28.73 K/W even though the FYTA report still lists 25.4 K/W.</p>
+<h2 id="effect-of-the-package-model">Effect of the package model</h2>
+<p>FYTA’s two-resistor model gives the junction one path to the case top and one to the board. In the WQFN-16 baseline, all heat entering the board from the junction goes through the exposed pad. The lead pads warm as heat spreads through the board. If the real package also conducts heat directly through its leads, the pads can run warmer and ΨJB can be lower.</p>
+<p>On the same four-via board, switching the board path from the exposed pad (θJC bottom) to all pads (θJB) raises the lead pad temperature from <strong>46.3 to 57.0 °C</strong>. ΨJB falls from <strong>28.73 to 17.12 K/W</strong>, while θJA changes from 48.54 to 46.90 K/W. Both configurations use a single board path, so the split between the exposed pad and the leads remains unknown.</p>
+<h2 id="dpak-and-d2pak-tab-copper">DPAK and D2PAK tab copper</h2>
+<p>For the LM1117, <a href="https://www.ti.com/lit/ds/symlink/lm1117.pdf#page=4">TI’s thermal table</a> puts the DPAK and D2PAK only <strong>3.8 K/W apart</strong>. FYTA puts them <strong>22.6 K/W apart</strong>. The DPAK prediction exceeds TI’s θJA by 8.4 K/W (+18.7 %). The D2PAK prediction falls short by 10.4 K/W (−25.1 %).</p>
+<p>FYTA’s <a href="https://github.com/anarthrous-eda/FYTA/blob/91382874ecfe84c77bdbfcac9edba915fb0c85a8/tests/jedec_board.py">test board</a> routes two narrow traces from the leads. The <a href="https://www.ti.com/lit/ds/symlink/lm1117.pdf#page=3">output tab</a> has no trace, surrounding copper pour or vias in the baseline. Heat must spread through the laminate to reach the internal planes. The D2PAK has <strong>2.7 times as much tab copper</strong> to spread that heat.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/lm1117-tab-lands.svg" aria-label="Enlarge image. LM1117 tab lands at the same scale. TI’s example D2PAK land has a step where FYTA assumes a full rectangle."><img loading="lazy" src="../../../../assets/docs/fyta/lm1117-tab-lands.svg" alt="LM1117 tab lands at the same scale. TI’s example D2PAK land has a step where FYTA assumes a full rectangle."></a><figcaption>LM1117 tab lands at the same scale. TI’s example D2PAK land has a step where FYTA assumes a full rectangle.</figcaption></figure>
+<p>Both packages have the same junction-to-tab resistance of 1.3 K/W. In the no-via runs, 96–97 % of the heat leaves through the tab. For each watt dissipated, the junction sits about 1.25 K above the tab in both packages. Almost the entire difference comes from <strong>the tab’s rise above ambient</strong>. It is 52.3 K/W for the DPAK and 29.7 K/W for the D2PAK.</p>
+<p>TI publishes example footprints for the <a href="https://www.ti.com/lit/ds/symlink/lm1117.pdf#page=42">DPAK (NDP)</a> and <a href="https://www.ti.com/lit/ds/symlink/lm1117.pdf#page=36">D2PAK (KTT)</a>. Both leave vias optional. The thermal table in section 7.4 gives no specific tab outline, connected copper area or via pattern.</p>
+<h3>Effect of land shape, vias and heat path</h3>
+<p>Each <a href="../check-it-yourself/index.html#lm1117-tab-check">sensitivity test</a> changes one feature of the FYTA baseline. The outline test substitutes only the tab shape from each drawing. The via tests retain FYTA’s original lands and connect to the upper internal plane.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Setup</th>
+<th style="text-align:right">DPAK θJA (K/W)</th>
+<th style="text-align:right">D2PAK θJA (K/W)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TI thermal table</td>
+<td style="text-align:right">45.1</td>
+<td style="text-align:right">41.3</td>
+</tr>
+<tr>
+<td>FYTA baseline, no vias</td>
+<td style="text-align:right">53.53</td>
+<td style="text-align:right">30.95</td>
+</tr>
+<tr>
+<td>Fine mesh</td>
+<td style="text-align:right">53.56</td>
+<td style="text-align:right">30.96</td>
+</tr>
+<tr>
+<td>TI example tab outline</td>
+<td style="text-align:right">57.93</td>
+<td style="text-align:right">37.84</td>
+</tr>
+<tr>
+<td>One central via</td>
+<td style="text-align:right">46.89</td>
+<td style="text-align:right">29.89</td>
+</tr>
+<tr>
+<td>Full array (DPAK 25, D2PAK 72)</td>
+<td style="text-align:right">26.00</td>
+<td style="text-align:right">19.50</td>
+</tr>
+<tr>
+<td>All pads through θJB</td>
+<td style="text-align:right">71.41</td>
+<td style="text-align:right">49.44</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>DPAK.</strong> The smaller example land makes the overestimate larger. One via gives heat a direct copper path to the plane and reduces the difference to +4.0 %. <a href="https://www.ti.com/lit/ds/symlink/lm1117.pdf#page=18">TI’s separate copper-area study</a> also shows how much the layout matters. In Table 9-2, increasing the top copper from 0.066 to 1 in² reduces DPAK θJA from 87 to 47 K/W. Those results apply to the study’s own boards.</p>
+<p><strong>D2PAK.</strong> FYTA already predicts too much cooling without vias. Every via arrangement tested makes the shortfall larger. Using TI’s smaller stepped outline reduces the shortfall from <strong>25.1 % to 8.4 %</strong>. It also raises ΨJB from 19.40 to 27.12 K/W, crossing TI’s 23.2 K/W.</p>
+<p><strong>Equal copper area.</strong> Adding a surface pour around the original DPAK pad brings its connected copper area to 97.2 mm², the same as the D2PAK. With no vias, DPAK θJA falls to <strong>33.00 K/W</strong>. The gap between packages falls from 22.6 to <strong>2.1 K/W</strong>.</p>
+<p>Refining the mesh shifts the baseline predictions by at most 0.03 K/W. Switching to all pads through θJB raises both by about 18 K/W. The copper area explains most of the separation within FYTA. <strong>The thermal figures alone cannot tell us which setup TI used</strong>, so the comparison retains both original no-via results.</p>
+<h2 id="other-package-differences">Other package differences</h2>
+<p><strong>HTSSOP-16.</strong> Switching to the all-pads path has the opposite effect on θJA for the same device in this package. The prediction rises from 39.0 to 54.4 K/W, further from TI’s 40.5 K/W.</p>
+<p><strong>Leaded packages.</strong> The first three devices transfer heat into the board through their leads. FYTA assumes nominal pads, straight traces, internal planes 0.525 mm below each face and default FR-4 properties. The comparison cannot separate the effects of these assumptions, the package model and natural convection on the 16.7 % shortfall for the TSSOP-20.</p>
 <h2 id="applicability-to-other-layouts">Applicability to other layouts</h2>
-<p>Before applying these results to another layout, verify the <a href="../../guide/package-models/">package model</a>, exposed-pad connection and thermal via arrangement. The <a href="../single-part/">single-PQFP study</a> provides a separate comparison with measured junction temperatures.</p>
+<p>Check the <a href="../../guide/package-models/">package model</a>, copper land, via count and plane connections against the actual layout. Where the junction margin is small, <a href="../known-limits/index.html#hardware-validation-procedure">check temperatures on hardware</a>. The <a href="../single-part/">single-PQFP study</a> compares FYTA with measured junction temperatures.</p>
 </div>
 <a class="next" href="../../verification/cooling/">Copper coins, heatsinks and fans <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#jedec-test-board-and-boundary-conditions">JEDEC test board and boundary conditions</a><a href="#applicability-to-other-layouts">Applicability to other layouts</a></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#jedec-test-board-and-boundary-conditions">JEDEC test board and boundary conditions</a><a href="#wqfn-16-sensitivity-to-thermal-vias">WQFN-16 sensitivity to thermal vias</a><a href="#junction-and-lead-pad-temperatures">Junction and lead pad temperatures</a><a href="#effect-of-the-package-model">Effect of the package model</a><a href="#dpak-and-d2pak-tab-copper">DPAK and D2PAK tab copper</a><a href="#other-package-differences">Other package differences</a><a href="#applicability-to-other-layouts">Applicability to other layouts</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
 <span>FYTA · Scenarios and Swipe</span>

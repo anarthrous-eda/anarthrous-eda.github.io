@@ -252,7 +252,7 @@ summary = "Natural convection, radiative heat loss and local heat transfer in ch
 [[verification]]
 slug = "packages"
 title = "Package thermal resistance"
-summary = "Junction-to-ambient thermal resistance on a JESD51-7 board compared with manufacturer data."
+summary = "How board layout and package heat paths affect comparisons of θJA and ΨJB with data-sheet values."
 example = "junction-to-ambient"
 
 [[verification]]

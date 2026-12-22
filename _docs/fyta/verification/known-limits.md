@@ -3,6 +3,8 @@
 The magnitude and direction of the error depend on the assembly, operating conditions and quantity under comparison.
 
 - **Junction temperature.** Solved air underpredicted the [single PQFP](../single-part/) junction temperature by up to 6.5 K. On the [populated board](../populated/), correlations overpredicted one junction temperature by 13.3 K.
+- **Package thermal resistance.** In the [WQFN-16 comparison](../packages/index.html#wqfn-16-sensitivity-to-thermal-vias), θJA was 30.5 % above the data-sheet value with four vias. A larger land with nine vias brought θJA within 0.5 % while ΨJB remained 14.3 % high. The manufacturer’s exact test layout is unknown.
+- **Power tabs.** With no vias, FYTA put the [LM1117 DPAK and D2PAK](../packages/index.html#dpak-and-d2pak-tab-copper) 22.6 K/W apart, compared with 3.8 K/W in the data sheet. A via reduced the DPAK overestimate and increased the D2PAK underestimate. Check the copper connected to the tab as well as the via count.
 - **Mean board temperature rise.** At maximum power, solved air underpredicted the mean rise in the [vented module](../module/) by 11.5 K.
 - **Heat transfer coefficient.** The LVEL model overpredicted the mean coefficient for the [heated cube](../air/) by 24 %. Overestimating convective cooling can lead to an underestimate of component temperature.
 

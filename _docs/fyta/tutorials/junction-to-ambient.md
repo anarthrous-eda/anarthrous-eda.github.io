@@ -27,7 +27,7 @@ Subtract the ambient temperature from Tj, then divide by the power.
 
 **(63.5 − 25) ÷ 0.988 ≈ 39.0 °C/W**.
 
-That is about **4% below** the data sheet figure. The example uses a nominal JEDEC layout. The precise land pattern and plane depths can differ from the vendor’s model.
+That is about **4% below** the data sheet figure for this HTSSOP-16. For the same device in a WQFN-16 package, FYTA predicts a rise **30.5% above** the data sheet figure on a four-via board. The [package comparison](../../verification/packages/) shows how the copper land and via pattern affect the result.
 
 ## Try half power
 

@@ -95,7 +95,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <figure><a class="zoom" href="../../../../assets/docs/fyta/jedec-tab.png" aria-label="Enlarge image. Read U1’s junction temperature and its power from the same row."><img loading="lazy" src="../../../../assets/docs/fyta/jedec-tab.png" alt="Read U1’s junction temperature and its power from the same row."><i style="left:24.8%;top:67.0%;width:7.2%;height:29.0%"></i><i style="left:90.2%;top:67.0%;width:9.6%;height:29.0%"></i></a><figcaption>Read U1’s junction temperature and its power from the same row.</figcaption></figure>
 <p>Subtract the ambient temperature from Tj, then divide by the power.</p>
 <p><strong>(63.5 − 25) ÷ 0.988 ≈ 39.0 °C/W</strong>.</p>
-<p>That is about <strong>4% below</strong> the data sheet figure. The example uses a nominal JEDEC layout. The precise land pattern and plane depths can differ from the vendor’s model.</p>
+<p>That is about <strong>4% below</strong> the data sheet figure for this HTSSOP-16. For the same device in a WQFN-16 package, FYTA predicts a rise <strong>30.5% above</strong> the data sheet figure on a four-via board. The <a href="../../verification/packages/">package comparison</a> shows how the copper land and via pattern affect the result.</p>
 <h2 id="try-half-power">Try half power</h2>
 <ol>
 <li>Keep <strong>0.988 W</strong> as the base design. In <strong>Scenarios</strong>, choose <strong>New scenario…</strong> and name it <strong>Half power</strong>.</li>

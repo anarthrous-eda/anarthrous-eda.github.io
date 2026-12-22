@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1008" height="428" viewBox="0 0 504 214"
+     role="img" aria-labelledby="title description">
+  <title id="title">LM1117 copper under the tab</title>
+  <desc id="description">The FYTA and TI example areas are 35.96 and 31.35 square millimetres
+    for DPAK, and 97.20 and 62.94 square millimetres for D2PAK. All four shapes use the same scale.</desc>
+  <style>
+    text { font-family: "Segoe UI", sans-serif; text-anchor: middle; fill: #202328 }
+    .heading { font-size: 19px; font-weight: 650 }
+    .label { font-size: 16px; font-weight: 600 }
+    .area { font-size: 16px; font-variant-numeric: tabular-nums; fill: #4c5660 }
+    .fyta { fill: #e5ab78; stroke: #9a5123 }
+    .ti { fill: #94c3bf; stroke: #2d6a6c }
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #303237 }
+      .line { stroke: #505359 }
+      text { fill: #faf8f1 }
+      .area { fill: #d5dade }
+      .fyta { fill: #b87a49; stroke: #f3b477 }
+      .ti { fill: #4c8c8a; stroke: #96d3cd }
+    }
+  </style>
+  <rect class="paper" width="504" height="214" fill="#fffefa"/>
+  <path class="line" stroke="#d7d6ce" d="M232 16V198M16 39H216M248 39H488"/>
+  <g class="heading">
+    <text x="116" y="27">DPAK</text>
+    <text x="368" y="27">D2PAK</text>
+  </g>
+  <!-- Dimensions in mm, with the edge away from the leads at y = 0.
+       TI LM1117 example lands NDP0003B and KTT0003B, omitting corner radii. -->
+  <g transform="translate(0 53) scale(10)" stroke-width=".12" stroke-linejoin="round">
+    <rect class="fyta" x="3" width="6.2" height="5.8"/>
+    <rect class="ti" x="14.35" width="5.5" height="5.7"/>
+    <rect class="fyta" x="24.8" width="10.8" height="9"/>
+    <path class="ti" transform="translate(43.4 0)"
+          d="M-5.4 0H5.4V1.91H4.165V6.99H-4.165V1.91H-5.4Z"/>
+  </g>
+  <g class="label">
+    <text x="61" y="170">FYTA</text>
+    <text x="171" y="170">TI example</text>
+    <text x="302" y="170">FYTA</text>
+    <text x="434" y="170">TI example</text>
+  </g>
+  <g class="area">
+    <text x="61" y="192">35.96 mm²</text>
+    <text x="171" y="192">31.35 mm²</text>
+    <text x="302" y="192">97.20 mm²</text>
+    <text x="434" y="192">62.94 mm²</text>
+  </g>
+</svg>
