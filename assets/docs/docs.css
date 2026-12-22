@@ -272,3 +272,75 @@ dialog::backdrop {background:#11172394}
   .result figcaption {padding:0 18px 18px}
   .result b {margin-bottom:4px}
 }
+/* Verification: comparison cards and inline drawings. */
+.verification {
+  --copper:#dfa878; --copper-line:#b67a48; --weak:#8f4a00; --weak-bg:#f7ead6;
+}
+html[data-color="dark"] .verification {
+  --copper:#a5714a; --copper-line:#cf9567; --weak:#f0b566; --weak-bg:#43382a;
+}
+.case {display:grid; grid-template-columns:200px minmax(0,1fr); gap:22px; margin:20px 0; padding:20px;
+  background:var(--card); border:1px solid var(--line); border-radius:8px; font-size:15px; line-height:1.55}
+.case.no-fig {grid-template-columns:minmax(0,1fr)}
+.case-fig {align-self:center}
+.prose .case p {margin:8px 0}
+.case h3 {font-size:19px; letter-spacing:-.02em}
+.kind {display:inline-block; font:600 11.5px/1.5 var(--mono); padding:1px 7px; margin-right:4px;
+  border:1px solid var(--line); border-radius:4px; color:var(--tx-accent)}
+.prose .case code,.prose td code {background:none; border:0; padding:0}
+.case .table-scroll {margin:10px 0}
+.case table {font-size:14.5px}
+.case td,.case th {padding:6px 14px 6px 0; background:none; font-size:inherit}
+.case td {white-space:nowrap}
+.case thead th {font-size:12.5px; color:var(--muted); font-weight:600}
+.case tbody th {font-weight:500}
+.case td:last-child {font-weight:700; padding-right:0}
+.prose .case-weak {padding:8px 12px; background:var(--weak-bg); border-radius:5px}
+.case-weak b {color:var(--weak); margin-right:4px}
+.prose .case-src {font-size:13px; color:var(--muted); margin-bottom:0}
+.prose .chart {padding:20px; background:var(--card); border:1px solid var(--line); border-radius:8px}
+.chart .draw {max-width:520px; margin:auto}
+.draw {display:block; width:100%; height:auto; stroke:none; overflow:visible}
+.draw text {font:12px Inter,"Segoe UI",system-ui,sans-serif; fill:var(--ink)}
+.draw .strong {font-weight:650}
+.draw .on {fill:#1d1712; font-weight:600}
+html[data-color="dark"] .draw .on {fill:#fff}
+.draw .cu {fill:var(--copper); stroke:var(--copper-line); stroke-width:.8}
+.draw .flat {stroke:none}
+.draw .cut {stroke:var(--copper-line); stroke-width:.8}
+.draw .sheet {stroke:var(--copper-line); stroke-width:2.5}
+.draw .via {fill:var(--copper-line); stroke:var(--card); stroke-width:.8}
+.draw .pad {fill:var(--tx-accent)}
+.draw .probe {fill:var(--card); stroke:var(--tx-accent); stroke-width:2.5}
+.draw .part,.draw .lead {fill:var(--paper); stroke:var(--muted); stroke-width:1}
+.draw .gap {fill:var(--weak-bg); stroke:var(--weak); stroke-width:1.2; stroke-dasharray:3 2}
+.draw .clear {fill:var(--card)}
+.draw .hot {fill:none; stroke:var(--weak); stroke-width:2}
+.draw .flow {fill:none; stroke:var(--ink); stroke-width:1.3}
+.draw .thin,.draw .axis {stroke:var(--muted); stroke-width:1}
+.draw .grid {stroke:var(--line); stroke-width:1}
+.draw .stem {stroke:var(--tx-accent); stroke-width:2}
+.draw .cell {fill:var(--tx-accent); stroke:var(--muted); stroke-width:.35}
+.draw .swatch,.draw .value {fill:var(--tx-accent)}
+.draw .soft {fill-opacity:.5}
+.draw .limit {fill:none; stroke:var(--muted); stroke-width:1.2; stroke-dasharray:4 3}
+.draw .mark {fill:var(--tx-accent); fill-opacity:.09}
+.draw .tick {stroke:var(--ink); stroke-width:2}
+.draw .dot {fill:var(--tx-accent); stroke:var(--card); stroke-width:1.5}
+.draw .hollow {fill:var(--card); stroke:var(--tx-accent); stroke-width:2}
+.draw .ref-line {fill:none; stroke:var(--ink); stroke-width:1.6}
+.draw .wide {stroke:var(--muted); stroke-width:4; stroke-opacity:.5}
+.draw .series {fill:none; stroke:var(--tx-accent); stroke-width:1.6}
+.verification td,.verification th {overflow-wrap:break-word}
+.verification pre {overflow-x:auto; padding:14px 18px; background:var(--card); border:1px solid var(--line); border-radius:6px; font-size:15px}
+.verification .prose pre code {border:0; padding:0; background:none}
+@media(max-width:650px) {
+  .case {grid-template-columns:minmax(0,1fr); padding:16px 14px; gap:12px}
+  .case-fig {max-width:230px; width:100%; margin:auto}
+  .prose .chart {padding:14px 6px}
+  .chart .draw text {font-size:13px}
+  .case td,.case th {padding-right:6px; font-size:13px}
+}
+@media print {
+  .case,.chart {break-inside:avoid}
+}

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en-GB" style="--accent:#376C4B;--accent-hi:#90d5aa;--bright:#5ec962;--r1:#3b528b;--r2:#21918c;--r3:#5ec962;--r4:#fde725;--ramp:linear-gradient(90deg,#3b528b,#21918c,#5ec962,#fde725);--ramp-text:linear-gradient(90deg,#21918c,#5ec962,#fde725);">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voltage drop · FYPA documentation</title>
+<meta name="description" content="Prove one result with a calculator, then compare traces, planes, necks and hatched copper.">
+<link rel="icon" href="../../../../assets/pa-icon.svg" type="image/svg+xml">
+
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-color', dark ? 'dark' : 'light');
+  })();
+</script>
+<style>/* before / after */
+.ba{position:relative;overflow:hidden;user-select:none;line-height:0;border-radius:inherit}
+.ba>img,.ba-before img{display:block;width:100%;height:auto}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-before img{width:100%;height:100%}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}
+.ba-handle span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.ba-handle span::before{content:"\2039\00a0\203A";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 20px/1 system-ui;color:#111}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-tag{position:absolute;bottom:14px;font:600 12px/1 Inter,"Segoe UI",system-ui;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px}
+
+html[data-color="dark"]{--paper:#2a2b2f;--card:#323438;--ink:#ecebe6;--muted:#adaaa3;--line:#45474d;--tx-accent:var(--accent-hi);--hl:color-mix(in srgb,var(--accent-hi) 30%,transparent)}
+html[data-color="dark"] .pill{background:#3c3e43;color:#c6c3bb}
+html[data-color="dark"] .pill.released{background:#33473a;color:#a6dcb2}
+html[data-color="dark"] .pill.pre{background:#4a3d30;color:#f3c18a}
+html[data-color="dark"] .pill.early{background:#333e57;color:#bccafc}
+a.pill.version{text-decoration:none;font-variant-numeric:tabular-nums}
+a.pill.version:hover{color:var(--ink)}
+.pill.version[hidden]{display:none}
+.spec dd.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html[data-color="dark"] .fig .img,html[data-color="dark"] .feat .vis,html[data-color="dark"] .compare .vis{background:#1f2023}
+html[data-color="dark"] .vfig{background:#1f2023;border-color:var(--line)}
+html[data-color="dark"] .vfig img{filter:invert(.88) hue-rotate(180deg) saturate(1.3)}
+html[data-color="dark"] .btn.ghost{border-color:#6a6c72}
+html[data-color="dark"] .code{background:#1c1d20;border-color:var(--line)}
+html[data-color="dark"] table.v th{border-bottom-color:#73757b}
+html[data-color="dark"] .nav{background:rgba(42,43,47,.94);backdrop-filter:blur(10px)}
+html[data-color="dark"] .cta .btn{color:#121418}
+html[data-color="dark"] .cta .btn.ghost{color:#fff}
+html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display:none!important}
+.theme-toggle{width:38px;height:38px;flex:none;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.theme-toggle:hover{color:var(--ink);border-color:var(--ink)}
+.theme-toggle:focus-visible{outline:2px solid var(--tx-accent);outline-offset:2px}
+.theme-toggle svg{width:18px;height:18px}
+</style>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css">
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"></div><div class="wrap mast">
+<a class="identity" href="../../../" aria-label="FYPA overview">
+<img class="gem" src="../../../../assets/copperhead-gem.svg" alt="">
+<img class="on-light" src="../../../../assets/fypa-wordmark.png" alt="FYPA">
+<img class="on-dark" src="../../../../assets/fypa-wordmark-dark.png" alt="FYPA"></a>
+<a href="../../" class="brand">Documentation</a>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/">Tutorials</a><a href="../../guide/">User guide</a><a href="../../verification/" aria-current="page">Verification</a></nav>
+<button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg><span>Search</span>
+<kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
+<main id="main" class="wrap"><div class="reader">
+<nav class="side" aria-label="Verification"><span class="category">Results</span><a href="../../verification/">How accurate is FYPA?</a><span class="category">DC results</span><a aria-current="page" href="../../verification/voltage-drop/">Voltage drop</a><a href="../../verification/current-density/">Current density</a><a href="../../verification/via-current/">Via current</a><a href="../../verification/vias-in-3d/">Vias in true 3D</a><span class="category">Geometry, AC and more</span><a href="../../verification/geometry/">Copper against Altium</a><a href="../../verification/ac/">Impedance and capacitors</a><a href="../../verification/other-features/">Regulators, heat and What-If</a><span class="category">Your own checks</span><a href="../../verification/self-check/">The self-check on every board</a><a href="../../verification/check-it-yourself/">Check it yourself</a><a href="../../verification/known-limits/">Known limits</a></nav>
+<article class="verification"><a class="back" href="../../verification/">← Verification</a>
+<h1>Voltage drop</h1><p class="summary">Prove one result with a calculator, then compare traces, planes, necks and hatched copper.</p>
+<details class="mobile-toc"><summary>On this page</summary><a href="#a-proof-you-can-redo-with-a-calculator">A proof you can redo with a calculator</a><a href="#traces-and-bends">Traces and bends</a><a href="#planes">Planes</a><a href="#shapes-with-no-formula">Shapes with no formula</a><a href="#where-voltage-is-weakest">Where voltage is weakest</a></details>
+<div class="prose"><p>Voltage drop is what most people use FYPA for. Start with a case you can check yourself, then see how it does on shapes that are harder.</p>
+<h2 id="a-proof-you-can-redo-with-a-calculator">A proof you can redo with a calculator</h2>
+<p>The Altium Sandbox is an example board that comes with FYPA. Two of its copper strips are 1 mm wide. One is 100 mm long and the other 50 mm. Each carries 1 A.</p>
+<figure class="chart"><svg class="draw" viewBox="0 0 400 150" role="img" aria-label="Two strips of the same width and different length. Lengths are to scale. Widths are drawn ten times too large."><rect class="cu" x="30" y="22" width="340" height="14" rx="0"></rect><line class="cut" x1="64" y1="22" x2="64" y2="36"></line><line class="cut" x1="98" y1="22" x2="98" y2="36"></line><line class="cut" x1="132" y1="22" x2="132" y2="36"></line><line class="cut" x1="166" y1="22" x2="166" y2="36"></line><line class="cut" x1="200" y1="22" x2="200" y2="36"></line><line class="cut" x1="234" y1="22" x2="234" y2="36"></line><line class="cut" x1="268" y1="22" x2="268" y2="36"></line><line class="cut" x1="302" y1="22" x2="302" y2="36"></line><line class="cut" x1="336" y1="22" x2="336" y2="36"></line><circle class="pad" cx="30" cy="29" r="4"></circle><circle class="pad" cx="370" cy="29" r="4"></circle><line class="thin" x1="30" y1="46" x2="370" y2="46"></line><line class="thin" x1="30" y1="43" x2="30" y2="49"></line><line class="thin" x1="370" y1="43" x2="370" y2="49"></line><text class="label" x="200" y="59" text-anchor="middle">100 mm = 100 squares</text><text class="label strong" x="30" y="15" text-anchor="start">FYPA 47.1183 mV at 1 A</text><rect class="cu" x="30" y="84" width="170" height="14" rx="0"></rect><line class="cut" x1="64" y1="84" x2="64" y2="98"></line><line class="cut" x1="98" y1="84" x2="98" y2="98"></line><line class="cut" x1="132" y1="84" x2="132" y2="98"></line><line class="cut" x1="166" y1="84" x2="166" y2="98"></line><circle class="pad" cx="30" cy="91" r="4"></circle><circle class="pad" cx="200" cy="91" r="4"></circle><line class="thin" x1="30" y1="108" x2="200" y2="108"></line><line class="thin" x1="30" y1="105" x2="30" y2="111"></line><line class="thin" x1="200" y1="105" x2="200" y2="111"></line><text class="label" x="115" y="121" text-anchor="middle">50 mm = 50 squares</text><text class="label strong" x="30" y="77" text-anchor="start">FYPA 23.4868 mV at 1 A</text><text class="label" x="388" y="96" text-anchor="end">same width,</text><text class="label" x="388" y="112" text-anchor="end">same ends</text></svg><figcaption>Two strips of the same width and different length. Lengths are to scale. Widths are drawn ten times too large.</figcaption></figure>
+<ol>
+<li><strong>Find the resistance of one square.</strong> The copper is 35.56 µm thick and conducts 5.95 × 10⁷ S/m. One square is <code>1 / (5.95 × 10⁷ × 35.56 × 10⁻⁶)</code> = <strong>0.47263 mΩ</strong>.</li>
+<li><strong>Count the extra squares.</strong> The long strip has 100 squares and the short one 50. The difference is <strong>50 squares</strong>.</li>
+<li><strong>Multiply.</strong> 50 × 0.47263 mΩ × 1 A = <strong>23.63 mV</strong>.</li>
+<li><strong>Compare with FYPA.</strong> It gives 47.1183 mV and 23.4868 mV. The difference is <strong>23.6315 mV</strong>. By hand, with more digits, it is also 23.6315 mV.</li>
+</ol>
+<p>Why subtract? The current enters each strip through a small round pad, which shorts out a little of the length. On its own the long strip reads 47.1183 mV against 47.2630 mV for a plain <code>R = Rs × L / W</code>, 0.31 % low. Both strips have the same ends, so the subtraction removes that effect.</p>
+<p>You can read these voltages yourself: see <a href="../check-it-yourself/">check it yourself</a>.</p>
+<h2 id="traces-and-bends">Traces and bends</h2>
+<section class="case">
+<div class="case-fig"><svg class="draw" viewBox="0 0 200 90" role="img" aria-label="A straight copper strip with a contact across each end."><rect class="cu" x="20" y="30" width="160" height="12" rx="0"></rect><rect class="pad" x="16" y="28" width="6" height="16" rx="0"></rect><rect class="pad" x="178" y="28" width="6" height="16" rx="0"></rect><line class="flow" x1="60" y1="18" x2="140" y2="18"></line><path class="flow" d="M134.73 15.12L140 18L134.73 20.88" fill-rule="evenodd"></path><line class="thin" x1="20" y1="56" x2="180" y2="56"></line><line class="thin" x1="20" y1="53" x2="20" y2="59"></line><line class="thin" x1="180" y1="53" x2="180" y2="59"></line><text class="label" x="100" y="69" text-anchor="middle">18 mm long</text></svg></div><div class="case-body"><h3>Narrow straight trace</h3>
+<p class="case-ref"><span class="kind">Formula</span> <code>R = Rs × L / W</code>. The trace is 0.15 mm wide and 18 mm long, in 1 oz copper.</p>
+<div class="case-table"><div class="table-scroll"><table>
+<thead><tr><th scope="col"></th><th scope="col">Expected</th><th scope="col">FYPA</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">Resistance</th><td>57.6230 mΩ</td><td>57.6518 mΩ</td><td>+0.05 %</td></tr></tbody></table></div></div>
+<p class="case-plain">The worst of three straight traces is out by one part in two thousand.</p>
+<p class="case-src">Default mesh. Source: <a href="https://github.com/anarthrous-eda/FYPA/blob/31298a6/docs/validation.md#traces">docs/validation.md</a></p></div></section>
+<section class="case">
+<div class="case-fig"><svg class="draw" viewBox="0 0 200 130" role="img" aria-label="A strip that turns a square corner. A dot marks the inside corner."><path class="cu" d="M24 22L150 22L150 112L124 112L124 48L24 48Z" fill-rule="evenodd"></path><rect class="pad" x="20" y="20" width="5" height="30" rx="0"></rect><rect class="pad" x="122" y="110" width="30" height="5" rx="0"></rect><path class="flow" d="M40 35L118 35L137 52L137 90" fill-rule="evenodd"></path><circle class="hot" cx="124" cy="48" r="4"></circle><text class="label" x="114" y="66" text-anchor="end">current crowds here</text></svg></div><div class="case-body"><h3>Right-angle bend</h3>
+<p class="case-ref"><span class="kind">Formula</span> A corner counts as 0.5587 squares, from conformal mapping. The trace is 1 mm wide.</p>
+<div class="case-table"><div class="table-scroll"><table>
+<thead><tr><th scope="col"></th><th scope="col">Expected</th><th scope="col">FYPA</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">Default mesh</th><td>11.3127 mΩ</td><td>11.3003 mΩ</td><td>-0.11 %</td></tr><tr><th scope="row">0.1 mm mesh</th><td>11.3127 mΩ</td><td>11.3124 mΩ</td><td>-0.00 %</td></tr></tbody></table></div></div>
+<p class="case-plain">The corner is the hard part. Smaller triangles bring FYPA closer to the right answer, as they should.</p>
+<p class="case-src">Two meshes, as shown. Source: <a href="https://github.com/anarthrous-eda/FYPA/blob/31298a6/docs/validation.md#traces">docs/validation.md</a></p></div></section>
+<h2 id="planes">Planes</h2>
+<section class="case">
+<div class="case-fig"><svg class="draw" viewBox="0 0 200 130" role="img" aria-label="A round copper plane with two small pads. Current lines spread between them."><circle class="cu" cx="100" cy="64" r="56"></circle><circle class="pad" cx="76" cy="64" r="4"></circle><circle class="pad" cx="124" cy="64" r="4"></circle><path class="flow" d="M80 64.0Q100 64.0 120 64.0" fill-rule="evenodd"></path><path class="flow" d="M80 66.8Q100 87.8 120 66.8" fill-rule="evenodd"></path><path class="flow" d="M80 61.2Q100 40.2 120 61.2" fill-rule="evenodd"></path><path class="flow" d="M80 69.2Q100 108.19999999999999 120 69.2" fill-rule="evenodd"></path><path class="flow" d="M80 58.8Q100 19.800000000000004 120 58.8" fill-rule="evenodd"></path></svg></div><div class="case-body"><h3>Two pads on a round plane</h3>
+<p class="case-ref"><span class="kind">Formula</span> The method of images, for a plane 50 mm across.</p>
+<div class="case-table"><div class="table-scroll"><table>
+<thead><tr><th scope="col"></th><th scope="col">Expected</th><th scope="col">FYPA</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">Default mesh</th><td>0.6132 mΩ</td><td>0.6102 mΩ</td><td>-0.49 %</td></tr><tr><th scope="row">0.2 mm mesh</th><td>0.6132 mΩ</td><td>0.6123 mΩ</td><td>-0.14 %</td></tr></tbody></table></div></div>
+<p class="case-plain">You cannot count squares on a plane. FYPA still finds how the current spreads.</p>
+<p class="case-src">Two meshes, as shown. Source: <a href="https://github.com/anarthrous-eda/FYPA/blob/31298a6/docs/validation.md#planes-and-vias">docs/validation.md</a></p></div></section>
+<section class="case">
+<div class="case-fig"><svg class="draw" viewBox="0 0 200 130" role="img" aria-label="An L-shaped sheet with contacts on the ends of its two arms."><path class="cu" d="M40 114L40 78L112 78L112 6L148 6L148 114Z" fill-rule="evenodd"></path><rect class="pad" x="36" y="78" width="5" height="36" rx="0"></rect><rect class="pad" x="112" y="2" width="36" height="5" rx="0"></rect><text class="label" x="76" y="54" text-anchor="middle">3 x 3 units</text></svg></div><div class="case-body"><h3>Trefethen&#x27;s L shape</h3>
+<p class="case-ref"><span class="kind">Published value</span> L. N. Trefethen, ZAMP 35 (1984) 692-704, gives this resistance to 12 places.</p>
+<div class="case-table"><div class="table-scroll"><table>
+<thead><tr><th scope="col"></th><th scope="col">Expected</th><th scope="col">FYPA</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">Default mesh</th><td>4.5587 squares</td><td>4.5442 squares</td><td>-0.32 %</td></tr><tr><th scope="row">0.15 mm mesh</th><td>4.5587 squares</td><td>4.5616 squares</td><td>+0.06 %</td></tr></tbody></table></div></div>
+<p class="case-plain">The answer comes from a mathematics journal. The worst of its three shapes that were tried is 0.40 % out.</p>
+<p class="case-src">Two meshes, as shown. Source: <a href="https://github.com/anarthrous-eda/FYPA/blob/31298a6/docs/validation.md#voltage-on-shapes-with-published-answers">docs/validation.md</a></p></div></section>
+<section class="case">
+<div class="case-fig"><svg class="draw" viewBox="0 0 200 130" role="img" aria-label="A square sheet with 1 A between its two lower corners. The voltage is read between the upper two."><rect class="cu" x="55" y="18" width="90" height="90" rx="0"></rect><circle class="pad" cx="55" cy="108" r="5"></circle><circle class="pad" cx="145" cy="108" r="5"></circle><circle class="probe" cx="55" cy="18" r="5"></circle><circle class="probe" cx="145" cy="18" r="5"></circle><path class="flow" d="M61 104Q100 70 139 104" fill-rule="evenodd"></path><text class="label" x="47" y="22" text-anchor="end">read</text><text class="label" x="153" y="22" text-anchor="start">read</text><text class="label" x="47" y="112" text-anchor="end">1 A in</text><text class="label" x="153" y="112" text-anchor="start">out</text></svg></div><div class="case-body"><h3>Van der Pauw&#x27;s square</h3>
+<p class="case-ref"><span class="kind">Published value</span> Van der Pauw's theorem (1958): the voltage is <code>Rs × ln 2 / π</code>, for a square of any size. Drawn on the Altium Sandbox.</p>
+<div class="case-table"><div class="table-scroll"><table>
+<thead><tr><th scope="col"></th><th scope="col">Expected</th><th scope="col">FYPA</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">Voltage at 1 A</th><td>0.10428 mV</td><td>0.10416 mV</td><td>-0.11 %</td></tr></tbody></table></div></div>
+<p class="case-plain">Laboratories measure thin films this way. It is a second check for your calculator: 0.47263 × 0.6931 / 3.1416.</p>
+<p class="case-src">Default mesh. Source: <a href="https://github.com/anarthrous-eda/FYPA/blob/31298a6/docs/validation.md#the-sandbox-example-design">docs/validation.md</a></p></div></section>
+<h2 id="shapes-with-no-formula">Shapes with no formula</h2>
+<p>For these, the same copper was solved in FEMM, a separate finite element program. FEMM uses the same type of triangle and the same mesh generator as FYPA. It is an independent program, but not an independent method.</p>
+<section class="case">
+<div class="case-fig"><svg class="draw" viewBox="0 0 200 110" role="img" aria-label="A 10 mm strip that narrows to 2 mm for 5 mm. Dots mark the four sharp inside corners."><path class="cu" d="M12 15L82 15L82 43L117 43L117 15L187 15L187 85L117 85L117 57L82 57L82 85L12 85Z" fill-rule="evenodd"></path><rect class="pad" x="9" y="15" width="4" height="70" rx="0"></rect><rect class="pad" x="186" y="15" width="4" height="70" rx="0"></rect><circle class="hot" cx="82" cy="43" r="3"></circle><circle class="hot" cx="82" cy="57" r="3"></circle><circle class="hot" cx="117" cy="43" r="3"></circle><circle class="hot" cx="117" cy="57" r="3"></circle><text class="label" x="100" y="104" text-anchor="middle">10 mm wide, 2 mm at the neck</text></svg></div><div class="case-body"><h3>Neck in a wide strip</h3>
+<p class="case-ref"><span class="kind">Independent code</span> FEMM on the same outline.</p>
+<div class="case-table"><div class="table-scroll"><table>
+<thead><tr><th scope="col"></th><th scope="col">Expected</th><th scope="col">FYPA</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">Default mesh</th><td>5.28507 squares</td><td>5.21615 squares</td><td>-1.30 %</td></tr><tr><th scope="row">0.15 mm mesh</th><td>5.28507 squares</td><td>5.27964 squares</td><td>-0.10 %</td></tr></tbody></table></div></div>
+<p class="case-plain">FYPA shows slightly too little drop. The error is at the four sharp corners, and a finer mesh removes most of it.</p>
+<p class="case-src">Two meshes, as shown. Source: <a href="https://github.com/anarthrous-eda/FYPA/blob/31298a6/docs/validation.md#shapes-with-no-formula-against-femm">docs/validation.md</a></p></div></section>
+<section class="case">
+<div class="case-fig"><svg class="draw" viewBox="0 0 200 126" role="img" aria-label="A pad joined to a plane by four narrow spokes across a gap."><path class="cu" d="M10 10h180v108h-180ZM50.5 73a13.5 13.5 0 1 0 27 0a13.5 13.5 0 1 0 -27 0Z" fill-rule="evenodd"></path><circle class="cu" cx="64" cy="73" r="9"></circle><rect class="cu flat" x="72.1" y="70.75" width="6.3" height="4.5" rx="0"></rect><rect class="cu flat" x="49.6" y="70.75" width="6.3" height="4.5" rx="0"></rect><rect class="cu flat" x="61.75" y="81.1" width="4.5" height="6.3" rx="0"></rect><rect class="cu flat" x="61.75" y="58.6" width="4.5" height="6.3" rx="0"></rect><circle class="pad" cx="64" cy="73" r="3.6"></circle><rect class="pad" x="189" y="10" width="4" height="108" rx="0"></rect><text class="label on" x="82" y="100" text-anchor="start">four spokes</text></svg></div><div class="case-body"><h3>Thermal relief</h3>
+<p class="case-ref"><span class="kind">Independent code</span> FEMM on the same outline: a 2 mm pad, four 0.5 mm spokes and a 0.5 mm gap.</p>
+<div class="case-table"><div class="table-scroll"><table>
+<thead><tr><th scope="col"></th><th scope="col">Expected</th><th scope="col">FYPA</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">Default mesh</th><td>1.77833 squares</td><td>1.75349 squares</td><td>-1.40 %</td></tr><tr><th scope="row">0.15 mm mesh</th><td>1.77833 squares</td><td>1.76666 squares</td><td>-0.66 %</td></tr></tbody></table></div></div>
+<p class="case-plain">Again a little low. The current in each spoke is within 0.67 % at the default mesh.</p>
+<p class="case-src">Two meshes, as shown. Source: <a href="https://github.com/anarthrous-eda/FYPA/blob/31298a6/docs/validation.md#shapes-with-no-formula-against-femm">docs/validation.md</a></p></div></section>
+<section class="case is-weak">
+<div class="case-fig"><svg class="draw" viewBox="0 0 200 100" role="img" aria-label="A strip of square copper hatch between two solid ends."><path class="cu" d="M14 14h171.1v69.6h-171.1ZM44.45 15.45h5.8v5.8h-5.8ZM44.45 24.15h5.8v5.8h-5.8ZM44.45 32.85h5.8v5.8h-5.8ZM44.45 41.55h5.8v5.8h-5.8ZM44.45 50.25h5.8v5.8h-5.8ZM44.45 58.95h5.8v5.8h-5.8ZM44.45 67.65h5.8v5.8h-5.8ZM44.45 76.35h5.8v5.8h-5.8ZM53.15 15.45h5.8v5.8h-5.8ZM53.15 24.15h5.8v5.8h-5.8ZM53.15 32.85h5.8v5.8h-5.8ZM53.15 41.55h5.8v5.8h-5.8ZM53.15 50.25h5.8v5.8h-5.8ZM53.15 58.95h5.8v5.8h-5.8ZM53.15 67.65h5.8v5.8h-5.8ZM53.15 76.35h5.8v5.8h-5.8ZM61.85 15.45h5.8v5.8h-5.8ZM61.85 24.15h5.8v5.8h-5.8ZM61.85 32.85h5.8v5.8h-5.8ZM61.85 41.55h5.8v5.8h-5.8ZM61.85 50.25h5.8v5.8h-5.8ZM61.85 58.95h5.8v5.8h-5.8ZM61.85 67.65h5.8v5.8h-5.8ZM61.85 76.35h5.8v5.8h-5.8ZM70.55 15.45h5.8v5.8h-5.8ZM70.55 24.15h5.8v5.8h-5.8ZM70.55 32.85h5.8v5.8h-5.8ZM70.55 41.55h5.8v5.8h-5.8ZM70.55 50.25h5.8v5.8h-5.8ZM70.55 58.95h5.8v5.8h-5.8ZM70.55 67.65h5.8v5.8h-5.8ZM70.55 76.35h5.8v5.8h-5.8ZM79.25 15.45h5.8v5.8h-5.8ZM79.25 24.15h5.8v5.8h-5.8ZM79.25 32.85h5.8v5.8h-5.8ZM79.25 41.55h5.8v5.8h-5.8ZM79.25 50.25h5.8v5.8h-5.8ZM79.25 58.95h5.8v5.8h-5.8ZM79.25 67.65h5.8v5.8h-5.8ZM79.25 76.35h5.8v5.8h-5.8ZM87.95 15.45h5.8v5.8h-5.8ZM87.95 24.15h5.8v5.8h-5.8ZM87.95 32.85h5.8v5.8h-5.8ZM87.95 41.55h5.8v5.8h-5.8ZM87.95 50.25h5.8v5.8h-5.8ZM87.95 58.95h5.8v5.8h-5.8ZM87.95 67.65h5.8v5.8h-5.8ZM87.95 76.35h5.8v5.8h-5.8ZM96.65 15.45h5.8v5.8h-5.8ZM96.65 24.15h5.8v5.8h-5.8ZM96.65 32.85h5.8v5.8h-5.8ZM96.65 41.55h5.8v5.8h-5.8ZM96.65 50.25h5.8v5.8h-5.8ZM96.65 58.95h5.8v5.8h-5.8ZM96.65 67.65h5.8v5.8h-5.8ZM96.65 76.35h5.8v5.8h-5.8ZM105.35 15.45h5.8v5.8h-5.8ZM105.35 24.15h5.8v5.8h-5.8ZM105.35 32.85h5.8v5.8h-5.8ZM105.35 41.55h5.8v5.8h-5.8ZM105.35 50.25h5.8v5.8h-5.8ZM105.35 58.95h5.8v5.8h-5.8ZM105.35 67.65h5.8v5.8h-5.8ZM105.35 76.35h5.8v5.8h-5.8ZM114.05 15.45h5.8v5.8h-5.8ZM114.05 24.15h5.8v5.8h-5.8ZM114.05 32.85h5.8v5.8h-5.8ZM114.05 41.55h5.8v5.8h-5.8ZM114.05 50.25h5.8v5.8h-5.8ZM114.05 58.95h5.8v5.8h-5.8ZM114.05 67.65h5.8v5.8h-5.8ZM114.05 76.35h5.8v5.8h-5.8ZM122.75 15.45h5.8v5.8h-5.8ZM122.75 24.15h5.8v5.8h-5.8ZM122.75 32.85h5.8v5.8h-5.8ZM122.75 41.55h5.8v5.8h-5.8ZM122.75 50.25h5.8v5.8h-5.8ZM122.75 58.95h5.8v5.8h-5.8ZM122.75 67.65h5.8v5.8h-5.8ZM122.75 76.35h5.8v5.8h-5.8ZM131.45 15.45h5.8v5.8h-5.8ZM131.45 24.15h5.8v5.8h-5.8ZM131.45 32.85h5.8v5.8h-5.8ZM131.45 41.55h5.8v5.8h-5.8ZM131.45 50.25h5.8v5.8h-5.8ZM131.45 58.95h5.8v5.8h-5.8ZM131.45 67.65h5.8v5.8h-5.8ZM131.45 76.35h5.8v5.8h-5.8ZM140.15 15.45h5.8v5.8h-5.8ZM140.15 24.15h5.8v5.8h-5.8ZM140.15 32.85h5.8v5.8h-5.8ZM140.15 41.55h5.8v5.8h-5.8ZM140.15 50.25h5.8v5.8h-5.8ZM140.15 58.95h5.8v5.8h-5.8ZM140.15 67.65h5.8v5.8h-5.8ZM140.15 76.35h5.8v5.8h-5.8ZM148.85 15.45h5.8v5.8h-5.8ZM148.85 24.15h5.8v5.8h-5.8ZM148.85 32.85h5.8v5.8h-5.8ZM148.85 41.55h5.8v5.8h-5.8ZM148.85 50.25h5.8v5.8h-5.8ZM148.85 58.95h5.8v5.8h-5.8ZM148.85 67.65h5.8v5.8h-5.8ZM148.85 76.35h5.8v5.8h-5.8Z" fill-rule="evenodd"></path><rect class="pad" x="11" y="14" width="4" height="69.6" rx="0"></rect><rect class="pad" x="184.1" y="14" width="4" height="69.6" rx="0"></rect><text class="label" x="100" y="97" text-anchor="middle">0.2 mm tracks, 0.6 mm pitch</text></svg></div><div class="case-body"><h3>Hatched pour</h3>
+<p class="case-ref"><span class="kind">Independent code</span> FEMM on the same outline.</p>
+<div class="case-table"><div class="table-scroll"><table>
+<thead><tr><th scope="col"></th><th scope="col">Expected</th><th scope="col">FYPA</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">Default mesh</th><td>5.25845 squares</td><td>5.20228 squares</td><td>-1.07 %</td></tr><tr><th scope="row">0.15 mm mesh</th><td>5.25845 squares</td><td>5.18856 squares</td><td>-1.33 %</td></tr></tbody></table></div></div>
+<p class="case-plain">This comparison found a fault. FYPA once read this shape 12.6 % low, because its triangles were too large for the thin tracks. It now refines them.</p><p class="case-weak"><b>Weak spot</b> A mesh set by hand to 0.1 mm still reads 2.83 % low.</p>
+<p class="case-src">Two meshes, as shown. Source: <a href="https://github.com/anarthrous-eda/FYPA/blob/31298a6/docs/validation.md#shapes-with-no-formula-against-femm">docs/validation.md</a></p></div></section>
+<h2 id="where-voltage-is-weakest">Where voltage is weakest</h2>
+<section class="case is-weak">
+<div class="case-fig"><svg class="draw" viewBox="0 0 200 120" role="img" aria-label="Two round pads with a gap between them that is less than two triangles wide."><rect class="cu" x="10" y="8" width="180" height="88" rx="0"></rect><circle class="pad" cx="69.77" cy="52" r="12.95"></circle><circle class="pad" cx="130.23" cy="52" r="12.95"></circle><line class="thin" x1="82.73" y1="80" x2="117.27" y2="80"></line><line class="thin" x1="100" y1="76" x2="100" y2="84"></line><line class="thin" x1="82.73" y1="76" x2="82.73" y2="84"></line><line class="thin" x1="117.27" y1="76" x2="117.27" y2="84"></line><text class="label" x="100" y="112" text-anchor="middle">gap: under two 0.6 mm triangles</text></svg></div><div class="case-body"><h3>Two pads 1 mm apart</h3>
+<p class="case-ref"><span class="kind">Formula</span> Exact for two round pads on a wide plane. Half-ounce copper, centres 70 mil apart.</p>
+<div class="case-table"><div class="table-scroll"><table>
+<thead><tr><th scope="col"></th><th scope="col">Expected</th><th scope="col">FYPA</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">Default mesh</th><td>0.5234 mΩ</td><td>0.5113 mΩ</td><td>-2.30 %</td></tr><tr><th scope="row">0.15 mm mesh</th><td>0.5234 mΩ</td><td>0.5221 mΩ</td><td>-0.24 %</td></tr></tbody></table></div></div>
+<p class="case-plain">The gap is narrower than two triangles, so the mesh is too coarse there. Use a finer mesh if a small gap matters.</p><p class="case-weak"><b>Weak spot</b> Outside the 1 % that other planes reach. It has a 3 % pass mark at the default mesh.</p>
+<p class="case-src">Two meshes, as shown. Source: <a href="https://github.com/anarthrous-eda/FYPA/blob/31298a6/docs/validation.md#voltage-on-shapes-with-published-answers">docs/validation.md</a></p></div></section>
+<section class="case no-fig">
+<div class="case-body"><h3>The same pads, measured</h3>
+<p class="case-ref"><span class="kind">Published measurement</span> I. Novak, DesignCon 2000, measured this plane at 0.52 mΩ with a network analyser. The plane's size is not given, so the pass mark is 5 %.</p>
+<div class="case-table"><div class="table-scroll"><table>
+<thead><tr><th scope="col"></th><th scope="col">Expected</th><th scope="col">FYPA</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">Default mesh</th><td>0.5200 mΩ</td><td>0.5113 mΩ</td><td>-1.67 %</td></tr><tr><th scope="row">0.15 mm mesh</th><td>0.5200 mΩ</td><td>0.5221 mΩ</td><td>+0.41 %</td></tr></tbody></table></div></div>
+<p class="case-plain">This is the only measured value on these pages. It is one resistance, from someone else's bench.</p>
+<p class="case-src">Two meshes, as shown. Source: <a href="https://github.com/anarthrous-eda/FYPA/blob/31298a6/docs/validation.md#voltage-on-shapes-with-published-answers">docs/validation.md</a></p></div></section>
+<section class="case is-weak">
+<div class="case-fig"><svg class="draw" viewBox="0 0 200 110" role="img" aria-label="A rectangle with half of its lower edge held at 0 and its right side at 500. A dot marks the end of the contact."><rect class="cu" x="20" y="12" width="160" height="74" rx="0"></rect><rect class="pad" x="20" y="85" width="80" height="5" rx="0"></rect><rect class="pad" x="179" y="12" width="5" height="74" rx="0"></rect><circle class="hot" cx="100" cy="86" r="4"></circle><text class="label" x="60" y="105" text-anchor="middle">held at 0</text><text class="label on" x="172" y="52" text-anchor="end">held at 500</text></svg></div><div class="case-body"><h3>Beside the edge of a contact</h3>
+<p class="case-ref"><span class="kind">Published value</span> The Motz problem, a standard test for this type of solver. The potential is read 0.05 units from the end of the contact.</p>
+<div class="case-table"><div class="table-scroll"><table>
+<thead><tr><th scope="col"></th><th scope="col">Expected</th><th scope="col">FYPA</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">Default mesh</th><td>92.1298</td><td>88.4311</td><td>-4.01 %</td></tr><tr><th scope="row">0.15 mm mesh</th><td>92.1298</td><td>90.3431</td><td>-1.94 %</td></tr></tbody></table></div></div>
+<p class="case-plain">Right beside the end of a pad the voltage changes very quickly. The error is much smaller further away: 0.88 % at 0.25 units.</p><p class="case-weak"><b>Weak spot</b> The largest voltage error found against a formula or a published value.</p>
+<p class="case-src">Two meshes, as shown. Source: <a href="https://github.com/anarthrous-eda/FYPA/blob/31298a6/docs/validation.md#voltage-on-shapes-with-published-answers">docs/validation.md</a></p></div></section>
+</div>
+<a class="next" href="../../verification/current-density/">Current density <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#a-proof-you-can-redo-with-a-calculator">A proof you can redo with a calculator</a><a href="#traces-and-bends">Traces and bends</a><a href="#planes">Planes</a><a href="#shapes-with-no-formula">Shapes with no formula</a><a href="#where-voltage-is-weakest">Where voltage is weakest</a></nav>
+</div></main>
+<footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
+<span>FYPA v2.8.0</span>
+<a href="https://github.com/anarthrous-eda/FYPA/releases/latest">Download for Windows ↗</a></footer>
+<dialog aria-label="Search documentation">
+<div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg>
+<input type="search" id="query" aria-label="Search guides" placeholder="Search guides and tutorials" autofocus>
+<button id="close-search" aria-label="Close search">Esc</button></div>
+<div id="results"></div></dialog>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    var label = function () {
+      btn.setAttribute('aria-label', root.getAttribute('data-color') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+    label();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-color') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-color', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-color', e.matches ? 'dark' : 'light'); label(); }
+    });
+  })();
+</script><script>
+  /* Opened from disk (file://), a link to a folder shows a file listing rather
+     than the page: point such links at the folder's index.html. Online,
+     where the server does that itself, this does nothing. */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!/^([a-z]+:|#|\/\/)/i.test(h) && /\/$/.test(h)) a.setAttribute('href', h + 'index.html');
+    });
+  }
+</script>
+<script>
+document.querySelectorAll('.ba').forEach(function (ba) {
+  var r = ba.querySelector('input');
+  var set = function () { ba.style.setProperty('--pos', r.value + '%'); };
+  r.addEventListener('input', set); set();
+});
+document.querySelectorAll('[data-tabs]').forEach(function (root) {
+  var tabs = root.querySelectorAll('[role=tab]'), panels = root.querySelectorAll('[role=tabpanel]');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x, j) { x.setAttribute('aria-selected', i === j); panels[j].hidden = i !== j; });
+    });
+  });
+});
+</script>
+<script src="../../../../assets/docs/fypa/search.js"></script>
+<script src="../../../../assets/docs/docs.js"></script>
+</body></html>

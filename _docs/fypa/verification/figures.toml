@@ -1,0 +1,232 @@
+# Numbers that several verification pages, a chart or the product page share.
+# Change them here only, then run _build/build_docs.py.
+# After any change, _build/check_figures.py compares the pages with FYPA's own documents.
+
+[version]
+# The FYPA revision every figure in this section was taken from.
+commit = "31298a6"
+date = "22 December 2026"
+release = "v2.8.0"
+checks = "161"       # last line of "FYPA.py validate" at that revision
+
+# Source: docs/validation.md, "Inductance against FastHenry", Capacitor mounting.
+[capacitor]
+worst_high = "14 %"
+worst_low = "4 %"
+count = "30"
+count_high = "26"
+count_low = "3"
+mark = "25 %"
+worst_fypa = "389 pH"
+worst_fasthenry = "342 pH"
+# The KiCad_CapMounting example board, five mountings in real 1 oz copper.
+board_low = "5.4 %"
+board_high = "3.5 %"
+
+[[capacitor.known]]
+layout = "0402, in pads, 0.2 mm"
+fasthenry = "293 pH"
+fypa = "283 pH"
+error = "-4"
+
+[[capacitor.known]]
+layout = "0402, in pads, 1.0 mm"
+fasthenry = "798 pH"
+fypa = "788 pH"
+error = "-1"
+
+[[capacitor.known]]
+layout = "0402, off ends, 0.2 mm"
+fasthenry = "666 pH"
+fypa = "687 pH"
+error = "+3"
+
+[[capacitor.known]]
+layout = "0402, off ends, 0.5 mm"
+fasthenry = "1110 pH"
+fypa = "1144 pH"
+error = "+3"
+
+[[capacitor.known]]
+layout = "0402, off ends, 1.0 mm"
+fasthenry = "1715 pH"
+fypa = "1747 pH"
+error = "+2"
+
+[[capacitor.known]]
+layout = "0402, 1 mm trace, 0.2 mm"
+fasthenry = "1134 pH"
+fypa = "1253 pH"
+error = "+11"
+
+[[capacitor.known]]
+layout = "0402, beside pads, 0.2 mm"
+fasthenry = "438 pH"
+fypa = "465 pH"
+error = "+6"
+
+[[capacitor.known]]
+layout = "0402, both sides, 0.2 mm"
+fasthenry = "270 pH"
+fypa = "287 pH"
+error = "+6"
+
+[[capacitor.known]]
+layout = "0402, both sides, 1.0 mm"
+fasthenry = "527 pH"
+fypa = "553 pH"
+error = "+5"
+
+[[capacitor.known]]
+layout = "0201, in pads, 0.1 mm"
+fasthenry = "2033 pH"
+fypa = "2073 pH"
+error = "+2"
+
+[[capacitor.known]]
+layout = "0402, in pads, 0.12 mm"
+fasthenry = "1019 pH"
+fypa = "1021 pH"
+error = "0"
+
+[[capacitor.known]]
+layout = "0201, 0.15 mm trace, off ends, 0.1 mm"
+fasthenry = "502 pH"
+fypa = "536 pH"
+error = "+7"
+
+[[capacitor.known]]
+layout = "0201, both sides, 0.3 mm"
+fasthenry = "342 pH"
+fypa = "389 pH"
+error = "+14"
+
+[[capacitor.known]]
+layout = "0603, 2 off ends, 0.3 mm"
+fasthenry = "722 pH"
+fypa = "738 pH"
+error = "+2"
+
+[[capacitor.known]]
+layout = "0603, in pads, 0.4 mm"
+fasthenry = "1091 pH"
+fypa = "1117 pH"
+error = "+2"
+
+[[capacitor.known]]
+layout = "0603, both sides, 0.8 mm"
+fasthenry = "686 pH"
+fypa = "724 pH"
+error = "+6"
+
+[[capacitor.known]]
+layout = "0805, 0.3 mm trace, beside, 0.35 mm"
+fasthenry = "962 pH"
+fypa = "1048 pH"
+error = "+9"
+
+[[capacitor.known]]
+layout = "1206, 3 off ends, 0.7 mm"
+fasthenry = "1183 pH"
+fypa = "1215 pH"
+error = "+3"
+
+[[capacitor.known]]
+layout = "0402, in pads, 0.15 mm"
+fasthenry = "503 pH"
+fypa = "488 pH"
+error = "-3"
+
+[[capacitor.known]]
+layout = "0805, 2 in each pad, 0.5 mm"
+fasthenry = "713 pH"
+fypa = "724 pH"
+error = "+2"
+
+[[capacitor.known]]
+layout = "0603, 0.8 mm trace, off ends, 1.2 mm"
+fasthenry = "2041 pH"
+fypa = "2069 pH"
+error = "+1"
+
+[[capacitor.known]]
+layout = "0201, 0.2 mm trace, beside, 0.25 mm"
+fasthenry = "681 pH"
+fypa = "742 pH"
+error = "+9"
+
+[[capacitor.known]]
+layout = "1206, 0.5 mm trace, beside, 0.15 mm"
+fasthenry = "991 pH"
+fypa = "1057 pH"
+error = "+7"
+
+[[capacitor.known]]
+layout = "0402, 0.3 mm trace, off ends, 0.1 mm"
+fasthenry = "1654 pH"
+fypa = "1746 pH"
+error = "+6"
+
+[[capacitor.blind]]
+layout = "1206, in pads, 0.1 mm"
+fasthenry = "253 pH"
+fypa = "258 pH"
+error = "+2"
+
+[[capacitor.blind]]
+layout = "0402, both sides, 0.1 mm"
+fasthenry = "382 pH"
+fypa = "397 pH"
+error = "+4"
+
+[[capacitor.blind]]
+layout = "0805, 2 off ends, 0.2 mm"
+fasthenry = "513 pH"
+fypa = "539 pH"
+error = "+5"
+
+[[capacitor.blind]]
+layout = "0603, 0.3 mm trace, beside, 0.15 mm"
+fasthenry = "457 pH"
+fypa = "492 pH"
+error = "+8"
+
+[[capacitor.blind]]
+layout = "1206, both sides, 0.4 mm"
+fasthenry = "496 pH"
+fypa = "539 pH"
+error = "+9"
+
+[[capacitor.blind]]
+layout = "0201, 0.8 mm trace, 0.2 mm"
+fasthenry = "1123 pH"
+fypa = "1230 pH"
+error = "+10"
+
+# Source: docs/validation.md, "One via in true 3D": 0.3 mm drill, 25 µm plating, 1.5 mm dielectric.
+[via_weight]
+rows = [
+  { copper = "17.5 µm (0.5 oz)", error = "-0.33" },
+  { copper = "35 µm (1 oz)", error = "+0.34" },
+  { copper = "70 µm (2 oz)", error = "+1.87" },
+  { copper = "105 µm (3 oz)", error = "+3.57" },
+  { copper = "140 µm (4 oz)", error = "+5.41" },
+]
+
+# Source: docs/validation.md, "Copper that is truly three-dimensional, against Elmer",
+# Via arrays, corner via (the busiest). The last figure in a label is the dielectric.
+[via_array]
+rows = [
+  { copper = "1 oz copper", layout = "3 x 3, planes, 1.5 mm", error = "-0.15" },
+  { copper = "1 oz copper", layout = "3 x 3, planes, 0.2 mm", error = "-0.10" },
+  { copper = "1 oz copper", layout = "3 x 3, pad to plane, 1.5 mm", error = "-0.07" },
+  { copper = "1 oz copper", layout = "3 x 3, pad to plane, 0.2 mm", error = "-0.14" },
+  { copper = "1 oz copper", layout = "5 x 5, planes, 1.5 mm", error = "-0.39" },
+  { copper = "1 oz copper", layout = "5 x 5, planes, 0.2 mm", error = "-0.06" },
+  { copper = "1 oz copper", layout = "5 x 5, pad to plane, 1.5 mm", error = "-0.23" },
+  { copper = "1 oz copper", layout = "5 x 5, pad to plane, 0.2 mm", error = "-0.15" },
+  { copper = "2 oz copper", layout = "3 x 3, planes, 0.2 mm", error = "-1.77" },
+  { copper = "2 oz copper", layout = "3 x 3, pad to plane, 0.2 mm", error = "-1.20" },
+  { copper = "2 oz copper", layout = "5 x 5, planes, 0.2 mm", error = "-3.46" },
+  { copper = "2 oz copper", layout = "5 x 5, pad to plane, 0.2 mm", error = "-3.04" },
+]

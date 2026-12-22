@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en-GB" style="--accent:#376C4B;--accent-hi:#90d5aa;--bright:#5ec962;--r1:#3b528b;--r2:#21918c;--r3:#5ec962;--r4:#fde725;--ramp:linear-gradient(90deg,#3b528b,#21918c,#5ec962,#fde725);--ramp-text:linear-gradient(90deg,#21918c,#5ec962,#fde725);">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The self-check on every board · FYPA documentation</title>
+<meta name="description" content="Current and power must balance on any board. See what FYPA tests after a solve and what that cannot show.">
+<link rel="icon" href="../../../../assets/pa-icon.svg" type="image/svg+xml">
+
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-color', dark ? 'dark' : 'light');
+  })();
+</script>
+<style>/* before / after */
+.ba{position:relative;overflow:hidden;user-select:none;line-height:0;border-radius:inherit}
+.ba>img,.ba-before img{display:block;width:100%;height:auto}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-before img{width:100%;height:100%}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}
+.ba-handle span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.ba-handle span::before{content:"\2039\00a0\203A";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 20px/1 system-ui;color:#111}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-tag{position:absolute;bottom:14px;font:600 12px/1 Inter,"Segoe UI",system-ui;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px}
+
+html[data-color="dark"]{--paper:#2a2b2f;--card:#323438;--ink:#ecebe6;--muted:#adaaa3;--line:#45474d;--tx-accent:var(--accent-hi);--hl:color-mix(in srgb,var(--accent-hi) 30%,transparent)}
+html[data-color="dark"] .pill{background:#3c3e43;color:#c6c3bb}
+html[data-color="dark"] .pill.released{background:#33473a;color:#a6dcb2}
+html[data-color="dark"] .pill.pre{background:#4a3d30;color:#f3c18a}
+html[data-color="dark"] .pill.early{background:#333e57;color:#bccafc}
+a.pill.version{text-decoration:none;font-variant-numeric:tabular-nums}
+a.pill.version:hover{color:var(--ink)}
+.pill.version[hidden]{display:none}
+.spec dd.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html[data-color="dark"] .fig .img,html[data-color="dark"] .feat .vis,html[data-color="dark"] .compare .vis{background:#1f2023}
+html[data-color="dark"] .vfig{background:#1f2023;border-color:var(--line)}
+html[data-color="dark"] .vfig img{filter:invert(.88) hue-rotate(180deg) saturate(1.3)}
+html[data-color="dark"] .btn.ghost{border-color:#6a6c72}
+html[data-color="dark"] .code{background:#1c1d20;border-color:var(--line)}
+html[data-color="dark"] table.v th{border-bottom-color:#73757b}
+html[data-color="dark"] .nav{background:rgba(42,43,47,.94);backdrop-filter:blur(10px)}
+html[data-color="dark"] .cta .btn{color:#121418}
+html[data-color="dark"] .cta .btn.ghost{color:#fff}
+html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display:none!important}
+.theme-toggle{width:38px;height:38px;flex:none;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.theme-toggle:hover{color:var(--ink);border-color:var(--ink)}
+.theme-toggle:focus-visible{outline:2px solid var(--tx-accent);outline-offset:2px}
+.theme-toggle svg{width:18px;height:18px}
+</style>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css">
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"></div><div class="wrap mast">
+<a class="identity" href="../../../" aria-label="FYPA overview">
+<img class="gem" src="../../../../assets/copperhead-gem.svg" alt="">
+<img class="on-light" src="../../../../assets/fypa-wordmark.png" alt="FYPA">
+<img class="on-dark" src="../../../../assets/fypa-wordmark-dark.png" alt="FYPA"></a>
+<a href="../../" class="brand">Documentation</a>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/">Tutorials</a><a href="../../guide/">User guide</a><a href="../../verification/" aria-current="page">Verification</a></nav>
+<button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg><span>Search</span>
+<kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
+<main id="main" class="wrap"><div class="reader">
+<nav class="side" aria-label="Verification"><span class="category">Results</span><a href="../../verification/">How accurate is FYPA?</a><span class="category">DC results</span><a href="../../verification/voltage-drop/">Voltage drop</a><a href="../../verification/current-density/">Current density</a><a href="../../verification/via-current/">Via current</a><a href="../../verification/vias-in-3d/">Vias in true 3D</a><span class="category">Geometry, AC and more</span><a href="../../verification/geometry/">Copper against Altium</a><a href="../../verification/ac/">Impedance and capacitors</a><a href="../../verification/other-features/">Regulators, heat and What-If</a><span class="category">Your own checks</span><a aria-current="page" href="../../verification/self-check/">The self-check on every board</a><a href="../../verification/check-it-yourself/">Check it yourself</a><a href="../../verification/known-limits/">Known limits</a></nav>
+<article class="verification"><a class="back" href="../../verification/">← Verification</a>
+<h1>The self-check on every board</h1><p class="summary">Current and power must balance on any board. See what FYPA tests after a solve and what that cannot show.</p>
+<details class="mobile-toc"><summary>On this page</summary><a href="#what-must-balance">What must balance</a><a href="#what-two-real-solves-gave">What two real solves gave</a><a href="#does-it-notice-a-fault">Does it notice a fault?</a><a href="#what-it-cannot-tell-you">What it cannot tell you</a><a href="#how-much-a-finer-mesh-changes">How much a finer mesh changes</a></details>
+<div class="prose"><p>The other pages test shapes with a known answer. Your board does not have one. But some things must be true on any board, and FYPA checks them after a solve.</p>
+<figure class="chart"><svg class="draw" viewBox="0 0 400 150" role="img" aria-label="Whatever flows into a piece of copper must flow out again. The self-check tests this on your own board."><path class="cu" d="M70 26L330 26L350 60L322 122L96 122L58 84Z" fill-rule="evenodd"></path><circle class="pad" cx="110" cy="74" r="9"></circle><circle class="pad" cx="292" cy="52" r="9"></circle><circle class="via" cx="270" cy="102" r="6"></circle><line class="flow" x1="20" y1="74" x2="98" y2="74"></line><path class="flow" d="M92.73 71.12L98 74L92.73 76.88" fill-rule="evenodd"></path><line class="flow" x1="302" y1="52" x2="384" y2="40"></line><path class="flow" d="M378.37 37.92L384 40L379.21 43.61" fill-rule="evenodd"></path><line class="flow" x1="277" y1="104" x2="372" y2="130"></line><path class="flow" d="M367.68 125.84L372 130L366.16 131.38" fill-rule="evenodd"></path><text class="label" x="16" y="62" text-anchor="start">in</text><text class="label" x="388" y="28" text-anchor="end">out</text><text class="label" x="388" y="146" text-anchor="end">out</text><text class="label on" x="212" y="84" text-anchor="middle">total in = total out</text></svg><figcaption>Whatever flows into a piece of copper must flow out again. The self-check tests this on your own board.</figcaption></figure>
+<h2 id="what-must-balance">What must balance</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>What must be true</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Current in the copper</td>
+<td>It is zero at every mesh point that is not a pad or a via. What enters each piece of copper also leaves it</td>
+<td>1 µA per amp of load</td>
+</tr>
+<tr>
+<td>Loads</td>
+<td>Each load receives the current you set</td>
+<td>1 µA per amp of load</td>
+</tr>
+<tr>
+<td>Vias and series resistors</td>
+<td>Current in one end equals current out of the other</td>
+<td>1 µA per amp of load</td>
+</tr>
+<tr>
+<td>Sources and loads</td>
+<td>Total supplied equals total used</td>
+<td>1 µA per amp of load</td>
+</tr>
+<tr>
+<td>Current density map</td>
+<td>Heat added up from the map equals heat from the solve</td>
+<td>0.01 % of the loss</td>
+</tr>
+<tr>
+<td>Power</td>
+<td>Power put into the copper equals power lost in it</td>
+<td>0.01 % of the loss</td>
+</tr>
+</tbody>
+</table></div>
+<p>If one fails, the design report and the Messages log carry a warning.</p>
+<h2 id="what-two-real-solves-gave">What two real solves gave</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Altium Sandbox</th>
+<th>KiCad Sandbox</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Triangles</td>
+<td>1,136,169</td>
+<td>12,390</td>
+</tr>
+<tr>
+<td>Load current, and the limit it sets</td>
+<td>19 A, 19 µA</td>
+<td>1 A, 1 µA</td>
+</tr>
+<tr>
+<td>Worst mismatch at a load</td>
+<td>34.8 nA</td>
+<td>13.3 nA</td>
+</tr>
+<tr>
+<td>Worst mismatch in a via or series resistor</td>
+<td>73 pA</td>
+<td>under 0.1 pA</td>
+</tr>
+<tr>
+<td>Time taken</td>
+<td>0.34 s</td>
+<td>0.005 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both boards were solved at the default mesh. The worst load mismatch is more than 70 times smaller than its limit.</p>
+<h2 id="does-it-notice-a-fault">Does it notice a fault?</h2>
+<p>Faults were put into good results on purpose. Each of these was flagged:</p>
+<ul>
+<li>a 10 nV change at three points of the mesh</li>
+<li>a load current 0.1 % out</li>
+<li>a via resistance 5 % out</li>
+<li>a current density map 1 % out.</li>
+</ul>
+<p>It also found a real fault. After a solve with self-heating, FYPA had worked out copper loss and current density as if the copper were cold, so both read too high. That is fixed.</p>
+<h2 id="what-it-cannot-tell-you">What it cannot tell you</h2>
+<blockquote>
+<p>A pass means the solve agrees with itself. It does not mean the mesh is fine enough, or that your loads and copper thickness are right.</p>
+</blockquote>
+<ul>
+<li><strong>Mesh error passes.</strong> Current balances on a coarse mesh too. Solve again with <strong>Accurate</strong> quality and see if your answer moves.</li>
+<li><strong>Voltage sources and regulators</strong> are not checked.</li>
+<li><strong>Quick re-solves are skipped by default.</strong> If only a value changed, such as a load current, the report says &quot;Skipped (value-only re-solve)&quot;. Choose <strong>Every solve</strong> in <strong>Settings &gt; Solver</strong> to check those as well.</li>
+<li><strong>Large pads at a high voltage</strong> get a wider limit, to allow for rounding. On the KiCad Sandbox's 5 V load pad it is about 41 µA, so a smaller fault there would pass.</li>
+</ul>
+<h2 id="how-much-a-finer-mesh-changes">How much a finer mesh changes</h2>
+<p>The Altium Sandbox was solved twice, the second time with every triangle half the size:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Default mesh, 0.6 mm</th>
+<th>0.3 mm</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Largest drop</td>
+<td>99.4483 mV</td>
+<td>99.4554 mV</td>
+<td>+0.007 %</td>
+</tr>
+<tr>
+<td>Drop that moved most (a neck)</td>
+<td>2.4210 mV</td>
+<td>2.4405 mV</td>
+<td>+0.80 %</td>
+</tr>
+<tr>
+<td>Copper loss, all rails</td>
+<td>256.7944 mW</td>
+<td>256.9242 mW</td>
+<td>+0.051 %</td>
+</tr>
+<tr>
+<td>Peak density that moved most (the same neck)</td>
+<td>17.5 A/mm²</td>
+<td>20.6 A/mm²</td>
+<td>+17.8 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Voltage and loss have settled at the default mesh. Peak density at a sharp corner has not, for the reason given under <a href="../current-density/#at-a-sharp-inside-corner">current density</a>.</p>
+</div>
+<a class="next" href="../../verification/check-it-yourself/">Check it yourself <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#what-must-balance">What must balance</a><a href="#what-two-real-solves-gave">What two real solves gave</a><a href="#does-it-notice-a-fault">Does it notice a fault?</a><a href="#what-it-cannot-tell-you">What it cannot tell you</a><a href="#how-much-a-finer-mesh-changes">How much a finer mesh changes</a></nav>
+</div></main>
+<footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
+<span>FYPA v2.8.0</span>
+<a href="https://github.com/anarthrous-eda/FYPA/releases/latest">Download for Windows ↗</a></footer>
+<dialog aria-label="Search documentation">
+<div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg>
+<input type="search" id="query" aria-label="Search guides" placeholder="Search guides and tutorials" autofocus>
+<button id="close-search" aria-label="Close search">Esc</button></div>
+<div id="results"></div></dialog>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    var label = function () {
+      btn.setAttribute('aria-label', root.getAttribute('data-color') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+    label();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-color') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-color', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-color', e.matches ? 'dark' : 'light'); label(); }
+    });
+  })();
+</script><script>
+  /* Opened from disk (file://), a link to a folder shows a file listing rather
+     than the page: point such links at the folder's index.html. Online,
+     where the server does that itself, this does nothing. */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!/^([a-z]+:|#|\/\/)/i.test(h) && /\/$/.test(h)) a.setAttribute('href', h + 'index.html');
+    });
+  }
+</script>
+<script>
+document.querySelectorAll('.ba').forEach(function (ba) {
+  var r = ba.querySelector('input');
+  var set = function () { ba.style.setProperty('--pos', r.value + '%'); };
+  r.addEventListener('input', set); set();
+});
+document.querySelectorAll('[data-tabs]').forEach(function (root) {
+  var tabs = root.querySelectorAll('[role=tab]'), panels = root.querySelectorAll('[role=tabpanel]');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x, j) { x.setAttribute('aria-selected', i === j); panels[j].hidden = i !== j; });
+    });
+  });
+});
+</script>
+<script src="../../../../assets/docs/fypa/search.js"></script>
+<script src="../../../../assets/docs/docs.js"></script>
+</body></html>

@@ -69,6 +69,12 @@ FYPA_EXAMPLES = {
     "KiCad_QFN_10W": FYTA_EXAMPLES["KiCad_QFN_10W"],
 }
 EXAMPLES = {"fyta": FYTA_EXAMPLES, "fypa": FYPA_EXAMPLES}
+SECTIONS = ("tutorials", "guide", "verification")
+
+
+def address(group, entry):
+    """A section's index article takes the place of its directory page."""
+    return f"{group}/" if entry["slug"] == "index" else f"{group}/{entry['slug']}/"
 
 
 class Page(HTMLParser):
@@ -157,10 +163,11 @@ class DocumentationTests(unittest.TestCase):
         self.assertIn(home, {p for p, _ in local_links(landing, Page(landing))})
         pages = {p: Page(p) for p in docs.rglob("*.html")}
         self.assertIn(home, pages)
-        for group in ("tutorials", "guide"):
-            self.assertIn(docs / group / "index.html", pages)
-            for entry in catalogue[group]:
-                self.assertIn(docs / group / entry["slug"] / "index.html", pages)
+        for group in SECTIONS:
+            if group in catalogue:
+                self.assertIn(docs / group / "index.html", pages)
+            for entry in catalogue.get(group, []):
+                self.assertIn(docs / address(group, entry) / "index.html", pages)
 
         pending = [home]
         visited = set()
@@ -210,7 +217,8 @@ class DocumentationTests(unittest.TestCase):
             docs = ROOT / source.parent.name / "docs"
             data = tomllib.loads(source.read_text(encoding="utf-8"))
             topics = [f"guide/{page['slug']}/" for page in data["guide"]]
-            self.assertEqual(Page(docs / "index.html").topics, topics)
+            checks = [address("verification", page) for page in data.get("verification", [])]
+            self.assertEqual(Page(docs / "index.html").topics, topics + checks)
             directory = Page(docs / "guide/index.html")
             self.assertEqual(directory.topics, ["../" + topic for topic in topics])
             lessons = {lesson["slug"]: lesson for lesson in data["tutorials"]}
@@ -267,9 +275,9 @@ class DocumentationTests(unittest.TestCase):
             product = source.parent.name
             catalogue = tomllib.loads(source.read_text(encoding="utf-8"))
             expected = set()
-            for group in ("tutorials", "guide"):
-                for entry in catalogue[group]:
-                    url = f"{group}/{entry['slug']}/"
+            for group in SECTIONS:
+                for entry in catalogue.get(group, []):
+                    url = address(group, entry)
                     page = Page(ROOT / product / "docs" / url / "index.html")
                     expected.add(url)
                     expected.update(url + "#" + anchor for anchor in page.sections)

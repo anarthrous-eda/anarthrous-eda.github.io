@@ -709,6 +709,12 @@ def build_b(key):
         vtable2 = (f'<span class="label vlabel2">{vt2["label"]}</span>'
                    f'<table class="v m"><thead><tr>{th2}</tr></thead><tbody>{tb2}</tbody></table>{note2}')
     limits = "".join(f"<li>{x}</li>" for x in t["limits"])
+    verify = ""
+    if docs and t.get("verify"):
+        # Five columns: let the figures wrap on a phone so that the error stays in view.
+        verify = ('<style>@media(max-width:570px){table.v td:nth-child(3),table.v td:nth-child(4){white-space:normal;font-size:12px}table.v td:nth-child(5){font-size:12px;padding-right:0}}</style>'
+                  f'<div class="ctas" style="margin-top:26px"><a class="btn primary" href="{t["verify"]}">'
+                  f'Every check, and how to repeat it {ARROW}</a></div>')
     steps = "".join(f'<div class="step"><b>STEP {i + 1:02d}</b><h3>{a}</h3><p>{b}</p></div>' for i, (a, b) in enumerate(t["steps"]))
     n = len(t["pillars"])
     c = t["compare"]
@@ -764,7 +770,7 @@ def build_b(key):
 <div class="sec-h" id="validation"><span>{n + 2:02d}</span>Validation &amp; limits<i></i></div>
 <section class="two val">
   <div><span class="label">{vt.get("label", "Against closed-form answers")}</span><h3>The numbers, and where they come from.</h3>
-    <table class="v"><thead><tr>{thead}</tr></thead><tbody>{tbody}</tbody></table>{vtable2}{vimg}</div>
+    <table class="v"><thead><tr>{thead}</tr></thead><tbody>{tbody}</tbody></table>{verify}{vtable2}{vimg}</div>
   <div><span class="label">Stated plainly</span><h3>What {t["name"]} doesn't do (yet).</h3><ul class="limits">{limits}</ul></div>
 </section>
 

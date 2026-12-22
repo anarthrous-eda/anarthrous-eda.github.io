@@ -12,9 +12,11 @@ from typing import Any
 from markdown_it import MarkdownIt
 
 import build
+import verification
 
 ROOT = Path(__file__).resolve().parent.parent
-SECTIONS = {"tutorials": "Tutorials", "guide": "User guide"}
+# A product shows the sections its catalogue has entries for.
+SECTIONS = {"tutorials": "Tutorials", "guide": "User guide", "verification": "Verification"}
 MD = MarkdownIt("commonmark", {"html": False}).enable("table")
 SEARCH_ICON = """<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
 <path d="m15 15 6 6"/></svg>"""
@@ -23,12 +25,16 @@ DOWNLOAD = """<svg aria-hidden="true" viewBox="0 0 24 24">
 
 
 def plain(html: str) -> str:
+    html = re.sub("<svg.*?</svg>", " ", html, flags=re.DOTALL)
     return " ".join(unescape(re.sub("<[^>]+>", " ", html)).split())
 
 
 def figure(asset: str, name: str, caption: str, options: str) -> str:
     """Use the Markdown image title for a second map or percentage highlight rectangles."""
     alt = escape(caption)
+    if name.startswith("fig:"):
+        drawing = verification.draw(name.removeprefix("fig:"), caption)
+        return f'<figure class="chart">{drawing}<figcaption>{alt}</figcaption></figure>'
     src = asset + escape(name)
     if options.startswith("compare|"):
         _, image, left, labels = options.split("|", 3)
@@ -60,13 +66,21 @@ def figure(asset: str, name: str, caption: str, options: str) -> str:
     return f"<figure>{visual}<figcaption>{alt}</figcaption></figure>"
 
 
-def render_article(path: Path, asset: str) -> tuple[str, list[tuple[str, str]]]:
-    tokens = MD.parse(path.read_text(encoding="utf-8"))
+def render_article(
+    path: Path, asset: str, figures: dict | None = None
+) -> tuple[str, list[tuple[str, str]]]:
+    source = path.read_text(encoding="utf-8")
+    if figures:
+        source = verification.substitute(source, figures)
+    tokens = MD.parse(source)
     headings = []
     for i, token in enumerate(tokens):
         for child in token.children or []:
             if child.type == "link_open" and str(child.attrs.get("href", "")).endswith(".csv"):
                 child.attrSet("download", "")
+        if figures and token.type == "fence" and token.info.strip() == "case":
+            token.type = "html_block"
+            token.content = verification.case(token.content, MD.renderInline, figures)
         if token.type == "heading_open" and token.tag == "h2":
             heading = tokens[i + 1].content
             anchor = re.sub("[^a-z0-9]+", "-", heading.lower()).strip("-")
@@ -155,6 +169,12 @@ def overview(data: dict, media: str) -> str:
     lead = lessons[0]
     # Keep each difficulty visible as the introductory collection grows.
     first: dict[str, dict] = {}
+    checks = ""
+    if data.get("verification"):
+        checks = f"""
+<section class="band"><div class="heading"><h2>Verification</h2>
+<a href="verification/">See the results {build.ARROW}</a></div>
+{guide_list(data["verification"], "", media, compact=True)}</section>"""
     for lesson in lessons:
         first.setdefault(lesson["level"], lesson)
     featured = list(first.values())[:3]
@@ -171,7 +191,7 @@ def overview(data: dict, media: str) -> str:
 {cards(featured, "", media)}</section>
 <section class="band"><div class="heading"><h2>User guide</h2>
 <a href="guide/">View all {len(data["guide"])} topics {build.ARROW}</a></div>
-{guide_list(data["guide"], "", media, compact=True)}</section>"""
+{guide_list(data["guide"], "", media, compact=True)}</section>{checks}"""
 
 
 def collection(data: dict, group: str, root: str, media: str) -> str:
@@ -231,11 +251,16 @@ def topic(data: dict, page: dict, root: str, media: str) -> str:
         next_label, href = escape(more["title"]), root + more["path"]
     elif group == "tutorials":
         next_label, href = "All tutorials", root + "tutorials/"
+    elif group == "verification":
+        next_label, href = "Back to the results", root + "verification/"
     else:
         next_label, href = "All guide topics", root + "guide/"
+    back = f'<a class="back" href="{root}{group}/">← {SECTIONS[group]}</a>'
+    if page["path"] == group + "/":
+        back = f'<a class="back" href="{root}">← Documentation</a>'
     return f"""<div class="reader">
 <nav class="side" aria-label="{SECTIONS[group]}">{"".join(side)}</nav>
-<article class="{group}"><a class="back" href="{root}{group}/">← {SECTIONS[group]}</a>
+<article class="{group}">{back}
 <h1>{escape(page["title"])}</h1><p class="summary">{escape(page["summary"])}</p>{info}
 <details class="mobile-toc"><summary>On this page</summary>{toc}</details>
 <div class="prose">{page["body"]}</div>
@@ -262,6 +287,8 @@ def render_page(key, data, path, *, page=None):
 
     nav = []
     for section, label in {"": "Overview", **SECTIONS}.items():
+        if section and not data.get(section):
+            continue
         current = ' aria-current="page"' if group == section else ""
         url = root + (section + "/" if section else "./")
         nav.append(f'<a href="{url}"{current}>{label}</a>')
@@ -318,14 +345,18 @@ def generate(source: Path) -> None:
     data = tomllib.loads((source / "catalogue.toml").read_text(encoding="utf-8"))
     pages = []
     search = []
+    figures = verification.load_figures() if "verification" in data else None
     for group in SECTIONS:
-        for entry in data[group]:
+        for entry in data.get(group, []):
             slug = entry["slug"]
             if not re.fullmatch(r"[a-z0-9-]+", slug):
                 raise ValueError(f"Invalid page slug {slug}")
-            path = f"{group}/{slug}/"
+            # A section's index article takes the place of its directory page.
+            path = f"{group}/" if slug == "index" else f"{group}/{slug}/"
             html, headings = render_article(
-                source / group / f"{slug}.md", f"../../../../assets/docs/{key}/"
+                source / group / f"{slug}.md",
+                f"../../../../assets/docs/{key}/",
+                figures if group == "verification" else None,
             )
             pages.append(entry)
             entry.update(path=path, group=group, body=html, headings=headings)

@@ -233,3 +233,65 @@ slug = "troubleshooting"
 title = "Troubleshoot a run"
 summary = "Find a missing return, recover an unexpected result or explain an empty capacitor table."
 example = "first-simulation"
+
+[[verification]]
+chapter = "Results"
+slug = "index"
+title = "How accurate is FYPA?"
+summary = "What has been checked, what it was checked against and how large the errors are, on one page."
+
+[[verification]]
+chapter = "DC results"
+image = "card-traces.png"
+slug = "voltage-drop"
+title = "Voltage drop"
+summary = "Prove one result with a calculator, then compare traces, planes, necks and hatched copper."
+
+[[verification]]
+slug = "current-density"
+title = "Current density"
+summary = "Check the density in a trace, round a hole and beside a pad. See why a sharp corner has no right answer."
+
+[[verification]]
+slug = "via-current"
+title = "Via current"
+summary = "Find out whether FYPA divides current correctly between vias side by side."
+
+[[verification]]
+slug = "vias-in-3d"
+title = "Vias in true 3D"
+summary = "Solve the real shape of a via, a via array and a component pad, and see what FYPA's flat sheets miss."
+
+[[verification]]
+chapter = "Geometry, AC and more"
+image = "card-sweep.png"
+slug = "geometry"
+title = "Copper against Altium"
+summary = "Lay FYPA's copper over the Gerber files that Altium writes for the same board."
+
+[[verification]]
+slug = "ac"
+title = "Impedance and capacitors"
+summary = "Compare plane resonances with a formula, and capacitor mountings with a 3D inductance program."
+
+[[verification]]
+slug = "other-features"
+title = "Regulators, heat and What-If"
+summary = "One small check for each of the other features, most of them simple enough to redo by hand."
+
+[[verification]]
+chapter = "Your own checks"
+image = "card-plane.png"
+slug = "self-check"
+title = "The self-check on every board"
+summary = "Current and power must balance on any board. See what FYPA tests after a solve and what that cannot show."
+
+[[verification]]
+slug = "check-it-yourself"
+title = "Check it yourself"
+summary = "Take three readings with a calculator beside you, then run every formula case on your own computer."
+
+[[verification]]
+slug = "known-limits"
+title = "Known limits"
+summary = "Where FYPA is wrong, by how much and in which direction. Also what nobody has checked yet."

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en-GB" style="--accent:#376C4B;--accent-hi:#90d5aa;--bright:#5ec962;--r1:#3b528b;--r2:#21918c;--r3:#5ec962;--r4:#fde725;--ramp:linear-gradient(90deg,#3b528b,#21918c,#5ec962,#fde725);--ramp-text:linear-gradient(90deg,#21918c,#5ec962,#fde725);">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check it yourself · FYPA documentation</title>
+<meta name="description" content="Take three readings with a calculator beside you, then run every formula case on your own computer.">
+<link rel="icon" href="../../../../assets/pa-icon.svg" type="image/svg+xml">
+
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-color', dark ? 'dark' : 'light');
+  })();
+</script>
+<style>/* before / after */
+.ba{position:relative;overflow:hidden;user-select:none;line-height:0;border-radius:inherit}
+.ba>img,.ba-before img{display:block;width:100%;height:auto}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-before img{width:100%;height:100%}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}
+.ba-handle span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.ba-handle span::before{content:"\2039\00a0\203A";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 20px/1 system-ui;color:#111}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-tag{position:absolute;bottom:14px;font:600 12px/1 Inter,"Segoe UI",system-ui;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px}
+
+html[data-color="dark"]{--paper:#2a2b2f;--card:#323438;--ink:#ecebe6;--muted:#adaaa3;--line:#45474d;--tx-accent:var(--accent-hi);--hl:color-mix(in srgb,var(--accent-hi) 30%,transparent)}
+html[data-color="dark"] .pill{background:#3c3e43;color:#c6c3bb}
+html[data-color="dark"] .pill.released{background:#33473a;color:#a6dcb2}
+html[data-color="dark"] .pill.pre{background:#4a3d30;color:#f3c18a}
+html[data-color="dark"] .pill.early{background:#333e57;color:#bccafc}
+a.pill.version{text-decoration:none;font-variant-numeric:tabular-nums}
+a.pill.version:hover{color:var(--ink)}
+.pill.version[hidden]{display:none}
+.spec dd.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html[data-color="dark"] .fig .img,html[data-color="dark"] .feat .vis,html[data-color="dark"] .compare .vis{background:#1f2023}
+html[data-color="dark"] .vfig{background:#1f2023;border-color:var(--line)}
+html[data-color="dark"] .vfig img{filter:invert(.88) hue-rotate(180deg) saturate(1.3)}
+html[data-color="dark"] .btn.ghost{border-color:#6a6c72}
+html[data-color="dark"] .code{background:#1c1d20;border-color:var(--line)}
+html[data-color="dark"] table.v th{border-bottom-color:#73757b}
+html[data-color="dark"] .nav{background:rgba(42,43,47,.94);backdrop-filter:blur(10px)}
+html[data-color="dark"] .cta .btn{color:#121418}
+html[data-color="dark"] .cta .btn.ghost{color:#fff}
+html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display:none!important}
+.theme-toggle{width:38px;height:38px;flex:none;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.theme-toggle:hover{color:var(--ink);border-color:var(--ink)}
+.theme-toggle:focus-visible{outline:2px solid var(--tx-accent);outline-offset:2px}
+.theme-toggle svg{width:18px;height:18px}
+</style>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css">
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"></div><div class="wrap mast">
+<a class="identity" href="../../../" aria-label="FYPA overview">
+<img class="gem" src="../../../../assets/copperhead-gem.svg" alt="">
+<img class="on-light" src="../../../../assets/fypa-wordmark.png" alt="FYPA">
+<img class="on-dark" src="../../../../assets/fypa-wordmark-dark.png" alt="FYPA"></a>
+<a href="../../" class="brand">Documentation</a>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/">Tutorials</a><a href="../../guide/">User guide</a><a href="../../verification/" aria-current="page">Verification</a></nav>
+<button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg><span>Search</span>
+<kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
+<main id="main" class="wrap"><div class="reader">
+<nav class="side" aria-label="Verification"><span class="category">Results</span><a href="../../verification/">How accurate is FYPA?</a><span class="category">DC results</span><a href="../../verification/voltage-drop/">Voltage drop</a><a href="../../verification/current-density/">Current density</a><a href="../../verification/via-current/">Via current</a><a href="../../verification/vias-in-3d/">Vias in true 3D</a><span class="category">Geometry, AC and more</span><a href="../../verification/geometry/">Copper against Altium</a><a href="../../verification/ac/">Impedance and capacitors</a><a href="../../verification/other-features/">Regulators, heat and What-If</a><span class="category">Your own checks</span><a href="../../verification/self-check/">The self-check on every board</a><a aria-current="page" href="../../verification/check-it-yourself/">Check it yourself</a><a href="../../verification/known-limits/">Known limits</a></nav>
+<article class="verification"><a class="back" href="../../verification/">← Verification</a>
+<h1>Check it yourself</h1><p class="summary">Take three readings with a calculator beside you, then run every formula case on your own computer.</p>
+<details class="mobile-toc"><summary>On this page</summary><a href="#three-readings-on-the-sandbox">Three readings on the Sandbox</a><a href="#two-boards-with-the-answers-printed-on-them">Two boards with the answers printed on them</a><a href="#run-every-formula-case">Run every formula case</a><a href="#check-your-own-board">Check your own board</a></details>
+<div class="prose"><p>You do not have to take these pages on trust. The first check needs five minutes and a calculator. The second runs every formula case on your own computer.</p>
+<h2 id="three-readings-on-the-sandbox">Three readings on the Sandbox</h2>
+<p>Download the <a href="../../../../assets/docs/fypa/examples/Sandbox.zip">Altium Sandbox</a> or open the copy in FYPA's <code>ExampleDesigns</code> folder. You do not need Altium. Open <code>Sandbox.PrjPcb</code> and press <strong>Run</strong>. Every test strip is fed with 1 A, so millivolts are also milliohms.</p>
+<p><strong>1. A voltage drop.</strong> On the <strong>Board</strong> tab choose <strong>Voltage</strong>. Point at (10, 124) and then at (110, 124), the two ends of a strip 1 mm wide and 100 mm long.</p>
+<ul>
+<li>By hand: 0.47263 mΩ × 100 squares × 1 A = <strong>47.26 mV</strong></li>
+<li>FYPA: <strong>47.12 mV</strong>, 0.31 % low. The small round pads shorten the strip slightly. <a href="../voltage-drop/#a-proof-you-can-redo-with-a-calculator">Subtract the 50 mm strip</a> and the difference goes away.</li>
+</ul>
+<p><strong>2. A current density.</strong> Choose <strong>Current Density</strong> and point at the middle of the same strip, (60, 124).</p>
+<ul>
+<li>By hand: 1 A / (1 mm × 0.03556 mm) = <strong>28.12 A/mm²</strong></li>
+<li>FYPA: <strong>28.12 A/mm²</strong></li>
+</ul>
+<p><strong>3. A via current.</strong> Open the <strong>Vias</strong> tab and find net <code>P1V_VIA</code>. It has two vias, one after the other.</p>
+<ul>
+<li>By hand: there is one path, so each carries <strong>1 A</strong></li>
+<li>FYPA: <strong>1.0000 A</strong> in each</li>
+</ul>
+<p>The <a href="../../tutorials/sheet-resistance/">sheet resistance tutorial</a> works through more of this board.</p>
+<h2 id="two-boards-with-the-answers-printed-on-them">Two boards with the answers printed on them</h2>
+<p>Both are KiCad boards. The right answers, from a field solver, are printed on the board, so you can compare them with FYPA on the screen. They show FYPA where it is weakest, not where it is best.</p>
+<ul>
+<li><strong><code>KiCad_HeavyCopper</code></strong> has groups of vias in 2 oz copper. The busiest via of a close group reads up to 3.5 % low.</li>
+<li><strong><code>KiCad_CapMounting</code></strong> has one 0402 capacitor mounted five ways. FYPA is within 4 % on four and 5 % low on the fifth. Its <a href="https://github.com/anarthrous-eda/FYPA/blob/31298a6/ExampleDesigns/KiCad_CapMounting/README.md">README</a> shows which figures to add up.</li>
+</ul>
+<blockquote>
+<p>These boards are newer than the v2.8.0 download. Until the next release, take them from <a href="https://github.com/anarthrous-eda/FYPA">FYPA's source code</a>, and run that version too: v2.8.0 gives different answers on them.</p>
+</blockquote>
+<h2 id="run-every-formula-case">Run every formula case</h2>
+<blockquote>
+<p>The <code>validate</code> command is newer than the v2.8.0 download. Until the next release, run it from <a href="https://github.com/anarthrous-eda/FYPA">FYPA's source code</a>.</p>
+</blockquote>
+<p>From the source folder:</p>
+<pre><code>uv run FYPA.py validate
+</code></pre>
+<p>It builds small boards with known answers, solves them on your machine and prints each result beside its reference. It takes about half a minute. At revision <code>31298a6</code> the last line begins:</p>
+<pre><code>161 checks, 0 outside their pass mark
+</code></pre>
+<p>It ends with an error code if any check fails, so a script can use it.</p>
+<p>The three outside programs are not needed to repeat the other comparisons. Their stored answers are in FYPA's <code>studies</code> folder, with the scripts that made them:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Compared with</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FEMM</td>
+<td><code>uv run python studies/femm_cases.py</code></td>
+</tr>
+<tr>
+<td>Elmer</td>
+<td><code>uv run python studies/elmer_cases.py</code></td>
+</tr>
+<tr>
+<td>FastHenry</td>
+<td><code>uv run python studies/fasthenry_cases.py</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>If you have the program installed, each script can also solve its cases again from the start.</p>
+<h2 id="check-your-own-board">Check your own board</h2>
+<ol>
+<li>Solve at <strong>Standard</strong> quality and write down the result that matters.</li>
+<li>Change only <strong>Solve quality</strong> to <strong>Accurate</strong> and solve again.</li>
+<li>If the answer moves by more than your margin, the mesh is too coarse there.</li>
+</ol>
+<p><a href="../../guide/solve/">Run and check the mesh</a> shows this on an example.</p>
+<p>If you find a number that looks wrong, please <a href="https://github.com/anarthrous-eda/FYPA/issues">open an issue</a>. Bench measurements are especially welcome.</p>
+</div>
+<a class="next" href="../../verification/known-limits/">Known limits <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#three-readings-on-the-sandbox">Three readings on the Sandbox</a><a href="#two-boards-with-the-answers-printed-on-them">Two boards with the answers printed on them</a><a href="#run-every-formula-case">Run every formula case</a><a href="#check-your-own-board">Check your own board</a></nav>
+</div></main>
+<footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
+<span>FYPA v2.8.0</span>
+<a href="https://github.com/anarthrous-eda/FYPA/releases/latest">Download for Windows ↗</a></footer>
+<dialog aria-label="Search documentation">
+<div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg>
+<input type="search" id="query" aria-label="Search guides" placeholder="Search guides and tutorials" autofocus>
+<button id="close-search" aria-label="Close search">Esc</button></div>
+<div id="results"></div></dialog>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    var label = function () {
+      btn.setAttribute('aria-label', root.getAttribute('data-color') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+    label();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-color') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-color', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-color', e.matches ? 'dark' : 'light'); label(); }
+    });
+  })();
+</script><script>
+  /* Opened from disk (file://), a link to a folder shows a file listing rather
+     than the page: point such links at the folder's index.html. Online,
+     where the server does that itself, this does nothing. */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!/^([a-z]+:|#|\/\/)/i.test(h) && /\/$/.test(h)) a.setAttribute('href', h + 'index.html');
+    });
+  }
+</script>
+<script>
+document.querySelectorAll('.ba').forEach(function (ba) {
+  var r = ba.querySelector('input');
+  var set = function () { ba.style.setProperty('--pos', r.value + '%'); };
+  r.addEventListener('input', set); set();
+});
+document.querySelectorAll('[data-tabs]').forEach(function (root) {
+  var tabs = root.querySelectorAll('[role=tab]'), panels = root.querySelectorAll('[role=tabpanel]');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x, j) { x.setAttribute('aria-selected', i === j); panels[j].hidden = i !== j; });
+    });
+  });
+});
+</script>
+<script src="../../../../assets/docs/fypa/search.js"></script>
+<script src="../../../../assets/docs/docs.js"></script>
+</body></html>

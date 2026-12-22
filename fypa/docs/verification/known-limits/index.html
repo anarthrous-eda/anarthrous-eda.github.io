@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en-GB" style="--accent:#376C4B;--accent-hi:#90d5aa;--bright:#5ec962;--r1:#3b528b;--r2:#21918c;--r3:#5ec962;--r4:#fde725;--ramp:linear-gradient(90deg,#3b528b,#21918c,#5ec962,#fde725);--ramp-text:linear-gradient(90deg,#21918c,#5ec962,#fde725);">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Known limits · FYPA documentation</title>
+<meta name="description" content="Where FYPA is wrong, by how much and in which direction. Also what nobody has checked yet.">
+<link rel="icon" href="../../../../assets/pa-icon.svg" type="image/svg+xml">
+
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-color', dark ? 'dark' : 'light');
+  })();
+</script>
+<style>/* before / after */
+.ba{position:relative;overflow:hidden;user-select:none;line-height:0;border-radius:inherit}
+.ba>img,.ba-before img{display:block;width:100%;height:auto}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-before img{width:100%;height:100%}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}
+.ba-handle span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.ba-handle span::before{content:"\2039\00a0\203A";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 20px/1 system-ui;color:#111}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-tag{position:absolute;bottom:14px;font:600 12px/1 Inter,"Segoe UI",system-ui;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px}
+
+html[data-color="dark"]{--paper:#2a2b2f;--card:#323438;--ink:#ecebe6;--muted:#adaaa3;--line:#45474d;--tx-accent:var(--accent-hi);--hl:color-mix(in srgb,var(--accent-hi) 30%,transparent)}
+html[data-color="dark"] .pill{background:#3c3e43;color:#c6c3bb}
+html[data-color="dark"] .pill.released{background:#33473a;color:#a6dcb2}
+html[data-color="dark"] .pill.pre{background:#4a3d30;color:#f3c18a}
+html[data-color="dark"] .pill.early{background:#333e57;color:#bccafc}
+a.pill.version{text-decoration:none;font-variant-numeric:tabular-nums}
+a.pill.version:hover{color:var(--ink)}
+.pill.version[hidden]{display:none}
+.spec dd.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html[data-color="dark"] .fig .img,html[data-color="dark"] .feat .vis,html[data-color="dark"] .compare .vis{background:#1f2023}
+html[data-color="dark"] .vfig{background:#1f2023;border-color:var(--line)}
+html[data-color="dark"] .vfig img{filter:invert(.88) hue-rotate(180deg) saturate(1.3)}
+html[data-color="dark"] .btn.ghost{border-color:#6a6c72}
+html[data-color="dark"] .code{background:#1c1d20;border-color:var(--line)}
+html[data-color="dark"] table.v th{border-bottom-color:#73757b}
+html[data-color="dark"] .nav{background:rgba(42,43,47,.94);backdrop-filter:blur(10px)}
+html[data-color="dark"] .cta .btn{color:#121418}
+html[data-color="dark"] .cta .btn.ghost{color:#fff}
+html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display:none!important}
+.theme-toggle{width:38px;height:38px;flex:none;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.theme-toggle:hover{color:var(--ink);border-color:var(--ink)}
+.theme-toggle:focus-visible{outline:2px solid var(--tx-accent);outline-offset:2px}
+.theme-toggle svg{width:18px;height:18px}
+</style>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css">
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"></div><div class="wrap mast">
+<a class="identity" href="../../../" aria-label="FYPA overview">
+<img class="gem" src="../../../../assets/copperhead-gem.svg" alt="">
+<img class="on-light" src="../../../../assets/fypa-wordmark.png" alt="FYPA">
+<img class="on-dark" src="../../../../assets/fypa-wordmark-dark.png" alt="FYPA"></a>
+<a href="../../" class="brand">Documentation</a>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/">Tutorials</a><a href="../../guide/">User guide</a><a href="../../verification/" aria-current="page">Verification</a></nav>
+<button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg><span>Search</span>
+<kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
+<main id="main" class="wrap"><div class="reader">
+<nav class="side" aria-label="Verification"><span class="category">Results</span><a href="../../verification/">How accurate is FYPA?</a><span class="category">DC results</span><a href="../../verification/voltage-drop/">Voltage drop</a><a href="../../verification/current-density/">Current density</a><a href="../../verification/via-current/">Via current</a><a href="../../verification/vias-in-3d/">Vias in true 3D</a><span class="category">Geometry, AC and more</span><a href="../../verification/geometry/">Copper against Altium</a><a href="../../verification/ac/">Impedance and capacitors</a><a href="../../verification/other-features/">Regulators, heat and What-If</a><span class="category">Your own checks</span><a href="../../verification/self-check/">The self-check on every board</a><a href="../../verification/check-it-yourself/">Check it yourself</a><a aria-current="page" href="../../verification/known-limits/">Known limits</a></nav>
+<article class="verification"><a class="back" href="../../verification/">← Verification</a>
+<h1>Known limits</h1><p class="summary">Where FYPA is wrong, by how much and in which direction. Also what nobody has checked yet.</p>
+<details class="mobile-toc"><summary>On this page</summary><a href="#errors-to-allow-for">Errors to allow for</a><a href="#what-a-real-board-adds">What a real board adds</a><a href="#what-has-not-been-checked">What has not been checked</a><a href="#what-changed-after-v2-8-0">What changed after v2.8.0</a></details>
+<div class="prose"><p>Every tool has places where it is wrong. These are the ones found in FYPA so far. <strong>None of the errors in the first table gives a warning</strong>, so read them before you rely on a tight margin.</p>
+<h2 id="errors-to-allow-for">Errors to allow for</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>What FYPA does</th>
+<th>Safe direction?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Component pads</td>
+<td>Leaves out half to one square of copper per pad. At 10 A in 1 oz, 2 to 4 mV is missing</td>
+<td><strong>No</strong>, drop reads low</td>
+</tr>
+<tr>
+<td>Solder and leads</td>
+<td>Not modelled at all</td>
+<td><strong>No</strong>, drop reads low</td>
+</tr>
+<tr>
+<td>Busiest via of an array, 2 oz on a thin board</td>
+<td>Reads 1.2 to 3.5 % low</td>
+<td><strong>No</strong>, current reads low</td>
+</tr>
+<tr>
+<td>Plane crossed by current passing many vias</td>
+<td>Reads 1.4 to 6.2 % low over that area</td>
+<td><strong>No</strong>, drop reads low</td>
+</tr>
+<tr>
+<td>Necks and thermal reliefs, default mesh</td>
+<td>Read 1.3 to 1.4 % low</td>
+<td><strong>No</strong>, drop reads low</td>
+</tr>
+<tr>
+<td>Hatched pour</td>
+<td>Reads 1.07 to 1.33 % low, or 2.83 % with a 0.1 mm mesh</td>
+<td><strong>No</strong>, drop reads low</td>
+</tr>
+<tr>
+<td>Report's peak current density</td>
+<td>4.2 % low beside a 2 mm hole, 18 % beside a 0.5 mm hole</td>
+<td><strong>No</strong>, reads low</td>
+</tr>
+<tr>
+<td>One via in 2 to 4 oz copper, or a microvia</td>
+<td>Resistance reads 1.9 to 7.2 % high</td>
+<td>Yes, drop reads high</td>
+</tr>
+<tr>
+<td>Capacitor mounting inductance</td>
+<td>Between 5.4 % low and 14 % high</td>
+<td>Mostly, 26 of 30 read high. <strong>No</strong> with vias in the pads</td>
+</tr>
+<tr>
+<td>Clearance holes wider than 0.2 mm round a capacitor's vias</td>
+<td>Left out. About 14 % low at 0.4 mm, with vias in the pads</td>
+<td><strong>No</strong>, reads low</td>
+</tr>
+<tr>
+<td>Plane inductance in the Capacitors tab</td>
+<td>With 35 µm planes on a 0.1 mm dielectric, 18 % low below about 1 MHz</td>
+<td><strong>No</strong>, reads low</td>
+</tr>
+</tbody>
+</table></div>
+<p>A sharp inside corner has no finite current density. The number FYPA shows there depends on the mesh.</p>
+<h2 id="what-a-real-board-adds">What a real board adds</h2>
+<p>A finished board is never exactly the drawing. These changes were solved on the Sandbox, one at a time. They are larger than most errors on these pages.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Effect on the drop</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Outer copper is really 47.9 µm, not the 35.56 µm drawn</td>
+<td>25.8 % lower</td>
+</tr>
+<tr>
+<td>Board at 70 °C, not 20 °C</td>
+<td>19.7 % higher</td>
+</tr>
+<tr>
+<td>A 1 mm trace etched 20 % too narrow</td>
+<td>25.0 % higher</td>
+</tr>
+<tr>
+<td>Via plating is 20 µm, not 25 µm</td>
+<td>8.6 % higher, on a path of two vias</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Enter the finished copper thickness and the working temperature.</strong> They matter more than the mesh. With those entered and 25 µm plating, we expect a measured board to agree within about 10 % on pours and via paths. That is an estimate. It has not been tested.</p>
+<h2 id="what-has-not-been-checked">What has not been checked</h2>
+<ul>
+<li><strong>No bench measurement</strong> of our own, for DC or AC.</li>
+<li><strong>No comparison on a complete, real product board.</strong> The cases are test shapes and an example board.</li>
+<li><strong>3D shapes:</strong> filled and capped vias, a via at a plane's edge, clearance holes round other nets' vias and sloping etched edges.</li>
+<li><strong>Internal planes and drill files</strong> against Altium's own Gerbers.</li>
+<li><strong>The newest test copper on the Sandbox</strong> was written into the file by a script. Altium's design rule check has not been run on it.</li>
+<li><strong>AC:</strong> split planes, crowded holes under a capacitor, neighbouring capacitors, and the chip's own vias.</li>
+</ul>
+<h2 id="what-changed-after-v2-8-0">What changed after v2.8.0</h2>
+<p>The current download is v2.8.0. These errors were found by this work and fixed afterwards, so <strong>they are still in v2.8.0</strong>:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>In v2.8.0</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Current passing a via takes a shortcut across it</td>
+<td>Drop across a field of vias 14 to 34 % low. Busiest via up to 6.7 % low</td>
+</tr>
+<tr>
+<td>Hatched pours are meshed too coarsely</td>
+<td>Drop 12.6 % low on the test hatch</td>
+</tr>
+<tr>
+<td>Capacitor trace inductance is overestimated over deep planes</td>
+<td>More than five times too high in the worst case</td>
+</tr>
+<tr>
+<td>Pairs of vias in the capacitor loop</td>
+<td>20 to 91 % low</td>
+</tr>
+<tr>
+<td>Planes under a capacitor are taken as deeper than they are</td>
+<td>10 to 14 % added to its loop on a 0.2 mm dielectric</td>
+</tr>
+<tr>
+<td>Spreading under a capacitor depends on the size of the clearance holes</td>
+<td>Up to 3.5 times too high, or 22 % low</td>
+</tr>
+<tr>
+<td>Loss and current density after a self-heating solve</td>
+<td>Too high in hot copper. Loss 6.65 % high on a test with an 82 K rise</td>
+</tr>
+<tr>
+<td>Report's peak current density</td>
+<td>Changes with the mesh. It could move by -32 % to +7 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>The full list, with the evidence for each, is in <a href="https://github.com/anarthrous-eda/FYPA/blob/31298a6/docs/validation.md#known-limits">FYPA's validation document</a>.</p>
+</div>
+<a class="next" href="../../verification/">Back to the results <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#errors-to-allow-for">Errors to allow for</a><a href="#what-a-real-board-adds">What a real board adds</a><a href="#what-has-not-been-checked">What has not been checked</a><a href="#what-changed-after-v2-8-0">What changed after v2.8.0</a></nav>
+</div></main>
+<footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
+<span>FYPA v2.8.0</span>
+<a href="https://github.com/anarthrous-eda/FYPA/releases/latest">Download for Windows ↗</a></footer>
+<dialog aria-label="Search documentation">
+<div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg>
+<input type="search" id="query" aria-label="Search guides" placeholder="Search guides and tutorials" autofocus>
+<button id="close-search" aria-label="Close search">Esc</button></div>
+<div id="results"></div></dialog>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    var label = function () {
+      btn.setAttribute('aria-label', root.getAttribute('data-color') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+    label();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-color') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-color', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-color', e.matches ? 'dark' : 'light'); label(); }
+    });
+  })();
+</script><script>
+  /* Opened from disk (file://), a link to a folder shows a file listing rather
+     than the page: point such links at the folder's index.html. Online,
+     where the server does that itself, this does nothing. */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!/^([a-z]+:|#|\/\/)/i.test(h) && /\/$/.test(h)) a.setAttribute('href', h + 'index.html');
+    });
+  }
+</script>
+<script>
+document.querySelectorAll('.ba').forEach(function (ba) {
+  var r = ba.querySelector('input');
+  var set = function () { ba.style.setProperty('--pos', r.value + '%'); };
+  r.addEventListener('input', set); set();
+});
+document.querySelectorAll('[data-tabs]').forEach(function (root) {
+  var tabs = root.querySelectorAll('[role=tab]'), panels = root.querySelectorAll('[role=tabpanel]');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x, j) { x.setAttribute('aria-selected', i === j); panels[j].hidden = i !== j; });
+    });
+  });
+});
+</script>
+<script src="../../../../assets/docs/fypa/search.js"></script>
+<script src="../../../../assets/docs/docs.js"></script>
+</body></html>

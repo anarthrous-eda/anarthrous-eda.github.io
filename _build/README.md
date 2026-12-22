@@ -74,6 +74,31 @@ in both themes, including 988 mW, 2 m/s and 25 mm. Open a screenshot on
 a narrow screen and check that the highlights stay on the same controls
 in both the fitted and zoomed views.
 
+### Verification pages
+
+A product with `[[verification]]` entries in its catalogue gets a Verification
+section. The topic text is in `_docs/<product>/verification/`, and `index.md`
+is the landing page.
+
+- A fenced `case` block holds one comparison as TOML: the question, what it is
+  compared with, the table, the weak spot and the sources. `![Alt](fig:name)`
+  places a drawing from `verification.py`.
+- `figures.toml` holds figures used in more than one place: the FYPA revision,
+  the capacitor mountings and the via charts. Write `{{table.key}}` in Markdown
+  to use one. The product page reads the capacitor figures from it too. The
+  example layouts and the example board in `ac.md` are typed there, so update them
+  together.
+- `plots.json` holds data solved by FYPA. To refresh it, run
+  `_build/verification_data.py` with FYPA's own Python environment.
+- `check_figures.py` looks for each number in FYPA's validation page, test
+  code and studies. Run it after any edit. `--list` prints the source of each.
+
+      python _build/check_figures.py <FYPA folder> --list
+
+The figures describe the FYPA revision in `figures.toml`. When FYPA changes,
+run its `validate` command and scripts, update the figures and the revision
+together, then rebuild. Never write a result that has not been run.
+
 ### FYTA examples
 
 The example archives, interface captures and simulation plots correspond to

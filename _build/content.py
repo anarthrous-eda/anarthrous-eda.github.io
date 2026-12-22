@@ -3,6 +3,14 @@ direction. Everything here comes from the tools' READMEs, docs and validation
 pages; edit it here and rebuild with  python mockups/_src/build.py
 """
 
+import tomllib
+from pathlib import Path
+
+# FYPA's figures that are still being improved have one home, shared with its Verification pages.
+CHECKED = tomllib.loads((Path(__file__).resolve().parents[1] /
+                         "_docs/fypa/verification/figures.toml").read_text(encoding="utf-8"))
+CAPS = CHECKED["capacitor"]
+
 GH = "https://github.com/anarthrous-eda/"
 ACCESS = ("mailto:anarthrous@proton.me?subject=Early%20Access%20Request%20to%20FYSA"
           "&amp;body=GitHub%20username%3A%20")
@@ -66,7 +74,7 @@ SANDBOX = """
 TOOLS = {
     # ------------------------------------------------------------------ FYPA
     "fypa": dict(
-        docs="docs/",
+        docs="docs/", verify="docs/verification/",
         name="FYPA", role="Power Analyser", expansion="FEM Y-parameter Power Analyser",
         accent="#376C4B", bright="#5ec962", ramp=["#3b528b", "#21918c", "#5ec962", "#fde725"],
         mark="../assets/fypa-mark.png", icon="../assets/pa-icon.svg",
@@ -81,11 +89,13 @@ TOOLS = {
         formats=["Altium", "KiCad", "Gerber"],
         hero=("img/fypa-hero.png", "FYPA's 3D view of the voltage drop across the 2V5_SL plane of a 16-layer board", "real",
               "FYPA &mdash; voltage drop across the 2V5_SL plane in 3D, 16-layer board"),
-        stats=[("0.05 %", "DC trace resistance against the closed form"),
-               ("0.9 %", "bends, planes and vias at the default mesh"),
-               ("0.17 %", "plane-pair resonances, first six modes"),
-               ("3.5 %", "transfer impedance, 1 MHz to 2 GHz")],
-        stats_note="Worst error against closed-form answers, from FYPA's published validation.",
+        stats=[("0.49 %", "voltage drop in traces, bends, planes and vias, against formulas"),
+               ("1.85 %", "current density along a trace, against formulas; up to 5.08 % beside a small pad or hole"),
+               ("0.4 %", "busiest via of an array in 1 oz copper, against a 3D solver; up to 3.5 % low in 2 oz"),
+               ("3.5 %", "plane impedance from 1 MHz to 2 GHz, against a formula")],
+        stats_note=(f"Worst errors at FYPA's default settings, source code of {CHECKED['version']['date']}. "
+                    "Voltage between two pads 1 mm apart reads 2.30 % low. No bench measurement has been made yet. "
+                    '<a href="docs/verification/">See every check</a>'),
         pillars=[
             dict(k="DC &middot; Voltage drop", t="Every millivolt, on every layer",
                  b="A finite-element solve of the copper as drawn: planes, pours, traces and vias. "
@@ -144,20 +154,27 @@ TOOLS = {
               ("# headless: readiness report, then solve", ""),
               ("python FYPA.py load", "Board.PrjPcb"),
               ("python FYPA.py solve", "Board.PrjPcb out.pkl")],
-        vtable=dict(cols=["Case", "Reference", "FYPA", "Exact", "Error"], rows=[
-            ["Straight trace, 0.15 &times; 18 mm", "R = R<sub>s</sub>&middot;L/W", "57.6518 m&Omega;", "57.6230 m&Omega;", "+0.05 %"],
-            ["Right-angle bend, 1 mm trace", "Conformal map", "11.3003 m&Omega;", "11.3127 m&Omega;", "&minus;0.11 %"],
-            ["Spreading from a 0.3 mm via", "Log spreading", "0.3134 m&Omega;", "0.3162 m&Omega;", "&minus;0.91 %"],
-            ["Plane cavity mode (1,0)", "Rectangular cavity", "722.78 MHz", "722.86 MHz", "&minus;0.01 %"],
-            ["Plane cavity mode (3,0)", "Rectangular cavity", "2164.90 MHz", "2168.59 MHz", "&minus;0.17 %"]]),
+        vtable=dict(label="Against formulas and other solvers",
+                    cols=["Case", "Compared with", "FYPA", "Expected", "Error"], rows=[
+            ["Straight trace, 0.15 &times; 18 mm", "Formula, R<sub>s</sub>&middot;L/W", "57.6518 m&Omega;", "57.6230 m&Omega;", "+0.05 %"],
+            ["Right-angle bend, 1 mm trace", "Formula, conformal map", "11.3003 m&Omega;", "11.3127 m&Omega;", "&minus;0.11 %"],
+            ["Spreading from a 0.3 mm via", "Formula, log spreading", "0.3160 m&Omega;", "0.3162 m&Omega;", "&minus;0.06 %"],
+            ["Plane resonance, sixth mode", "Formula, cavity", "2164.90 MHz", "2168.59 MHz", "&minus;0.17 %"],
+            ["Thermal relief", "FEMM", "1.75349 sq", "1.77833 sq", "&minus;1.40 %"],
+            ["Busiest of 25 vias, 2 oz", "Elmer, 3D", "0.07532 A", "0.07802 A", "&minus;3.46 %"],
+            ["Capacitor mounting, worst of " + CAPS["count"], "FastHenry", CAPS["worst_fypa"].replace(" ", "&nbsp;"),
+             CAPS["worst_fasthenry"].replace(" ", "&nbsp;"), "+" + CAPS["worst_high"]]]),
         vimg=("img/fypa-validation.png", "FYPA's plane solve over the closed-form cavity, 1 MHz to 2 GHz."),
-        limits=["A design aid: check its results against measurement.",
+        limits=["No bench measurement has been made yet. FYPA is a design aid: check what matters on hardware.",
+                "A component pad has no resistance of its own, so a short feed to a pad shows too little drop.",
+                "In 2 oz copper on a thin board the busiest via of an array reads 1.2 to 3.5 % low.",
+                f"Capacitor mounting inductance reads up to {CAPS['board_low']} low or {CAPS['worst_high']} high.",
                 "AC analysis needs an Altium or KiCad design; Gerber is DC only.",
                 "The IC's package and die capacitance aren't modelled; they take over at the highest frequencies.",
                 "Windows build; on Linux and macOS, run it from source."],
         faq=[("What does it cost?", "Nothing. FYPA is free and open source under the AGPL-3.0."),
              ("Do I need Altium installed?", "No. FYPA reads Altium and KiCad files itself."),
-             ("How accurate is it?", "Within 1 % of closed-form answers for DC and 3.5 % for plane impedance. The validation page has every case.")],
+             ("How accurate is it?", "Voltage drop is within 0.49 % of formulas for traces, bends, planes and vias. Harder cases are further out. The Verification pages list them all.")],
     ),
 
     # ------------------------------------------------------------------ FYSA

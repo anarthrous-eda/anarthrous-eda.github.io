@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en-GB" style="--accent:#376C4B;--accent-hi:#90d5aa;--bright:#5ec962;--r1:#3b528b;--r2:#21918c;--r3:#5ec962;--r4:#fde725;--ramp:linear-gradient(90deg,#3b528b,#21918c,#5ec962,#fde725);--ramp-text:linear-gradient(90deg,#21918c,#5ec962,#fde725);">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regulators, heat and What-If · FYPA documentation</title>
+<meta name="description" content="One small check for each of the other features, most of them simple enough to redo by hand.">
+<link rel="icon" href="../../../../assets/pa-icon.svg" type="image/svg+xml">
+
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-color', dark ? 'dark' : 'light');
+  })();
+</script>
+<style>/* before / after */
+.ba{position:relative;overflow:hidden;user-select:none;line-height:0;border-radius:inherit}
+.ba>img,.ba-before img{display:block;width:100%;height:auto}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-before img{width:100%;height:100%}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}
+.ba-handle span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.ba-handle span::before{content:"\2039\00a0\203A";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 20px/1 system-ui;color:#111}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-tag{position:absolute;bottom:14px;font:600 12px/1 Inter,"Segoe UI",system-ui;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px}
+
+html[data-color="dark"]{--paper:#2a2b2f;--card:#323438;--ink:#ecebe6;--muted:#adaaa3;--line:#45474d;--tx-accent:var(--accent-hi);--hl:color-mix(in srgb,var(--accent-hi) 30%,transparent)}
+html[data-color="dark"] .pill{background:#3c3e43;color:#c6c3bb}
+html[data-color="dark"] .pill.released{background:#33473a;color:#a6dcb2}
+html[data-color="dark"] .pill.pre{background:#4a3d30;color:#f3c18a}
+html[data-color="dark"] .pill.early{background:#333e57;color:#bccafc}
+a.pill.version{text-decoration:none;font-variant-numeric:tabular-nums}
+a.pill.version:hover{color:var(--ink)}
+.pill.version[hidden]{display:none}
+.spec dd.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html[data-color="dark"] .fig .img,html[data-color="dark"] .feat .vis,html[data-color="dark"] .compare .vis{background:#1f2023}
+html[data-color="dark"] .vfig{background:#1f2023;border-color:var(--line)}
+html[data-color="dark"] .vfig img{filter:invert(.88) hue-rotate(180deg) saturate(1.3)}
+html[data-color="dark"] .btn.ghost{border-color:#6a6c72}
+html[data-color="dark"] .code{background:#1c1d20;border-color:var(--line)}
+html[data-color="dark"] table.v th{border-bottom-color:#73757b}
+html[data-color="dark"] .nav{background:rgba(42,43,47,.94);backdrop-filter:blur(10px)}
+html[data-color="dark"] .cta .btn{color:#121418}
+html[data-color="dark"] .cta .btn.ghost{color:#fff}
+html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display:none!important}
+.theme-toggle{width:38px;height:38px;flex:none;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.theme-toggle:hover{color:var(--ink);border-color:var(--ink)}
+.theme-toggle:focus-visible{outline:2px solid var(--tx-accent);outline-offset:2px}
+.theme-toggle svg{width:18px;height:18px}
+</style>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css">
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"></div><div class="wrap mast">
+<a class="identity" href="../../../" aria-label="FYPA overview">
+<img class="gem" src="../../../../assets/copperhead-gem.svg" alt="">
+<img class="on-light" src="../../../../assets/fypa-wordmark.png" alt="FYPA">
+<img class="on-dark" src="../../../../assets/fypa-wordmark-dark.png" alt="FYPA"></a>
+<a href="../../" class="brand">Documentation</a>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/">Tutorials</a><a href="../../guide/">User guide</a><a href="../../verification/" aria-current="page">Verification</a></nav>
+<button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg><span>Search</span>
+<kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
+<main id="main" class="wrap"><div class="reader">
+<nav class="side" aria-label="Verification"><span class="category">Results</span><a href="../../verification/">How accurate is FYPA?</a><span class="category">DC results</span><a href="../../verification/voltage-drop/">Voltage drop</a><a href="../../verification/current-density/">Current density</a><a href="../../verification/via-current/">Via current</a><a href="../../verification/vias-in-3d/">Vias in true 3D</a><span class="category">Geometry, AC and more</span><a href="../../verification/geometry/">Copper against Altium</a><a href="../../verification/ac/">Impedance and capacitors</a><a aria-current="page" href="../../verification/other-features/">Regulators, heat and What-If</a><span class="category">Your own checks</span><a href="../../verification/self-check/">The self-check on every board</a><a href="../../verification/check-it-yourself/">Check it yourself</a><a href="../../verification/known-limits/">Known limits</a></nav>
+<article class="verification"><a class="back" href="../../verification/">← Verification</a>
+<h1>Regulators, heat and What-If</h1><p class="summary">One small check for each of the other features, most of them simple enough to redo by hand.</p>
+<details class="mobile-toc"><summary>On this page</summary><a href="#regulators-and-diodes">Regulators and diodes</a><a href="#remote-sense">Remote sense</a><a href="#self-heating">Self-heating</a><a href="#what-if-and-worst-case">What-If and worst case</a></details>
+<div class="prose"><p>Every other feature that changes a DC result has one small check. Each board goes through the same steps as a real design where the feature allows it.</p>
+<p>These are lighter evidence than the rest of this section. They show that a feature does what it says. They do not show that a real regulator, diode or fan behaves as you described it.</p>
+<h2 id="regulators-and-diodes">Regulators and diodes</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>By hand</th>
+<th>FYPA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Buck, 12 V to 5 V at 85 %, input current</td>
+<td>5 × 1.505 / (12 × 0.85) = 0.7377 A</td>
+<td>0.7377 A</td>
+</tr>
+<tr>
+<td>LDO input current, 5 mA used by the part</td>
+<td>0.5 + 0.005 = 0.5050 A</td>
+<td>0.5050 A</td>
+</tr>
+<tr>
+<td>Inverter, 5 V to -15 V, input current</td>
+<td>15 × 0.2 / (5 × 0.85) = 0.7059 A</td>
+<td>0.7059 A</td>
+</tr>
+<tr>
+<td>Two-phase buck at 10 A, each inductor</td>
+<td>10 / 2 = 5 A</td>
+<td>5.0000 A</td>
+</tr>
+<tr>
+<td>0.1 Ω series part at 2 A</td>
+<td>0.1 × 2 = 0.2000 V</td>
+<td>0.2000 V</td>
+</tr>
+<tr>
+<td>Diode, 0.45 V and 0.05 Ω at 2 A</td>
+<td>0.45 + 0.05 × 2 = 0.5500 V</td>
+<td>0.5500 V</td>
+</tr>
+</tbody>
+</table></div>
+<p>All of these agree to better than one part in a million. You can redo each one with a calculator.</p>
+<h2 id="remote-sense">Remote sense</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>By hand</th>
+<th>FYPA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Voltage at the sensed load</td>
+<td>5 V</td>
+<td>5.0000 V</td>
+</tr>
+<tr>
+<td>Extra voltage at the source to make up the drop</td>
+<td>34.574 mV</td>
+<td>34.576 mV</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="self-heating">Self-heating</h2>
+<section class="case no-fig">
+<div class="case-body"><h3>A strip warmed by its own current</h3>
+<p class="case-ref"><span class="kind">Formula</span> Heat made equals heat lost. A 2 A strip with cooling of 20 W/(m² K).</p>
+<div class="case-table"><div class="table-scroll"><table>
+<thead><tr><th scope="col"></th><th scope="col">Expected</th><th scope="col">FYPA</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">Temperature rise</th><td>26.51 K</td><td>26.62 K</td><td>+0.43 %</td></tr><tr><th scope="row">Resistance when hot</th><td>26.246 mΩ</td><td>26.246 mΩ</td><td>0.00 %</td></tr></tbody></table></div></div>
+<p class="case-plain">Hot copper resists more, which makes more heat. FYPA finds where the two settle. The cooling figure is yours to choose, and matters more than this error.</p>
+<p class="case-src">Default mesh. This tests local cooling, not heat spreading through the board. Source: <a href="https://github.com/anarthrous-eda/FYPA/blob/31298a6/docs/validation.md#the-rest-of-fypa-one-check-each">docs/validation.md</a></p></div></section>
+<h2 id="what-if-and-worst-case">What-If and worst case</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>By hand</th>
+<th>FYPA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Top copper from 1 oz to 2 oz, drop in a strip</td>
+<td>× 0.5</td>
+<td>× 0.5000</td>
+</tr>
+<tr>
+<td>Board at 85 °C instead of 20 °C, drop in a strip</td>
+<td>1 + 0.00393 × 65 = × 1.2554</td>
+<td>× 1.2554</td>
+</tr>
+<tr>
+<td>Via plating from 25 to 35 µm, barrel resistance</td>
+<td>× 0.7576</td>
+<td>× 0.7576</td>
+</tr>
+<tr>
+<td>Lowest voltage with a 5 V ± 5 % supply</td>
+<td>4.5812 V, lowest of four full solves</td>
+<td>4.5812 V</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="https://github.com/anarthrous-eda/FYPA/blob/31298a6/docs/validation.md#the-rest-of-fypa-one-check-each">source table</a> lists every row. It does not cover gate drivers, motor inverters, buck-boost stages, multi-channel regulators or heat spreading through the board.</p>
+</div>
+<a class="next" href="../../verification/self-check/">The self-check on every board <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#regulators-and-diodes">Regulators and diodes</a><a href="#remote-sense">Remote sense</a><a href="#self-heating">Self-heating</a><a href="#what-if-and-worst-case">What-If and worst case</a></nav>
+</div></main>
+<footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
+<span>FYPA v2.8.0</span>
+<a href="https://github.com/anarthrous-eda/FYPA/releases/latest">Download for Windows ↗</a></footer>
+<dialog aria-label="Search documentation">
+<div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg>
+<input type="search" id="query" aria-label="Search guides" placeholder="Search guides and tutorials" autofocus>
+<button id="close-search" aria-label="Close search">Esc</button></div>
+<div id="results"></div></dialog>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    var label = function () {
+      btn.setAttribute('aria-label', root.getAttribute('data-color') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+    label();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-color') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-color', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-color', e.matches ? 'dark' : 'light'); label(); }
+    });
+  })();
+</script><script>
+  /* Opened from disk (file://), a link to a folder shows a file listing rather
+     than the page: point such links at the folder's index.html. Online,
+     where the server does that itself, this does nothing. */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!/^([a-z]+:|#|\/\/)/i.test(h) && /\/$/.test(h)) a.setAttribute('href', h + 'index.html');
+    });
+  }
+</script>
+<script>
+document.querySelectorAll('.ba').forEach(function (ba) {
+  var r = ba.querySelector('input');
+  var set = function () { ba.style.setProperty('--pos', r.value + '%'); };
+  r.addEventListener('input', set); set();
+});
+document.querySelectorAll('[data-tabs]').forEach(function (root) {
+  var tabs = root.querySelectorAll('[role=tab]'), panels = root.querySelectorAll('[role=tabpanel]');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x, j) { x.setAttribute('aria-selected', i === j); panels[j].hidden = i !== j; });
+    });
+  });
+});
+</script>
+<script src="../../../../assets/docs/fypa/search.js"></script>
+<script src="../../../../assets/docs/docs.js"></script>
+</body></html>

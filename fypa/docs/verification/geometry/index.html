@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en-GB" style="--accent:#376C4B;--accent-hi:#90d5aa;--bright:#5ec962;--r1:#3b528b;--r2:#21918c;--r3:#5ec962;--r4:#fde725;--ramp:linear-gradient(90deg,#3b528b,#21918c,#5ec962,#fde725);--ramp-text:linear-gradient(90deg,#21918c,#5ec962,#fde725);">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copper against Altium · FYPA documentation</title>
+<meta name="description" content="Lay FYPA&#x27;s copper over the Gerber files that Altium writes for the same board.">
+<link rel="icon" href="../../../../assets/pa-icon.svg" type="image/svg+xml">
+
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-color', dark ? 'dark' : 'light');
+  })();
+</script>
+<style>/* before / after */
+.ba{position:relative;overflow:hidden;user-select:none;line-height:0;border-radius:inherit}
+.ba>img,.ba-before img{display:block;width:100%;height:auto}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-before img{width:100%;height:100%}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}
+.ba-handle span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.ba-handle span::before{content:"\2039\00a0\203A";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 20px/1 system-ui;color:#111}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-tag{position:absolute;bottom:14px;font:600 12px/1 Inter,"Segoe UI",system-ui;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px}
+
+html[data-color="dark"]{--paper:#2a2b2f;--card:#323438;--ink:#ecebe6;--muted:#adaaa3;--line:#45474d;--tx-accent:var(--accent-hi);--hl:color-mix(in srgb,var(--accent-hi) 30%,transparent)}
+html[data-color="dark"] .pill{background:#3c3e43;color:#c6c3bb}
+html[data-color="dark"] .pill.released{background:#33473a;color:#a6dcb2}
+html[data-color="dark"] .pill.pre{background:#4a3d30;color:#f3c18a}
+html[data-color="dark"] .pill.early{background:#333e57;color:#bccafc}
+a.pill.version{text-decoration:none;font-variant-numeric:tabular-nums}
+a.pill.version:hover{color:var(--ink)}
+.pill.version[hidden]{display:none}
+.spec dd.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html[data-color="dark"] .fig .img,html[data-color="dark"] .feat .vis,html[data-color="dark"] .compare .vis{background:#1f2023}
+html[data-color="dark"] .vfig{background:#1f2023;border-color:var(--line)}
+html[data-color="dark"] .vfig img{filter:invert(.88) hue-rotate(180deg) saturate(1.3)}
+html[data-color="dark"] .btn.ghost{border-color:#6a6c72}
+html[data-color="dark"] .code{background:#1c1d20;border-color:var(--line)}
+html[data-color="dark"] table.v th{border-bottom-color:#73757b}
+html[data-color="dark"] .nav{background:rgba(42,43,47,.94);backdrop-filter:blur(10px)}
+html[data-color="dark"] .cta .btn{color:#121418}
+html[data-color="dark"] .cta .btn.ghost{color:#fff}
+html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display:none!important}
+.theme-toggle{width:38px;height:38px;flex:none;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.theme-toggle:hover{color:var(--ink);border-color:var(--ink)}
+.theme-toggle:focus-visible{outline:2px solid var(--tx-accent);outline-offset:2px}
+.theme-toggle svg{width:18px;height:18px}
+</style>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css">
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"></div><div class="wrap mast">
+<a class="identity" href="../../../" aria-label="FYPA overview">
+<img class="gem" src="../../../../assets/copperhead-gem.svg" alt="">
+<img class="on-light" src="../../../../assets/fypa-wordmark.png" alt="FYPA">
+<img class="on-dark" src="../../../../assets/fypa-wordmark-dark.png" alt="FYPA"></a>
+<a href="../../" class="brand">Documentation</a>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/">Tutorials</a><a href="../../guide/">User guide</a><a href="../../verification/" aria-current="page">Verification</a></nav>
+<button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg><span>Search</span>
+<kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
+<main id="main" class="wrap"><div class="reader">
+<nav class="side" aria-label="Verification"><span class="category">Results</span><a href="../../verification/">How accurate is FYPA?</a><span class="category">DC results</span><a href="../../verification/voltage-drop/">Voltage drop</a><a href="../../verification/current-density/">Current density</a><a href="../../verification/via-current/">Via current</a><a href="../../verification/vias-in-3d/">Vias in true 3D</a><span class="category">Geometry, AC and more</span><a aria-current="page" href="../../verification/geometry/">Copper against Altium</a><a href="../../verification/ac/">Impedance and capacitors</a><a href="../../verification/other-features/">Regulators, heat and What-If</a><span class="category">Your own checks</span><a href="../../verification/self-check/">The self-check on every board</a><a href="../../verification/check-it-yourself/">Check it yourself</a><a href="../../verification/known-limits/">Known limits</a></nav>
+<article class="verification"><a class="back" href="../../verification/">← Verification</a>
+<h1>Copper against Altium</h1><p class="summary">Lay FYPA&#x27;s copper over the Gerber files that Altium writes for the same board.</p>
+<details class="mobile-toc"><summary>On this page</summary><a href="#copper-outlines">Copper outlines</a><a href="#the-same-board-by-two-routes">The same board by two routes</a><a href="#what-is-not-covered">What is not covered</a></details>
+<div class="prose"><p>A solver can only be right if it is given the right copper. FYPA reads Altium's file directly, so its copper was compared with the Gerber files that Altium itself writes for the same board.</p>
+<figure class="chart"><svg class="draw" viewBox="0 0 400 223.47" role="img" aria-label="The Top copper of the Altium Sandbox as FYPA builds it, on the board revision used for this comparison."><path class="cu" d="M7.1 217.3L7.0 217.0L7.1 216.7L7.4 216.5L7.8 216.7L7.9 217.0L7.8 217.3L7.4 217.5ZM63.1 217.3L63.0 217.0L63.1 216.7L63.5 216.5L63.8 216.7L63.9 217.0L63.8 217.3L63.5 217.5ZM185.2 214.9L184.9 214.1L185.2 213.3L186.1 212.9L186.9 213.3L187.3 214.1L186.9 214.9L186.1 215.3ZM6.9 202.8L6.6 202.4L6.6 201.7L6.9 201.3L7.4 201.1L63.5 201.1L64.1 201.4L64.4 202.1L64.1 202.7L63.5 203.0L7.4 203.0ZM7.1 172.5L7.0 172.2L7.1 171.8L7.4 171.7L7.8 171.8L7.9 172.2L7.8 172.5L7.4 172.7ZM63.1 172.5L63.0 172.2L63.1 171.8L63.5 171.7L63.8 171.8L63.9 172.2L63.8 172.5L63.5 172.7ZM31.9 160.3L30.0 159.4L28.3 158.3L26.8 156.9L25.6 155.2L24.7 153.4L24.1 151.4L23.8 149.4L23.9 147.3L24.3 145.3L25.1 143.4L26.0 141.9L24.6 140.9L22.8 140.2L20.9 139.7L19.0 139.5L17.0 139.7L15.1 140.1L13.3 140.8L11.6 141.8L10.2 143.1L8.9 144.6L8.0 146.0L7.3 147.5L6.8 149.0L6.5 150.7L6.5 152.3L6.7 154.0L7.0 155.6L7.5 156.8L7.9 157.2L7.8 157.6L7.4 157.7L7.0 157.4L7.1 157.0L6.6 155.7L6.2 154.1L6.0 152.4L6.1 150.7L6.3 149.0L6.8 147.3L7.6 145.7L8.5 144.3L9.8 142.8L11.4 141.4L13.1 140.4L15.0 139.7L17.0 139.2L19.0 139.1L21.0 139.2L23.0 139.7L24.8 140.5L26.5 141.6L26.6 141.9L25.5 143.6L24.8 145.4L24.4 147.4L24.3 149.4L24.5 151.3L25.1 153.2L26.0 155.0L27.2 156.6L28.6 157.9L30.2 159.1L32.0 159.9L34.0 160.4L35.9 160.5L37.9 160.4L39.8 159.9L41.6 159.1L43.2 158.0L44.6 156.6L44.8 154.9L45.3 153.0L46.3 151.4L47.4 150.0L49.0 148.8L50.6 147.9L52.4 147.4L54.3 147.3L56.2 147.5L58.0 148.1L59.6 149.1L61.0 150.3L62.2 151.8L63.0 153.5L63.4 155.4L63.5 156.8L63.8 156.9L63.9 157.2L63.6 157.7L63.3 157.7L63.1 157.5L62.9 155.4L62.5 153.7L61.7 152.1L60.7 150.6L59.3 149.4L57.8 148.5L56.1 148.0L54.3 147.7L52.5 147.9L50.8 148.4L49.2 149.2L47.8 150.3L46.6 151.7L45.8 153.2L45.3 155.0L45.0 156.9L43.5 158.3L41.9 159.5L39.9 160.3L38.0 160.8L35.9 161.0L33.9 160.8ZM7.0 135.1L7.0 134.7L7.2 134.4L7.5 134.4L7.8 134.6L7.9 134.9L7.7 135.2L7.3 135.3ZM193.8 135.1L193.7 134.7L193.9 134.4L194.3 134.4L194.6 134.6L194.6 134.9L194.4 135.2L194.1 135.3ZM7.3 120.3L7.0 119.9L7.1 119.6L7.4 119.4L7.4 110.6L194.2 110.6L194.2 119.4L194.5 119.6L194.6 119.9L194.5 120.2L194.2 120.4L194.2 129.2L7.4 129.2L7.4 120.4ZM7.1 97.8L7.0 97.5L7.1 97.2L7.4 97.0L7.8 97.2L7.9 97.5L7.8 97.8L7.4 98.0ZM25.8 97.8L25.6 97.5L25.8 97.2L26.1 97.0L26.4 97.2L26.6 97.5L26.4 97.8L26.1 98.0ZM7.4 83.0L7.0 82.7L7.0 82.5L7.1 82.2L7.4 82.1L7.4 81.6L26.1 81.6L26.1 82.1L26.4 82.2L26.6 82.5L26.4 82.9L26.1 83.0L26.1 83.5L7.4 83.5ZM7.1 60.5L7.0 60.1L7.1 59.8L7.4 59.7L7.8 59.8L7.9 60.1L7.8 60.5L7.4 60.6ZM100.5 60.5L100.3 60.1L100.5 59.8L100.8 59.7L101.1 59.8L101.3 60.1L101.1 60.5L100.8 60.6ZM7.4 45.7L7.0 45.4L7.0 45.1L7.1 44.9L7.4 44.7L7.4 44.3L100.8 44.3L100.8 44.7L101.1 44.9L101.3 45.2L101.1 45.5L100.8 45.7L100.8 46.1L7.4 46.1ZM7.0 23.0L7.0 22.7L7.2 22.4L7.5 22.3L7.8 22.5L7.9 22.9L7.7 23.2L7.3 23.2ZM7.2 8.2L7.0 7.8L7.1 7.5L7.4 7.4L7.4 6.9L194.2 6.9L194.2 7.4L194.5 7.5L194.6 7.8L194.5 8.2L194.2 8.3L194.2 8.8L7.4 8.8L7.4 8.3ZM212.5 217.3L212.4 217.0L212.5 216.7L212.9 216.5L213.2 216.7L213.3 217.0L213.2 217.3L212.9 217.5ZM231.2 217.3L231.1 217.0L231.2 216.7L231.5 216.5L231.9 216.7L232.0 217.0L231.9 217.3L231.5 217.5ZM268.5 209.9L268.4 209.5L268.5 209.2L268.9 209.1L269.2 209.2L269.3 209.5L269.2 209.9L268.9 210.0ZM324.6 209.9L324.4 209.5L324.6 209.2L324.9 209.1L325.2 209.2L325.4 209.5L325.2 209.9L324.9 210.0ZM215.5 195.5L234.7 195.5L232.8 198.8L232.8 203.8L214.3 203.8L212.9 205.2L209.4 201.7L211.6 201.1L211.3 199.7ZM328.6 198.3L267.0 198.3L267.0 190.9L328.6 190.9ZM369.4 168.8L369.3 168.4L369.4 168.1L369.7 168.0L370.1 168.1L370.2 168.4L370.1 168.8L369.7 168.9ZM391.7 168.7L391.7 168.4L391.9 168.1L392.2 168.0L392.5 168.2L392.6 168.5L392.4 168.8L392.0 168.9ZM268.5 153.8L268.4 153.4L268.6 153.1L269.0 153.1L269.3 153.2L269.3 153.6L269.1 153.9L268.8 154.0ZM324.6 153.8L324.4 153.5L324.6 153.2L324.9 153.0L325.2 153.2L325.4 153.5L325.2 153.8L324.9 154.0ZM368.7 155.1L368.0 154.2L367.9 153.1L368.4 152.2L369.0 151.8L369.7 151.6L392.1 151.6L392.8 151.8L393.5 152.2L393.9 152.8L394.0 153.5L393.9 154.2L393.5 154.8L392.8 155.2L392.1 155.4L369.7 155.4ZM268.9 139.0L268.5 138.8L268.4 138.5L268.5 138.2L268.9 138.1L268.9 137.6L287.6 137.6L287.6 139.5L268.9 139.5ZM324.9 138.1L325.2 138.2L325.4 138.6L325.2 138.9L324.9 139.0L324.9 139.5L306.2 139.5L306.2 137.6L324.9 137.6ZM378.1 100.3L377.9 99.9L378.1 99.6L378.4 99.5L378.7 99.6L378.8 99.9L378.7 100.3L378.4 100.4ZM342.4 102.5L337.5 100.7L335.2 99.6L332.9 98.3L328.7 95.2L326.8 93.5L323.3 89.6L320.4 85.3L319.2 83.0L317.2 78.1L315.9 73.1L315.6 70.5L315.4 67.9L315.6 62.7L315.9 60.1L317.2 55.1L319.2 50.2L320.4 47.9L323.3 43.6L326.8 39.7L328.7 38.0L330.7 36.4L335.2 33.6L337.5 32.5L342.4 30.7L344.9 30.1L350.1 29.4L355.3 29.4L360.5 30.1L363.0 30.7L367.9 32.5L372.5 34.9L374.6 36.4L378.6 39.7L380.4 41.6L382.1 43.6L385.0 47.9L386.3 50.2L388.2 55.1L389.4 60.1L389.8 62.7L390.0 65.3L389.8 70.5L389.4 73.1L388.2 78.1L386.3 83.0L385.0 85.3L382.1 89.6L378.6 93.5L376.7 95.2L372.5 98.3L370.2 99.6L367.9 100.7L363.0 102.5L360.5 103.1L355.3 103.8L350.1 103.8L344.9 103.1ZM242.8 61.0L239.1 59.7L236.8 58.6L233.5 56.4L229.6 53.0L227.9 51.0L225.8 47.7L224.1 44.2L222.7 39.2L222.2 35.3L222.2 32.7L223.0 27.5L224.1 23.8L225.2 21.4L227.9 17.0L229.6 15.0L232.5 12.3L236.8 9.4L239.1 8.3L242.8 7.0L247.9 6.1L251.8 6.0L255.7 6.5L258.2 7.2L263.1 9.1L265.3 10.4L268.5 12.8L272.1 16.5L274.3 19.7L275.5 22.0L276.9 25.6L278.0 30.7L278.2 33.3L278.0 37.2L276.9 42.3L275.5 46.0L273.6 49.4L272.1 51.5L268.5 55.2L265.3 57.6L263.1 58.9L258.2 60.8L255.7 61.4L251.8 61.9L246.6 61.8ZM255.4 41.7L257.3 40.0L258.7 37.8L259.2 36.6L259.5 34.0L259.4 32.7L259.2 31.4L258.1 29.1L256.4 27.1L254.3 25.6L253.1 25.1L250.5 24.7L249.2 24.7L247.9 25.0L245.6 25.9L243.5 27.5L242.7 28.5L242.0 29.6L241.1 32.1L240.9 34.6L241.1 35.9L242.0 38.4L243.5 40.5L244.5 41.3L245.6 42.1L247.9 43.0L250.5 43.3L251.8 43.2L254.3 42.4ZM331.8 24.3L331.7 23.9L331.9 23.6L332.3 23.6L332.6 23.8L332.6 24.1L332.4 24.4L332.1 24.5ZM193.8 23.0L193.7 22.7L193.9 22.4L194.3 22.3L194.6 22.5L194.6 22.9L194.4 23.2L194.1 23.2Z" fill-rule="evenodd"></path></svg><figcaption>The Top copper of the Altium Sandbox as FYPA builds it, on the board revision used for this comparison.</figcaption></figure>
+<h2 id="copper-outlines">Copper outlines</h2>
+<section class="case no-fig">
+<div class="case-body"><h3>FYPA&#x27;s copper laid over Altium&#x27;s</h3>
+<p class="case-ref"><span class="kind">Altium&#x27;s own output</span> Gerbers written by Altium for the Sandbox. Areas of every pour, track and pad on the layer.</p>
+<div class="case-table"><div class="table-scroll"><table>
+<thead><tr><th scope="col"></th><th scope="col">Altium</th><th scope="col">FYPA</th><th scope="col">Difference</th></tr></thead><tbody><tr><th scope="row">Top</th><td>3325.9635 mm²</td><td>3325.9948 mm²</td><td>0.0031 %</td></tr><tr><th scope="row">Bottom</th><td>31192.0246 mm²</td><td>31192.0250 mm²</td><td>0.0000 %</td></tr></tbody></table></div></div>
+<p class="case-plain">The difference is the area covered by one but not the other, so errors cannot cancel out.</p>
+<p class="case-src">Curves drawn finely on both sides, so that only real differences are left. Source: <a href="https://github.com/anarthrous-eda/FYPA/blob/31298a6/docs/validation.md#geometry-against-altiums-gerbers">docs/validation.md</a></p></div></section>
+<figure class="chart"><svg class="draw" viewBox="0 0 400 126" role="img" aria-label="The furthest any edge is out of place. The last bar is a test of the test: copper moved on purpose is caught."><rect class="value" x="156" y="12" width="21.6" height="14" rx="0"></rect><text class="label" x="146" y="23" text-anchor="end">Worst edge, Top</text><text class="label strong" x="184.6" y="23" text-anchor="start">1.8 µm</text><rect class="limit" x="156" y="42" width="120" height="14" rx="0"></rect><text class="label" x="146" y="53" text-anchor="end">Pass mark</text><text class="label strong" x="283" y="53" text-anchor="start">10 µm</text><rect class="value soft" x="156" y="72" width="180" height="14" rx="0"></rect><text class="label" x="146" y="83" text-anchor="end">Deliberate 15 µm shift</text><text class="label strong" x="343" y="83" text-anchor="start">15 µm</text><line class="axis" x1="156" y1="6" x2="156" y2="92"></line><text class="label" x="200" y="116" text-anchor="middle">How far FYPA&#x27;s copper edge is from Altium&#x27;s</text></svg><figcaption>The furthest any edge is out of place. The last bar is a test of the test: copper moved on purpose is caught.</figcaption></figure>
+<p>The same comparison on the KiCad Sandbox, against the Gerbers KiCad writes, gives 0.0073 % on the front and 0.0000 % on the back. No edge is out by more than 0.5 µm.</p>
+<p>At FYPA's normal settings a curve is drawn as short straight lines. That can move an edge by up to 20 µm and costs 0.1 % of the Top layer's area. It changes the resistance of a route made mostly of arcs by about 0.2 %.</p>
+<h2 id="the-same-board-by-two-routes">The same board by two routes</h2>
+<p>FYPA can open the Altium project or the Gerber files. Both routes should give the same resistance.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Test copper</th>
+<th>From Altium</th>
+<th>From Gerber</th>
+<th>Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strip, 1 mm × 100 mm</td>
+<td>47.1166 mΩ</td>
+<td>47.1166 mΩ</td>
+<td>0.000 %</td>
+</tr>
+<tr>
+<td>Strip, 10 mm × 100 mm</td>
+<td>5.2718 mΩ</td>
+<td>5.2718 mΩ</td>
+<td>+0.001 %</td>
+</tr>
+<tr>
+<td>Two layers and two vias</td>
+<td>15.0173 mΩ</td>
+<td>15.0173 mΩ</td>
+<td>0.000 %</td>
+</tr>
+<tr>
+<td>Chain of arcs</td>
+<td>97.5691 mΩ</td>
+<td>97.5743 mΩ</td>
+<td>+0.005 %</td>
+</tr>
+<tr>
+<td>GND pour, furthest pads</td>
+<td>1.6362 mΩ</td>
+<td>1.6362 mΩ</td>
+<td>0.000 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>This shows the two importers agree. The solver is the same for both, so it does not test the solver.</p>
+<h2 id="what-is-not-covered">What is not covered</h2>
+<ul>
+<li><strong>Two boards, outer layers only.</strong> The Altium Gerbers are of an earlier revision, made before the Sandbox had internal planes and its extra test copper. The planes and the drill files have not been compared.</li>
+<li><strong>Negative plane Gerbers</strong> import with an outline that is slightly too large. Altium and KiCad projects are not affected.</li>
+</ul>
+</div>
+<a class="next" href="../../verification/ac/">Impedance and capacitors <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#copper-outlines">Copper outlines</a><a href="#the-same-board-by-two-routes">The same board by two routes</a><a href="#what-is-not-covered">What is not covered</a></nav>
+</div></main>
+<footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
+<span>FYPA v2.8.0</span>
+<a href="https://github.com/anarthrous-eda/FYPA/releases/latest">Download for Windows ↗</a></footer>
+<dialog aria-label="Search documentation">
+<div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg>
+<input type="search" id="query" aria-label="Search guides" placeholder="Search guides and tutorials" autofocus>
+<button id="close-search" aria-label="Close search">Esc</button></div>
+<div id="results"></div></dialog>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    var label = function () {
+      btn.setAttribute('aria-label', root.getAttribute('data-color') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+    label();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-color') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-color', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-color', e.matches ? 'dark' : 'light'); label(); }
+    });
+  })();
+</script><script>
+  /* Opened from disk (file://), a link to a folder shows a file listing rather
+     than the page: point such links at the folder's index.html. Online,
+     where the server does that itself, this does nothing. */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!/^([a-z]+:|#|\/\/)/i.test(h) && /\/$/.test(h)) a.setAttribute('href', h + 'index.html');
+    });
+  }
+</script>
+<script>
+document.querySelectorAll('.ba').forEach(function (ba) {
+  var r = ba.querySelector('input');
+  var set = function () { ba.style.setProperty('--pos', r.value + '%'); };
+  r.addEventListener('input', set); set();
+});
+document.querySelectorAll('[data-tabs]').forEach(function (root) {
+  var tabs = root.querySelectorAll('[role=tab]'), panels = root.querySelectorAll('[role=tabpanel]');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x, j) { x.setAttribute('aria-selected', i === j); panels[j].hidden = i !== j; });
+    });
+  });
+});
+</script>
+<script src="../../../../assets/docs/fypa/search.js"></script>
+<script src="../../../../assets/docs/docs.js"></script>
+</body></html>
