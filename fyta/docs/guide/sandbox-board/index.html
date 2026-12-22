@@ -74,7 +74,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <details class="mobile-toc"><summary>On this page</summary><a href="#start-from-the-outline">Start from the outline</a><a href="#choose-how-much-copper-to-include">Choose how much copper to include</a><a href="#place-a-heat-load">Place a heat load</a><a href="#bound-a-layout-decision">Bound a layout decision</a></details>
 <div class="prose"><p>Use a sandbox to test a layout decision before routing. For instance, can a regulator reach an internal plane through the laminate alone, or should you reserve space for thermal vias? The four-layer example lets you try both arrangements.</p>
 <h2 id="start-from-the-outline">Start from the outline</h2>
-<p>Extract the download and open <code>ExampleDesigns/Sandbox_Board/Sandbox_Board.fyta</code>. Press <strong>Ctrl+Shift+S</strong> to work in a copy. Choose <strong>File &gt; Edit Sandbox Board</strong> to inspect it. For a new design, <strong>File &gt; New Sandbox Board</strong> opens the same controls.</p>
+<p>Extract the download and open <code>ExampleDesigns/Sandbox_Board/Sandbox_Board.fyta</code>. Press <strong>Ctrl+Shift+S</strong> to work in a copy. Choose <strong>Base design</strong> in the top menu bar and open <strong>File &gt; Edit Sandbox Board</strong> to inspect it. For a new design, <strong>File &gt; New Sandbox Board</strong> opens the same controls.</p>
 <figure><a class="zoom" href="../../../../assets/docs/fyta/sandbox-outline.png" aria-label="Enlarge image. The example is 100 × 80 mm with a 3 mm corner radius. The four 3.2 mm holes sit 4 mm in from the adjacent edges."><img loading="lazy" src="../../../../assets/docs/fyta/sandbox-outline.png" alt="The example is 100 × 80 mm with a 3 mm corner radius. The four 3.2 mm holes sit 4 mm in from the adjacent edges."><i style="left:12.8%;top:13.2%;width:32.3%;height:9.6%"></i><i style="left:2.3%;top:46.4%;width:95.2%;height:25.0%"></i></a><figcaption>The example is 100 × 80 mm with a 3 mm corner radius. The four 3.2 mm holes sit 4 mm in from the adjacent edges.</figcaption></figure>
 <ol>
 <li>In <strong>Board</strong>, choose a rectangle, rounded corners or a polygon. For a polygon, enter one pair of X and Y coordinates per corner in perimeter order.</li>
@@ -115,14 +115,15 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <p>On a new board, enter editor mode with <strong>E</strong> if needed. Press <strong>P</strong> to draw the part’s footprint on the intended face. Set its designator, package and power. Press <strong>C</strong> to draw a copper rectangle on the displayed layer. Check the face again after switching layers.</p>
 <p>To follow the example, inspect the existing U2 near <strong>(72, 58) mm</strong>. It is a <strong>5 × 5 mm</strong> regulator dissipating <strong>1.2 W</strong>. Leave the other two parts and U1’s heatsink in place. Adding a second U2 would count the load twice.</p>
 <h2 id="bound-a-layout-decision">Bound a layout decision</h2>
-<p>Choose <strong>Correlations (fast)</strong> and a <strong>Standard</strong> mesh. Run in still air at <strong>25 °C</strong>, board horizontal and radiation on. U2 reaches about <strong>105.6 °C</strong>. Under <strong>Scenarios</strong>, run <strong>Top layer poured</strong>. Its <strong>84.9 °C</strong> junction gives you a target for a very generous pour.</p>
-<p>Try <a href="../scenarios/">a local via array</a> before reserving the entire top face. Once the layout exists, repeat the check with its actual pad shapes, cut-outs and copper connections.</p>
+<p>Finish editing the base board. Choose <strong>Correlations (fast)</strong> and a <strong>Standard</strong> mesh. Run in still air at <strong>25 °C</strong>, board horizontal and radiation on. U2 reaches about <strong>105.6 °C</strong>.</p>
+<p>In <strong>Scenarios</strong>, set <strong>Compare part</strong> to <strong>U2</strong>. Select <strong>Top layer poured</strong> and press <strong>Run Scenario</strong>. Its <strong>84.9 °C</strong> junction gives you a target for a very generous pour. Click <strong>Compare on Board</strong>. Drag the <strong>Swipe</strong> handle across <strong>Top</strong> from U2 towards U1. Where else would the extra copper help?</p>
+<p>Try <a href="../scenarios/index.html#read-a-saved-scenario">the saved local via array</a> before reserving the entire top face. Once the layout exists, repeat the check with its actual pad shapes, cut-outs and copper connections.</p>
 </div>
 <a class="next" href="../../guide/stackup/">Check the stackup and vias <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
 <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#start-from-the-outline">Start from the outline</a><a href="#choose-how-much-copper-to-include">Choose how much copper to include</a><a href="#place-a-heat-load">Place a heat load</a><a href="#bound-a-layout-decision">Bound a layout decision</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
-<span>FYTA v1.5.0</span>
+<span>FYTA · Scenarios and Swipe</span>
 <a href="https://github.com/anarthrous-eda/FYTA/releases/latest">Download for Windows ↗</a></footer>
 <dialog aria-label="Search documentation">
 <div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>

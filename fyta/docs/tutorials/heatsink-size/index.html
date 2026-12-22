@@ -79,27 +79,24 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <h2 id="establish-the-starting-point">Establish the starting point</h2>
 <ol>
 <li>Open a fresh <strong>File &gt; Open Example &gt; Sandbox board (4-layer)</strong>. For the download, extract the ZIP and open <code>ExampleDesigns/Sandbox_Board/Sandbox_Board.fyta</code>. Save a working copy with <strong>Ctrl+Shift+S</strong>.</li>
-<li>Check <strong>Parts</strong>. U1 dissipates <strong>5 W</strong> and has <strong>Tj max</strong> of <strong>85 °C</strong>. Leave U2 at 1.2 W and Q1 at 1 W.</li>
+<li>Choose <strong>Base design</strong> in the top menu bar and check <strong>Parts</strong>. U1 dissipates <strong>5 W</strong> and has <strong>Tj max</strong> of <strong>85 °C</strong>. Leave U2 at 1.2 W and Q1 at 1 W.</li>
 <li>Under <strong>Conditions</strong>, use <strong>Correlations (fast)</strong>, <strong>Standard</strong> mesh quality and a horizontal board in still air at <strong>25 °C</strong>. Leave radiation on.</li>
 <li>Press <strong>F5</strong>. On <strong>Temperatures</strong>, record U1’s <strong>Tj</strong>, <strong>T case</strong> and <strong>Heatsink (W)</strong>. Scroll the parts table to the right if necessary.</li>
 </ol>
 <p>The last figure is the power passing into the heatsink. Only about <strong>0.61 W</strong> of the 5 W takes that route. The rest leaves U1 by other paths, mainly through the board.</p>
 <h2 id="enlarge-the-heatsink">Enlarge the heatsink</h2>
+<p>In <strong>Scenarios</strong>, choose <strong>New scenario…</strong>. Enter <strong>25 mm heatsink</strong> and press <strong>OK</strong>. Open <strong>Parts</strong> and check the name beside <strong>Editing</strong>. The 7 mm heatsink stays on the base design.</p>
 <ol>
 <li>On <strong>Parts</strong>, select U1 and press <strong>Heatsink…</strong>. Check the existing <strong>7 × 7 × 10 mm</strong> plate fins. Press <strong>Edit…</strong>.</li>
 <li>Clear <strong>Keep in the heatsink library</strong> for this trial. Enter <code>U1 test</code> as the part number. Under <strong>Size</strong>, set both <strong>Length (X)</strong> and <strong>Width (Y)</strong> to <strong>25 mm</strong>. Leave <strong>Height</strong> at 10 mm and <strong>Base thickness</strong> at 2 mm.</li>
 <li>Under <strong>Fins</strong>, choose <strong>Count and thickness</strong> for <strong>Set by</strong>. Leave five fins at <strong>0.75 mm</strong> thick. The gap should now be about <strong>5.31 mm</strong>. Keep the original aluminium and black anodised finish.</li>
 </ol>
 <figure><a class="zoom" href="../../../../assets/docs/fyta/heatsink-size.png" aria-label="Enlarge image. Change both dimensions. Holding the fin count and thickness fixed lets the gaps widen as the heatsink grows."><img loading="lazy" src="../../../../assets/docs/fyta/heatsink-size.png" alt="Change both dimensions. Holding the fin count and thickness fixed lets the gaps widen as the heatsink grows."><i style="left:9.8%;top:19.8%;width:24.8%;height:7.8%"></i><i style="left:9.8%;top:69.5%;width:24.8%;height:16.0%"></i></a><figcaption>Change both dimensions. Holding the fin count and thickness fixed lets the gaps widen as the heatsink grows.</figcaption></figure>
-<p>Press <strong>Create</strong>, then <strong>OK</strong>. Keep the heatsink centred on the case with the original interface. Check the overhang on <strong>Board</strong> before pressing <strong>F5</strong> again. On a real assembly, check the neighbours’ heights and mounting clearances too.</p>
+<p>Press <strong>Create</strong>, then <strong>OK</strong>. Keep the heatsink centred on the case with the original interface. Check the overhang on <strong>Board</strong>, then press <strong>F5</strong> to run the scenario. On a real assembly, check the neighbours’ heights and mounting clearances too.</p>
 <h2 id="follow-the-heat">Follow the heat</h2>
-<figure><div class="comparison"><div class="ba" style="--pos:50%">
-  <img src="../../../../assets/docs/fyta/heatsink-25.png" alt="25 mm" draggable="false">
-  <div class="ba-before"><img src="../../../../assets/docs/fyta/heatsink-7.png" alt="7 mm" draggable="false"></div>
-  <span class="ba-tag l">7 mm</span><span class="ba-tag r">25 mm</span>
-  <div class="ba-handle" aria-hidden="true"><span></span></div>
-  <input type="range" min="0" max="100" value="50" aria-label="Compare 7 mm and 25 mm">
-</div></div><figcaption>Top copper under the 7 mm and 25 mm heatsinks. The white outlines show the components. Both runs use 5 W at U1.</figcaption></figure>
+<p>In <strong>Scenarios</strong>, set <strong>Compare part</strong> to <strong>U1</strong>. Select <strong>25 mm heatsink</strong> and click <strong>Compare on Board</strong>. On <strong>Top</strong>, drag the <strong>Swipe</strong> handle across U1. Read the junction change in the <strong>Parts</strong> bar and point at the copper beneath the package. Why do the two changes differ?</p>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/sink-big-local.png" aria-label="Enlarge image. U1 still dissipates 5 W. The copper at the pointer cools by 57.4 K while the junction cools by 64.1 K."><img loading="lazy" src="../../../../assets/docs/fyta/sink-big-local.png" alt="U1 still dissipates 5 W. The copper at the pointer cools by 57.4 K while the junction cools by 64.1 K."></a><figcaption>U1 still dissipates 5 W. The copper at the pointer cools by 57.4 K while the junction cools by 64.1 K.</figcaption></figure>
+<p>Open <strong>Temperatures</strong>. Use the top menu bar to switch between <strong>Base design</strong> and <strong>25 mm heatsink</strong>. Compare <strong>Heatsink (W)</strong> and <strong>T case</strong> for U1.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -138,7 +135,8 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </table></div>
 <p>The larger heatsink takes about <strong>49%</strong> of U1’s power. The case cools by <strong>85.6 °C</strong>, but the junction cools by only <strong>64.1 °C</strong>. More heat now travels from the junction through the case, so the temperature drop along that path grows.</p>
 <h2 id="try-a-lower-power-mode">Try a lower power mode</h2>
-<p>The 25 mm heatsink still leaves U1 <strong>42.7 °C over</strong> its limit. Keep it fitted. Change only U1’s <strong>Power</strong> to <strong>2.5 W</strong> and rerun. Has the hottest patch moved?</p>
+<p>The 25 mm heatsink still leaves U1 <strong>42.7 °C over</strong> its limit. In <strong>Scenarios</strong>, select <strong>25 mm heatsink</strong> and choose <strong>Duplicate…</strong>. Name the copy <strong>25 mm at 2.5 W</strong>. On <strong>Parts</strong>, check the copy still has the larger heatsink. Set U1’s <strong>Power</strong> to <strong>2.5 W</strong> and press <strong>F5</strong>.</p>
+<p>Compare the two <strong>25 mm</strong> rows for U1 to isolate the power reduction. <strong>ΔT</strong> and <strong>Swipe</strong> always compare with the original 7 mm, 5 W design. Select the copy and press <strong>Show on Board</strong>. Where is the hottest patch on <strong>Top</strong> now?</p>
 <blockquote>
 <p>U1 should now read about <strong>81.0 °C</strong>. That gives just <strong>4.0 °C</strong> of margin and uses about <strong>93%</strong> of the thermal budget. The hottest point on the top copper has moved to U2.</p>
 </blockquote>
@@ -148,7 +146,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#establish-the-starting-point">Establish the starting point</a><a href="#enlarge-the-heatsink">Enlarge the heatsink</a><a href="#follow-the-heat">Follow the heat</a><a href="#try-a-lower-power-mode">Try a lower power mode</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
-<span>FYTA v1.5.0</span>
+<span>FYTA · Scenarios and Swipe</span>
 <a href="https://github.com/anarthrous-eda/FYTA/releases/latest">Download for Windows ↗</a></footer>
 <dialog aria-label="Search documentation">
 <div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>

@@ -34,7 +34,10 @@ Here the numerical solution has settled, but the bottom-face correlation is outs
 
 ## Test the mesh against the decision
 
-Record the two temperatures, change only **Mesh > Quality** to **Fine** and run again.
+1. Keep **Standard** as the base. In **Scenarios**, choose **New scenario…** and name it **Fine mesh**.
+2. In **Conditions > Mesh**, set **Quality** to **Fine**. Check **Changes from base** shows just the board mesh quality. Leave the air model unchanged. Press **F5**.
+3. In **Scenarios**, set **Compare part** to **U1**. Select **Fine mesh** and click **Compare on Board**. Use **Swipe** on **F.Cu** to inspect the pad edges. The two meshes have different triangles but cover the same layers.
+4. If the colours look identical, point at a pad for the local difference or choose **Change from design**. Read the scale in kelvin. Even a small change can span the whole colour scale.
 
 | Board mesh | F.Cu maximum | U1 junction |
 | --- | ---: | ---: |
@@ -43,4 +46,4 @@ Record the two temperatures, change only **Mesh > Quality** to **Fine** and run 
 
 The unrounded junction change is about **0.35 K**. Both runs exceed the **125 °C** limit by more than 48 °C. Further mesh refinement is unlikely to reverse that decision. If your available margin were only 0.3 K, the same change would merit investigation.
 
-Restore **Standard** for the other examples. For a solved air run, check the [air grid and solve quality](../air-models/) as a separate test.
+Select **Base design** in the top menu bar for the original **Standard** result. For a solved air run, check the [air grid and solve quality](../air-models/) as a separate test.

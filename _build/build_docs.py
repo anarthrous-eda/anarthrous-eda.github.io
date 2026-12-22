@@ -267,9 +267,8 @@ def render_page(key, data, path, *, page=None):
         nav.append(f'<a href="{url}"{current}>{label}</a>')
     product = root + "../"
     heading = escape(title) + " · " if path else ""
-    edition = f'v{escape(data["version"])}'
-    if page and page.get("edition"):
-        edition = "· " + escape(page["edition"])
+    label = (page or {}).get("edition", data.get("edition"))
+    edition = "· " + escape(label) if label else f'v{escape(data["version"])}'
     return f"""<!doctype html>
 <html lang="en-GB" style="{build.style_vars(tool)}">
 <head>

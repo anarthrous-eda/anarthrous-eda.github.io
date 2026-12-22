@@ -1,4 +1,5 @@
 version = "1.5.0"
+edition = "Scenarios and Swipe"
 topic = "PCB thermal analysis"
 plot_description = "Top copper temperature relief"
 caption = "Top copper · Still air · 5 °C contours"
@@ -9,7 +10,6 @@ hero_alt = "Temperature relief of the QFN board in still air. The peak is centre
 slug = "first-simulation"
 title = "Your first thermal simulation"
 summary = "Will 2 m/s of airflow keep a 10 W chip below 125 °C? Use Swipe in FYTA to compare a moving-air scenario with still air."
-edition = "Scenarios and Swipe"
 level = "Beginner"
 minutes = 10
 board = "QFN 10 W"
@@ -35,7 +35,7 @@ download = "Sandbox_Board.zip"
 [[tutorials]]
 slug = "junction-to-ambient"
 title = "Check a data sheet’s θJA"
-summary = "Run a JEDEC test board at two power levels. How closely does a single thermal resistance predict the junction temperature?"
+summary = "Try a half-power scenario on a JEDEC test board. How closely does one thermal resistance predict both junction temperatures?"
 level = "Beginner"
 minutes = 10
 board = "JEDEC board"
@@ -48,7 +48,7 @@ download = "Validation_JEDEC_PowerPAD.zip"
 [[tutorials]]
 slug = "copper-or-vias"
 title = "More copper or thermal vias?"
-summary = "Compare two ways to cool a buck regulator before you commit to a layout."
+summary = "Run two saved scenarios and use Swipe to see where a copper pour or thermal vias cool the board."
 level = "Intermediate"
 minutes = 10
 board = "Sandbox board"
@@ -87,7 +87,7 @@ download = "KiCad_QFN_10W.zip"
 [[tutorials]]
 slug = "wind-tunnel"
 title = "Check a wind tunnel result"
-summary = "Compare a predicted junction temperature with a published measurement and account for the difference."
+summary = "Compare the 1 and 4 m/s scenarios against a 2 m/s base, then check all three predictions against measurements."
 level = "Advanced"
 minutes = 20
 board = "SEMI test board"
@@ -128,7 +128,7 @@ chapter = "Board and stackup"
 image = "card-qfn.png"
 slug = "set-up-a-board"
 title = "Set up your own board"
-summary = "Open a design, check the import and save a working copy for your first run."
+summary = "Check the import, run the base design and try a different cooling condition in a scenario."
 example = "first-simulation"
 
 [[guide]]
@@ -146,7 +146,7 @@ example = "first-simulation"
 [[guide]]
 slug = "board-view"
 title = "Inspect the board"
-summary = "Isolate a layer, find a hot spot and match the colour map to a part."
+summary = "Inspect a layer, use Swipe to compare two runs and read the temperature change at one spot."
 example = "estimate-junction"
 
 [[guide]]
@@ -186,7 +186,7 @@ example = "first-simulation"
 [[guide]]
 slug = "enclosures"
 title = "Model a box or cold plate"
-summary = "Test a sealed enclosure and a gap pad against a cooled chassis."
+summary = "Compare a sealed box and a gap pad with the same open board."
 example = "first-simulation"
 
 [[guide]]
@@ -198,7 +198,7 @@ example = "populated-board"
 [[guide]]
 slug = "run"
 title = "Check the mesh and run"
-summary = "Review assumptions and see how mesh quality affects the result."
+summary = "Review assumptions and compare a Fine mesh scenario with a Standard mesh."
 example = "first-simulation"
 
 [[guide]]
@@ -206,13 +206,13 @@ chapter = "Results and review"
 image = "card-jedec.png"
 slug = "temperatures"
 title = "Read the temperature results"
-summary = "Check the junction margin, thermal budget and heat balance."
+summary = "Switch between results and distinguish a junction change from the remaining margin."
 example = "estimate-junction"
 
 [[guide]]
 slug = "scenarios"
 title = "Compare scenarios"
-summary = "Change one assumption at a time and read the effect on every part."
+summary = "Use the normal setup tabs for each scenario, compare junctions and open Swipe on the board."
 example = "copper-or-vias"
 
 [[guide]]
@@ -224,5 +224,5 @@ example = "copper-or-vias"
 [[guide]]
 slug = "troubleshooting"
 title = "Troubleshoot a run"
-summary = "Find missing parts, recognise stale results and investigate unexpected temperatures."
+summary = "Find missing parts, check the active scenario and get Swipe working after a setup change."
 example = "first-simulation"

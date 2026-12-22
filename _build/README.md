@@ -30,6 +30,8 @@ uses the standard library. The guides also need the Markdown parser listed in
     python _build/test_docs.py
 
 Open `fyta/docs/index.html` or `fypa/docs/index.html` from disk, or serve the site root locally.
+For a link to a section on another page, include the filename, e.g.
+`../scenarios/index.html#test-a-combined-change`. This also works from disk.
 Search uses a local index and Ctrl+K opens it. Check the generated HTML and
 search index in alongside the corresponding Markdown. No additional service
 or GitHub Pages configuration is needed for the generated pages.
@@ -82,10 +84,16 @@ only its tracked ExampleDesigns folder, LICENSE and NOTICE. The Sandbox ZIP
 corrects the README to match the saved U1 heat load and heatsink. Its NOTICE
 records that change. The board files are unchanged.
 
-The first simulation tutorial uses the same QFN archive with the Scenarios
-and Swipe controls from FYTA 12c1517 combined with 5c4de61. Its catalogue
-entry sets `edition` to label this page separately from the v1.5.0 guides.
-Remove the override when the documentation version includes Swipe.
+The FYTA catalogue uses the edition label “Scenarios and Swipe” throughout.
+The examples still use the original archives. The controls require a build
+with Compare on Board. Remove the edition label and update the version when
+the release includes these controls.
+
+The first simulation captures use FYTA 12c1517 combined with 5c4de61.
+The other lessons were checked on FYTA 8a0a3a3 using the downloadable
+examples. Capture the comparisons in FYTA with the base on the left and
+the selected scenario on the right. The only website divider in the FYTA
+docs compares F.Cu with B.Cu in the same run.
 
 To reproduce the figures, run the 10 W example in still air. Create a
 scenario with forced convection at 2 m/s on both faces, then duplicate it
@@ -106,7 +114,8 @@ four edge pad regions for its board reference. The populated and vented
 reliefs use the supplied Standard solved-air setups at full power.
 
 The wind tunnel and vented module study figures come from sections 6 and 8
-of FYTA's `docs/validation-report.md`. Use the populated board README for
+of FYTA's `docs/validation-report.md` at 75dc908. Keep the measured and
+tutorial results separate. Use the populated board README for
 the fifteen measurements. Its tutorial solves the supplied 1 mm air grid.
 The module's F.Cu mean is an area average, distinct from the study's
 temperature samples.
@@ -116,10 +125,9 @@ components up, radiation on, correlations and a Standard board mesh. The
 front and back maps show the same 60 × 48 mm area centred on U1. The two
 enclosure cases start separately from that setup. One uses a sealed box
 with a 12 mm standoff. The other has a bottom contact at 35 °C. Use the
-dimensions and area resistance on the enclosure page. The sandbox via
-maps show a 40 × 32 mm region centred on U2 before and after the saved
-via scenario. Each pair plots the board's nodal temperatures at the same
-coordinates and contour levels. The dashed outline marks the part body.
+dimensions and area resistance on the enclosure page. For the sandbox
+comparison, select U2 in the Parts bar and zoom in on the saved via array
+on Top. Probe at X 74 mm, Y 59 mm.
 
 The report excerpt uses the two original sandbox scenarios. The combined
 case in the guide duplicates the U2 via array and fills the top layer.

@@ -11,7 +11,7 @@ For this exercise the other two parts have their own supplies. If the load were 
 ## Start with the saved power
 
 1. Choose **File > Open Example > Sandbox board (4-layer)**. If using the download, extract the ZIP and open `ExampleDesigns/Sandbox_Board/Sandbox_Board.fyta`. Save a working copy with **Ctrl+Shift+S**.
-2. On **Parts**, check U1 at **5 W** with its heatsink, U2 at **1.2 W** and Q1 at **1 W**. Leave **Simple** ticked for now. The total should be **7.2 W**.
+2. With **Base design** selected in the top menu bar, open **Parts**. Check U1 at **5 W** with its heatsink, U2 at **1.2 W** and Q1 at **1 W**. Leave **Simple** ticked for now. The total should be **7.2 W**.
 3. Under **Conditions > Air model**, choose **Correlations (fast)**. Use **Standard** mesh quality and keep the board horizontal in still air at **25 °C**. Press **F5**.
 4. Find **U2** on **Temperatures**. Its junction should be near **105.6 °C**. Record this as your check on the rail entries.
 
@@ -26,7 +26,7 @@ On **Parts**, clear **Parts with power only** so U2 stays visible while you edit
 
 Tick **Output** on VOUT only. Both currents are positive. Untick **Simple** for U2 so FYTA uses the rail entries. The total at the bottom of the rail table should be **1.2 W**.
 
-![U2 uses the rail calculation when Simple is clear. Output tells FYTA to subtract the 4.8 W delivered to the load.](rail-setup.png "29.9 31.7 15.1 6.8,22.6 83.5 10.4 5.9,91 90 7.4 5.2")
+![U2 uses the rail calculation when Simple is clear. Output tells FYTA to subtract the 4.8 W delivered to the load.](rails-base-setup.png "26.2 34.6 13 3.7,20.3 89.5 9.5 3.8,93.9 94.8 5.4 2.7")
 
 > If U2 shows **10.8 W**, FYTA has added both rails. Check **Output** before running. If editing VIN has no effect on the part’s power, check **Simple**.
 
@@ -34,9 +34,14 @@ Press **F5** and compare U2 with your first run. If **Run** stays grey because t
 
 ## Deliver the same output
 
-Change only the **VIN current** to **0.45 A**. The input falls to **5.4 W**. The load still receives 4.8 W, so the regulator’s loss halves. Check the new board total, run again and find U2 by name.
+1. In **Scenarios**, choose **New scenario…** and call it **450 mA input**. Open **Parts** and check the name beside **Editing**.
+2. Select U2. In **Supply rails of U2**, change only **Current (A)** on **VIN** to **0.45**. Leave **Simple** clear and **VOUT** at 5 V, 0.96 A with **Output** ticked.
+3. The input falls to **5.4 W**. The load still receives **4.8 W**. Check for **0.6 W** at U2 and **6.6 W** on the board, then press **F5**.
+4. In **Scenarios**, set **Compare part** to **U2**. Select **450 mA input** and click **Compare on Board**. On **Top**, zoom in and drag the **Swipe** handle across the regulator.
 
-![Top copper around U2 at 1.2 W and 0.6 W. Both views use the same 40–100 °C scale.](regulator-1200.png "compare|regulator-600.png|1.2 W|0.6 W|46")
+![The left side uses 500 mA at the input and the right uses 450 mA. Select U2 in the Parts bar to read the junction change.](rails-loss-local.png)
+
+Choose **Change from design** in the **Swipe** menu and zoom out. How far does the cooling reach? Check **U1** under **Compare part** before looking at the table.
 
 | Reading | 500 mA in | 450 mA in |
 | --- | ---: | ---: |

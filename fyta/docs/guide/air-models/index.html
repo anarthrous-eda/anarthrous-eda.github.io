@@ -74,7 +74,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <details class="mobile-toc"><summary>On this page</summary><a href="#choose-what-to-solve">Choose what to solve</a><a href="#set-an-air-grid">Set an air grid</a><a href="#check-a-temperature-difference">Check a temperature difference</a><a href="#tighten-the-solution">Tighten the solution</a></details>
 <div class="prose"><p>Use the simplest model that can answer your question. When comparing two power estimates on an open board, a quick calculation of surface cooling is a useful start. When choosing which row should carry the hottest part, you also need to know what happens to the air between rows.</p>
 <h2 id="choose-what-to-solve">Choose what to solve</h2>
-<p>Open <strong>Conditions &gt; Air model</strong>. The icon beside <strong>Run</strong> also lets you switch models. The results caption identifies the model that produced the readings on screen. Changing the selection only affects the next run.</p>
+<p>Open <strong>Conditions &gt; Air model</strong>. The icon beside <strong>Run</strong> also lets you switch models. The results caption identifies the model that produced the readings on screen. Check the active design before changing the model. A change to the base can invalidate all its scenario results.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -103,28 +103,26 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </table></div>
 <p>Correlations estimate heat transfer at surfaces. Solved air calculates flow and temperature on a 3D grid and exchanges heat with the solid model until the board temperatures settle. The copper, laminate and vias still belong to the board mesh.</p>
 <blockquote>
-<p>If you import a surrounding 3D assembly, check the warning triangle by <strong>Run</strong>. FYTA v1.5.0 uses correlations for that assembly even when solved air was selected.</p>
+<p>If you import a surrounding 3D assembly, check the warning triangle by <strong>Run</strong>. When the surrounding assembly is active, FYTA uses correlations even if you selected solved air.</p>
 </blockquote>
 <h2 id="set-an-air-grid">Set an air grid</h2>
 <p>Extract the <strong>15 PQFPs</strong> download and open <code>Populated_15PQFP.kicad_pcb</code> alongside its supplied <code>.fyta</code>. Save a working copy. Confirm a vertical board, still air at <strong>13.2 °C</strong>, fifteen parts at <strong>3 W</strong> each, the supplied air region and a <strong>Standard</strong> board mesh.</p>
-<p>Run <strong>Correlations (fast)</strong> first. Record the junction temperatures of C at the top and M at the bottom. Switch to <strong>Solved air (CFD)</strong>.</p>
-<figure><a class="zoom" href="../../../../assets/docs/fyta/pq-air.png" aria-label="Enlarge image. Use Standard solve quality, 1 mm near the solids and 8 mm away. The solver can stop before the 3000 iteration limit when the board temperatures settle."><img loading="lazy" src="../../../../assets/docs/fyta/pq-air.png" alt="Use Standard solve quality, 1 mm near the solids and 8 mm away. The solver can stop before the 3000 iteration limit when the board temperatures settle."><i style="left:41.0%;top:19.4%;width:57.0%;height:6.9%"></i><i style="left:41.0%;top:34.3%;width:57.0%;height:11.9%"></i><i style="left:41.0%;top:72.2%;width:57.0%;height:6.3%"></i></a><figcaption>Use Standard solve quality, 1 mm near the solids and 8 mm away. The solver can stop before the 3000 iteration limit when the board temperatures settle.</figcaption></figure>
+<p>Choose <strong>Correlations (fast)</strong> for the <strong>Base design</strong> and press <strong>F5</strong>. Find C at the top of the board and M at the bottom. In <strong>Scenarios</strong>, choose <strong>New scenario…</strong> and name it <strong>Solved air</strong>. In <strong>Conditions &gt; Air model</strong>, select <strong>Solved air (CFD)</strong>. Keep the supplied air region.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/pop-air.png" aria-label="Enlarge image. Use Standard solve quality and leave the grid at 1 mm near the solids and 8 mm away. The only change from base is the air model."><img loading="lazy" src="../../../../assets/docs/fyta/pop-air.png" alt="Use Standard solve quality and leave the grid at 1 mm near the solids and 8 mm away. The only change from base is the air model."><i style="left:25.2%;top:34.3%;width:21.2%;height:11.4%"></i><i style="left:25.2%;top:52.5%;width:18.0%;height:12.0%"></i><i style="left:81.4%;top:32.1%;width:17.5%;height:10.4%"></i></a><figcaption>Use Standard solve quality and leave the grid at 1 mm near the solids and 8 mm away. The only change from base is the air model.</figcaption></figure>
 <ul>
 <li><strong>Smallest cell</strong> sets the target spacing near the solids. Check it against the smallest gap that needs to carry air.</li>
 <li><strong>Largest cell</strong> allows a coarser grid away from the board. Keep <strong>Fine grid only round the board</strong> ticked for this example.</li>
 <li>Leave <strong>Turbulence</strong> at <strong>Laminar</strong> for this still-air test. Keep <strong>Solve on</strong> at <strong>Automatic</strong> and check <strong>Messages</strong> for the device that completed the run.</li>
 </ul>
-<p>Press <strong>F5</strong>. Confirm the caption says <strong>Solved air</strong> and check for grid or convergence warnings. The <strong>Air temperature</strong> view shows the air beside the board. In 3D, use <strong>Surroundings &gt; Air slice</strong> to inspect the air at a chosen height.</p>
+<p>Press <strong>F5</strong>. Check <strong>Messages</strong> for grid or convergence warnings. Confirm the results caption identifies the <strong>Standard</strong> air run.</p>
 <h2 id="check-a-temperature-difference">Check a temperature difference</h2>
-<figure><div class="comparison"><div class="ba" style="--pos:41%">
-  <img src="../../../../assets/docs/fyta/pq-solved.png" alt="Solved air" draggable="false">
-  <div class="ba-before"><img src="../../../../assets/docs/fyta/pq-correlations.png" alt="Correlations" draggable="false"></div>
-  <span class="ba-tag l">Correlations</span><span class="ba-tag r">Solved air</span>
-  <div class="ba-handle" aria-hidden="true"><span></span></div>
-  <input type="range" min="0" max="100" value="41" aria-label="Compare Correlations and Solved air">
-</div></div><figcaption>The board is vertical. Drag across the lower row to see where the solved air model predicts stronger cooling. Both views show top copper.</figcaption></figure>
-<p>Read the junctions on <strong>Temperatures</strong>. The predicted difference between C and M is <strong>91.2 − 90.0 = 1.2 K</strong> with correlations and <strong>95.3 − 83.8 = 11.5 K</strong> with solved air. The measured difference is <strong>11.2 K</strong> in the example README. Both solved junctions are still about 7 K high. A good temperature difference can hide a shared error in absolute temperature.</p>
+<p>Select <strong>Solved air</strong> in <strong>Scenarios</strong> and click <strong>Compare on Board</strong>. On <strong>F.Cu</strong>, drag <strong>Swipe</strong> across the lower and upper rows. Use the <strong>Swipe</strong> menu to choose <strong>Change from design</strong>. Does the second model cool the whole board?</p>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/pop-solved-delta.png" aria-label="Enlarge image. Compared with correlations, solved air predicts cooler copper at the bottom and warmer copper at the top. The star marks the largest change."><img loading="lazy" src="../../../../assets/docs/fyta/pop-solved-delta.png" alt="Compared with correlations, solved air predicts cooler copper at the bottom and warmer copper at the top. The star marks the largest change."></a><figcaption>Compared with correlations, solved air predicts cooler copper at the bottom and warmer copper at the top. The star marks the largest change.</figcaption></figure>
+<p>Choose <strong>Air temperature</strong> from the same menu for the air beside the board in <strong>Solved air</strong>. In 3D, use <strong>Surroundings &gt; Air slice</strong> to inspect the air at a chosen height.</p>
+<p>Under <strong>Compare part</strong> on <strong>Scenarios</strong>, check C and M in turn. Subtract M from C for each model, as in the <a href="../../tutorials/populated-board/index.html#compare-the-centre-column">populated board example</a>.</p>
+<p>The predicted difference between C and M is <strong>91.2 − 90.0 = 1.2 K</strong> with correlations and <strong>95.3 − 83.8 = 11.5 K</strong> with solved air. The measured difference is <strong>11.2 K</strong> in the example README. Both solved junctions are still about 7 K high. A good temperature difference can hide a shared error in absolute temperature.</p>
 <h2 id="tighten-the-solution">Tighten the solution</h2>
+<p>The built-in air quality check runs on the <strong>Base design</strong>. To keep the comparison above, use <strong>Ctrl+Shift+S</strong> to work in a separate copy. Select <strong>Base design</strong>, set <strong>Air model</strong> to <strong>Solved air (CFD)</strong> and run the quality you want to check.</p>
 <p>Use <strong>Draft</strong> to screen alternatives. With a current Draft result, choose <strong>Analysis &gt; Switch to Standard and compare</strong>. From Standard, use <strong>Switch to Fine and compare</strong>. Fine reduces both target cell sizes by 20% and tightens the stopping tests. The comparison starts the air from rest.</p>
 <p>Read <strong>Messages</strong> or hover over <strong>Run</strong> for the largest change. The percentage uses the rise above ambient in the tighter run. Compare the change in kelvin with the margin you have left. Check <a href="../run/">board mesh sensitivity</a> separately so you can tell which change moved the result.</p>
 </div>
@@ -132,7 +130,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#choose-what-to-solve">Choose what to solve</a><a href="#set-an-air-grid">Set an air grid</a><a href="#check-a-temperature-difference">Check a temperature difference</a><a href="#tighten-the-solution">Tighten the solution</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
-<span>FYTA v1.5.0</span>
+<span>FYTA · Scenarios and Swipe</span>
 <a href="https://github.com/anarthrous-eda/FYTA/releases/latest">Download for Windows ↗</a></footer>
 <dialog aria-label="Search documentation">
 <div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>

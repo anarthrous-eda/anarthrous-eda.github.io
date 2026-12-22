@@ -74,31 +74,30 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <a href="../../../../assets/docs/fyta/populated-relief.png" class="zoom">
 <img src="../../../../assets/docs/fyta/populated-relief.png" alt="Top copper temperature relief for 15 PQFPs"></a>
 <figcaption><b>Fifteen PQFPs · Solved air</b>Each part dissipates 3 W. Air enters at the foot of the board and warms as it rises past the three rows. Look for the coolest row before checking the hottest part.</figcaption></figure>
-<details class="mobile-toc"><summary>On this page</summary><a href="#identify-the-three-rows">Identify the three rows</a><a href="#predict-the-pattern-with-correlations">Predict the pattern with correlations</a><a href="#solve-the-air-around-the-parts">Solve the air around the parts</a><a href="#compare-the-centre-column">Compare the centre column</a><a href="#check-all-fifteen-parts">Check all fifteen parts</a></details>
+<details class="mobile-toc"><summary>On this page</summary><a href="#identify-the-three-rows">Identify the three rows</a><a href="#predict-the-pattern-with-correlations">Predict the pattern with correlations</a><a href="#solve-the-air-around-the-parts">Solve the air around the parts</a><a href="#follow-the-cooling-up-the-board">Follow the cooling up the board</a><a href="#compare-the-centre-column">Compare the centre column</a><a href="#check-all-fifteen-parts">Check all fifteen parts</a></details>
 <div class="prose"><p>All fifteen packages on this vertical board dissipate the same power. The bottom row meets fresh air first. Can a quick calculation tell you how much cooler that row runs? Compare <strong>Correlations (fast)</strong> and <strong>Solved air (CFD)</strong> against the same measurements.</p>
 <h2 id="identify-the-three-rows">Identify the three rows</h2>
 <ol>
 <li>Choose <strong>File &gt; Open Example &gt; Validation: fifteen PQFPs</strong>. From the download, extract the ZIP and open <code>Populated_15PQFP.kicad_pcb</code> in <strong>ExampleDesigns &gt; Validation_Populated_15PQFP</strong>. Keep the matching <code>.fyta</code> alongside it. Save a copy with <strong>Ctrl+Shift+S</strong>.</li>
 <li>Check <strong>Parts</strong> for fifteen loads of <strong>3 W</strong> each, <strong>45 W</strong> in total. Leave all fifteen powered. The <strong>H alone</strong> scenario uses a different ambient temperature.</li>
 <li>On <strong>Conditions</strong>, check for a vertical board in still air at <strong>13.2 °C</strong>. Leave the supplied air region and <strong>Standard</strong> board mesh unchanged.</li>
-<li>Locate the centre column on <strong>Board</strong>. From top to bottom the parts are <strong>C</strong>, <strong>H</strong> and <strong>M</strong>. Write those letters across your results sheet.</li>
+<li>Locate the centre column on <strong>Board</strong>. From top to bottom the parts are <strong>C</strong>, <strong>H</strong> and <strong>M</strong>. These three parts let you follow the path of rising air.</li>
 </ol>
 <h2 id="predict-the-pattern-with-correlations">Predict the pattern with correlations</h2>
-<p>Choose <strong>Conditions &gt; Air model &gt; Correlations (fast)</strong>. Press <strong>F5</strong>. On <strong>Temperatures</strong>, record the three <strong>Tj</strong> readings by part letter. Use <strong>Export table</strong> to keep the full list for later.</p>
-<p>Subtract M from C. The model predicts <strong>91.2 − 90.0 = 1.2 °C</strong> between the top and bottom of the centre column. Keep this difference for comparison.</p>
+<p>With <strong>Base design</strong> selected, choose <strong>Conditions &gt; Air model &gt; Correlations (fast)</strong>. Press <strong>F5</strong>. In <strong>Temperatures</strong>, find C and M by letter. The predicted top-to-bottom difference is <strong>91.2 − 90.0 = 1.2 K</strong>.</p>
 <h2 id="solve-the-air-around-the-parts">Solve the air around the parts</h2>
-<p>Switch to <strong>Solved air (CFD)</strong>. Choose <strong>Standard</strong> solve quality and confirm <strong>Smallest cell</strong> is <strong>1 mm</strong>, <strong>Largest cell</strong> is <strong>8 mm</strong> and <strong>Turbulence</strong> is <strong>Laminar</strong>. Keep <strong>Fine grid only round the board</strong> ticked.</p>
-<figure><a class="zoom" href="../../../../assets/docs/fyta/pq-air.png" aria-label="Enlarge image. Use Standard solve quality with the example’s 1 mm grid near the board. Mesh quality controls the solid board separately."><img loading="lazy" src="../../../../assets/docs/fyta/pq-air.png" alt="Use Standard solve quality with the example’s 1 mm grid near the board. Mesh quality controls the solid board separately."><i style="left:41.5%;top:19.4%;width:56.5%;height:6.9%"></i><i style="left:41.5%;top:34.3%;width:56.5%;height:11.9%"></i></a><figcaption>Use Standard solve quality with the example’s 1 mm grid near the board. Mesh quality controls the solid board separately.</figcaption></figure>
-<p>Press <strong>F5</strong> again. Check <strong>Messages</strong> for any grid or iteration warning and confirm the result says <strong>Solved air</strong>. Record C, H and M again. An unchecked limit means you can compare temperatures but cannot claim a pass.</p>
-<figure><div class="comparison"><div class="ba" style="--pos:41%">
-  <img src="../../../../assets/docs/fyta/pq-solved.png" alt="Solved air" draggable="false">
-  <div class="ba-before"><img src="../../../../assets/docs/fyta/pq-correlations.png" alt="Correlations" draggable="false"></div>
-  <span class="ba-tag l">Correlations</span><span class="ba-tag r">Solved air</span>
-  <div class="ba-handle" aria-hidden="true"><span></span></div>
-  <input type="range" min="0" max="100" value="41" aria-label="Compare Correlations and Solved air">
-</div></div><figcaption>Top copper from the two air models on a common 10–85 °C scale. Watch the bottom row, O through K. Use Temperatures for the junction values.</figcaption></figure>
+<ol>
+<li>In <strong>Scenarios</strong>, choose <strong>New scenario…</strong> and name it <strong>Solved air</strong>. The saved <strong>H alone</strong> trial switches off fourteen parts, so leave that row alone.</li>
+<li>In <strong>Conditions &gt; Air model</strong>, switch to <strong>Solved air (CFD)</strong>. Choose <strong>Standard</strong> solve quality. Confirm <strong>Smallest cell</strong> is <strong>1 mm</strong>, <strong>Largest cell</strong> is <strong>8 mm</strong> and <strong>Turbulence</strong> is <strong>Laminar</strong>. Keep <strong>Fine grid only round the board</strong> ticked.</li>
+<li>Check <strong>Changes from base</strong>. Only the air model should differ. Press <strong>F5</strong>. Check <strong>Messages</strong> for grid or iteration warnings.</li>
+</ol>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/pop-air.png" aria-label="Enlarge image. The scenario changes the air model. The board mesh and the supplied air grid stay the same."><img loading="lazy" src="../../../../assets/docs/fyta/pop-air.png" alt="The scenario changes the air model. The board mesh and the supplied air grid stay the same."><i style="left:25.2%;top:34.3%;width:21.2%;height:11.4%"></i><i style="left:25.2%;top:52.5%;width:18.0%;height:12.0%"></i><i style="left:81.4%;top:32.1%;width:17.5%;height:10.4%"></i></a><figcaption>The scenario changes the air model. The board mesh and the supplied air grid stay the same.</figcaption></figure>
+<h2 id="follow-the-cooling-up-the-board">Follow the cooling up the board</h2>
+<p>In <strong>Scenarios</strong>, set <strong>Compare part</strong> to <strong>M</strong>, select <strong>Solved air</strong> and click <strong>Compare on Board</strong>. On <strong>F.Cu</strong>, drag the <strong>Swipe</strong> handle across the centre column. The left side uses correlations and the right solves the air. Which end of the board gets cooler?</p>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/pop-solved-swipe.png" aria-label="Enlarge image. The bottom row meets fresh air first. Select M in the Parts bar to see its predicted junction fall from 90.0 to 83.8 °C."><img loading="lazy" src="../../../../assets/docs/fyta/pop-solved-swipe.png" alt="The bottom row meets fresh air first. Select M in the Parts bar to see its predicted junction fall from 90.0 to 83.8 °C."></a><figcaption>The bottom row meets fresh air first. Select M in the Parts bar to see its predicted junction fall from 90.0 to 83.8 °C.</figcaption></figure>
+<p>In the <strong>Swipe</strong> menu, choose <strong>Change from design</strong>. Look for cooling near M and warming near C. Switch to <strong>Air temperature</strong> to inspect the air alongside the selected board.</p>
 <h2 id="compare-the-centre-column">Compare the centre column</h2>
-<p>Lohan and Davies measured the junctions on this board. The example README reproduces the all-powered readings from V. Eveloy’s 2003 thesis, Table 3.4. The two prediction columns below use FYTA v1.5.0 with the settings above.</p>
+<p>Lohan and Davies measured the junctions on this board. The example README reproduces the all-powered readings from V. Eveloy’s 2003 thesis, Table 3.4. In <strong>Scenarios</strong>, change <strong>Compare part</strong> from <strong>M</strong> to <strong>H</strong>, then <strong>C</strong>. Read both junctions for each part. <strong>ΔT</strong> compares the two models at one part. For the vertical difference, subtract M from C within each model. <strong>Unchecked</strong> means the table gives no pass or fail decision.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -137,7 +136,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </table></div>
 <p><strong>Which model would you use to choose a row for another hot part?</strong> Solved air reproduces the vertical difference to within about 0.3 K. Yet it reads roughly 7 K high at both C and M. Those errors nearly cancel in the subtraction.</p>
 <h2 id="check-all-fifteen-parts">Check all fifteen parts</h2>
-<p>Average the five junctions in each row of your exported tables. Match the letters below to the measurements in the ZIP. Use the part labels because the results table can change order between runs.</p>
+<p>On <strong>Temperatures</strong>, choose <strong>Export table</strong> for <strong>Solved air</strong>. Switch to <strong>Base design</strong> in the top menu bar and export a second file. Average the five junctions in each row of each file. Match the letters below to the measurements in the ZIP. Use the part labels because the results table can change order between runs.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -152,7 +151,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <td>A to E</td>
 <td style="text-align:right">88.6 °C</td>
 <td style="text-align:right">90.8 °C</td>
-<td style="text-align:right">94.5 °C</td>
+<td style="text-align:right">94.6 °C</td>
 </tr>
 <tr>
 <td>F to J</td>
@@ -171,10 +170,10 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <p>The correlations use one convection coefficient over the vertical face. Solved air follows the warmer air rising past successive rows. It captures the cooler bottom row, but overpredicts the top row mean here. Check both the pattern and the individual errors before using a prediction to set a margin.</p>
 </div>
 <a class="next" href="../../tutorials/vented-module/">Test a vented board stack <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#identify-the-three-rows">Identify the three rows</a><a href="#predict-the-pattern-with-correlations">Predict the pattern with correlations</a><a href="#solve-the-air-around-the-parts">Solve the air around the parts</a><a href="#compare-the-centre-column">Compare the centre column</a><a href="#check-all-fifteen-parts">Check all fifteen parts</a></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#identify-the-three-rows">Identify the three rows</a><a href="#predict-the-pattern-with-correlations">Predict the pattern with correlations</a><a href="#solve-the-air-around-the-parts">Solve the air around the parts</a><a href="#follow-the-cooling-up-the-board">Follow the cooling up the board</a><a href="#compare-the-centre-column">Compare the centre column</a><a href="#check-all-fifteen-parts">Check all fifteen parts</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
-<span>FYTA v1.5.0</span>
+<span>FYTA · Scenarios and Swipe</span>
 <a href="https://github.com/anarthrous-eda/FYTA/releases/latest">Download for Windows ↗</a></footer>
 <dialog aria-label="Search documentation">
 <div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>

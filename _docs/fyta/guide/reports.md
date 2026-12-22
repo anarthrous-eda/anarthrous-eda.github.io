@@ -4,11 +4,13 @@ A useful design review records the operating point, the part that limits the des
 
 Open a fresh copy of **Sandbox board (4-layer)**. Keep the supplied parts and two saved scenarios. Set **Correlations (fast)** and **Standard** board mesh. Run in 25 °C still air, horizontal with radiation on. Confirm **7.2 W** at the top of **Parts** and **191.8 °C** at U1 on **Temperatures**.
 
-Run **Top layer poured** and **Vias under U2** on [Scenarios](../scenarios/). Record why the default material and plating assumptions are acceptable for this comparison or what data you still need to confirm.
+Run **Top layer poured** and **Vias under U2** on [Scenarios](../scenarios/). Set **Compare part** to **U2**. Choose **Compare on Board** and use **Swipe** to check how far the cooling extends. Switch between the two trials in the top menu bar. Both share the original board as the reference.
+
+Record why the default material and plating assumptions are acceptable for this comparison or what data you still need to confirm.
 
 ## Choose the report contents
 
-Open **Reports > Generate Report**. Enter the preparer and a revision that matches the design. Choose **HTML page** to review in a browser, **PDF document** for a fixed record, or both. For this exercise choose HTML and revision **A**.
+Choose **Base design** in the top menu bar, then open **Reports > Generate Report**. Enter the preparer and a revision that matches the design. Choose **HTML page** to review in a browser, **PDF document** for a fixed record, or both. For this exercise choose HTML and revision **A**.
 
 ![Select the layer maps, scenarios and JSON numbers. Next opens the file chooser so you can keep the report with your working copy.](report-options.png "17.8 13.3 80.7 22.3,18 36.2 57.3 28.9,57 82.2 19.8 11.7")
 
@@ -32,4 +34,4 @@ Check **Conditions and stackup**, **Checklist** and **Accuracy, assumptions and 
 
 In the JSON, check `total_power_w` and `ambient_c` before comparing the entries in `parts`. Match on `designator`. For U2, `t_junction_c` is about **105.61** and `budget_used` is about **0.806**, displayed as **81%**. Comparing by row number can silently pair different components after a sort.
 
-For a single table, use **Export table** on **Temperatures** or **Scenarios**. To preserve the design and setup together use **File > Save Package**. A package can contain board files and reports. Keep it in an appropriate local project folder.
+For one run, select the design or scenario in the top menu bar and use **Export table** on **Temperatures**. For a comparison by part, select the scenario in **Scenarios** and export its lower table. Include the scenario name in each filename. To preserve the design and setup together use **File > Save Package**. A package can contain board files and reports. Keep it in an appropriate local project folder.

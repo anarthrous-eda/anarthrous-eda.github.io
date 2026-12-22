@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Compare scenarios · FYTA documentation</title>
-<meta name="description" content="Change one assumption at a time and read the effect on every part.">
+<meta name="description" content="Use the normal setup tabs for each scenario, compare junctions and open Swipe on the board.">
 <link rel="icon" href="../../../../assets/ta-icon.svg" type="image/svg+xml">
 
 <meta name="color-scheme" content="light dark">
@@ -69,33 +69,44 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <main id="main" class="wrap"><div class="reader">
 <nav class="side" aria-label="User guide"><span class="category">Board and stackup</span><a href="../../guide/set-up-a-board/">Set up your own board</a><a href="../../guide/sandbox-board/">Build a sandbox board</a><a href="../../guide/stackup/">Check the stackup and vias</a><a href="../../guide/board-view/">Inspect the board</a><span class="category">Parts and power</span><a href="../../guide/heat-loads/">Enter heat loads</a><a href="../../guide/import-part-data/">Import part data</a><a href="../../guide/package-models/">Choose a package model</a><a href="../../guide/heatsinks/">Fit a heatsink</a><span class="category">Cooling and solver</span><a href="../../guide/surroundings/">Set the cooling conditions</a><a href="../../guide/enclosures/">Model a box or cold plate</a><a href="../../guide/air-models/">Choose an air model</a><a href="../../guide/run/">Check the mesh and run</a><span class="category">Results and review</span><a href="../../guide/temperatures/">Read the temperature results</a><a aria-current="page" href="../../guide/scenarios/">Compare scenarios</a><a href="../../guide/reports/">Prepare a report</a><a href="../../guide/troubleshooting/">Troubleshoot a run</a></nav>
 <article class="guide"><a class="back" href="../../guide/">← User guide</a>
-<h1>Compare scenarios</h1><p class="summary">Change one assumption at a time and read the effect on every part.</p><div class="lesson"><a class="worked" href="../../tutorials/copper-or-vias/"><span>Tutorial</span> More copper or thermal vias?</a><a class="download" href="../../../../assets/docs/fyta/examples/Sandbox_Board.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<h1>Compare scenarios</h1><p class="summary">Use the normal setup tabs for each scenario, compare junctions and open Swipe on the board.</p><div class="lesson"><a class="worked" href="../../tutorials/copper-or-vias/"><span>Tutorial</span> More copper or thermal vias?</a><a class="download" href="../../../../assets/docs/fyta/examples/Sandbox_Board.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
 <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download Sandbox board <small>ZIP</small></a></div>
-<details class="mobile-toc"><summary>On this page</summary><a href="#establish-the-reference">Establish the reference</a><a href="#read-a-saved-scenario">Read a saved scenario</a><a href="#inspect-the-effect-on-the-board">Inspect the effect on the board</a><a href="#compare-alternatives">Compare alternatives</a><a href="#test-a-combined-change">Test a combined change</a></details>
-<div class="prose"><p>A scenario keeps the current design as the reference and changes only the inputs you specify. Use one per proposed modification. That way a cooler regulator in the second run cannot be mistaken for a benefit carried over from the first.</p>
-<h2 id="establish-the-reference">Establish the reference</h2>
-<p>Open a fresh <strong>Sandbox board (4-layer)</strong>. Keep the original 7 mm heatsink, <strong>5 W</strong> at U1, <strong>1.2 W</strong> at U2 and <strong>1 W</strong> at Q1. Use <strong>Correlations (fast)</strong>, <strong>Standard</strong> mesh, 25 °C still air, horizontal with radiation on. Press <strong>F5</strong> and record U2’s junction on <strong>Temperatures</strong>. Expect about <strong>105.6 °C</strong>.</p>
+<details class="mobile-toc"><summary>On this page</summary><a href="#choose-what-you-are-editing">Choose what you are editing</a><a href="#use-the-normal-setup-tabs">Use the normal setup tabs</a><a href="#read-a-saved-scenario">Read a saved scenario</a><a href="#inspect-the-effect-on-the-board">Inspect the effect on the board</a><a href="#compare-alternatives">Compare alternatives</a><a href="#test-a-combined-change">Test a combined change</a></details>
+<div class="prose"><p>Keep one <strong>base design</strong> and give each proposed change a name. Use <strong>Scenarios</strong> to compare the same part across all runs. Use <strong>Swipe</strong> on <strong>Board</strong> to find where a change heats or cools the copper.</p>
+<blockquote>
+<p>Use a build with <strong>Compare on Board</strong> on the <strong>Scenarios</strong> tab. FYTA v1.5.0 predates Swipe. <a href="https://github.com/anarthrous-eda/FYTA/releases">Check the Windows releases</a>.</p>
+</blockquote>
+<h2 id="choose-what-you-are-editing">Choose what you are editing</h2>
+<p>The selector in the top menu bar appears once the design has scenarios. Choose a name to switch <strong>Parts</strong>, <strong>Stackup</strong>, <strong>Conditions</strong>, <strong>Board</strong> and <strong>Temperatures</strong> together. You stay on the current tab. Select <strong>Base design</strong> or click <strong>×</strong> beside the name to return to the original setup.</p>
+<ul>
+<li><strong>New scenario…</strong> starts from the base design, even when another scenario is active. Give it a name and press <strong>OK</strong>. From <strong>Scenarios</strong>, FYTA opens <strong>Conditions</strong>.</li>
+<li><strong>Duplicate…</strong> copies the selected scenario’s changes. Give the copy a name. Use it when you want to keep one change and add another.</li>
+<li>To try a saved scenario, select its row. You can run it without editing anything.</li>
+</ul>
+<h2 id="use-the-normal-setup-tabs">Use the normal setup tabs</h2>
+<p>Check <strong>Editing</strong> before changing a value. Enter power on <strong>Parts</strong>, layer thickness on <strong>Stackup</strong> or airflow on <strong>Conditions</strong>, just as you would for the base design. A scenario inherits the settings you leave alone.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/qfn-scenario-air.png" aria-label="Enlarge image. In the first simulation, Moving air changes only convection mode and speed. Both changes appear on the right."><img loading="lazy" src="../../../../assets/docs/fyta/qfn-scenario-air.png" alt="In the first simulation, Moving air changes only convection mode and speed. Both changes appear on the right."><i style="left:4.2%;top:15.0%;width:18.0%;height:4.7%"></i><i style="left:19.8%;top:28.5%;width:19.5%;height:10.2%"></i><i style="left:79.3%;top:22.0%;width:14.5%;height:21.7%"></i></a><figcaption>In the first simulation, Moving air changes only convection mode and speed. Both changes appear on the right.</figcaption></figure>
+<p>If the list is hidden, click the change count to show <strong>Changes from base</strong>. Click an entry to go to its control. Use <strong>↺</strong> beside an entry to inherit that setting again. <strong>Reset all</strong> removes every change from the selected scenario. To see the original result without losing your trial, switch to <strong>Base design</strong>.</p>
+<p>Press <strong>Run Scenario</strong> or <strong>F5</strong>. FYTA also solves the base if needed. Editing one scenario clears its result. Editing the base can affect every scenario, so rerun the comparisons you need. The <a href="../../tutorials/first-simulation/index.html#create-a-moving-air-scenario">first simulation</a> walks through a new scenario and a duplicate.</p>
 <h2 id="read-a-saved-scenario">Read a saved scenario</h2>
-<p>Open <strong>Scenarios</strong>, select <strong>Vias under U2</strong> and scroll to <strong>Thermal vias</strong>. The saved array has <strong>4 rows</strong>, <strong>4 columns</strong>, <strong>1 mm</strong> pitch and a <strong>0.3 mm</strong> drill. Check the entry in the list below the controls. The controls above it prepare another array.</p>
-<figure><a class="zoom" href="../../../../assets/docs/fyta/via-scenario.png" aria-label="Enlarge image. The saved array is already in the list. Press Run Scenario once and read U2 in the bottom table. Pressing Add would create another array."><img loading="lazy" src="../../../../assets/docs/fyta/via-scenario.png" alt="The saved array is already in the list. Press Run Scenario once and read U2 in the bottom table. Pressing Add would create another array."><i style="left:1.4%;top:9.4%;width:23.2%;height:3.9%"></i><i style="left:26.8%;top:33.0%;width:22.6%;height:4.5%"></i><i style="left:26.0%;top:59.3%;width:7.1%;height:5.6%"></i><i style="left:26.0%;top:82.1%;width:39.6%;height:5.7%"></i></a><figcaption>The saved array is already in the list. Press Run Scenario once and read U2 in the bottom table. Pressing Add would create another array.</figcaption></figure>
-<p>Press <strong>Run Scenario</strong>. FYTA also solves the reference if it needs updating. Check <strong>As designed</strong> against your recorded junction. The <strong>Change</strong> column subtracts the reference from the scenario. A negative change means cooling.</p>
+<ol>
+<li>Open a working copy of <strong>Sandbox board (4-layer)</strong>. Select <strong>Base design</strong>. Keep the 7 mm heatsink, <strong>5 W</strong> at U1, <strong>1.2 W</strong> at U2 and <strong>1 W</strong> at Q1. Use <strong>Correlations (fast)</strong>, <strong>Standard</strong> mesh, 25 °C still air, horizontal with radiation on. Press <strong>F5</strong>.</li>
+<li>In <strong>Scenarios</strong>, set <strong>Compare part</strong> to <strong>U2</strong>. Select <strong>Vias under U2</strong> and click <strong>Copper and vias…</strong>. The list already contains sixteen vias in a 4 × 4 array at 1 mm pitch with 0.3 mm drills. The fields above the list prepare another array. Click <strong>Done</strong>.</li>
+<li>Press <strong>Run Scenario</strong>. In the upper table, U2 falls from <strong>105.6 °C</strong> to <strong>92.3 °C</strong>. <strong>ΔT</strong> is scenario minus base, here <strong>−13.3 K</strong>. The lower table compares every part for the selected trial. Find U2 there and check <strong>Via share</strong>.</li>
+</ol>
+<p><strong>Via share</strong> divides the net heat travelling down the vias inside U2’s footprint by U2’s power. Here it reaches about <strong>61%</strong>. Nearby heat can also cross the footprint, so use the junction change to judge the benefit.</p>
+<p>Check the label beside the temperature. <strong>Tj</strong> is the junction reading. If FYTA has only a board temperature, it shows <strong>Board</strong> instead. When one row has a junction temperature and the other only a board temperature, FYTA leaves <strong>ΔT</strong> blank.</p>
 <h2 id="inspect-the-effect-on-the-board">Inspect the effect on the board</h2>
-<p>Press <strong>Show on Board</strong> and select <strong>Change from design</strong>. The star marks the largest change in board temperature. Use <strong>Showing</strong> to return to the design. <strong>Temperatures</strong> continues to show the original design while you view a scenario on <strong>Board</strong>.</p>
-<figure><div class="comparison"><div class="ba" style="--pos:48%">
-  <img src="../../../../assets/docs/fyta/u2-vias.png" alt="16 vias" draggable="false">
-  <div class="ba-before"><img src="../../../../assets/docs/fyta/u2-before.png" alt="As designed" draggable="false"></div>
-  <span class="ba-tag l">As designed</span><span class="ba-tag r">16 vias</span>
-  <div class="ba-handle" aria-hidden="true"><span></span></div>
-  <input type="range" min="0" max="100" value="48" aria-label="Compare As designed and 16 vias">
-</div></div><figcaption>Top layer around U2 before and after adding the vias. The dashed square marks the 5 mm package. These maps show absolute temperatures on the same 40–100 °C scale.</figcaption></figure>
-<p>At U2, <strong>Via share</strong> rises to about <strong>61%</strong>. This is the net heat travelling down vias in the footprint as a fraction of the part’s power. Nearby heat can also cross that footprint. Use the junction change to judge the benefit.</p>
+<p>Click <strong>Compare on Board</strong>. In <strong>Swipe</strong>, select <strong>Top</strong> and zoom in on U2. Drag the white handle across the pad. Both sides use the same scale. The left shows the base design and the right shows the sixteen vias.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/sandbox-vias-local.png" aria-label="Enlarge image. At the pointer the copper cools by 13.0 K. Select U2 in the Parts bar to see the 13.3 K junction reduction."><img loading="lazy" src="../../../../assets/docs/fyta/sandbox-vias-local.png" alt="At the pointer the copper cools by 13.0 K. Select U2 in the Parts bar to see the 13.3 K junction reduction."></a><figcaption>At the pointer the copper cools by 13.0 K. Select U2 in the Parts bar to see the 13.3 K junction reduction.</figcaption></figure>
+<p>Choose <strong>Change from design</strong> in the <strong>Swipe</strong> menu to find the largest local change. Select <strong>Temperature</strong> or <strong>Heat flow</strong> to inspect the active scenario alone. <strong>Show on Board</strong> also opens the selected result on its own. See <a href="../board-view/index.html#compare-runs-with-swipe">Board controls and shortcuts</a>.</p>
 <h2 id="compare-alternatives">Compare alternatives</h2>
-<p>Run <strong>Top layer poured</strong>. This starts again from the same reference. Record each part by designator because the order can change between runs.</p>
+<p>Return to <strong>Scenarios</strong>, select <strong>Top layer poured</strong> and press <strong>Run Scenario</strong>. Change <strong>Compare part</strong> to inspect each device. Both rows use the same base design.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Part</th>
-<th style="text-align:right">As designed</th>
+<th style="text-align:right">Base design</th>
 <th style="text-align:right">Vias under U2</th>
 <th style="text-align:right">Top layer poured</th>
 </tr>
@@ -121,17 +132,23 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </tr>
 </tbody>
 </table></div>
-<p>The vias help U2 locally. The pour benefits all three parts, yet U1 remains over <strong>85 °C</strong>. The two reductions at U2 cannot simply be added together.</p>
+<p>The vias help U2 locally. The pour benefits all three parts, yet U1 remains over <strong>85 °C</strong>. Would fitting both give U2 the sum of the two reductions?</p>
 <h2 id="test-a-combined-change">Test a combined change</h2>
-<p>Select <strong>Vias under U2</strong>, press <strong>Duplicate</strong>, then use <strong>Rename</strong> to name the copy <code>U2 vias with top pour</code>. Under <strong>Copper</strong>, tick <strong>Top</strong>. Check the saved array is still listed and leave the other layers and conditions unchanged. Run the copy.</p>
-<p>Compare its U2 junction with <strong>84.9 °C</strong> to find the extra benefit of adding vias once the pour exists. The combined result is <strong>81.5 °C</strong>. The vias now reduce the temperature by another <strong>3.4 °C</strong>, compared with <strong>13.3 °C</strong> on the original board. Their share falls to about <strong>35%</strong> because the pour gives heat another route out of the footprint.</p>
-<p>Keep the original scenarios for the <a href="../reports/">review report</a>. The saved arrangements are thermal experiments. Any proposed via pattern still needs to fit the pads, nets and routing rules in the layout.</p>
+<ol>
+<li>Select <strong>Vias under U2</strong>, click <strong>Duplicate…</strong> and name the copy <strong>U2 vias with top pour</strong>.</li>
+<li>Return to <strong>Scenarios</strong>. With the copy selected, open <strong>Copper and vias…</strong>. Tick <strong>Top</strong> and check that the original array is still in the list. Click <strong>Done</strong>.</li>
+</ol>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/sandbox-geometry.png" aria-label="Enlarge image. Only Top is filled. The list already contains the U2 array. Pressing Add would create another array."><img loading="lazy" src="../../../../assets/docs/fyta/sandbox-geometry.png" alt="Only Top is filled. The list already contains the U2 array. Pressing Add would create another array."><i style="left:2.0%;top:12.0%;width:9.5%;height:8.5%"></i><i style="left:2.3%;top:44.5%;width:29.0%;height:7.4%"></i></a><figcaption>Only Top is filled. The list already contains the U2 array. Pressing Add would create another array.</figcaption></figure>
+<p>Press <strong>Run Scenario</strong> with <strong>Compare part</strong> set to <strong>U2</strong>. Each <strong>ΔT</strong> still uses the base. To isolate the benefit of adding vias to a pour, compare the two rows that already have the pour.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/sandbox-all-window.png" aria-label="Enlarge image. The top table compares U2 across four runs. The lower table shows all three parts for the combined trial. Check Via share in the U2 row."><img loading="lazy" src="../../../../assets/docs/fyta/sandbox-all-window.png" alt="The top table compares U2 across four runs. The lower table shows all three parts for the combined trial. Check Via share in the U2 row."><i style="left:55.1%;top:30.8%;width:11.8%;height:5.6%"></i><i style="left:55.1%;top:42.5%;width:11.8%;height:5.6%"></i><i style="left:34.9%;top:93.2%;width:6.3%;height:4.5%"></i></a><figcaption>The top table compares U2 across four runs. The lower table shows all three parts for the combined trial. Check Via share in the U2 row.</figcaption></figure>
+<p>The vias now reduce the junction by another <strong>3.4 °C</strong>, compared with <strong>13.3 °C</strong> on the original board. Their share falls to about <strong>35%</strong> because the pour gives heat another route out of the footprint.</p>
+<p>Keep the scenarios for the <a href="../reports/">review report</a>. Check the proposed via pattern against the pads, nets and routing rules in the layout.</p>
 </div>
 <a class="next" href="../../guide/reports/">Prepare a report <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#establish-the-reference">Establish the reference</a><a href="#read-a-saved-scenario">Read a saved scenario</a><a href="#inspect-the-effect-on-the-board">Inspect the effect on the board</a><a href="#compare-alternatives">Compare alternatives</a><a href="#test-a-combined-change">Test a combined change</a></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#choose-what-you-are-editing">Choose what you are editing</a><a href="#use-the-normal-setup-tabs">Use the normal setup tabs</a><a href="#read-a-saved-scenario">Read a saved scenario</a><a href="#inspect-the-effect-on-the-board">Inspect the effect on the board</a><a href="#compare-alternatives">Compare alternatives</a><a href="#test-a-combined-change">Test a combined change</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
-<span>FYTA v1.5.0</span>
+<span>FYTA · Scenarios and Swipe</span>
 <a href="https://github.com/anarthrous-eda/FYTA/releases/latest">Download for Windows ↗</a></footer>
 <dialog aria-label="Search documentation">
 <div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>

@@ -86,7 +86,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <h2 id="start-with-the-saved-power">Start with the saved power</h2>
 <ol>
 <li>Choose <strong>File &gt; Open Example &gt; Sandbox board (4-layer)</strong>. If using the download, extract the ZIP and open <code>ExampleDesigns/Sandbox_Board/Sandbox_Board.fyta</code>. Save a working copy with <strong>Ctrl+Shift+S</strong>.</li>
-<li>On <strong>Parts</strong>, check U1 at <strong>5 W</strong> with its heatsink, U2 at <strong>1.2 W</strong> and Q1 at <strong>1 W</strong>. Leave <strong>Simple</strong> ticked for now. The total should be <strong>7.2 W</strong>.</li>
+<li>With <strong>Base design</strong> selected in the top menu bar, open <strong>Parts</strong>. Check U1 at <strong>5 W</strong> with its heatsink, U2 at <strong>1.2 W</strong> and Q1 at <strong>1 W</strong>. Leave <strong>Simple</strong> ticked for now. The total should be <strong>7.2 W</strong>.</li>
 <li>Under <strong>Conditions &gt; Air model</strong>, choose <strong>Correlations (fast)</strong>. Use <strong>Standard</strong> mesh quality and keep the board horizontal in still air at <strong>25 °C</strong>. Press <strong>F5</strong>.</li>
 <li>Find <strong>U2</strong> on <strong>Temperatures</strong>. Its junction should be near <strong>105.6 °C</strong>. Record this as your check on the rail entries.</li>
 </ol>
@@ -120,20 +120,20 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </tbody>
 </table></div>
 <p>Tick <strong>Output</strong> on VOUT only. Both currents are positive. Untick <strong>Simple</strong> for U2 so FYTA uses the rail entries. The total at the bottom of the rail table should be <strong>1.2 W</strong>.</p>
-<figure><a class="zoom" href="../../../../assets/docs/fyta/rail-setup.png" aria-label="Enlarge image. U2 uses the rail calculation when Simple is clear. Output tells FYTA to subtract the 4.8 W delivered to the load."><img loading="lazy" src="../../../../assets/docs/fyta/rail-setup.png" alt="U2 uses the rail calculation when Simple is clear. Output tells FYTA to subtract the 4.8 W delivered to the load."><i style="left:29.9%;top:31.7%;width:15.1%;height:6.8%"></i><i style="left:22.6%;top:83.5%;width:10.4%;height:5.9%"></i><i style="left:91.0%;top:90.0%;width:7.4%;height:5.2%"></i></a><figcaption>U2 uses the rail calculation when Simple is clear. Output tells FYTA to subtract the 4.8 W delivered to the load.</figcaption></figure>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/rails-base-setup.png" aria-label="Enlarge image. U2 uses the rail calculation when Simple is clear. Output tells FYTA to subtract the 4.8 W delivered to the load."><img loading="lazy" src="../../../../assets/docs/fyta/rails-base-setup.png" alt="U2 uses the rail calculation when Simple is clear. Output tells FYTA to subtract the 4.8 W delivered to the load."><i style="left:26.2%;top:34.6%;width:13.0%;height:3.7%"></i><i style="left:20.3%;top:89.5%;width:9.5%;height:3.8%"></i><i style="left:93.9%;top:94.8%;width:5.4%;height:2.7%"></i></a><figcaption>U2 uses the rail calculation when Simple is clear. Output tells FYTA to subtract the 4.8 W delivered to the load.</figcaption></figure>
 <blockquote>
 <p>If U2 shows <strong>10.8 W</strong>, FYTA has added both rails. Check <strong>Output</strong> before running. If editing VIN has no effect on the part’s power, check <strong>Simple</strong>.</p>
 </blockquote>
 <p>Press <strong>F5</strong> and compare U2 with your first run. If <strong>Run</strong> stays grey because the loss is unchanged, hold <strong>Ctrl</strong> and click <strong>Run</strong>. Both ways of entering the loss should give the same temperature.</p>
 <h2 id="deliver-the-same-output">Deliver the same output</h2>
-<p>Change only the <strong>VIN current</strong> to <strong>0.45 A</strong>. The input falls to <strong>5.4 W</strong>. The load still receives 4.8 W, so the regulator’s loss halves. Check the new board total, run again and find U2 by name.</p>
-<figure><div class="comparison"><div class="ba" style="--pos:46%">
-  <img src="../../../../assets/docs/fyta/regulator-600.png" alt="0.6 W" draggable="false">
-  <div class="ba-before"><img src="../../../../assets/docs/fyta/regulator-1200.png" alt="1.2 W" draggable="false"></div>
-  <span class="ba-tag l">1.2 W</span><span class="ba-tag r">0.6 W</span>
-  <div class="ba-handle" aria-hidden="true"><span></span></div>
-  <input type="range" min="0" max="100" value="46" aria-label="Compare 1.2 W and 0.6 W">
-</div></div><figcaption>Top copper around U2 at 1.2 W and 0.6 W. Both views use the same 40–100 °C scale.</figcaption></figure>
+<ol>
+<li>In <strong>Scenarios</strong>, choose <strong>New scenario…</strong> and call it <strong>450 mA input</strong>. Open <strong>Parts</strong> and check the name beside <strong>Editing</strong>.</li>
+<li>Select U2. In <strong>Supply rails of U2</strong>, change only <strong>Current (A)</strong> on <strong>VIN</strong> to <strong>0.45</strong>. Leave <strong>Simple</strong> clear and <strong>VOUT</strong> at 5 V, 0.96 A with <strong>Output</strong> ticked.</li>
+<li>The input falls to <strong>5.4 W</strong>. The load still receives <strong>4.8 W</strong>. Check for <strong>0.6 W</strong> at U2 and <strong>6.6 W</strong> on the board, then press <strong>F5</strong>.</li>
+<li>In <strong>Scenarios</strong>, set <strong>Compare part</strong> to <strong>U2</strong>. Select <strong>450 mA input</strong> and click <strong>Compare on Board</strong>. On <strong>Top</strong>, zoom in and drag the <strong>Swipe</strong> handle across the regulator.</li>
+</ol>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/rails-loss-local.png" aria-label="Enlarge image. The left side uses 500 mA at the input and the right uses 450 mA. Select U2 in the Parts bar to read the junction change."><img loading="lazy" src="../../../../assets/docs/fyta/rails-loss-local.png" alt="The left side uses 500 mA at the input and the right uses 450 mA. Select U2 in the Parts bar to read the junction change."></a><figcaption>The left side uses 500 mA at the input and the right uses 450 mA. Select U2 in the Parts bar to read the junction change.</figcaption></figure>
+<p>Choose <strong>Change from design</strong> in the <strong>Swipe</strong> menu and zoom out. How far does the cooling reach? Check <strong>U1</strong> under <strong>Compare part</strong> before looking at the table.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -176,7 +176,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#find-the-loss">Find the loss</a><a href="#start-with-the-saved-power">Start with the saved power</a><a href="#enter-the-supply-rails">Enter the supply rails</a><a href="#deliver-the-same-output">Deliver the same output</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
-<span>FYTA v1.5.0</span>
+<span>FYTA · Scenarios and Swipe</span>
 <a href="https://github.com/anarthrous-eda/FYTA/releases/latest">Download for Windows ↗</a></footer>
 <dialog aria-label="Search documentation">
 <div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>

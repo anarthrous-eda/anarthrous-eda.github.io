@@ -2,7 +2,7 @@ A power spreadsheet is useful when several people supply losses or when the same
 
 ## Prepare the sheet
 
-Open a fresh **Sandbox board (4-layer)** and save a working copy. The [sample CSV](../../../../assets/docs/fyta/sandbox-losses.csv) describes the lower-loss operating point from the regulator exercise. Save the CSV locally or copy this table, including its heading row, into a spreadsheet.
+Open a fresh **Sandbox board (4-layer)** and save a working copy. Choose **Base design** in the top menu bar. Imports change the base setup, so finish them before running your scenarios. The [sample CSV](../../../../assets/docs/fyta/sandbox-losses.csv) describes the lower-loss operating point from the regulator exercise. Save the CSV locally or copy this table, including its heading row, into a spreadsheet.
 
 | Designator | Power (mW) |
 | --- | ---: |
@@ -32,8 +32,14 @@ Press **Review**. Find the row marked **1.2 → 0.6**. Only U2 needs an update. 
 
 Press **Apply**. Confirm U2 is **0.6 W** and the total is **6.6 W**. At 25 °C with still air, components up, radiation on, **Correlations (fast)** and **Standard** mesh, U2 should reach about **73.1 °C**.
 
+## Compare a different load
+
+To keep the imported **0.6 W** as the reference, run this base first. Choose **Scenarios > New scenario…** and name it **Original regulator**. On **Parts**, check **Simple** is ticked for U2 and enter **1.2 W** in its **Power** cell. Press **F5**.
+
+Choose **U2** under **Compare part**. The junction rises by about **32.5 K**. Select the scenario and press **Compare on Board** to inspect the warmer region with **Swipe**. The [regulator tutorial](../../tutorials/regulator-loss/) starts at 1.2 W and reduces the loss, so its ΔT has the opposite sign.
+
 ## Bring in a power analysis
 
-For a solved FYPA design, use **File > Import > FYPA Results** with the `.fyheat` file. Review part powers and copper heating separately. Copper heating places the electrical losses in the traces, planes and vias. If you previously allowed for those losses under **Spread power**, remove that allowance before adding them again.
+Return to **Base design** for imports. For a solved FYPA design, use **File > Import > FYPA Results** with the `.fyheat` file. Review part powers and copper heating separately. Copper heating places the electrical losses in the traces, planes and vias. If you previously allowed for those losses under **Spread power**, remove that allowance before adding them again.
 
-Check any board revision warning. The imported copper losses correspond to the copper temperature used for the electrical analysis. They stay fixed as the FYTA board warms.
+Check any board revision warning. The imported copper losses correspond to the copper temperature used for the electrical analysis. They stay fixed as the FYTA board warms. If you use **Power multiplier** in a scenario, FYTA scales imported copper heating by the square of the multiplier. For example, **× 0.5** halves part and spread power and quarters imported copper heating.
