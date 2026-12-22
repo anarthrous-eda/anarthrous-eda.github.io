@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en-GB" style="--accent:#A34532;--accent-hi:#db988a;--bright:#ff7a1a;--r1:#1b2a8c;--r2:#00a6d6;--r3:#ff7a1a;--r4:#e8261b;--ramp:linear-gradient(90deg,#1b2a8c,#00a6d6,#ffe14d,#ff7a1a,#e8261b);--ramp-text:linear-gradient(90deg,#00a6d6,#ffe14d,#ff7a1a,#e8261b);">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How accurate is FYTA? · FYTA documentation</title>
+<meta name="description" content="Compare the board and air solvers with exact answers, then see how close they come to temperatures measured on hardware.">
+<link rel="icon" href="../../../assets/ta-icon.svg" type="image/svg+xml">
+
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-color', dark ? 'dark' : 'light');
+  })();
+</script>
+<style>/* before / after */
+.ba{position:relative;overflow:hidden;user-select:none;line-height:0;border-radius:inherit}
+.ba>img,.ba-before img{display:block;width:100%;height:auto}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-before img{width:100%;height:100%}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}
+.ba-handle span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.ba-handle span::before{content:"\2039\00a0\203A";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 20px/1 system-ui;color:#111}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-tag{position:absolute;bottom:14px;font:600 12px/1 Inter,"Segoe UI",system-ui;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px}
+
+html[data-color="dark"]{--paper:#2a2b2f;--card:#323438;--ink:#ecebe6;--muted:#adaaa3;--line:#45474d;--tx-accent:var(--accent-hi);--hl:color-mix(in srgb,var(--accent-hi) 30%,transparent)}
+html[data-color="dark"] .pill{background:#3c3e43;color:#c6c3bb}
+html[data-color="dark"] .pill.released{background:#33473a;color:#a6dcb2}
+html[data-color="dark"] .pill.pre{background:#4a3d30;color:#f3c18a}
+html[data-color="dark"] .pill.early{background:#333e57;color:#bccafc}
+a.pill.version{text-decoration:none;font-variant-numeric:tabular-nums}
+a.pill.version:hover{color:var(--ink)}
+.pill.version[hidden]{display:none}
+.spec dd.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html[data-color="dark"] .fig .img,html[data-color="dark"] .feat .vis,html[data-color="dark"] .compare .vis{background:#1f2023}
+html[data-color="dark"] .vfig{background:#1f2023;border-color:var(--line)}
+html[data-color="dark"] .vfig img{filter:invert(.88) hue-rotate(180deg) saturate(1.3)}
+html[data-color="dark"] .btn.ghost{border-color:#6a6c72}
+html[data-color="dark"] .code{background:#1c1d20;border-color:var(--line)}
+html[data-color="dark"] table.v th{border-bottom-color:#73757b}
+html[data-color="dark"] .nav{background:rgba(42,43,47,.94);backdrop-filter:blur(10px)}
+html[data-color="dark"] .cta .btn{color:#121418}
+html[data-color="dark"] .cta .btn.ghost{color:#fff}
+html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display:none!important}
+.theme-toggle{width:38px;height:38px;flex:none;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.theme-toggle:hover{color:var(--ink);border-color:var(--ink)}
+.theme-toggle:focus-visible{outline:2px solid var(--tx-accent);outline-offset:2px}
+.theme-toggle svg{width:18px;height:18px}
+</style>
+<link rel="stylesheet" href="../../../assets/docs/docs.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"></div><div class="wrap mast">
+<a class="identity" href="../../" aria-label="FYTA overview">
+<img class="gem" src="../../../assets/copperhead-gem.svg" alt="">
+<img class="on-light" src="../../../assets/fyta-wordmark.svg" alt="FYTA">
+<img class="on-dark" src="../../../assets/fyta-wordmark-dark.svg" alt="FYTA"></a>
+<a href="../" class="brand">Documentation</a>
+<nav aria-label="Main"><a href=".././">Overview</a><a href="../tutorials/">Tutorials</a><a href="../guide/">User guide</a><a href="../verification/" aria-current="page">Verification</a></nav>
+<button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg><span>Search</span>
+<kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
+<main id="main" class="wrap"><div class="reader">
+<nav class="side" aria-label="Verification"><span class="category">Checking the model</span><a aria-current="page" href="../verification/">How accurate is FYTA?</a><a href="../verification/conduction/">Heat through a board</a><a href="../verification/spreading/">Heat spreading from a small pad</a><a href="../verification/air/">Convection and radiation</a><a href="../verification/packages/">Package thermal resistance</a><a href="../verification/cooling/">Copper coins, heatsinks and fans</a><span class="category">Comparisons with hardware</span><a href="../verification/single-part/">One part in a wind tunnel</a><a href="../verification/populated/">Fifteen parts in still air</a><a href="../verification/module/">Eight boards in a vented chassis</a><span class="category">Your own checks</span><a href="../verification/self-check/">Does the heat balance?</a><a href="../verification/check-it-yourself/">Repeat the checks</a><a href="../verification/known-limits/">Known limits</a></nav>
+<article class="verification"><a class="back" href="../">← Documentation</a>
+<h1>How accurate is FYTA?</h1><p class="summary">Compare the board and air solvers with exact answers, then see how close they come to temperatures measured on hardware.</p>
+<details class="mobile-toc"><summary>On this page</summary><a href="#start-with-the-reading-you-need">Start with the reading you need</a><a href="#how-to-read-the-numbers">How to read the numbers</a></details>
+<div class="prose"><p>A 3 W part in a 2 m/s breeze reached <strong>58.8 °C</strong> in a wind tunnel. FYTA predicted <strong>60.4 °C</strong> with correlations and <strong>52.4 °C</strong> with solved air. Which would you trust on a board with fifteen parts? The answer changes when one part warms the air reaching the next.</p>
+<h2 id="start-with-the-reading-you-need">Start with the reading you need</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Reading</th>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="conduction/">Heat flow through copper and laminate</a></td>
+<td>Fin equation and two plies in series</td>
+<td>Fin heat within 0.002 % at 0.1 mm²</td>
+</tr>
+<tr>
+<td><a href="spreading/">Temperature under a small source</a></td>
+<td>Exact disc solutions and a second solver</td>
+<td>Thin plate mean 0.078 % low</td>
+</tr>
+<tr>
+<td><a href="air/">Heat carried by air</a></td>
+<td>Channel benchmark and a heated cube</td>
+<td>Laminar cube average 3 % low, top face 20 % high</td>
+</tr>
+<tr>
+<td><a href="packages/">Junction-to-ambient resistance</a></td>
+<td>Vendor figures on a standard board</td>
+<td>WQFN-16 reads 30.5 % high</td>
+</tr>
+<tr>
+<td><a href="cooling/">Copper inserts and heatsinks</a></td>
+<td>Bonded coin with 10 W</td>
+<td>0.036 % low</td>
+</tr>
+<tr>
+<td><a href="single-part/">One junction in a wind tunnel</a></td>
+<td>Test die at four air speeds</td>
+<td>Solved air 3.9 to 6.5 K low</td>
+</tr>
+<tr>
+<td><a href="populated/">Fifteen junctions in still air</a></td>
+<td>All parts powered</td>
+<td>Mean absolute error 4.5 K on the fine grid</td>
+</tr>
+<tr>
+<td><a href="module/">Mean board rise in a stack</a></td>
+<td>Nine sensors per board</td>
+<td>From 4 % high to 17 % low</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="how-to-read-the-numbers">How to read the numbers</h2>
+<p><strong>Verification</strong> asks whether the calculation gives the right answer for a specified model. <strong>Validation</strong> asks how well that model represents hardware. A vendor's thermal resistance is a useful comparison, though the vendor may also have calculated it.</p>
+<p>The signed error is FYTA minus the reference. For temperature, divide by the measured <strong>rise above ambient</strong> to get the percentage. A difference of 1 K equals a difference of 1 °C. Small errors in a table may round to zero.</p>
+<p><a href="self-check/">Check the heat balance</a>, <a href="check-it-yourself/">repeat a check</a> or <a href="known-limits/">see where the evidence runs out</a>. These figures use <a href="https://github.com/anarthrous-eda/FYTA/tree/91382874ecfe84c77bdbfcac9edba915fb0c85a8">FYTA source dated 22 December 2026</a>.</p>
+</div>
+<a class="next" href="../verification/conduction/">Heat through a board <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#start-with-the-reading-you-need">Start with the reading you need</a><a href="#how-to-read-the-numbers">How to read the numbers</a></nav>
+</div></main>
+<footer class="wrap"><a href="../../../">Copperhead PCB Analysis Suite</a>
+<span>FYTA · Scenarios and Swipe</span>
+<a href="https://github.com/anarthrous-eda/FYTA/releases/latest">Download for Windows ↗</a></footer>
+<dialog aria-label="Search documentation">
+<div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg>
+<input type="search" id="query" aria-label="Search guides" placeholder="Search guides and tutorials" autofocus>
+<button id="close-search" aria-label="Close search">Esc</button></div>
+<div id="results"></div></dialog>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    var label = function () {
+      btn.setAttribute('aria-label', root.getAttribute('data-color') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+    label();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-color') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-color', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-color', e.matches ? 'dark' : 'light'); label(); }
+    });
+  })();
+</script><script>
+  /* Opened from disk (file://), a link to a folder shows a file listing rather
+     than the page: point such links at the folder's index.html. Online,
+     where the server does that itself, this does nothing. */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!/^([a-z]+:|#|\/\/)/i.test(h) && /\/$/.test(h)) a.setAttribute('href', h + 'index.html');
+    });
+  }
+</script>
+<script>
+document.querySelectorAll('.ba').forEach(function (ba) {
+  var r = ba.querySelector('input');
+  var set = function () { ba.style.setProperty('--pos', r.value + '%'); };
+  r.addEventListener('input', set); set();
+});
+document.querySelectorAll('[data-tabs]').forEach(function (root) {
+  var tabs = root.querySelectorAll('[role=tab]'), panels = root.querySelectorAll('[role=tabpanel]');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x, j) { x.setAttribute('aria-selected', i === j); panels[j].hidden = i !== j; });
+    });
+  });
+});
+</script>
+<script src="../../../assets/docs/fyta/search.js"></script>
+<script src="../../../assets/docs/docs.js"></script>
+</body></html>

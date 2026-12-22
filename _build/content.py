@@ -281,9 +281,10 @@ TOOLS = {
               "FYTA &mdash; Oven_LED_pcb in 3D, top layer temperature"),
         stats=[("0.11 %", "worst error across five closed-form checks"),
                ("0.002 %", "fin heat flow at a 0.1 mm&sup2; mesh"),
-               ("&plusmn;15 %", "of the measured junction rise, on published test boards"),
+               ("4.5 K", "mean absolute junction error for fifteen powered parts with solved air"),
                ("200+", "rated heatsinks, ready to drop on a part")],
-        stats_note="Errors against closed-form heat-transfer results and published measurements, from FYTA's validation report.",
+        stats_note="Errors against closed-form heat-transfer results and published measurements, from FYTA's validation report. <a href=\"docs/verification/\">See the results</a>",
+        verify="docs/verification/",
         pillars=[
             dict(k="Temperatures", t="Every layer, as it is drawn",
                  b="A steady-state finite-element model of each copper layer, the laminate between them and "
@@ -361,13 +362,13 @@ TOOLS = {
             ["Vertical plate, 2 W", "Churchill&ndash;Chu + radiation", "10.0715 K", "10.0715 K", "&minus;0.000 %"],
             ["Heated cavity, solved air", "de Vahl Davis", "Nu 8.8252", "Nu 8.825", "+0.002 %"],
             ["Laminar channel, solved air", "Shah &amp; London", "Nu 7.485", "Nu 7.541", "&minus;0.743 %"]]),
-        vtable2=dict(label="Against measured boards",
+        vtable2=dict(label="Against published measurements",
                      cols=["Measured board", "Source", "Compared", "Error"], rows=[
             ["Heated cube in a channel", "Meinders, TU Delft", "Heat transfer coefficient", "&minus;3 %"],
             ["One PQFP, still air to 4 m/s", "Eveloy, DCU", "Junction rise", "&minus;6 to &minus;15 %"],
-            ["Fifteen PQFPs, all powered", "Eveloy, DCU", "Junctions, mean error", "4.5 K"],
-            ["Vented eight-board module", "Beckermann et al.", "Mean board rise", "&minus;3 to &minus;18 %"]],
-                     note="Solved air, uncalibrated. Each board ships as an example you can rerun: "
+            ["Fifteen PQFPs, all powered", "Eveloy, DCU", "Junctions, mean absolute error", "4.5 K"],
+            ["Vented eight-board module", "Beckermann et al.", "Mean board rise", "+4 to &minus;17 %"]],
+                     note="Solved air. The single PQFP uses a package resistance fitted in still air. Rerun the boards under "
                           "File &gt; Open Example &gt; Validation."),
         vimg=None,
         limits=["Steady state only.",

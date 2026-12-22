@@ -76,6 +76,25 @@ in both themes, including 988 mW, 2 m/s and 25 mm. Open a screenshot on
 a narrow screen and check that the highlights stay on the same controls
 in both the fitted and zoomed views.
 
+### FYTA verification
+
+The verification entries in the catalogue include an index article. Each
+fenced `case` block contains TOML with the reference, table, interpretation,
+settings and source. An optional `chart` caption plots the first two numeric
+columns directly from the table. Keep the reference and predicted readings
+in that order. The example links reuse the tutorial archives.
+
+Check the numeric cells of the comparison tables against the revision in
+`_docs/fyta/verification/figures.toml` using a local FYTA Git checkout.
+
+    python _build/check_figures.py ../FYTA
+
+When updating, check the labels, units, prose, summary and product page by
+hand too. The checker reads the cited reports from Git. It does not run the
+solver. The Check it yourself article lists the reproduction commands.
+Rebuild the site, run the documentation tests and include the generated
+pages and search index with the source changes.
+
 ### FYTA examples
 
 The example archives and original figures correspond to

@@ -226,3 +226,75 @@ slug = "troubleshooting"
 title = "Troubleshoot a run"
 summary = "Find missing parts, check the active scenario and get Swipe working after a setup change."
 example = "first-simulation"
+
+[[verification]]
+slug = "index"
+title = "How accurate is FYTA?"
+summary = "Compare the board and air solvers with exact answers, then see how close they come to temperatures measured on hardware."
+chapter = "Checking the model"
+image = "card-qfn.png"
+
+[[verification]]
+slug = "conduction"
+title = "Heat through a board"
+summary = "Follow heat out of two faces, through a stack of plies and along a copper strip."
+
+[[verification]]
+slug = "spreading"
+title = "Heat spreading from a small pad"
+summary = "Compare the peak and average under a heat source, then see why mesh size matters."
+
+[[verification]]
+slug = "air"
+title = "Convection and radiation"
+summary = "Check a cooling plate and two flow benchmarks, then compare measured heat transfer on a cube."
+
+[[verification]]
+slug = "packages"
+title = "Package thermal resistance"
+summary = "Compare junction-to-ambient resistance on a standard board with vendor data."
+example = "junction-to-ambient"
+
+[[verification]]
+slug = "cooling"
+title = "Copper coins, heatsinks and fans"
+summary = "Check the heat path through metal and the airflow available to cool it."
+example = "heatsink-size"
+
+[[verification]]
+slug = "single-part"
+title = "One part in a wind tunnel"
+summary = "See how a package characterised in still air behaves when the fan comes on."
+chapter = "Comparisons with hardware"
+image = "card-semi.png"
+example = "wind-tunnel"
+
+[[verification]]
+slug = "populated"
+title = "Fifteen parts in still air"
+summary = "Compare the bottom row with the parts above it when all fifteen packages dissipate 3 W each."
+example = "populated-board"
+
+[[verification]]
+slug = "module"
+title = "Eight boards in a vented chassis"
+summary = "Find out how the error changes as forty resistors on each board heat a narrow air channel."
+example = "vented-module"
+
+[[verification]]
+slug = "self-check"
+title = "Does the heat balance?"
+summary = "Account for all 10 W on the example board and learn what a small balance error tells you."
+example = "first-simulation"
+chapter = "Your own checks"
+image = "card-vent.png"
+
+[[verification]]
+slug = "check-it-yourself"
+title = "Repeat the checks"
+summary = "Start with a calculator, run a supplied board and trace the results back to source."
+
+[[verification]]
+slug = "known-limits"
+title = "Known limits"
+summary = "Decide what to measure before relying on a predicted hot spot."

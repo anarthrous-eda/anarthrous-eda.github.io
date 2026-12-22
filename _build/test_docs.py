@@ -69,6 +69,12 @@ FYPA_EXAMPLES = {
     "KiCad_QFN_10W": FYTA_EXAMPLES["KiCad_QFN_10W"],
 }
 EXAMPLES = {"fyta": FYTA_EXAMPLES, "fypa": FYPA_EXAMPLES}
+SECTIONS = ("tutorials", "guide", "verification")
+
+
+def address(group, entry):
+    """A section's index article takes the place of its directory page."""
+    return f"{group}/" if entry["slug"] == "index" else f"{group}/{entry['slug']}/"
 
 
 class Page(HTMLParser):
@@ -160,10 +166,11 @@ class DocumentationTests(unittest.TestCase):
         self.assertIn(home, {p for p, _ in local_links(landing, Page(landing))})
         pages = {p: Page(p) for p in docs.rglob("*.html")}
         self.assertIn(home, pages)
-        for group in ("tutorials", "guide"):
-            self.assertIn(docs / group / "index.html", pages)
-            for entry in catalogue[group]:
-                self.assertIn(docs / group / entry["slug"] / "index.html", pages)
+        for group in SECTIONS:
+            if group in catalogue:
+                self.assertIn(docs / group / "index.html", pages)
+            for entry in catalogue.get(group, []):
+                self.assertIn(docs / address(group, entry) / "index.html", pages)
 
         pending = [home]
         visited = set()
@@ -213,7 +220,8 @@ class DocumentationTests(unittest.TestCase):
             docs = ROOT / source.parent.name / "docs"
             data = tomllib.loads(source.read_text(encoding="utf-8"))
             topics = [f"guide/{page['slug']}/" for page in data["guide"]]
-            self.assertEqual(Page(docs / "index.html").topics, topics)
+            checks = [address("verification", page) for page in data.get("verification", [])]
+            self.assertEqual(Page(docs / "index.html").topics, topics + checks)
             directory = Page(docs / "guide/index.html")
             self.assertEqual(directory.topics, ["../" + topic for topic in topics])
             lessons = {lesson["slug"]: lesson for lesson in data["tutorials"]}
@@ -293,14 +301,32 @@ class DocumentationTests(unittest.TestCase):
             self.assertEqual(round(first / 1000), khz)
             self.assertEqual(round(max(row[i] for row in band) / 1000, 2), ohms)
 
+    def test_fyta_verification(self):
+        source = ROOT / "_docs/fyta/verification"
+        revision = tomllib.loads((source / "figures.toml").read_text(encoding="utf-8"))["version"]["commit"]
+        product = ROOT / "fyta"
+        self.assertIn('href="docs/verification/"', (product / "index.html").read_text(encoding="utf-8"))
+        for article in source.glob("*.md"):
+            folder = product / "docs/verification"
+            if article.stem != "index":
+                folder /= article.stem
+            html = (folder / "index.html").read_text(encoding="utf-8")
+            text = article.read_text(encoding="utf-8")
+            self.assertNotIn("{{", html)
+            self.assertNotIn("language-case", html)
+            self.assertEqual(html.count('class="case-body"'), text.count("```case"), article)
+            self.assertEqual(html.count('<svg class="draw"'), text.count("chart = "), article)
+            if "```case" in text:
+                self.assertIn(f"FYTA/blob/{revision}/docs/validation", html)
+
     def test_search_index(self):
         for source in (ROOT / "_docs").glob("*/catalogue.toml"):
             product = source.parent.name
             catalogue = tomllib.loads(source.read_text(encoding="utf-8"))
             expected = set()
-            for group in ("tutorials", "guide"):
-                for entry in catalogue[group]:
-                    url = f"{group}/{entry['slug']}/"
+            for group in SECTIONS:
+                for entry in catalogue.get(group, []):
+                    url = address(group, entry)
                     page = Page(ROOT / product / "docs" / url / "index.html")
                     expected.add(url)
                     expected.update(url + "#" + anchor for anchor in page.sections)
