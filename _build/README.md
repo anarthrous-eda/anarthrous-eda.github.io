@@ -76,11 +76,22 @@ in both the fitted and zoomed views.
 
 ### FYTA examples
 
-The example archives, interface captures and simulation plots correspond to
+The example archives and original figures correspond to
 FYTA v1.5.0 (e18c38e08808f740bdc4574c3f71a8525a2db033). Each ZIP includes
 only its tracked ExampleDesigns folder, LICENSE and NOTICE. The Sandbox ZIP
 corrects the README to match the saved U1 heat load and heatsink. Its NOTICE
 records that change. The board files are unchanged.
+
+The first simulation tutorial uses the same QFN archive with the Scenarios
+and Swipe controls from FYTA 12c1517 combined with 5c4de61. Its catalogue
+entry sets `edition` to label this page separately from the v1.5.0 guides.
+Remove the override when the documentation version includes Swipe.
+
+To reproduce the figures, run the 10 W example in still air. Create a
+scenario with forced convection at 2 m/s on both faces, then duplicate it
+and set U1 to 7 W. Capture Swipe on F.Cu with the handle centred. The
+illustrated probe is 7 mm to the right of U1's centre. Use the junction
+readings in the Parts bar for the limit check.
 
 The thumbnails and relief plots show top copper. Height represents temperature.
 Each thumbnail and relief uses its own scale. Each comparison pair shares

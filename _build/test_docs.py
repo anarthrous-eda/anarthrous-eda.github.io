@@ -226,6 +226,15 @@ class DocumentationTests(unittest.TestCase):
                     archives = [f for f in page.downloads if f.endswith(".zip")]
                     self.assertEqual(archives, [lessons[example]["download"]], path)
 
+    def test_first_simulation_compares_in_fyta(self):
+        page = ROOT / "fyta/docs/tutorials/first-simulation/index.html"
+        html = page.read_text(encoding="utf-8")
+        self.assertIn("Compare on Board", html)
+        self.assertIn("Swipe", html)
+        self.assertIn("qfn-swipe.png", {p.name for p, _ in local_links(page, Page(page))})
+        self.assertNotIn('class="comparison"', html)
+        self.assertNotIn('type="range"', html)
+
     def test_fyta_loss_sheet(self):
         path = ROOT / "assets/docs/fyta/sandbox-losses.csv"
         page = Page(ROOT / "fyta/docs/guide/import-part-data/index.html")

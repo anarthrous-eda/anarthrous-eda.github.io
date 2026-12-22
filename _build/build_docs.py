@@ -267,6 +267,9 @@ def render_page(key, data, path, *, page=None):
         nav.append(f'<a href="{url}"{current}>{label}</a>')
     product = root + "../"
     heading = escape(title) + " · " if path else ""
+    edition = f'v{escape(data["version"])}'
+    if page and page.get("edition"):
+        edition = "· " + escape(page["edition"])
     return f"""<!doctype html>
 <html lang="en-GB" style="{build.style_vars(tool)}">
 <head>
@@ -292,7 +295,7 @@ def render_page(key, data, path, *, page=None):
 <kbd>Ctrl K</kbd></button>{build.TOGGLE}</div></header>
 <main id="main" class="wrap">{body}</main>
 <footer class="wrap"><a href="{suite}">Copperhead PCB Analysis Suite</a>
-<span>{tool["name"]} v{data["version"]}</span>
+<span>{tool["name"]} {edition}</span>
 <a href="{tool["cta"][1]}">{tool["cta"][0]} ↗</a></footer>
 <dialog aria-label="Search documentation">
 <div class="search-line">{SEARCH_ICON}

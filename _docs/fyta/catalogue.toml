@@ -8,7 +8,8 @@ hero_alt = "Temperature relief of the QFN board in still air. The peak is centre
 [[tutorials]]
 slug = "first-simulation"
 title = "Your first thermal simulation"
-summary = "Will a 2 m/s airflow keep a 10 W chip below its junction limit? Run the same board in still and moving air."
+summary = "Will 2 m/s of airflow keep a 10 W chip below 125 °C? Use Swipe in FYTA to compare a moving-air scenario with still air."
+edition = "Scenarios and Swipe"
 level = "Beginner"
 minutes = 10
 board = "QFN 10 W"
