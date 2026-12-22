@@ -143,6 +143,9 @@ def local_links(path, page):
             continue
         target = ROOT / unquote(url.path).lstrip("/")
         if target.is_dir():
+            # The file:// helper adds index.html only to links ending in a slash.
+            if url.fragment:
+                raise AssertionError(f"Include index.html before the section in {path}: {link}")
             target /= "index.html"
         yield target, unquote(url.fragment)
 
@@ -234,6 +237,34 @@ class DocumentationTests(unittest.TestCase):
                     archives = [f for f in page.downloads if f.endswith(".zip")]
                     self.assertEqual(archives, [lessons[example]["download"]], path)
 
+    def test_first_simulation_compares_in_fyta(self):
+        page = ROOT / "fyta/docs/tutorials/first-simulation/index.html"
+        html = page.read_text(encoding="utf-8")
+        self.assertIn("Compare on Board", html)
+        self.assertIn("Swipe", html)
+        self.assertIn("qfn-swipe.png", {p.name for p, _ in local_links(page, Page(page))})
+        self.assertNotIn('class="comparison"', html)
+        self.assertNotIn('type="range"', html)
+
+    def test_fyta_scenario_comparisons(self):
+        docs = ROOT / "fyta/docs"
+        for section in ("tutorials", "guide"):
+            for path in (docs / section).glob("*/index.html"):
+                with self.subTest(topic=path.parent.name):
+                    html = path.read_text(encoding="utf-8")
+                    article = html.split('<div class="prose">', 1)[1].split("</article>", 1)[0]
+                    if path.parent.name in {"scenarios", "board-view", "copper-or-vias"}:
+                        self.assertIn("Compare on Board", article)
+                        self.assertIn("Swipe", article)
+                    # The only web slider compares opposite faces of one run.
+                    if path.parent.name == "board-view":
+                        self.assertEqual(article.count('class="comparison"'), 1)
+                        self.assertIn("qfn-front.png", article)
+                        self.assertIn("qfn-back.png", article)
+                    else:
+                        self.assertNotIn('class="comparison"', article)
+                        self.assertNotIn('type="range"', article)
+
     def test_fyta_loss_sheet(self):
         path = ROOT / "assets/docs/fyta/sandbox-losses.csv"
         page = Page(ROOT / "fyta/docs/guide/import-part-data/index.html")
@@ -269,6 +300,24 @@ class DocumentationTests(unittest.TestCase):
             first = next(row[0] for row in band if row[i] > 100)
             self.assertEqual(round(first / 1000), khz)
             self.assertEqual(round(max(row[i] for row in band) / 1000, 2), ohms)
+
+    def test_fyta_verification(self):
+        source = ROOT / "_docs/fyta/verification"
+        revision = tomllib.loads((source / "figures.toml").read_text(encoding="utf-8"))["version"]["commit"]
+        product = ROOT / "fyta"
+        self.assertIn('href="docs/verification/"', (product / "index.html").read_text(encoding="utf-8"))
+        for article in source.glob("*.md"):
+            folder = product / "docs/verification"
+            if article.stem != "index":
+                folder /= article.stem
+            html = (folder / "index.html").read_text(encoding="utf-8")
+            text = article.read_text(encoding="utf-8")
+            self.assertNotIn("{{", html)
+            self.assertNotIn("language-case", html)
+            self.assertEqual(html.count('class="case-body"'), text.count("```case"), article)
+            self.assertEqual(html.count('<svg class="draw"'), text.count("chart = "), article)
+            if "```case" in text:
+                self.assertIn(f"FYTA/blob/{revision}/docs/validation", html)
 
     def test_search_index(self):
         for source in (ROOT / "_docs").glob("*/catalogue.toml"):

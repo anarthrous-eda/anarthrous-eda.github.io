@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>More copper or thermal vias? · FYTA documentation</title>
-<meta name="description" content="Compare two ways to cool a buck regulator before you commit to a layout.">
+<meta name="description" content="Run two saved scenarios and use Swipe to see where a copper pour or thermal vias cool the board.">
 <link rel="icon" href="../../../../assets/ta-icon.svg" type="image/svg+xml">
 
 <meta name="color-scheme" content="light dark">
@@ -62,14 +62,14 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <img class="on-light" src="../../../../assets/fyta-wordmark.svg" alt="FYTA">
 <img class="on-dark" src="../../../../assets/fyta-wordmark-dark.svg" alt="FYTA"></a>
 <a href="../../" class="brand">Documentation</a>
-<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/" aria-current="page">Tutorials</a><a href="../../guide/">User guide</a></nav>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/" aria-current="page">Tutorials</a><a href="../../guide/">User guide</a><a href="../../verification/">Verification</a></nav>
 <button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
 <path d="m15 15 6 6"/></svg><span>Search</span>
 <kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
 <main id="main" class="wrap"><div class="reader">
 <nav class="side" aria-label="Tutorials"><a class="category" href="../../tutorials/">Tutorials</a><span class="level beginner">Beginner</span><a href="../../tutorials/first-simulation/">Your first thermal simulation</a><a href="../../tutorials/regulator-loss/">Calculate regulator losses</a><a href="../../tutorials/junction-to-ambient/">Check a data sheet’s θJA</a><span class="level intermediate">Intermediate</span><a aria-current="page" href="../../tutorials/copper-or-vias/">More copper or thermal vias?</a><a href="../../tutorials/heatsink-size/">Size a heatsink for U1</a><a href="../../tutorials/estimate-junction/">Estimate Tj from a case or pad</a><span class="level advanced">Advanced</span><a href="../../tutorials/wind-tunnel/">Check a wind tunnel result</a><a href="../../tutorials/populated-board/">Which row gets the fresh air?</a><a href="../../tutorials/vented-module/">Test a vented board stack</a></nav>
 <article class="tutorials"><a class="back" href="../../tutorials/">← Tutorials</a>
-<h1>More copper or thermal vias?</h1><p class="summary">Compare two ways to cool a buck regulator before you commit to a layout.</p><div class="lesson"><span class="meta"><span class="level intermediate">Intermediate</span><span>~10 min</span></span><a class="download" href="../../../../assets/docs/fyta/examples/Sandbox_Board.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<h1>More copper or thermal vias?</h1><p class="summary">Run two saved scenarios and use Swipe to see where a copper pour or thermal vias cool the board.</p><div class="lesson"><span class="meta"><span class="level intermediate">Intermediate</span><span>~10 min</span></span><a class="download" href="../../../../assets/docs/fyta/examples/Sandbox_Board.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
 <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download Sandbox board <small>ZIP</small></a></div><figure class="result">
 <a href="../../../../assets/docs/fyta/sandbox-relief.png" class="zoom">
 <img src="../../../../assets/docs/fyta/sandbox-relief.png" alt="Top copper temperature relief for Sandbox board"></a>
@@ -78,29 +78,27 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <div class="prose"><h2 id="open-the-four-layer-sandbox-board">Open the four-layer sandbox board</h2>
 <ol>
 <li>Choose <strong>File &gt; Open Example &gt; Sandbox board (4-layer)</strong>. If using the downloaded ZIP, extract it and open <strong>Sandbox_Board.fyta</strong> under <strong>ExampleDesigns &gt; Sandbox_Board</strong>.</li>
-<li>Save a working copy with <strong>Ctrl+Shift+S</strong>. Select <strong>Correlations (fast)</strong> on <strong>Conditions &gt; Air model</strong>. Use <strong>Standard</strong> under <strong>Conditions &gt; Mesh &gt; Quality</strong>.</li>
+<li>Save a working copy with <strong>Ctrl+Shift+S</strong>. Check <strong>Base design</strong> in the top menu bar. Select <strong>Correlations (fast)</strong> on <strong>Conditions &gt; Air model</strong>. Use <strong>Standard</strong> under <strong>Conditions &gt; Mesh &gt; Quality</strong>.</li>
 <li>On <strong>Parts</strong>, find the buck regulator <strong>U2</strong>. Check that it dissipates <strong>1.2 W</strong> and uses the <strong>VQFN-20 5x5</strong> package. Confirm that U1 dissipates <strong>5 W</strong> and has a heatsink. The board total should be <strong>7.2 W</strong>. Leave the board horizontal in still air at <strong>25 °C</strong>.</li>
-<li>Press <strong>Run</strong> (<strong>F5</strong>). On <strong>Temperatures</strong>, record <strong>Tj</strong> for U2. This is the junction temperature you want to bring down.</li>
+<li>Press <strong>Run</strong> (<strong>F5</strong>). On <strong>Temperatures</strong>, find <strong>Tj</strong> for U2. This is the junction temperature you want to bring down.</li>
 </ol>
 <h2 id="try-a-copper-pour">Try a copper pour</h2>
 <ol>
-<li>Open <strong>Scenarios</strong> and select <strong>Top layer poured</strong>. This fills the whole top layer with copper so heat can spread across the board.</li>
-<li>Press <strong>Run Scenario</strong>. Find <strong>U2</strong> in the comparison table. Check that <strong>As designed</strong> matches the junction temperature you recorded.</li>
-<li>Write down <strong>Scenario</strong> and <strong>Change</strong> for U2. A negative change means the junction runs cooler.</li>
+<li>Open <strong>Scenarios</strong> and set <strong>Compare part</strong> to <strong>U2</strong>. The <strong>Base design</strong> row should show <strong>105.6 °C</strong>.</li>
+<li>Select <strong>Top layer poured</strong> and press <strong>Run Scenario</strong>. This fills the whole top layer with copper. Read <strong>ΔT</strong> for U2. A negative value means cooling.</li>
+<li>Click <strong>Compare on Board</strong>. In <strong>Swipe</strong>, select <strong>Top</strong> and drag the white handle across the board. The base design is on the left and the pour is on the right. Look at U1 as well as U2.</li>
 </ol>
 <h2 id="try-thermal-vias">Try thermal vias</h2>
 <ol>
-<li>Select <strong>Vias under U2</strong> and press <strong>Run Scenario</strong>. This starts from the original board again and adds a 4 × 4 array of vias with 0.3 mm drills beneath the regulator.</li>
-<li>Record the same two readings for <strong>U2</strong>. Look at <strong>Via share</strong> to see how much of the regulator’s heat travels down the vias.</li>
+<li>Return to <strong>Scenarios</strong>. Select <strong>Vias under U2</strong>, then <strong>Copper and vias…</strong>. The list already contains a 4 × 4 array with 0.3 mm drills under the regulator. Leave <strong>Top</strong> unticked. Click <strong>Done</strong>.</li>
+<li>Press <strong>Run Scenario</strong>, then <strong>Compare on Board</strong>. Zoom in and drag the divider across U2. Select U2 in the <strong>Parts</strong> bar to compare its junction temperatures.</li>
 </ol>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/sandbox-vias-local.png" aria-label="Enlarge image. The right side adds sixteen vias under U2. The pointer reads the copper at one spot. The Parts bar compares the junctions."><img loading="lazy" src="../../../../assets/docs/fyta/sandbox-vias-local.png" alt="The right side adds sixteen vias under U2. The pointer reads the copper at one spot. The Parts bar compares the junctions."></a><figcaption>The right side adds sixteen vias under U2. The pointer reads the copper at one spot. The Parts bar compares the junctions.</figcaption></figure>
+<p>In the <strong>Swipe</strong> menu, choose <strong>Change from design</strong>. Look for the strongest cooling. Switch to <strong>Top layer poured</strong> in the top menu bar. How far does the cooling extend now?</p>
 <h2 id="decide-which-change-helps-most">Decide which change helps most</h2>
-<ol>
-<li>Compare the two <strong>Change</strong> readings for U2. The more negative value gives the greater cooling. Check <strong>U1</strong> and <strong>Q1</strong> too. Does the same option suit all three parts?</li>
-<li>Use <strong>Show on Board</strong> for each scenario to see how far the cooling extends beyond U2.</li>
-</ol>
-<blockquote>
-<p>The map shows the change in board temperature. Use the <strong>Scenarios</strong> table for junction temperatures. The <strong>Temperatures</strong> tab keeps the original design’s results.</p>
-</blockquote>
+<p>Back in <strong>Scenarios</strong>, compare the two <strong>ΔT</strong> values for U2. Each row uses the same base. Change <strong>Compare part</strong> to <strong>U1</strong>, then <strong>Q1</strong>. Does the same option suit all three parts?</p>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/sandbox-compare.png" aria-label="Enlarge image. Both trials start from the original 105.6 °C junction. The larger reduction is in the poured layer row."><img loading="lazy" src="../../../../assets/docs/fyta/sandbox-compare.png" alt="Both trials start from the original 105.6 °C junction. The larger reduction is in the poured layer row."><i style="left:8.0%;top:4.0%;width:10.5%;height:12.5%"></i><i style="left:73.4%;top:50.0%;width:11.1%;height:34.4%"></i></a><figcaption>Both trials start from the original 105.6 °C junction. The larger reduction is in the poured layer row.</figcaption></figure>
+<p>Select <strong>Vias under U2</strong> again and check <strong>Via share</strong> in the part results. This tells you how much of U2’s heat travels down the vias.</p>
 <h2 id="check-your-comparison">Check your comparison</h2>
 <div class="table-scroll"><table>
 <thead>
@@ -133,13 +131,13 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </tbody>
 </table></div>
 <p>The full copper layer cools U2 by <strong>20.7 °C</strong> on this board. The vias cool it by <strong>13.3 °C</strong> and carry about <strong>61%</strong> of its heat, but have little effect on the other two parts. The pour gives heat from all three parts room to spread.</p>
-<p>The full pour is an idealised case. Check how much uninterrupted copper you can keep when routing. U1 still exceeds its limit in both scenarios.</p>
+<p>The full pour is an idealised case. Check how much uninterrupted copper you can keep when routing. U1 still exceeds its limit in both scenarios. Next, <a href="../../guide/scenarios/index.html#test-a-combined-change">combine the pour and vias</a> and see whether the two benefits add up.</p>
 </div>
 <a class="next" href="../../tutorials/heatsink-size/">Size a heatsink for U1 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
 <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#open-the-four-layer-sandbox-board">Open the four-layer sandbox board</a><a href="#try-a-copper-pour">Try a copper pour</a><a href="#try-thermal-vias">Try thermal vias</a><a href="#decide-which-change-helps-most">Decide which change helps most</a><a href="#check-your-comparison">Check your comparison</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
-<span>FYTA v1.5.0</span>
+<span>FYTA · Scenarios and Swipe</span>
 <a href="https://github.com/anarthrous-eda/FYTA/releases/latest">Download for Windows ↗</a></footer>
 <dialog aria-label="Search documentation">
 <div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>

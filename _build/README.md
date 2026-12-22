@@ -1,5 +1,8 @@
 # Tool page builder
 
+Follow the [website editorial style](../AGENTS.md#editorial-style) when
+writing or revising product pages and documentation.
+
 Builds the FYPA, FYSA and FYTA pages (`fypa/`, `fysa/`, `fyta/`). GitHub Pages
 does not publish this folder (its name starts with an underscore).
 
@@ -30,6 +33,8 @@ uses the standard library. The guides also need the Markdown parser listed in
     python _build/test_docs.py
 
 Open `fyta/docs/index.html` or `fypa/docs/index.html` from disk, or serve the site root locally.
+For a link to a section on another page, include the filename, e.g.
+`../scenarios/index.html#test-a-combined-change`. This also works from disk.
 Search uses a local index and Ctrl+K opens it. Check the generated HTML and
 search index in alongside the corresponding Markdown. No additional service
 or GitHub Pages configuration is needed for the generated pages.
@@ -74,14 +79,14 @@ in both themes, including 988 mW, 2 m/s and 25 mm. Open a screenshot on
 a narrow screen and check that the highlights stay on the same controls
 in both the fitted and zoomed views.
 
-### Verification pages
+### FYPA verification
 
 A product with `[[verification]]` entries in its catalogue gets a Verification
 section. The topic text is in `_docs/<product>/verification/`, and `index.md`
 is the landing page.
 
-- A fenced `case` block holds one comparison as TOML: the question, what it is
-  compared with, the table, the weak spot and the sources. `![Alt](fig:name)`
+- A fenced `case` block holds one comparison as TOML: title, reference, table,
+  interpretation, limitation and source. `![Alt](fig:name)`
   places a drawing from `verification.py`.
 - `figures.toml` holds figures used in more than one place: the FYPA revision,
   the capacitor mountings and the via charts. Write `{{table.key}}` in Markdown
@@ -90,22 +95,67 @@ is the landing page.
   together.
 - `plots.json` holds data solved by FYPA. To refresh it, run
   `_build/verification_data.py` with FYPA's own Python environment.
-- `check_figures.py` looks for each number in FYPA's validation page, test
+- `check_fypa_figures.py` looks for each number in FYPA's validation page, test
   code and studies. Run it after any edit. `--list` prints the source of each.
 
-      python _build/check_figures.py <FYPA folder> --list
+      python _build/check_fypa_figures.py <FYPA folder> --list
 
 The figures describe the FYPA revision in `figures.toml`. When FYPA changes,
 run its `validate` command and scripts, update the figures and the revision
 together, then rebuild. Never write a result that has not been run.
 
+### FYTA verification
+
+The verification entries in the catalogue include an index article. Each
+fenced `case` block contains TOML with the reference, table, interpretation,
+settings and source. An optional `chart` caption plots the first two numeric
+columns directly from the table. Keep the reference and predicted readings
+in that order. The example links reuse the tutorial archives.
+
+Check the numeric cells of the comparison tables against the revision in
+`_docs/fyta/verification/figures.toml` using a local FYTA Git checkout.
+
+    python _build/check_figures.py ../FYTA
+
+When updating, check the labels, units, prose, summary and product page by
+hand too. The checker reads the cited reports from Git. It does not run the
+solver. Run the WQFN-16 example in the Reproducing the results article at
+the cited FYTA revision. Check the four layout and mesh runs and the
+all-pads run against the package page, including θJA, ΨJB and the lead
+pad temperatures. Run the LM1117 tab check independently. Compare both
+packages with the sensitivity table, including the no-via baselines and
+the separate DPAK pour. The test board generator defaults to full arrays.
+Check the tab areas in `lm1117-tab-lands.svg` against the fixture and TI’s
+NDP0003B and KTT0003B example layouts when either source changes.
+The Ψ table at 9138287 predates changes to the laminate and package
+convection models. Recheck the notes when updating the revision.
+Rebuild the site, run the documentation tests and include the generated
+pages and search index with the source changes.
+
 ### FYTA examples
 
-The example archives, interface captures and simulation plots correspond to
+The example archives and original figures correspond to
 FYTA v1.5.0 (e18c38e08808f740bdc4574c3f71a8525a2db033). Each ZIP includes
 only its tracked ExampleDesigns folder, LICENSE and NOTICE. The Sandbox ZIP
 corrects the README to match the saved U1 heat load and heatsink. Its NOTICE
 records that change. The board files are unchanged.
+
+The FYTA catalogue uses the edition label “Scenarios and Swipe” throughout.
+The examples still use the original archives. The controls require a build
+with Compare on Board. Remove the edition label and update the version when
+the release includes these controls.
+
+The first simulation captures use FYTA 12c1517 combined with 5c4de61.
+The other lessons were checked on FYTA 8a0a3a3 using the downloadable
+examples. Capture the comparisons in FYTA with the base on the left and
+the selected scenario on the right. The only website divider in the FYTA
+docs compares F.Cu with B.Cu in the same run.
+
+To reproduce the figures, run the 10 W example in still air. Create a
+scenario with forced convection at 2 m/s on both faces, then duplicate it
+and set U1 to 7 W. Capture Swipe on F.Cu with the handle centred. The
+illustrated probe is 7 mm to the right of U1's centre. Use the junction
+readings in the Parts bar for the limit check.
 
 The thumbnails and relief plots show top copper. Height represents temperature.
 Each thumbnail and relief uses its own scale. Each comparison pair shares
@@ -120,7 +170,8 @@ four edge pad regions for its board reference. The populated and vented
 reliefs use the supplied Standard solved-air setups at full power.
 
 The wind tunnel and vented module study figures come from sections 6 and 8
-of FYTA's `docs/validation-report.md`. Use the populated board README for
+of FYTA's `docs/validation-report.md` at 75dc908. Keep the measured and
+tutorial results separate. Use the populated board README for
 the fifteen measurements. Its tutorial solves the supplied 1 mm air grid.
 The module's F.Cu mean is an area average, distinct from the study's
 temperature samples.
@@ -130,10 +181,9 @@ components up, radiation on, correlations and a Standard board mesh. The
 front and back maps show the same 60 × 48 mm area centred on U1. The two
 enclosure cases start separately from that setup. One uses a sealed box
 with a 12 mm standoff. The other has a bottom contact at 35 °C. Use the
-dimensions and area resistance on the enclosure page. The sandbox via
-maps show a 40 × 32 mm region centred on U2 before and after the saved
-via scenario. Each pair plots the board's nodal temperatures at the same
-coordinates and contour levels. The dashed outline marks the part body.
+dimensions and area resistance on the enclosure page. For the sandbox
+comparison, select U2 in the Parts bar and zoom in on the saved via array
+on Top. Probe at X 74 mm, Y 59 mm.
 
 The report excerpt uses the two original sandbox scenarios. The combined
 case in the guide duplicates the U2 via array and fills the top layer.

@@ -20,17 +20,22 @@ Click a laminate material to choose a replacement. Double-click a thickness to e
 
 Use the key below the table to select all plies of one type. Clear the selection before editing a single row. In a CAD project, use the reset arrow beside an edited thickness to recover the design value.
 
+If the drawing gives two possible build-ups, enter the nominal one in **Base design**. Run it, then choose **Scenarios > New scenario…**. Open **Stackup** and check **Editing** before entering the alternative thickness. Check **Changes from base** for unintended mirrored edits.
+
 ## Test the via plating
 
 Switch to a working copy of the **QFN 10 W (KiCad)** download. Open **Conditions > Materials and vias**. The drill diameter describes the hole. The plating thickness describes the copper wall that carries heat between layers. Use the fabricator’s finished plating figures for each via type.
 
-![Keep copper barrels enabled. Edit the through and component hole plating for this trial, leaving the blind and buried via settings alone.](page-materials.png "29 25.1 46 6.6,29.1 32.1 69.6 5.6")
+1. On **Base design**, keep copper barrels enabled and through plating at **0.025 mm**. Run U1 at **10 W** in still air at **25 °C**, horizontal, components up, radiation on, **Correlations (fast)** and **Standard** mesh.
+2. In **Scenarios**, choose **New scenario…** and name it **15 µm plating**. On **Conditions > Materials and vias**, change only **Plating, through and component holes** to **0.015 mm**. Press **F5**.
 
-Run U1 at **10 W** in still air at **25 °C**, horizontal, components up, radiation on, **Correlations (fast)** and **Standard** mesh. Change just the through plating and rerun. Scroll right on **Temperatures** for **Vias (W)**.
+![Changes from base confirms the 25 µm to 15 µm change. Leave the blind, buried and microvia settings alone.](qfn-materials.png "18.1 46.5 23.5 5,81.4 29 17.4 8.6")
+
+Select the scenario and click **Compare on Board**. Use **Swipe** around U1 on **F.Cu**, then switch to **B.Cu** to inspect the other end of the barrels. Open **Temperatures** and scroll right to **Vias (W)**. Switch between the two runs in the top menu bar.
 
 | Through plating | Heat through vias at U1 | U1 junction |
 | --- | ---: | ---: |
 | 0.025 mm (25 µm) | 7.31 W | 173.4 °C |
 | 0.015 mm (15 µm) | 6.85 W | 181.3 °C |
 
-The thinner wall carries less heat and costs about **7.9 °C** at the junction. Restore **0.025 mm** for the other examples. Check the via fill separately. An epoxy plug and a copper-filled bore give very different paths through the board.
+The thinner wall carries less heat and costs about **7.9 °C** at the junction. Select **Base design** for the original **0.025 mm** plating. Check the via fill separately. An epoxy plug and a copper-filled bore give very different paths through the board.

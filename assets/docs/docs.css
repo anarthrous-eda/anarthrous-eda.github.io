@@ -216,7 +216,7 @@ dialog::backdrop {background:#11172394}
   .viewer p {flex-basis:100%; font-size:13px}
   :root {--top:107px}
   .mast {height:101px; display:grid; grid-template-columns:auto 1fr 38px 38px; grid-template-rows:60px 41px; row-gap:0}
-  .mast nav {grid-column:1/-1; grid-row:2; gap:24px; margin:0}
+  .mast nav {grid-column:1/-1; grid-row:2; gap:clamp(10px, 4vw, 24px); margin:0; overflow-x:auto; white-space:nowrap}
   #open-search {padding:0; justify-content:center}
   .intro {grid-template-columns:1fr; gap:22px}
   .intro-copy p {margin:14px 0 20px; max-width:none}
@@ -249,7 +249,7 @@ dialog::backdrop {background:#11172394}
 }
 @media(max-width:380px) {
   .identity .gem {display:none}
-  .mast nav {gap:15px}
+  .mast nav {gap:10px; font-size:13px; overflow-x:auto; white-space:nowrap}
   .mast {gap:0 6px}
   .heading {gap:8px}
 }

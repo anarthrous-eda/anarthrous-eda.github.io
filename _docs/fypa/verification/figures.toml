@@ -1,12 +1,13 @@
 # Numbers that several verification pages, a chart or the product page share.
 # Change them here only, then run _build/build_docs.py.
-# After any change, _build/check_figures.py compares the pages with FYPA's own documents.
+# After any change, _build/check_fypa_figures.py compares the pages with FYPA's own documents.
 
 [version]
 # The FYPA revision every figure in this section was taken from.
 commit = "31298a6"
 date = "22 December 2026"
 release = "v2.8.0"
+product = "FYPA"
 checks = "161"       # last line of "FYPA.py validate" at that revision
 
 # Source: docs/validation.md, "Inductance against FastHenry", Capacitor mounting.

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The self-check on every board · FYPA documentation</title>
-<meta name="description" content="Current and power must balance on any board. See what FYPA tests after a solve and what that cannot show.">
+<title>Solve self-check · FYPA documentation</title>
+<meta name="description" content="Current and power balance tests applied after each solve, their limits and what they cannot detect.">
 <link rel="icon" href="../../../../assets/pa-icon.svg" type="image/svg+xml">
 
 <meta name="color-scheme" content="light dark">
@@ -67,18 +67,18 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <path d="m15 15 6 6"/></svg><span>Search</span>
 <kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
 <main id="main" class="wrap"><div class="reader">
-<nav class="side" aria-label="Verification"><span class="category">Results</span><a href="../../verification/">How accurate is FYPA?</a><span class="category">DC results</span><a href="../../verification/voltage-drop/">Voltage drop</a><a href="../../verification/current-density/">Current density</a><a href="../../verification/via-current/">Via current</a><a href="../../verification/vias-in-3d/">Vias in true 3D</a><span class="category">Geometry, AC and more</span><a href="../../verification/geometry/">Copper against Altium</a><a href="../../verification/ac/">Impedance and capacitors</a><a href="../../verification/other-features/">Regulators, heat and What-If</a><span class="category">Your own checks</span><a aria-current="page" href="../../verification/self-check/">The self-check on every board</a><a href="../../verification/check-it-yourself/">Check it yourself</a><a href="../../verification/known-limits/">Known limits</a></nav>
+<nav class="side" aria-label="Verification"><span class="category">Results</span><a href="../../verification/">Solver verification</a><span class="category">DC results</span><a href="../../verification/voltage-drop/">Voltage drop</a><a href="../../verification/current-density/">Current density</a><a href="../../verification/via-current/">Via current</a><a href="../../verification/vias-in-3d/">Vias and pads in 3D</a><span class="category">Geometry, AC and other features</span><a href="../../verification/geometry/">Copper geometry</a><a href="../../verification/ac/">Impedance and capacitor mounting</a><a href="../../verification/other-features/">Regulators, self-heating and scenarios</a><span class="category">Procedures and limitations</span><a aria-current="page" href="../../verification/self-check/">Solve self-check</a><a href="../../verification/check-it-yourself/">Reproducing the results</a><a href="../../verification/known-limits/">Known limits</a></nav>
 <article class="verification"><a class="back" href="../../verification/">← Verification</a>
-<h1>The self-check on every board</h1><p class="summary">Current and power must balance on any board. See what FYPA tests after a solve and what that cannot show.</p>
-<details class="mobile-toc"><summary>On this page</summary><a href="#what-must-balance">What must balance</a><a href="#what-two-real-solves-gave">What two real solves gave</a><a href="#does-it-notice-a-fault">Does it notice a fault?</a><a href="#what-it-cannot-tell-you">What it cannot tell you</a><a href="#how-much-a-finer-mesh-changes">How much a finer mesh changes</a></details>
-<div class="prose"><p>The other pages test shapes with a known answer. Your board does not have one. But some things must be true on any board, and FYPA checks them after a solve.</p>
-<figure class="chart"><svg class="draw" viewBox="0 0 400 150" role="img" aria-label="Whatever flows into a piece of copper must flow out again. The self-check tests this on your own board."><path class="cu" d="M70 26L330 26L350 60L322 122L96 122L58 84Z" fill-rule="evenodd"></path><circle class="pad" cx="110" cy="74" r="9"></circle><circle class="pad" cx="292" cy="52" r="9"></circle><circle class="via" cx="270" cy="102" r="6"></circle><line class="flow" x1="20" y1="74" x2="98" y2="74"></line><path class="flow" d="M92.73 71.12L98 74L92.73 76.88" fill-rule="evenodd"></path><line class="flow" x1="302" y1="52" x2="384" y2="40"></line><path class="flow" d="M378.37 37.92L384 40L379.21 43.61" fill-rule="evenodd"></path><line class="flow" x1="277" y1="104" x2="372" y2="130"></line><path class="flow" d="M367.68 125.84L372 130L366.16 131.38" fill-rule="evenodd"></path><text class="label" x="16" y="62" text-anchor="start">in</text><text class="label" x="388" y="28" text-anchor="end">out</text><text class="label" x="388" y="146" text-anchor="end">out</text><text class="label on" x="212" y="84" text-anchor="middle">total in = total out</text></svg><figcaption>Whatever flows into a piece of copper must flow out again. The self-check tests this on your own board.</figcaption></figure>
-<h2 id="what-must-balance">What must balance</h2>
+<h1>Solve self-check</h1><p class="summary">Current and power balance tests applied after each solve, their limits and what they cannot detect.</p>
+<details class="mobile-toc"><summary>On this page</summary><a href="#balance-tests">Balance tests</a><a href="#results-on-the-example-boards">Results on the example boards</a><a href="#fault-detection">Fault detection</a><a href="#limitations">Limitations</a><a href="#mesh-sensitivity">Mesh sensitivity</a></details>
+<div class="prose"><p>Current and power must balance in any correct solution, including one with no reference value. FYPA tests both after a solve.</p>
+<figure class="chart"><svg class="draw" viewBox="0 0 400 150" role="img" aria-label="Current entering a piece of copper equals the current leaving it."><path class="cu" d="M70 26L330 26L350 60L322 122L96 122L58 84Z" fill-rule="evenodd"></path><circle class="pad" cx="110" cy="74" r="9"></circle><circle class="pad" cx="292" cy="52" r="9"></circle><circle class="via" cx="270" cy="102" r="6"></circle><line class="flow" x1="20" y1="74" x2="98" y2="74"></line><path class="flow" d="M92.73 71.12L98 74L92.73 76.88" fill-rule="evenodd"></path><line class="flow" x1="302" y1="52" x2="384" y2="40"></line><path class="flow" d="M378.37 37.92L384 40L379.21 43.61" fill-rule="evenodd"></path><line class="flow" x1="277" y1="104" x2="372" y2="130"></line><path class="flow" d="M367.68 125.84L372 130L366.16 131.38" fill-rule="evenodd"></path><text class="label" x="16" y="62" text-anchor="start">in</text><text class="label" x="388" y="28" text-anchor="end">out</text><text class="label" x="388" y="146" text-anchor="end">out</text><text class="label on" x="212" y="84" text-anchor="middle">total in = total out</text></svg><figcaption>Current entering a piece of copper equals the current leaving it.</figcaption></figure>
+<h2 id="balance-tests">Balance tests</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
-<th>Check</th>
-<th>What must be true</th>
+<th>Test</th>
+<th>Condition</th>
 <th>Limit</th>
 </tr>
 </thead>
@@ -115,8 +115,8 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </tr>
 </tbody>
 </table></div>
-<p>If one fails, the design report and the Messages log carry a warning.</p>
-<h2 id="what-two-real-solves-gave">What two real solves gave</h2>
+<p>A failed test produces a warning in the design report and the Messages log.</p>
+<h2 id="results-on-the-example-boards">Results on the example boards</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -154,26 +154,26 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </tbody>
 </table></div>
 <p>Both boards were solved at the default mesh. The worst load mismatch is more than 70 times smaller than its limit.</p>
-<h2 id="does-it-notice-a-fault">Does it notice a fault?</h2>
-<p>Faults were put into good results on purpose. Each of these was flagged:</p>
+<h2 id="fault-detection">Fault detection</h2>
+<p>Faults were introduced deliberately into correct results. Each of these was detected:</p>
 <ul>
 <li>a 10 nV change at three points of the mesh</li>
 <li>a load current 0.1 % out</li>
 <li>a via resistance 5 % out</li>
 <li>a current density map 1 % out.</li>
 </ul>
-<p>It also found a real fault. After a solve with self-heating, FYPA had worked out copper loss and current density as if the copper were cold, so both read too high. That is fixed.</p>
-<h2 id="what-it-cannot-tell-you">What it cannot tell you</h2>
+<p>The self-check also identified a fault in FYPA. After a solve with self-heating, copper loss and current density were calculated for cold copper, so both read too high. This has been corrected.</p>
+<h2 id="limitations">Limitations</h2>
 <blockquote>
-<p>A pass means the solve agrees with itself. It does not mean the mesh is fine enough, or that your loads and copper thickness are right.</p>
+<p>A pass establishes that the solution is self-consistent. It does not establish that the mesh is fine enough or that the loads and copper thickness are correct.</p>
 </blockquote>
 <ul>
-<li><strong>Mesh error passes.</strong> Current balances on a coarse mesh too. Solve again with <strong>Accurate</strong> quality and see if your answer moves.</li>
+<li><strong>Mesh error is not detected.</strong> Current also balances on a coarse mesh. Solve again with <strong>Accurate</strong> quality and compare the results.</li>
 <li><strong>Voltage sources and regulators</strong> are not checked.</li>
 <li><strong>Quick re-solves are skipped by default.</strong> If only a value changed, such as a load current, the report says &quot;Skipped (value-only re-solve)&quot;. Choose <strong>Every solve</strong> in <strong>Settings &gt; Solver</strong> to check those as well.</li>
 <li><strong>Large pads at a high voltage</strong> get a wider limit, to allow for rounding. On the KiCad Sandbox's 5 V load pad it is about 41 µA, so a smaller fault there would pass.</li>
 </ul>
-<h2 id="how-much-a-finer-mesh-changes">How much a finer mesh changes</h2>
+<h2 id="mesh-sensitivity">Mesh sensitivity</h2>
 <p>The Altium Sandbox was solved twice, the second time with every triangle half the size:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -211,10 +211,10 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </tr>
 </tbody>
 </table></div>
-<p>Voltage and loss have settled at the default mesh. Peak density at a sharp corner has not, for the reason given under <a href="../current-density/#at-a-sharp-inside-corner">current density</a>.</p>
+<p>Voltage and loss have converged at the default mesh. Peak density at a sharp corner has not, for the reason given under <a href="../current-density/index.html#at-a-sharp-inside-corner">current density</a>.</p>
 </div>
-<a class="next" href="../../verification/check-it-yourself/">Check it yourself <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#what-must-balance">What must balance</a><a href="#what-two-real-solves-gave">What two real solves gave</a><a href="#does-it-notice-a-fault">Does it notice a fault?</a><a href="#what-it-cannot-tell-you">What it cannot tell you</a><a href="#how-much-a-finer-mesh-changes">How much a finer mesh changes</a></nav>
+<a class="next" href="../../verification/check-it-yourself/">Reproducing the results <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#balance-tests">Balance tests</a><a href="#results-on-the-example-boards">Results on the example boards</a><a href="#fault-detection">Fault detection</a><a href="#limitations">Limitations</a><a href="#mesh-sensitivity">Mesh sensitivity</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
 <span>FYPA v2.8.0</span>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Check a data sheet’s θJA · FYTA documentation</title>
-<meta name="description" content="Run a JEDEC test board at two power levels. How closely does a single thermal resistance predict the junction temperature?">
+<meta name="description" content="Try a half-power scenario on a JEDEC test board. How closely does one thermal resistance predict both junction temperatures?">
 <link rel="icon" href="../../../../assets/ta-icon.svg" type="image/svg+xml">
 
 <meta name="color-scheme" content="light dark">
@@ -62,14 +62,14 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <img class="on-light" src="../../../../assets/fyta-wordmark.svg" alt="FYTA">
 <img class="on-dark" src="../../../../assets/fyta-wordmark-dark.svg" alt="FYTA"></a>
 <a href="../../" class="brand">Documentation</a>
-<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/" aria-current="page">Tutorials</a><a href="../../guide/">User guide</a></nav>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/" aria-current="page">Tutorials</a><a href="../../guide/">User guide</a><a href="../../verification/">Verification</a></nav>
 <button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
 <path d="m15 15 6 6"/></svg><span>Search</span>
 <kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
 <main id="main" class="wrap"><div class="reader">
 <nav class="side" aria-label="Tutorials"><a class="category" href="../../tutorials/">Tutorials</a><span class="level beginner">Beginner</span><a href="../../tutorials/first-simulation/">Your first thermal simulation</a><a href="../../tutorials/regulator-loss/">Calculate regulator losses</a><a aria-current="page" href="../../tutorials/junction-to-ambient/">Check a data sheet’s θJA</a><span class="level intermediate">Intermediate</span><a href="../../tutorials/copper-or-vias/">More copper or thermal vias?</a><a href="../../tutorials/heatsink-size/">Size a heatsink for U1</a><a href="../../tutorials/estimate-junction/">Estimate Tj from a case or pad</a><span class="level advanced">Advanced</span><a href="../../tutorials/wind-tunnel/">Check a wind tunnel result</a><a href="../../tutorials/populated-board/">Which row gets the fresh air?</a><a href="../../tutorials/vented-module/">Test a vented board stack</a></nav>
 <article class="tutorials"><a class="back" href="../../tutorials/">← Tutorials</a>
-<h1>Check a data sheet’s θJA</h1><p class="summary">Run a JEDEC test board at two power levels. How closely does a single thermal resistance predict the junction temperature?</p><div class="lesson"><span class="meta"><span class="level beginner">Beginner</span><span>~10 min</span></span><a class="download" href="../../../../assets/docs/fyta/examples/Validation_JEDEC_PowerPAD.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<h1>Check a data sheet’s θJA</h1><p class="summary">Try a half-power scenario on a JEDEC test board. How closely does one thermal resistance predict both junction temperatures?</p><div class="lesson"><span class="meta"><span class="level beginner">Beginner</span><span>~10 min</span></span><a class="download" href="../../../../assets/docs/fyta/examples/Validation_JEDEC_PowerPAD.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
 <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download JEDEC board <small>ZIP</small></a></div><figure class="result">
 <a href="../../../../assets/docs/fyta/jedec-relief.png" class="zoom">
 <img src="../../../../assets/docs/fyta/jedec-relief.png" alt="Top copper temperature relief for JEDEC board"></a>
@@ -95,16 +95,16 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <figure><a class="zoom" href="../../../../assets/docs/fyta/jedec-tab.png" aria-label="Enlarge image. Read U1’s junction temperature and its power from the same row."><img loading="lazy" src="../../../../assets/docs/fyta/jedec-tab.png" alt="Read U1’s junction temperature and its power from the same row."><i style="left:24.8%;top:67.0%;width:7.2%;height:29.0%"></i><i style="left:90.2%;top:67.0%;width:9.6%;height:29.0%"></i></a><figcaption>Read U1’s junction temperature and its power from the same row.</figcaption></figure>
 <p>Subtract the ambient temperature from Tj, then divide by the power.</p>
 <p><strong>(63.5 − 25) ÷ 0.988 ≈ 39.0 °C/W</strong>.</p>
-<p>That is about <strong>4% below</strong> the data sheet figure. The example uses a nominal JEDEC layout. The precise land pattern and plane depths can differ from the vendor’s model.</p>
+<p>That is about <strong>4% below</strong> the data sheet figure for this HTSSOP-16. For the same device in a WQFN-16 package, FYTA predicts a rise <strong>30.5% above</strong> the data sheet figure on a four-via board. The <a href="../../verification/packages/">package comparison</a> shows how the copper land and via pattern affect the result.</p>
 <h2 id="try-half-power">Try half power</h2>
-<p>On <strong>Parts</strong>, type <code>494mW</code> in U1’s <strong>Power</strong> cell and press <strong>Enter</strong>. Confirm the value is <strong>0.494 W</strong>, run again and repeat the calculation.</p>
-<figure><div class="comparison"><div class="ba" style="--pos:50%">
-  <img src="../../../../assets/docs/fyta/powerpad-half.png" alt="494 mW" draggable="false">
-  <div class="ba-before"><img src="../../../../assets/docs/fyta/powerpad-full.png" alt="988 mW" draggable="false"></div>
-  <span class="ba-tag l">988 mW</span><span class="ba-tag r">494 mW</span>
-  <div class="ba-handle" aria-hidden="true"><span></span></div>
-  <input type="range" min="0" max="100" value="50" aria-label="Compare 988 mW and 494 mW">
-</div></div><figcaption>Top copper around the exposed pad at full and half power. The white outline marks U1.</figcaption></figure>
+<ol>
+<li>Keep <strong>0.988 W</strong> as the base design. In <strong>Scenarios</strong>, choose <strong>New scenario…</strong> and name it <strong>Half power</strong>.</li>
+<li>Open <strong>Parts</strong>, check <strong>Editing</strong> shows <strong>Half power</strong>, type <code>494mW</code> in U1’s <strong>Power</strong> cell and press <strong>Enter</strong>. Confirm <strong>0.494 W</strong> and press <strong>F5</strong>.</li>
+<li>In <strong>Scenarios</strong>, set <strong>Compare part</strong> to <strong>U1</strong>. Subtract <strong>25 °C</strong> from each <strong>Tj</strong> and divide each rise by its own power. What happens to θJA?</li>
+</ol>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/jedec-compare.png" aria-label="Enlarge image. The two junction readings give a drop of about 19 K. The change is calculated before rounding."><img loading="lazy" src="../../../../assets/docs/fyta/jedec-compare.png" alt="The two junction readings give a drop of about 19 K. The change is calculated before rounding."><i style="left:68.0%;top:37.0%;width:14.5%;height:39.5%"></i></a><figcaption>The two junction readings give a drop of about 19 K. The change is calculated before rounding.</figcaption></figure>
+<p>Select <strong>Half power</strong> and click <strong>Compare on Board</strong>. On <strong>F.Cu</strong>, drag the <strong>Swipe</strong> handle across the exposed pad. The shared scale shows how the warm area shrinks. Point at the pad and compare that reading with <strong>Scenario Tj</strong> below it. Only the junction reading belongs in the θJA calculation.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/jedec-half-swipe.png" aria-label="Enlarge image. The same pad at full power on the left and half power on the right. The Parts bar gives the two junction temperatures."><img loading="lazy" src="../../../../assets/docs/fyta/jedec-half-swipe.png" alt="The same pad at full power on the left and half power on the right. The Parts bar gives the two junction temperatures."></a><figcaption>The same pad at full power on the left and half power on the right. The Parts bar gives the two junction temperatures.</figcaption></figure>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -145,7 +145,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#predict-the-temperature">Predict the temperature</a><a href="#open-the-test-board">Open the test board</a><a href="#calculate-ja-from-the-result">Calculate θJA from the result</a><a href="#try-half-power">Try half power</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
-<span>FYTA v1.5.0</span>
+<span>FYTA · Scenarios and Swipe</span>
 <a href="https://github.com/anarthrous-eda/FYTA/releases/latest">Download for Windows ↗</a></footer>
 <dialog aria-label="Search documentation">
 <div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>

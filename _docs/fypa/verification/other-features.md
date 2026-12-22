@@ -1,6 +1,4 @@
-Every other feature that changes a DC result has one small check. Each board goes through the same steps as a real design where the feature allows it.
-
-These are lighter evidence than the rest of this section. They show that a feature does what it says. They do not show that a real regulator, diode or fan behaves as you described it.
+Each remaining feature that changes a DC result has one analytical check. These checks verify the implementation. They do not show that a physical regulator, diode or cooling arrangement matches its description in the model.
 
 ## Regulators and diodes
 
@@ -13,7 +11,7 @@ These are lighter evidence than the rest of this section. They show that a featu
 | 0.1 Ω series part at 2 A | 0.1 × 2 = 0.2000 V | 0.2000 V |
 | Diode, 0.45 V and 0.05 Ω at 2 A | 0.45 + 0.05 × 2 = 0.5500 V | 0.5500 V |
 
-All of these agree to better than one part in a million. You can redo each one with a calculator.
+All agree to better than one part in a million.
 
 ## Remote sense
 
@@ -25,16 +23,18 @@ All of these agree to better than one part in a million. You can redo each one w
 ## Self-heating
 
 ```case
-title = "A strip warmed by its own current"
+title = "Temperature rise of a 2 A strip"
 kind = "Formula"
 reference = "Heat made equals heat lost. A 2 A strip with cooling of 20 W/(m² K)."
 rows = [["Temperature rise", "26.51 K", "26.62 K", "+0.43 %"], ["Resistance when hot", "26.246 mΩ", "26.246 mΩ", "0.00 %"]]
-plain = "Hot copper resists more, which makes more heat. FYPA finds where the two settle. The cooling figure is yours to choose, and matters more than this error."
+plain = "Resistance rises with temperature, which increases the heat. FYPA iterates to equilibrium. The cooling coefficient is an input, and its uncertainty exceeds this error."
 mesh = "Default mesh. This tests local cooling, not heat spreading through the board."
 source = "docs/validation.md#the-rest-of-fypa-one-check-each"
 ```
 
-## What-If and worst case
+## Scenarios and worst case
+
+The **Scenarios** panel is named **What-If** in {{version.release}}.
 
 | Check | By hand | FYPA |
 | --- | --- | --- |

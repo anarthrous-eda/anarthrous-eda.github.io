@@ -62,7 +62,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <img class="on-light" src="../../../../assets/fyta-wordmark.svg" alt="FYTA">
 <img class="on-dark" src="../../../../assets/fyta-wordmark-dark.svg" alt="FYTA"></a>
 <a href="../../" class="brand">Documentation</a>
-<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/" aria-current="page">Tutorials</a><a href="../../guide/">User guide</a></nav>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/" aria-current="page">Tutorials</a><a href="../../guide/">User guide</a><a href="../../verification/">Verification</a></nav>
 <button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
 <path d="m15 15 6 6"/></svg><span>Search</span>
 <kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
@@ -79,49 +79,53 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <h2 id="check-the-channel">Check the channel</h2>
 <ol>
 <li>Choose <strong>File &gt; Open Example &gt; Validation: vented multi-board module</strong>. For the download, extract the ZIP and open <code>Vented_Module.kicad_pcb</code> in <strong>ExampleDesigns &gt; Validation_Vented_Module</strong>. Leave the matching <code>.fyta</code> beside it. Save a working copy with <strong>Ctrl+Shift+S</strong>.</li>
-<li>On <strong>Parts</strong>, check for <strong>40 resistors</strong> at <strong>0.33 W</strong> each. Expect <strong>13.2 W</strong> on this board. Multiplying that load by eight would put the entire module’s power on one board.</li>
+<li>With <strong>Base design</strong> selected, check <strong>Parts</strong> for <strong>40 resistors</strong> at <strong>0.33 W</strong> each. Expect <strong>13.2 W</strong> on this board. Multiplying that load by eight would put the entire module’s power on one board.</li>
 <li>Check <strong>Conditions</strong> for a vertical board in still air at <strong>24 °C</strong>. Under <strong>Air model</strong>, use <strong>Solved air (CFD)</strong>, <strong>Standard</strong> solve quality, <strong>1 mm</strong> smallest cell and <strong>4 mm</strong> largest cell.</li>
 <li>Keep the supplied air region. The face across the gap represents the <strong>Next board (a stack)</strong>. The covers are insulated and the channel ends are open. Replacing the neighbouring board with an opening would let air escape sideways.</li>
 </ol>
 <h2 id="separate-the-three-temperatures">Separate the three temperatures</h2>
-<p>Press <strong>F5</strong>. Once the run finishes, confirm <strong>Solved air</strong> in the results and check <strong>Messages</strong> for any iteration or grid warning. Open <strong>Temperatures</strong>.</p>
+<p>Press <strong>F5</strong>. Once the run finishes, check the <strong>Standard air</strong> results caption and check <strong>Messages</strong> for any iteration or grid warning. Open <strong>Temperatures</strong>.</p>
 <ol>
 <li>Find <strong>R1</strong> near the inlet and <strong>R40</strong> near the outlet. Record their <strong>Tj</strong> readings.</li>
 <li>In <strong>Layers</strong>, find <strong>F.Cu</strong>. Record both <strong>T max</strong> and <strong>T mean</strong>.</li>
-<li>Subtract the ambient temperature from <strong>T mean</strong>. The front copper’s mean rise should be about <strong>78.9 − 24.0 = 54.9 K</strong>.</li>
+<li>Subtract the ambient temperature from <strong>T mean</strong>. The front copper’s mean rise should be about <strong>79.5 − 24.0 = 55.5 K</strong>.</li>
 </ol>
-<figure><a class="zoom" href="../../../../assets/docs/fyta/vent-layer.png" aria-label="Enlarge image. Use the F.Cu mean for the layer rise. The 95.3 °C maximum applies to just the hottest point."><img loading="lazy" src="../../../../assets/docs/fyta/vent-layer.png" alt="Use the F.Cu mean for the layer rise. The 95.3 °C maximum applies to just the hottest point."><i style="left:21.2%;top:0.5%;width:14.6%;height:28.4%"></i></a><figcaption>Use the F.Cu mean for the layer rise. The 95.3 °C maximum applies to just the hottest point.</figcaption></figure>
-<p>The part junction, the hottest copper point and the layer average describe different places. Keep a separate column for each when you compare runs.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/vent-temperatures.png" aria-label="Enlarge image. The F.Cu row gives a peak of 96.1 °C and a mean of 79.5 °C. R40’s 99.7 °C reading belongs to the part."><img loading="lazy" src="../../../../assets/docs/fyta/vent-temperatures.png" alt="The F.Cu row gives a peak of 96.1 °C and a mean of 79.5 °C. R40’s 99.7 °C reading belongs to the part."><i style="left:0.9%;top:36.0%;width:25.0%;height:3.4%"></i><i style="left:0.8%;top:72.0%;width:14.5%;height:7.1%"></i></a><figcaption>The F.Cu row gives a peak of 96.1 °C and a mean of 79.5 °C. R40’s 99.7 °C reading belongs to the part.</figcaption></figure>
 <h2 id="reduce-every-resistor-to-90-mw">Reduce every resistor to 90 mW</h2>
-<p>On <strong>Scenarios</strong>, select <strong>0.09 W a resistor (measured 27.4 K)</strong> and press <strong>Run Scenario</strong>. This scales the board load down to <strong>3.6 W</strong>. In the comparison table, find R1 and R40. The temperature in the scenario name is a measured board rise.</p>
+<ol>
+<li>In <strong>Scenarios</strong>, select the saved <strong>0.09 W a resistor (measured 27.4 K)</strong> row. Press <strong>Run Scenario</strong>. This scales the board load from <strong>13.2 W</strong> to <strong>3.6 W</strong>. The value in the name is a measured board rise.</li>
+<li>Under <strong>Compare part</strong>, choose <strong>R1</strong> and then <strong>R40</strong>. Where do you expect the largest reduction?</li>
+</ol>
 <div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Part</th>
-<th style="text-align:right">As designed</th>
-<th style="text-align:right">Scenario</th>
-<th style="text-align:right">Change</th>
+<th style="text-align:right">Base · 0.33 W each</th>
+<th style="text-align:right">Scenario · 0.09 W each</th>
+<th style="text-align:right">ΔT</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>R1 · inlet end</td>
-<td style="text-align:right">66.7 °C</td>
-<td style="text-align:right">43.3 °C</td>
-<td style="text-align:right">−23.4 K</td>
+<td style="text-align:right">66.9 °C</td>
+<td style="text-align:right">43.5 °C</td>
+<td style="text-align:right">−23.5 K</td>
 </tr>
 <tr>
 <td>R40 · outlet end</td>
-<td style="text-align:right">98.8 °C</td>
-<td style="text-align:right">55.8 °C</td>
-<td style="text-align:right">−43.0 K</td>
+<td style="text-align:right">99.7 °C</td>
+<td style="text-align:right">56.4 °C</td>
+<td style="text-align:right">−43.3 K</td>
 </tr>
 </tbody>
 </table></div>
-<figure><a class="zoom" href="../../../../assets/docs/fyta/vented-pair.png" aria-label="Enlarge image. Front copper in the two runs on one 25–100 °C scale. Air enters at the bottom. R40 benefits from the reduced heating of the air upstream."><img loading="lazy" src="../../../../assets/docs/fyta/vented-pair.png" alt="Front copper in the two runs on one 25–100 °C scale. Air enters at the bottom. R40 benefits from the reduced heating of the air upstream."></a><figcaption>Front copper in the two runs on one 25–100 °C scale. Air enters at the bottom. R40 benefits from the reduced heating of the air upstream.</figcaption></figure>
+<p>FYTA calculates <strong>ΔT</strong> before rounding the temperatures. Click <strong>Compare on Board</strong> and drag the <strong>Swipe</strong> handle across <strong>F.Cu</strong>. Look at the bottom and top of the channel. Switch to <strong>Change from design</strong> to locate the greatest cooling.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/vent-low-swipe.png" aria-label="Enlarge image. Full load is on the left. At the outlet the copper at the pointer cools by 38.3 K and R40 by 43.3 K."><img loading="lazy" src="../../../../assets/docs/fyta/vent-low-swipe.png" alt="Full load is on the left. At the outlet the copper at the pointer cools by 38.3 K and R40 by 43.3 K."></a><figcaption>Full load is on the left. At the outlet the copper at the pointer cools by 38.3 K and R40 by 43.3 K.</figcaption></figure>
 <p>R40 cools nearly twice as much as R1. Both lose the same <strong>0.24 W</strong> of local heating, but the air reaching R40 has also picked up less heat along the channel.</p>
+<p>Return to <strong>Temperatures</strong> with the scenario active. Check that <strong>F.Cu</strong> now averages about <strong>49.4 °C</strong>, a <strong>25.4 K</strong> rise. Try the saved <strong>0.18 W</strong> row in <strong>Scenarios</strong> to test the intermediate load against the same base.</p>
 <h2 id="compare-like-with-like">Compare like with like</h2>
-<p>The experiment averaged nine thermocouples along the middle of each board, then averaged all eight boards. FYTA’s <strong>T mean</strong> covers the area of one layer on one board. Use it as a quick check. For the comparison below, use the board rises from <a href="https://github.com/anarthrous-eda/FYTA/blob/v1.5.0/docs/validation-report.md#8-vented-eight-board-module-beckermann">FYTA’s validation report, section 8</a>.</p>
+<p>The experiment averaged nine thermocouples along the middle of each board, then averaged all eight boards. FYTA’s <strong>T mean</strong> covers the area of one layer on one board. Use it as a quick check. For the comparison below, use the board rises from <a href="https://github.com/anarthrous-eda/FYTA/blob/75dc908dddb7ce34f44465eb813d5f09ae7eb0d8/docs/validation-report.md#8-vented-eight-board-module-beckermann">FYTA’s validation report, section 8</a>.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -135,33 +139,33 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <tr>
 <td>0.09 W</td>
 <td style="text-align:right">27.4 K</td>
-<td style="text-align:right">25.0 K</td>
-<td style="text-align:right">−2.4 K</td>
+<td style="text-align:right">25.5 K</td>
+<td style="text-align:right">−1.9 K</td>
 </tr>
 <tr>
 <td>0.18 W</td>
 <td style="text-align:right">43.8 K</td>
-<td style="text-align:right">37.7 K</td>
-<td style="text-align:right">−6.1 K</td>
+<td style="text-align:right">38.3 K</td>
+<td style="text-align:right">−5.5 K</td>
 </tr>
 <tr>
 <td>0.33 W</td>
 <td style="text-align:right">67.2 K</td>
-<td style="text-align:right">55.2 K</td>
-<td style="text-align:right">−12.0 K</td>
+<td style="text-align:right">55.7 K</td>
+<td style="text-align:right">−11.5 K</td>
 </tr>
 </tbody>
 </table></div>
-<p>Thornton’s measurements appear in Beckermann, Smith and Pospichal (1994), Table 3. The ZIP includes the reference values. The study’s <strong>55.2 K</strong> and your <strong>54.9 K</strong> layer rise use different averages. Neither is R40’s junction temperature.</p>
+<p>Thornton’s measurements appear in Beckermann, Smith and Pospichal (1994), Table 3. The ZIP includes the reference values. The study’s <strong>55.7 K</strong> and your <strong>55.5 K</strong> layer rise use different averages. Neither is R40’s junction temperature.</p>
 <h2 id="decide-what-to-measure-next">Decide what to measure next</h2>
-<p>At 0.09 W per resistor the model reads about <strong>9% low</strong>. At 0.33 W it reads about <strong>18% low</strong>. A check at the lower load alone would understate the error at full power.</p>
+<p>At 0.09 W per resistor the model reads about <strong>7% low</strong>. At 0.33 W it reads about <strong>17% low</strong>. A check at the lower load alone would understate the error at full power.</p>
 <p>The validation study also found a higher outlet air speed in the model than in the experiment. Before changing package data, measure the outlet speed at full power and inspect the real channel for leads, wiring and obstructions. Extra resistance to airflow could explain why the hardware runs hotter.</p>
 </div>
 <a class="next" href="../../tutorials/">All tutorials <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
 <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#check-the-channel">Check the channel</a><a href="#separate-the-three-temperatures">Separate the three temperatures</a><a href="#reduce-every-resistor-to-90-mw">Reduce every resistor to 90 mW</a><a href="#compare-like-with-like">Compare like with like</a><a href="#decide-what-to-measure-next">Decide what to measure next</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
-<span>FYTA v1.5.0</span>
+<span>FYTA · Scenarios and Swipe</span>
 <a href="https://github.com/anarthrous-eda/FYTA/releases/latest">Download for Windows ↗</a></footer>
 <dialog aria-label="Search documentation">
 <div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>

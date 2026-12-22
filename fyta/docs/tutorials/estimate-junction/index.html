@@ -62,7 +62,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <img class="on-light" src="../../../../assets/fyta-wordmark.svg" alt="FYTA">
 <img class="on-dark" src="../../../../assets/fyta-wordmark-dark.svg" alt="FYTA"></a>
 <a href="../../" class="brand">Documentation</a>
-<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/" aria-current="page">Tutorials</a><a href="../../guide/">User guide</a></nav>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/" aria-current="page">Tutorials</a><a href="../../guide/">User guide</a><a href="../../verification/">Verification</a></nav>
 <button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
 <path d="m15 15 6 6"/></svg><span>Search</span>
 <kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
@@ -78,9 +78,9 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <div class="prose"><p>A thermocouple can reach the top of a package or a pad at its edge. The junction is hidden. In this exercise you’ll use FYTA’s own temperatures as stand-ins for measurements, then check whether two routes give the same junction estimate.</p>
 <h2 id="run-the-qfn-in-still-air">Run the QFN in still air</h2>
 <ol>
-<li>Choose <strong>File &gt; Open Example &gt; QFN 10 W (KiCad)</strong>. From the ZIP, open <code>KiCad_QFN_10W.kicad_pcb</code> in the extracted <strong>ExampleDesigns &gt; KiCad_QFN_10W</strong> folder. Save a working copy with <strong>Ctrl+Shift+S</strong>.</li>
+<li>If you kept the <a href="../first-simulation/">first simulation</a>, open it and choose <strong>Base design</strong> in the top menu bar. Otherwise choose <strong>File &gt; Open Example &gt; QFN 10 W (KiCad)</strong>. From the ZIP, open <code>KiCad_QFN_10W.kicad_pcb</code> in <strong>ExampleDesigns &gt; KiCad_QFN_10W</strong>. Save a working copy with <strong>Ctrl+Shift+S</strong>.</li>
 <li>Check that U1 dissipates <strong>10 W</strong>. Use the <a href="../first-simulation/">first tutorial’s still-air setup</a> with <strong>25 °C</strong> ambient, components facing up, <strong>Correlations (fast)</strong>, radiation on and <strong>Standard</strong> mesh quality.</li>
-<li>Press <strong>F5</strong> and open <strong>Temperatures</strong>. Scroll across the U1 row to <strong>ΨJT</strong> and <strong>ΨJB</strong>. Hover over each value to see the temperatures FYTA used.</li>
+<li>Press <strong>F5</strong> if needed and open <strong>Temperatures</strong>. Scroll across the U1 row to <strong>ΨJT</strong> and <strong>ΨJB</strong>. Hover over each value to see the temperatures FYTA used.</li>
 </ol>
 <figure><a class="zoom" href="../../../../assets/docs/fyta/qfn-tab.png" aria-label="Enlarge image. The two Ψ columns describe this mounting and cooling arrangement. Hover over ΨJB to find its board reference temperature."><img loading="lazy" src="../../../../assets/docs/fyta/qfn-tab.png" alt="The two Ψ columns describe this mounting and cooling arrangement. Hover over ΨJB to find its board reference temperature."><i style="left:70.5%;top:67.0%;width:19.8%;height:29.0%"></i><i style="left:41.2%;top:67.0%;width:9.8%;height:29.0%"></i></a><figcaption>The two Ψ columns describe this mounting and cooling arrangement. Hover over ΨJB to find its board reference temperature.</figcaption></figure>
 <h2 id="start-at-the-case-top">Start at the case top</h2>
@@ -95,15 +95,13 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <p>Hover over <strong>ΨJB</strong>. For this square QFN, FYTA samples the lead pads nearest the middle of the four sides. The tooltip gives a board reference of <strong>102.5 °C</strong>. Use that with <strong>ΨJB = 7.09 °C/W</strong>.</p>
 <p><strong>102.5 + 7.09 × 10 = 173.4 °C</strong>.</p>
 <p>Now try the <strong>T board</strong> column instead. Its <strong>163.8 °C</strong> is the temperature beneath the part. Using it with ΨJB gives <strong>234.7 °C</strong>, an error of <strong>61.3 °C</strong>. The heat map shows why the two board readings differ so much.</p>
-<figure><div class="comparison"><div class="ba" style="--pos:40%">
-  <img src="../../../../assets/docs/fyta/psi-moving.png" alt="2 m/s" draggable="false">
-  <div class="ba-before"><img src="../../../../assets/docs/fyta/psi-still.png" alt="Still air" draggable="false"></div>
-  <span class="ba-tag l">Still air</span><span class="ba-tag r">2 m/s</span>
-  <div class="ba-handle" aria-hidden="true"><span></span></div>
-  <input type="range" min="0" max="100" value="40" aria-label="Compare Still air and 2 m/s">
-</div></div><figcaption>The circles mark the four pad locations used for ΨJB. The bright centre is under the exposed pad. Drag to compare the same locations in moving air.</figcaption></figure>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/psi-still.png" aria-label="Enlarge image. The circles mark the four pad locations used for ΨJB. The bright centre is beneath the exposed pad."><img loading="lazy" src="../../../../assets/docs/fyta/psi-still.png" alt="The circles mark the four pad locations used for ΨJB. The bright centre is beneath the exposed pad."></a><figcaption>The circles mark the four pad locations used for ΨJB. The bright centre is beneath the exposed pad.</figcaption></figure>
 <h2 id="repeat-in-moving-air">Repeat in moving air</h2>
-<p>Under <strong>Conditions &gt; Convection</strong>, select <strong>Forced (moving air)</strong>. Enter <strong>2 m/s</strong>, keep <strong>Flow direction</strong> at <strong>0°</strong> and tick <strong>The bottom face sees the same air</strong>. Rerun, then read both parameters again before estimating Tj.</p>
+<ol>
+<li>In <strong>Scenarios</strong>, choose <strong>Moving air</strong> if you saved it earlier. Otherwise, choose <strong>New scenario…</strong> and name it <strong>Moving air</strong>. Follow the <a href="../first-simulation/index.html#create-a-moving-air-scenario">convection settings</a>. Keep U1 at <strong>10 W</strong> and use <strong>2 m/s</strong> on both faces.</li>
+<li>Run the scenario if needed. Click <strong>Compare on Board</strong>, choose <strong>F.Cu</strong> and drag the <strong>Swipe</strong> handle across U1. Compare the copper at the centre and near the edge pads. The pointer samples one spot. FYTA uses several pads for ΨJB.</li>
+<li>Open <strong>Temperatures</strong>. With <strong>Moving air</strong> still active, hover over <strong>ΨJB</strong> for the new board reference. Read <strong>T case</strong> and <strong>ΨJT</strong> too. Estimate the junction both ways, then check <strong>Tj</strong>. Use the top menu bar to switch back to <strong>Base design</strong> for the still-air values.</li>
+</ol>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -146,7 +144,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#run-the-qfn-in-still-air">Run the QFN in still air</a><a href="#start-at-the-case-top">Start at the case top</a><a href="#find-the-board-reference">Find the board reference</a><a href="#repeat-in-moving-air">Repeat in moving air</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
-<span>FYTA v1.5.0</span>
+<span>FYTA · Scenarios and Swipe</span>
 <a href="https://github.com/anarthrous-eda/FYTA/releases/latest">Download for Windows ↗</a></footer>
 <dialog aria-label="Search documentation">
 <div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>

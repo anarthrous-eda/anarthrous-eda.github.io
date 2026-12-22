@@ -1,10 +1,10 @@
-The other pages test shapes with a known answer. Your board does not have one. But some things must be true on any board, and FYPA checks them after a solve.
+Current and power must balance in any correct solution, including one with no reference value. FYPA tests both after a solve.
 
-![Whatever flows into a piece of copper must flow out again. The self-check tests this on your own board.](fig:balance)
+![Current entering a piece of copper equals the current leaving it.](fig:balance)
 
-## What must balance
+## Balance tests
 
-| Check | What must be true | Limit |
+| Test | Condition | Limit |
 | --- | --- | --- |
 | Current in the copper | It is zero at every mesh point that is not a pad or a via. What enters each piece of copper also leaves it | 1 µA per amp of load |
 | Loads | Each load receives the current you set | 1 µA per amp of load |
@@ -13,9 +13,9 @@ The other pages test shapes with a known answer. Your board does not have one. B
 | Current density map | Heat added up from the map equals heat from the solve | 0.01 % of the loss |
 | Power | Power put into the copper equals power lost in it | 0.01 % of the loss |
 
-If one fails, the design report and the Messages log carry a warning.
+A failed test produces a warning in the design report and the Messages log.
 
-## What two real solves gave
+## Results on the example boards
 
 | | Altium Sandbox | KiCad Sandbox |
 | --- | --- | --- |
@@ -27,27 +27,27 @@ If one fails, the design report and the Messages log carry a warning.
 
 Both boards were solved at the default mesh. The worst load mismatch is more than 70 times smaller than its limit.
 
-## Does it notice a fault?
+## Fault detection
 
-Faults were put into good results on purpose. Each of these was flagged:
+Faults were introduced deliberately into correct results. Each of these was detected:
 
 - a 10 nV change at three points of the mesh
 - a load current 0.1 % out
 - a via resistance 5 % out
 - a current density map 1 % out.
 
-It also found a real fault. After a solve with self-heating, FYPA had worked out copper loss and current density as if the copper were cold, so both read too high. That is fixed.
+The self-check also identified a fault in FYPA. After a solve with self-heating, copper loss and current density were calculated for cold copper, so both read too high. This has been corrected.
 
-## What it cannot tell you
+## Limitations
 
-> A pass means the solve agrees with itself. It does not mean the mesh is fine enough, or that your loads and copper thickness are right.
+> A pass establishes that the solution is self-consistent. It does not establish that the mesh is fine enough or that the loads and copper thickness are correct.
 
-- **Mesh error passes.** Current balances on a coarse mesh too. Solve again with **Accurate** quality and see if your answer moves.
+- **Mesh error is not detected.** Current also balances on a coarse mesh. Solve again with **Accurate** quality and compare the results.
 - **Voltage sources and regulators** are not checked.
 - **Quick re-solves are skipped by default.** If only a value changed, such as a load current, the report says "Skipped (value-only re-solve)". Choose **Every solve** in **Settings > Solver** to check those as well.
 - **Large pads at a high voltage** get a wider limit, to allow for rounding. On the KiCad Sandbox's 5 V load pad it is about 41 µA, so a smaller fault there would pass.
 
-## How much a finer mesh changes
+## Mesh sensitivity
 
 The Altium Sandbox was solved twice, the second time with every triangle half the size:
 
@@ -58,4 +58,4 @@ The Altium Sandbox was solved twice, the second time with every triangle half th
 | Copper loss, all rails | 256.7944 mW | 256.9242 mW | +0.051 % |
 | Peak density that moved most (the same neck) | 17.5 A/mm² | 20.6 A/mm² | +17.8 % |
 
-Voltage and loss have settled at the default mesh. Peak density at a sharp corner has not, for the reason given under [current density](../current-density/#at-a-sharp-inside-corner).
+Voltage and loss have converged at the default mesh. Peak density at a sharp corner has not, for the reason given under [current density](../current-density/index.html#at-a-sharp-inside-corner).

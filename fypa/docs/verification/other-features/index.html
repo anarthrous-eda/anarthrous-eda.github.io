@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Regulators, heat and What-If · FYPA documentation</title>
-<meta name="description" content="One small check for each of the other features, most of them simple enough to redo by hand.">
+<title>Regulators, self-heating and scenarios · FYPA documentation</title>
+<meta name="description" content="One analytical check for each remaining feature that changes a DC result.">
 <link rel="icon" href="../../../../assets/pa-icon.svg" type="image/svg+xml">
 
 <meta name="color-scheme" content="light dark">
@@ -67,12 +67,11 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <path d="m15 15 6 6"/></svg><span>Search</span>
 <kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
 <main id="main" class="wrap"><div class="reader">
-<nav class="side" aria-label="Verification"><span class="category">Results</span><a href="../../verification/">How accurate is FYPA?</a><span class="category">DC results</span><a href="../../verification/voltage-drop/">Voltage drop</a><a href="../../verification/current-density/">Current density</a><a href="../../verification/via-current/">Via current</a><a href="../../verification/vias-in-3d/">Vias in true 3D</a><span class="category">Geometry, AC and more</span><a href="../../verification/geometry/">Copper against Altium</a><a href="../../verification/ac/">Impedance and capacitors</a><a aria-current="page" href="../../verification/other-features/">Regulators, heat and What-If</a><span class="category">Your own checks</span><a href="../../verification/self-check/">The self-check on every board</a><a href="../../verification/check-it-yourself/">Check it yourself</a><a href="../../verification/known-limits/">Known limits</a></nav>
+<nav class="side" aria-label="Verification"><span class="category">Results</span><a href="../../verification/">Solver verification</a><span class="category">DC results</span><a href="../../verification/voltage-drop/">Voltage drop</a><a href="../../verification/current-density/">Current density</a><a href="../../verification/via-current/">Via current</a><a href="../../verification/vias-in-3d/">Vias and pads in 3D</a><span class="category">Geometry, AC and other features</span><a href="../../verification/geometry/">Copper geometry</a><a href="../../verification/ac/">Impedance and capacitor mounting</a><a aria-current="page" href="../../verification/other-features/">Regulators, self-heating and scenarios</a><span class="category">Procedures and limitations</span><a href="../../verification/self-check/">Solve self-check</a><a href="../../verification/check-it-yourself/">Reproducing the results</a><a href="../../verification/known-limits/">Known limits</a></nav>
 <article class="verification"><a class="back" href="../../verification/">← Verification</a>
-<h1>Regulators, heat and What-If</h1><p class="summary">One small check for each of the other features, most of them simple enough to redo by hand.</p>
-<details class="mobile-toc"><summary>On this page</summary><a href="#regulators-and-diodes">Regulators and diodes</a><a href="#remote-sense">Remote sense</a><a href="#self-heating">Self-heating</a><a href="#what-if-and-worst-case">What-If and worst case</a></details>
-<div class="prose"><p>Every other feature that changes a DC result has one small check. Each board goes through the same steps as a real design where the feature allows it.</p>
-<p>These are lighter evidence than the rest of this section. They show that a feature does what it says. They do not show that a real regulator, diode or fan behaves as you described it.</p>
+<h1>Regulators, self-heating and scenarios</h1><p class="summary">One analytical check for each remaining feature that changes a DC result.</p>
+<details class="mobile-toc"><summary>On this page</summary><a href="#regulators-and-diodes">Regulators and diodes</a><a href="#remote-sense">Remote sense</a><a href="#self-heating">Self-heating</a><a href="#scenarios-and-worst-case">Scenarios and worst case</a></details>
+<div class="prose"><p>Each remaining feature that changes a DC result has one analytical check. These checks verify the implementation. They do not show that a physical regulator, diode or cooling arrangement matches its description in the model.</p>
 <h2 id="regulators-and-diodes">Regulators and diodes</h2>
 <div class="table-scroll"><table>
 <thead>
@@ -115,7 +114,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </tr>
 </tbody>
 </table></div>
-<p>All of these agree to better than one part in a million. You can redo each one with a calculator.</p>
+<p>All agree to better than one part in a million.</p>
 <h2 id="remote-sense">Remote sense</h2>
 <div class="table-scroll"><table>
 <thead>
@@ -140,13 +139,14 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </table></div>
 <h2 id="self-heating">Self-heating</h2>
 <section class="case no-fig">
-<div class="case-body"><h3>A strip warmed by its own current</h3>
+<div class="case-body"><h3>Temperature rise of a 2 A strip</h3>
 <p class="case-ref"><span class="kind">Formula</span> Heat made equals heat lost. A 2 A strip with cooling of 20 W/(m² K).</p>
 <div class="case-table"><div class="table-scroll"><table>
 <thead><tr><th scope="col"></th><th scope="col">Expected</th><th scope="col">FYPA</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">Temperature rise</th><td>26.51 K</td><td>26.62 K</td><td>+0.43 %</td></tr><tr><th scope="row">Resistance when hot</th><td>26.246 mΩ</td><td>26.246 mΩ</td><td>0.00 %</td></tr></tbody></table></div></div>
-<p class="case-plain">Hot copper resists more, which makes more heat. FYPA finds where the two settle. The cooling figure is yours to choose, and matters more than this error.</p>
+<p class="case-plain">Resistance rises with temperature, which increases the heat. FYPA iterates to equilibrium. The cooling coefficient is an input, and its uncertainty exceeds this error.</p>
 <p class="case-src">Default mesh. This tests local cooling, not heat spreading through the board. Source: <a href="https://github.com/anarthrous-eda/FYPA/blob/31298a6/docs/validation.md#the-rest-of-fypa-one-check-each">docs/validation.md</a></p></div></section>
-<h2 id="what-if-and-worst-case">What-If and worst case</h2>
+<h2 id="scenarios-and-worst-case">Scenarios and worst case</h2>
+<p>The <strong>Scenarios</strong> panel is named <strong>What-If</strong> in v2.8.0.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -180,8 +180,8 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </table></div>
 <p>The <a href="https://github.com/anarthrous-eda/FYPA/blob/31298a6/docs/validation.md#the-rest-of-fypa-one-check-each">source table</a> lists every row. It does not cover gate drivers, motor inverters, buck-boost stages, multi-channel regulators or heat spreading through the board.</p>
 </div>
-<a class="next" href="../../verification/self-check/">The self-check on every board <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#regulators-and-diodes">Regulators and diodes</a><a href="#remote-sense">Remote sense</a><a href="#self-heating">Self-heating</a><a href="#what-if-and-worst-case">What-If and worst case</a></nav>
+<a class="next" href="../../verification/self-check/">Solve self-check <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#regulators-and-diodes">Regulators and diodes</a><a href="#remote-sense">Remote sense</a><a href="#self-heating">Self-heating</a><a href="#scenarios-and-worst-case">Scenarios and worst case</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
 <span>FYPA v2.8.0</span>

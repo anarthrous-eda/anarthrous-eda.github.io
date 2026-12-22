@@ -5,8 +5,10 @@ places a drawing or chart with an image whose address starts with `fig:`. Both a
 turned into HTML here. The drawings are inline SVG, use the dimensions of the case where
 its parts are large enough to see, and take their colours from docs.css so they follow the light and dark themes.
 
-Chart data comes from two files beside the pages: figures.toml (numbers quoted from
-FYPA's docs/validation.md) and plots.json (written by verification_data.py).
+FYTA's pages use the `chart` line of a case, which plots its first two columns as bars.
+FYPA's use named drawings. Their data comes from two files beside the pages: figures.toml
+(numbers quoted from FYPA's docs/validation.md) and plots.json (written by
+verification_data.py).
 """
 
 from __future__ import annotations
@@ -20,7 +22,7 @@ from html import escape
 from pathlib import Path
 
 SOURCE = Path(__file__).resolve().parents[1] / "_docs/fypa/verification"
-REPO = "https://github.com/anarthrous-eda/FYPA/blob/"
+REPO = "https://github.com/anarthrous-eda/"
 KINDS = {
     "Formula",
     "Published value",
@@ -31,7 +33,7 @@ KINDS = {
 }
 
 
-def load_figures(folder: Path = SOURCE) -> dict:
+def load_figures(folder: Path) -> dict:
     return tomllib.loads((folder / "figures.toml").read_text(encoding="utf-8"))
 
 
@@ -48,9 +50,10 @@ def substitute(text: str, figures: dict) -> str:
 
 
 def source_link(source: str, figures: dict) -> str:
-    """Link to the exact revision of FYPA that the numbers were taken from."""
+    """Link to the exact revision of the product that the numbers were taken from."""
+    version = figures["version"]
     path = source.partition("#")[0]
-    return f'<a href="{REPO}{figures["version"]["commit"]}/{source}">{escape(path)}</a>'
+    return f'<a href="{REPO}{version["product"]}/blob/{version["commit"]}/{source}">{escape(path)}</a>'
 
 
 def case(text: str, inline, figures: dict) -> str:
@@ -58,7 +61,7 @@ def case(text: str, inline, figures: dict) -> str:
     data = tomllib.loads(text)
     if data["kind"] not in KINDS:
         raise ValueError(f"Unknown kind of evidence {data['kind']}")
-    head = data.get("columns", ["", "Expected", "FYPA", "Error"])
+    head = data.get("columns", ["", "Expected", figures["version"]["product"], "Error"])
     rows = []
     for row in data["rows"]:
         if len(row) != len(head):
@@ -69,16 +72,42 @@ def case(text: str, inline, figures: dict) -> str:
     drawing = ""
     if data.get("figure"):
         drawing = f'<div class="case-fig">{draw(data["figure"], data["alt"])}</div>'
+    chart = comparison(data) if "chart" in data else ""
     weak = data.get("weak")
-    note = f'<p class="case-weak"><b>Weak spot</b> {inline(weak)}</p>' if weak else ""
+    note = f'<p class="case-weak"><b>Limitation</b> {inline(weak)}</p>' if weak else ""
     return f"""<section class="case{" is-weak" if weak else ""}{"" if drawing else " no-fig"}">
 {drawing}<div class="case-body"><h3>{escape(data["title"])}</h3>
 <p class="case-ref"><span class="kind">{escape(data["kind"])}</span> {inline(data["reference"])}</p>
 <div class="case-table"><table>
 <thead><tr>{titles}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>
-<p class="case-plain">{inline(data["plain"])}</p>{note}
+<p class="case-plain">{inline(data["plain"])}</p>{note}{chart}
 <p class="case-src">{inline(data["mesh"])} Source: {source_link(data["source"], figures)}</p></div></section>
 """
+
+
+def comparison(data: dict) -> str:
+    """Plot the first two numeric columns from zero. Keep exact values in the table."""
+    rows = data["rows"]
+    values = [[float(cell.split()[0]) for cell in row[1:3]] for row in rows]
+    scale = 225 / max(max(pair) for pair in values)
+    height = 39 + 39 * len(rows)
+    caption = escape(data["chart"])
+    parts = [
+        f'<figure class="chart"><svg class="draw" viewBox="0 0 390 {height}" '
+        f'role="img" aria-label="{caption}">'
+    ]
+    for j, style in enumerate(("cu", "value")):
+        x = 12 + j * 185
+        parts.append(f'<rect class="{style}" x="{x}" y="6" width="15" height="9"/>'
+                     f'<text x="{x + 21}" y="15">{escape(data["columns"][j + 1])}</text>')
+        for i, pair in enumerate(values):
+            y = 31 + 39 * i
+            if j == 0:
+                parts.append(f'<text x="87" y="{y + 15}" text-anchor="end">{escape(rows[i][0])}</text>')
+            width = pair[j] * scale
+            parts.append(f'<rect class="{style}" x="96" y="{y + j * 12}" width="{width:.2f}" height="10"/>'
+                         f'<text x="{102 + width:.2f}" y="{y + j * 12 + 10}">{pair[j]:g}</text>')
+    return "".join(parts) + f"</svg><figcaption>{caption}</figcaption></figure>"
 
 
 # ---------------------------------------------------------------- drawing helpers
@@ -554,7 +583,7 @@ def dots(rows, low, high, ticks, xlabel, *, label=150, row=19, mark=None, width=
 
 def via_weight() -> Drawing:
     rows = [
-        (r["copper"], float(r["error"]), "dot", r["error"]) for r in load_figures()["via_weight"]["rows"]
+        (r["copper"], float(r["error"]), "dot", r["error"]) for r in load_figures(SOURCE)["via_weight"]["rows"]
     ]
     return dots(rows, -2.4, 6, [-2, 0, 2, 4, 6], "FYPA's via resistance against FEMM, %", label=140, row=24)
 
@@ -562,7 +591,7 @@ def via_weight() -> Drawing:
 def via_array() -> Drawing:
     rows: list = []
     copper = None
-    for r in load_figures()["via_array"]["rows"]:
+    for r in load_figures(SOURCE)["via_array"]["rows"]:
         if r["copper"] != copper:
             copper = r["copper"]
             rows.append(copper)
@@ -593,7 +622,7 @@ def lead_pad() -> Drawing:
     d.arrow(12, y, 68, y)
     d.text(x + 0.7 * s, y + 4, "lead")
     d.line(x + 0.15 * s, y + 0.3 * s + 3, x + 0.15 * s, y + 0.3 * s + 14, "thin")
-    d.text(x + 8, y + 0.3 * s + 28, "this copper is left out")
+    d.text(x + 8, y + 0.3 * s + 28, "this copper is omitted")
     return d
 
 
@@ -689,10 +718,10 @@ def cap_section() -> Drawing:
 
 def cap_chart() -> Drawing:
     rows: list = []
-    for heading, name in (("Known while developing the model", "known"), ("New to the model", "blind")):
+    for heading, name in (("Development cases", "known"), ("Blind cases", "blind")):
         rows.append(heading)
         style = "dot" if name == "blind" else "dot hollow"
-        for r in load_figures()["capacitor"][name]:
+        for r in load_figures(SOURCE)["capacitor"][name]:
             rows.append((r["layout"], float(r["error"]), style, r["error"]))
     return dots(rows, -10, 27, [-10, 0, 10, 20], "FYPA's mounting inductance against FastHenry, %",
                 label=196, mark=25)  # fmt: skip

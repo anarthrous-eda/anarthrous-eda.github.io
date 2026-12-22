@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Check a wind tunnel result · FYTA documentation</title>
-<meta name="description" content="Compare a predicted junction temperature with a published measurement and account for the difference.">
+<meta name="description" content="Compare the 1 and 4 m/s scenarios against a 2 m/s base, then check all three predictions against measurements.">
 <link rel="icon" href="../../../../assets/ta-icon.svg" type="image/svg+xml">
 
 <meta name="color-scheme" content="light dark">
@@ -62,71 +62,78 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <img class="on-light" src="../../../../assets/fyta-wordmark.svg" alt="FYTA">
 <img class="on-dark" src="../../../../assets/fyta-wordmark-dark.svg" alt="FYTA"></a>
 <a href="../../" class="brand">Documentation</a>
-<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/" aria-current="page">Tutorials</a><a href="../../guide/">User guide</a></nav>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/" aria-current="page">Tutorials</a><a href="../../guide/">User guide</a><a href="../../verification/">Verification</a></nav>
 <button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
 <path d="m15 15 6 6"/></svg><span>Search</span>
 <kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
 <main id="main" class="wrap"><div class="reader">
 <nav class="side" aria-label="Tutorials"><a class="category" href="../../tutorials/">Tutorials</a><span class="level beginner">Beginner</span><a href="../../tutorials/first-simulation/">Your first thermal simulation</a><a href="../../tutorials/regulator-loss/">Calculate regulator losses</a><a href="../../tutorials/junction-to-ambient/">Check a data sheet’s θJA</a><span class="level intermediate">Intermediate</span><a href="../../tutorials/copper-or-vias/">More copper or thermal vias?</a><a href="../../tutorials/heatsink-size/">Size a heatsink for U1</a><a href="../../tutorials/estimate-junction/">Estimate Tj from a case or pad</a><span class="level advanced">Advanced</span><a aria-current="page" href="../../tutorials/wind-tunnel/">Check a wind tunnel result</a><a href="../../tutorials/populated-board/">Which row gets the fresh air?</a><a href="../../tutorials/vented-module/">Test a vented board stack</a></nav>
 <article class="tutorials"><a class="back" href="../../tutorials/">← Tutorials</a>
-<h1>Check a wind tunnel result</h1><p class="summary">Compare a predicted junction temperature with a published measurement and account for the difference.</p><div class="lesson"><span class="meta"><span class="level advanced">Advanced</span><span>~20 min</span></span><a class="download" href="../../../../assets/docs/fyta/examples/Validation_SEMI_PQFP.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<h1>Check a wind tunnel result</h1><p class="summary">Compare the 1 and 4 m/s scenarios against a 2 m/s base, then check all three predictions against measurements.</p><div class="lesson"><span class="meta"><span class="level advanced">Advanced</span><span>~20 min</span></span><a class="download" href="../../../../assets/docs/fyta/examples/Validation_SEMI_PQFP.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
 <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download SEMI test board <small>ZIP</small></a></div><figure class="result">
 <a href="../../../../assets/docs/fyta/semi-relief.png" class="zoom">
 <img src="../../../../assets/docs/fyta/semi-relief.png" alt="Top copper temperature relief for SEMI test board"></a>
 <figcaption><b>SEMI board · Still air</b>The still-air measurement helped set the package model. Use the wind tunnel measurements to check how the model performs in moving air.</figcaption></figure>
-<details class="mobile-toc"><summary>On this page</summary><a href="#open-the-wind-tunnel-example">Open the wind tunnel example</a><a href="#run-the-three-air-speeds">Run the three air speeds</a><a href="#compare-your-predictions-with-the-measurements">Compare your predictions with the measurements</a></details>
+<details class="mobile-toc"><summary>On this page</summary><a href="#open-the-wind-tunnel-example">Open the wind tunnel example</a><a href="#run-the-three-air-speeds">Run the three air speeds</a><a href="#follow-the-airflow-with-swipe">Follow the airflow with Swipe</a><a href="#compare-your-predictions-with-the-measurements">Compare your predictions with the measurements</a></details>
 <div class="prose"><h2 id="open-the-wind-tunnel-example">Open the wind tunnel example</h2>
 <ol>
 <li>Choose <strong>File &gt; Open Example &gt; Validation: PQFP in a wind tunnel</strong>. If using the downloaded ZIP, extract it and open <strong>SEMI_PQFP_wind_tunnel.fyta</strong> under <strong>ExampleDesigns &gt; Validation_SEMI_PQFP</strong>. Press <strong>Ctrl+Shift+S</strong> to save a working copy before changing the air grid.</li>
-<li>Check <strong>U1</strong> on <strong>Parts</strong>. It dissipates <strong>3 W</strong>. On <strong>Conditions</strong>, check that the board is vertical, the ambient temperature is <strong>17 °C</strong> and the air speed is <strong>2 m/s</strong>.</li>
+<li>Choose <strong>Base design</strong> in the top menu bar. Check <strong>U1</strong> on <strong>Parts</strong>. It dissipates <strong>3 W</strong>. On <strong>Conditions</strong>, check that the board is vertical, the ambient temperature is <strong>17 °C</strong> and the air speed is <strong>2 m/s</strong>.</li>
 <li>Under <strong>Conditions &gt; Air model</strong>, select <strong>Solved air (CFD)</strong> and <strong>Standard</strong> solve quality. Change <strong>Smallest cell</strong> from the supplied <strong>0.75 mm</strong> to <strong>0.5 mm</strong> for all three runs. Leave the board mesh unchanged.</li>
 </ol>
 <h2 id="run-the-three-air-speeds">Run the three air speeds</h2>
 <ol>
-<li>Press <strong>Run</strong> (<strong>F5</strong>). Record <strong>Tj</strong> for <strong>U1</strong> on <strong>Temperatures</strong>. This is your prediction at <strong>2 m/s</strong>.</li>
-<li>On <strong>Scenarios</strong>, select the <strong>1 m/s</strong> case and press <strong>Run Scenario</strong>. Read U1’s <strong>Scenario</strong> temperature. Repeat for <strong>4 m/s</strong>.</li>
+<li>Press <strong>F5</strong>. On <strong>Temperatures</strong>, find U1’s <strong>Tj</strong> at <strong>2 m/s</strong>. This is the base for both comparisons.</li>
+<li>Open <strong>Scenarios</strong> and set <strong>Compare part</strong> to <strong>U1</strong>. Select the supplied <strong>1 m/s</strong> row and press <strong>Run Scenario</strong>. Repeat for <strong>4 m/s</strong>. Both inherit the 0.5 mm grid.</li>
+<li>Read the <strong>Temperature</strong> column. In this run the slower air raises U1 by <strong>8.9 K</strong>, while the faster air cools it by <strong>8.2 K</strong>.</li>
 </ol>
-<blockquote>
-<p>The temperatures in the scenario names are measurements. <strong>Change</strong> compares each prediction with the 2 m/s design.</p>
-</blockquote>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/wind-compare.png" aria-label="Enlarge image. The scenario names include the measured temperatures. The ΔT column compares each prediction with the 52.0 °C base result."><img loading="lazy" src="../../../../assets/docs/fyta/wind-compare.png" alt="The scenario names include the measured temperatures. The ΔT column compares each prediction with the 52.0 °C base result."><i style="left:0.9%;top:53.4%;width:16.1%;height:36.4%"></i><i style="left:67.0%;top:34.5%;width:14.2%;height:55.0%"></i></a><figcaption>The scenario names include the measured temperatures. The ΔT column compares each prediction with the 52.0 °C base result.</figcaption></figure>
+<h2 id="follow-the-airflow-with-swipe">Follow the airflow with Swipe</h2>
+<p>Select <strong>4 m/s</strong> and click <strong>Compare on Board</strong>. On <strong>F.Cu</strong>, drag the <strong>Swipe</strong> handle across U1 and the copper downstream. Change to <strong>1 m/s</strong> in the top menu bar without leaving <strong>Board</strong>. The left side stays at <strong>2 m/s</strong>. Which run leaves a wider warm patch behind the package?</p>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/wind-fast-swipe.png" aria-label="Enlarge image. Air flows from left to right. At 4 m/s the junction is 8.2 K cooler than at 2 m/s. Point at the copper to see how the local change differs."><img loading="lazy" src="../../../../assets/docs/fyta/wind-fast-swipe.png" alt="Air flows from left to right. At 4 m/s the junction is 8.2 K cooler than at 2 m/s. Point at the copper to see how the local change differs."></a><figcaption>Air flows from left to right. At 4 m/s the junction is 8.2 K cooler than at 2 m/s. Point at the copper to see how the local change differs.</figcaption></figure>
+<p>To compare <strong>1 m/s</strong> directly with <strong>4 m/s</strong>, subtract the two junction readings in <strong>Scenarios</strong>. Here the drop is <strong>60.9 − 43.8 = 17.1 K</strong>.</p>
 <h2 id="compare-your-predictions-with-the-measurements">Compare your predictions with the measurements</h2>
-<p>Lohan and Davies measured the junction temperatures below, published in V. Eveloy’s 2003 PhD thesis at Dublin City University, Table 3.13. The last column gives FYTA’s validation results with a 0.5 mm air grid.</p>
+<p>Lohan and Davies measured the junction temperatures below, published in V. Eveloy’s 2003 PhD thesis at Dublin City University, Table 3.13. The last column gives the earlier <a href="https://github.com/anarthrous-eda/FYTA/blob/75dc908dddb7ce34f44465eb813d5f09ae7eb0d8/docs/validation-report.md#6-one-pqfp-on-the-semi-test-board-eveloy">validation study, section 6</a>. Small differences between runs are possible even with the same 0.5 mm grid.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Air speed</th>
-<th>Measured junction</th>
-<th>FYTA validation run</th>
+<th style="text-align:right">Measured junction</th>
+<th style="text-align:right">Tutorial run</th>
+<th style="text-align:right">Validation study</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1 m/s</td>
-<td>67.3 °C</td>
-<td>60.8 °C</td>
+<td style="text-align:right">67.3 °C</td>
+<td style="text-align:right">60.9 °C</td>
+<td style="text-align:right">60.8 °C</td>
 </tr>
 <tr>
 <td>2 m/s</td>
-<td>58.8 °C</td>
-<td>52.4 °C</td>
+<td style="text-align:right">58.8 °C</td>
+<td style="text-align:right">52.0 °C</td>
+<td style="text-align:right">52.4 °C</td>
 </tr>
 <tr>
 <td>4 m/s</td>
-<td>48.2 °C</td>
-<td>43.9 °C</td>
+<td style="text-align:right">48.2 °C</td>
+<td style="text-align:right">43.8 °C</td>
+<td style="text-align:right">43.9 °C</td>
 </tr>
 </tbody>
 </table></div>
 <ol>
-<li>Subtract each measurement from your prediction. At <strong>2 m/s</strong> the validation run reads <strong>6.4 K</strong> low.</li>
+<li>Subtract each measurement from your prediction. At <strong>2 m/s</strong> this tutorial run reads <strong>6.8 K</strong> low, compared with <strong>6.4 K</strong> in the study.</li>
 <li>Compare the cooling from <strong>1 to 4 m/s</strong> with the measured drop of <strong>19.1 K</strong>. A model can follow the trend while reading low throughout. FYTA’s junction-to-board resistance was fitted to the still-air measurement, and the board tracks were reconstructed from a sketch.</li>
 </ol>
 </div>
 <a class="next" href="../../tutorials/populated-board/">Which row gets the fresh air? <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#open-the-wind-tunnel-example">Open the wind tunnel example</a><a href="#run-the-three-air-speeds">Run the three air speeds</a><a href="#compare-your-predictions-with-the-measurements">Compare your predictions with the measurements</a></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#open-the-wind-tunnel-example">Open the wind tunnel example</a><a href="#run-the-three-air-speeds">Run the three air speeds</a><a href="#follow-the-airflow-with-swipe">Follow the airflow with Swipe</a><a href="#compare-your-predictions-with-the-measurements">Compare your predictions with the measurements</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
-<span>FYTA v1.5.0</span>
+<span>FYTA · Scenarios and Swipe</span>
 <a href="https://github.com/anarthrous-eda/FYTA/releases/latest">Download for Windows ↗</a></footer>
 <dialog aria-label="Search documentation">
 <div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>

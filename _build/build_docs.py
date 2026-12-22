@@ -173,7 +173,7 @@ def overview(data: dict, media: str) -> str:
     if data.get("verification"):
         checks = f"""
 <section class="band"><div class="heading"><h2>Verification</h2>
-<a href="verification/">See the results {build.ARROW}</a></div>
+<a href="verification/">Results summary {build.ARROW}</a></div>
 {guide_list(data["verification"], "", media, compact=True)}</section>"""
     for lesson in lessons:
         first.setdefault(lesson["level"], lesson)
@@ -252,7 +252,7 @@ def topic(data: dict, page: dict, root: str, media: str) -> str:
     elif group == "tutorials":
         next_label, href = "All tutorials", root + "tutorials/"
     elif group == "verification":
-        next_label, href = "Back to the results", root + "verification/"
+        next_label, href = "Verification summary", root + "verification/"
     else:
         next_label, href = "All guide topics", root + "guide/"
     back = f'<a class="back" href="{root}{group}/">← {SECTIONS[group]}</a>'
@@ -294,6 +294,8 @@ def render_page(key, data, path, *, page=None):
         nav.append(f'<a href="{url}"{current}>{label}</a>')
     product = root + "../"
     heading = escape(title) + " · " if path else ""
+    label = (page or {}).get("edition", data.get("edition"))
+    edition = "· " + escape(label) if label else f'v{escape(data["version"])}'
     return f"""<!doctype html>
 <html lang="en-GB" style="{build.style_vars(tool)}">
 <head>
@@ -319,7 +321,7 @@ def render_page(key, data, path, *, page=None):
 <kbd>Ctrl K</kbd></button>{build.TOGGLE}</div></header>
 <main id="main" class="wrap">{body}</main>
 <footer class="wrap"><a href="{suite}">Copperhead PCB Analysis Suite</a>
-<span>{tool["name"]} v{data["version"]}</span>
+<span>{tool["name"]} {edition}</span>
 <a href="{tool["cta"][1]}">{tool["cta"][0]} ↗</a></footer>
 <dialog aria-label="Search documentation">
 <div class="search-line">{SEARCH_ICON}
@@ -345,7 +347,7 @@ def generate(source: Path) -> None:
     data = tomllib.loads((source / "catalogue.toml").read_text(encoding="utf-8"))
     pages = []
     search = []
-    figures = verification.load_figures() if "verification" in data else None
+    figures = verification.load_figures(source / "verification") if "verification" in data else None
     for group in SECTIONS:
         for entry in data.get(group, []):
             slug = entry["slug"]
@@ -355,7 +357,7 @@ def generate(source: Path) -> None:
             path = f"{group}/" if slug == "index" else f"{group}/{slug}/"
             html, headings = render_article(
                 source / group / f"{slug}.md",
-                f"../../../../assets/docs/{key}/",
+                "../" * (2 + path.count("/")) + f"assets/docs/{key}/",
                 figures if group == "verification" else None,
             )
             pages.append(entry)

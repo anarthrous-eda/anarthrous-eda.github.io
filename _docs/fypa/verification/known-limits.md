@@ -1,8 +1,8 @@
-Every tool has places where it is wrong. These are the ones found in FYPA so far. **None of the errors in the first table gives a warning**, so read them before you rely on a tight margin.
+This page lists the known errors and the configurations that have not been compared. **FYPA gives no warning for the errors in the first table.**
 
-## Errors to allow for
+## Known errors
 
-| Where | What FYPA does | Safe direction? |
+| Configuration | Error | Conservative |
 | --- | --- | --- |
 | Component pads | Leaves out half to one square of copper per pad. At 10 A in 1 oz, 2 to 4 mV is missing | **No**, drop reads low |
 | Solder and leads | Not modelled at all | **No**, drop reads low |
@@ -16,11 +16,11 @@ Every tool has places where it is wrong. These are the ones found in FYPA so far
 | Clearance holes wider than 0.2 mm round a capacitor's vias | Left out. About 14 % low at 0.4 mm, with vias in the pads | **No**, reads low |
 | Plane inductance in the Capacitors tab | With 35 µm planes on a 0.1 mm dielectric, 18 % low below about 1 MHz | **No**, reads low |
 
-A sharp inside corner has no finite current density. The number FYPA shows there depends on the mesh.
+A sharp inside corner has no finite current density. The value FYPA shows there depends on the mesh.
 
-## What a real board adds
+## Manufacturing and temperature tolerances
 
-A finished board is never exactly the drawing. These changes were solved on the Sandbox, one at a time. They are larger than most errors on these pages.
+Each change was solved separately on the Sandbox. The effects are larger than most of the errors in this section.
 
 | Change | Effect on the drop |
 | --- | --- |
@@ -29,24 +29,24 @@ A finished board is never exactly the drawing. These changes were solved on the 
 | A 1 mm trace etched 20 % too narrow | 25.0 % higher |
 | Via plating is 20 µm, not 25 µm | 8.6 % higher, on a path of two vias |
 
-**Enter the finished copper thickness and the working temperature.** They matter more than the mesh. With those entered and 25 µm plating, we expect a measured board to agree within about 10 % on pours and via paths. That is an estimate. It has not been tested.
+**Enter the finished copper thickness and the working temperature.** Their effect exceeds that of the mesh. With those entered and 25 µm plating, the estimated agreement with a measured board is about 10 % on pours and via paths. This estimate has not been tested.
 
-## What has not been checked
+## Configurations not compared
 
-- **No bench measurement** of our own, for DC or AC.
-- **No comparison on a complete, real product board.** The cases are test shapes and an example board.
+- **Bench measurements**, for DC or AC.
+- **A complete product board.** The cases are test shapes and example boards.
 - **3D shapes:** filled and capped vias, a via at a plane's edge, clearance holes round other nets' vias and sloping etched edges.
 - **Internal planes and drill files** against Altium's own Gerbers.
-- **The newest test copper on the Sandbox** was written into the file by a script. Altium's design rule check has not been run on it.
+- **The newest test copper on the Altium Sandbox** was added to the file by a script. Altium's design rule check has not been run on it.
 - **AC:** split planes, crowded holes under a capacitor, neighbouring capacitors, and the chip's own vias.
 
-## What changed after v2.8.0
+## Errors corrected after v2.8.0
 
-The current download is {{version.release}}. These errors were found by this work and fixed afterwards, so **they are still in {{version.release}}**:
+The current download is {{version.release}}. These errors were identified by the comparisons and corrected afterwards. **They are present in {{version.release}}**:
 
 | In {{version.release}} | Effect |
 | --- | --- |
-| Current passing a via takes a shortcut across it | Drop across a field of vias 14 to 34 % low. Busiest via up to 6.7 % low |
+| Current passing a via crosses the hole without loss | Drop across a field of vias 14 to 34 % low. Busiest via up to 6.7 % low |
 | Hatched pours are meshed too coarsely | Drop 12.6 % low on the test hatch |
 | Capacitor trace inductance is overestimated over deep planes | More than five times too high in the worst case |
 | Pairs of vias in the capacitor loop | 20 to 91 % low |
@@ -55,4 +55,4 @@ The current download is {{version.release}}. These errors were found by this wor
 | Loss and current density after a self-heating solve | Too high in hot copper. Loss 6.65 % high on a test with an 82 K rise |
 | Report's peak current density | Changes with the mesh. It could move by -32 % to +7 % |
 
-The full list, with the evidence for each, is in [FYPA's validation document](https://github.com/anarthrous-eda/FYPA/blob/{{version.commit}}/docs/validation.md#known-limits).
+The full list, with supporting evidence, is in [FYPA's validation document](https://github.com/anarthrous-eda/FYPA/blob/{{version.commit}}/docs/validation.md#known-limits).

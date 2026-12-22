@@ -2,7 +2,7 @@ Use a sandbox to test a layout decision before routing. For instance, can a regu
 
 ## Start from the outline
 
-Extract the download and open `ExampleDesigns/Sandbox_Board/Sandbox_Board.fyta`. Press **Ctrl+Shift+S** to work in a copy. Choose **File > Edit Sandbox Board** to inspect it. For a new design, **File > New Sandbox Board** opens the same controls.
+Extract the download and open `ExampleDesigns/Sandbox_Board/Sandbox_Board.fyta`. Press **Ctrl+Shift+S** to work in a copy. Choose **Base design** in the top menu bar and open **File > Edit Sandbox Board** to inspect it. For a new design, **File > New Sandbox Board** opens the same controls.
 
 ![The example is 100 × 80 mm with a 3 mm corner radius. The four 3.2 mm holes sit 4 mm in from the adjacent edges.](sandbox-outline.png "12.8 13.2 32.3 9.6,2.3 46.4 95.2 25")
 
@@ -32,6 +32,8 @@ To follow the example, inspect the existing U2 near **(72, 58) mm**. It is a **5
 
 ## Bound a layout decision
 
-Choose **Correlations (fast)** and a **Standard** mesh. Run in still air at **25 °C**, board horizontal and radiation on. U2 reaches about **105.6 °C**. Under **Scenarios**, run **Top layer poured**. Its **84.9 °C** junction gives you a target for a very generous pour.
+Finish editing the base board. Choose **Correlations (fast)** and a **Standard** mesh. Run in still air at **25 °C**, board horizontal and radiation on. U2 reaches about **105.6 °C**.
 
-Try [a local via array](../scenarios/) before reserving the entire top face. Once the layout exists, repeat the check with its actual pad shapes, cut-outs and copper connections.
+In **Scenarios**, set **Compare part** to **U2**. Select **Top layer poured** and press **Run Scenario**. Its **84.9 °C** junction gives you a target for a very generous pour. Click **Compare on Board**. Drag the **Swipe** handle across **Top** from U2 towards U1. Where else would the extra copper help?
+
+Try [the saved local via array](../scenarios/index.html#read-a-saved-scenario) before reserving the entire top face. Once the layout exists, repeat the check with its actual pad shapes, cut-outs and copper connections.

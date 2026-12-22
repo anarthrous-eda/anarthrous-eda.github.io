@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your first thermal simulation · FYTA documentation</title>
-<meta name="description" content="Will a 2 m/s airflow keep a 10 W chip below its junction limit? Run the same board in still and moving air.">
+<meta name="description" content="Will 2 m/s of airflow keep a 10 W chip below 125 °C? Use Swipe in FYTA to compare a moving-air scenario with still air.">
 <link rel="icon" href="../../../../assets/ta-icon.svg" type="image/svg+xml">
 
 <meta name="color-scheme" content="light dark">
@@ -62,105 +62,83 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <img class="on-light" src="../../../../assets/fyta-wordmark.svg" alt="FYTA">
 <img class="on-dark" src="../../../../assets/fyta-wordmark-dark.svg" alt="FYTA"></a>
 <a href="../../" class="brand">Documentation</a>
-<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/" aria-current="page">Tutorials</a><a href="../../guide/">User guide</a></nav>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/" aria-current="page">Tutorials</a><a href="../../guide/">User guide</a><a href="../../verification/">Verification</a></nav>
 <button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
 <path d="m15 15 6 6"/></svg><span>Search</span>
 <kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
 <main id="main" class="wrap"><div class="reader">
 <nav class="side" aria-label="Tutorials"><a class="category" href="../../tutorials/">Tutorials</a><span class="level beginner">Beginner</span><a aria-current="page" href="../../tutorials/first-simulation/">Your first thermal simulation</a><a href="../../tutorials/regulator-loss/">Calculate regulator losses</a><a href="../../tutorials/junction-to-ambient/">Check a data sheet’s θJA</a><span class="level intermediate">Intermediate</span><a href="../../tutorials/copper-or-vias/">More copper or thermal vias?</a><a href="../../tutorials/heatsink-size/">Size a heatsink for U1</a><a href="../../tutorials/estimate-junction/">Estimate Tj from a case or pad</a><span class="level advanced">Advanced</span><a href="../../tutorials/wind-tunnel/">Check a wind tunnel result</a><a href="../../tutorials/populated-board/">Which row gets the fresh air?</a><a href="../../tutorials/vented-module/">Test a vented board stack</a></nav>
 <article class="tutorials"><a class="back" href="../../tutorials/">← Tutorials</a>
-<h1>Your first thermal simulation</h1><p class="summary">Will a 2 m/s airflow keep a 10 W chip below its junction limit? Run the same board in still and moving air.</p><div class="lesson"><span class="meta"><span class="level beginner">Beginner</span><span>~10 min</span></span><a class="download" href="../../../../assets/docs/fyta/examples/KiCad_QFN_10W.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<h1>Your first thermal simulation</h1><p class="summary">Will 2 m/s of airflow keep a 10 W chip below 125 °C? Use Swipe in FYTA to compare a moving-air scenario with still air.</p><div class="lesson"><span class="meta"><span class="level beginner">Beginner</span><span>~10 min</span></span><a class="download" href="../../../../assets/docs/fyta/examples/KiCad_QFN_10W.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
 <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download QFN 10 W <small>ZIP</small></a></div><figure class="result">
 <a href="../../../../assets/docs/fyta/qfn-relief.png" class="zoom">
 <img src="../../../../assets/docs/fyta/qfn-relief.png" alt="Top copper temperature relief for QFN 10 W"></a>
 <figcaption><b>Still air · Top copper</b>The copper peaks at 166.2 °C near U1. The junction inside the chip reaches 173.4 °C. Which reading should you compare with the limit?</figcaption></figure>
-<details class="mobile-toc"><summary>On this page</summary><a href="#open-the-qfn-example">Open the QFN example</a><a href="#check-the-heat-load">Check the heat load</a><a href="#run-in-still-air">Run in still air</a><a href="#change-only-the-airflow">Change only the airflow</a><a href="#compare-the-two-runs">Compare the two runs</a><a href="#try-a-change-yourself">Try a change yourself</a></details>
-<div class="prose"><p>The square package at the centre of this four-layer board is <strong>U1</strong>. It dissipates <strong>10 W</strong> and its junction limit is <strong>125 °C</strong>. You'll find its temperature in still air, then repeat the run with air moving across the board. Keep a note of U1's <strong>Tj</strong> after each run.</p>
+<details class="mobile-toc"><summary>On this page</summary><a href="#open-the-qfn-example">Open the QFN example</a><a href="#check-the-heat-load">Check the heat load</a><a href="#run-in-still-air">Run in still air</a><a href="#create-a-moving-air-scenario">Create a moving-air scenario</a><a href="#compare-on-board-with-swipe">Compare on Board with Swipe</a><a href="#try-7-w-in-a-second-scenario">Try 7 W in a second scenario</a></details>
+<div class="prose"><p>Keep still air as the <strong>base design</strong>. Create a <strong>scenario</strong> to change just the airflow. FYTA keeps the two results together so you can compare the same spot on the board.</p>
+<blockquote>
+<p><strong>Which version do I need?</strong> Use a build with <strong>Compare on Board</strong> on the <strong>Scenarios</strong> tab. FYTA v1.5.0 doesn't include Swipe. <a href="https://github.com/anarthrous-eda/FYTA/releases">Check the Windows releases</a>.</p>
+</blockquote>
 <h2 id="open-the-qfn-example">Open the QFN example</h2>
 <ol>
-<li><a href="https://github.com/anarthrous-eda/FYTA/releases/tag/v1.5.0">Download FYTA for Windows</a>, extract the application ZIP and open <strong>FYTA.exe</strong> if you haven't already installed it.</li>
-<li>Under <strong>Design</strong>, choose <strong>Try an example board…</strong> and select <strong>QFN 10 W (KiCad)</strong>. If a design is already open, use <strong>File &gt; Open Example</strong>. You don't need KiCad installed.</li>
-<li>Press <strong>Ctrl+Shift+S</strong> and save a working copy in a folder you can write to. FYTA saves changes as you make them.</li>
+<li>Extract the application ZIP and open <strong>FYTA.exe</strong> if you haven't already.</li>
+<li>Under <strong>Design</strong>, choose <strong>Try an example board…</strong> and select <strong>QFN 10 W (KiCad)</strong>. If a board is already open, use <strong>File &gt; Open Example</strong>. You don't need KiCad.</li>
+<li>Press <strong>Ctrl+Shift+S</strong> to save a working copy. FYTA saves changes as you make them.</li>
 </ol>
-<figure><a class="zoom" href="../../../../assets/docs/fyta/launcher.png" aria-label="Enlarge image. On the launcher, open the examples from the Design card."><img loading="lazy" src="../../../../assets/docs/fyta/launcher.png" alt="On the launcher, open the examples from the Design card."><i style="left:26.0%;top:85.0%;width:13.0%;height:5.0%"></i></a><figcaption>On the launcher, open the examples from the Design card.</figcaption></figure>
-<blockquote>
-<p><strong>Already experimented with this board?</strong> Extract a fresh copy from the example ZIP above. Use <strong>File &gt; Open Design</strong> to open <code>KiCad_QFN_10W.kicad_pcb</code> inside <code>ExampleDesigns/KiCad_QFN_10W</code>. Keep its neighbouring files together.</p>
-</blockquote>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/launcher.png" aria-label="Enlarge image. Open the example boards from the Design card on the launcher."><img loading="lazy" src="../../../../assets/docs/fyta/launcher.png" alt="Open the example boards from the Design card on the launcher."><i style="left:26.0%;top:85.0%;width:13.0%;height:5.0%"></i></a><figcaption>Open the example boards from the Design card on the launcher.</figcaption></figure>
+<p><strong>Used this board before?</strong> Download the QFN ZIP above and extract it. Choose <strong>File &gt; Open Design</strong> and open <code>ExampleDesigns/KiCad_QFN_10W/KiCad_QFN_10W.kicad_pcb</code>. Keep the neighbouring files together.</p>
 <h2 id="check-the-heat-load">Check the heat load</h2>
-<p>Open <strong>Parts</strong> and tick <strong>Parts with power only</strong>. There should be one row. U1's <strong>Power</strong> is <strong>10 W</strong> and <strong>Tj max</strong> is <strong>125 °C</strong>. These values come from the design. Leave the package values as supplied.</p>
-<figure><a class="zoom" href="../../../../assets/docs/fyta/parts.png" aria-label="Enlarge image. The highlighted cells give U1&#x27;s heat load and junction limit."><img loading="lazy" src="../../../../assets/docs/fyta/parts.png" alt="The highlighted cells give U1&#x27;s heat load and junction limit."><i style="left:33.0%;top:80.0%;width:6.0%;height:13.0%"></i><i style="left:66.0%;top:80.0%;width:6.0%;height:13.0%"></i></a><figcaption>The highlighted cells give U1&#x27;s heat load and junction limit.</figcaption></figure>
-<p>Open <strong>Checklist</strong>. The board uses assumed material and via properties. Keep them unchanged for both runs so that airflow is the only difference. On your own board, confirm these values against the fabrication details.</p>
+<p>Open <strong>Parts</strong>. Check that <strong>Editing</strong> shows <strong>Base design</strong> and tick <strong>Parts with power only</strong>. The remaining row is <strong>U1</strong>, the square chip in the centre of the board. Read its <strong>Power</strong> and <strong>Tj max</strong>, the junction temperature limit.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/qfn-base-load.png" aria-label="Enlarge image. U1 is the only part dissipating power. Check for 10 W and a junction limit of 125 °C."><img loading="lazy" src="../../../../assets/docs/fyta/qfn-base-load.png" alt="U1 is the only part dissipating power. Check for 10 W and a junction limit of 125 °C."><i style="left:43.9%;top:85.0%;width:8.5%;height:10.5%"></i><i style="left:87.2%;top:85.0%;width:8.9%;height:10.5%"></i></a><figcaption>U1 is the only part dissipating power. Check for 10 W and a junction limit of 125 °C.</figcaption></figure>
+<p>Open <strong>Checklist</strong>. Leave the assumed material and via properties unchanged for this exercise. Check them against the fabrication details on your own board.</p>
 <h2 id="run-in-still-air">Run in still air</h2>
 <ol>
-<li>On <strong>Conditions &gt; Surroundings</strong>, check for <strong>25 °C</strong> and a horizontal board with components facing up. Leave radiation on.</li>
-<li>Under <strong>Air model</strong>, use <strong>Correlations (fast)</strong>. Under <strong>Mesh</strong>, use <strong>Standard</strong> quality. Under <strong>Convection</strong>, select <strong>Natural (still air)</strong>.</li>
-<li>Press <strong>Run</strong> or <strong>F5</strong>. When the run finishes, open <strong>Board</strong> and display the top copper layer, <strong>F.Cu</strong>, in 2D. The flame marks the hottest point on this layer, near U1.</li>
-<li>Switch to <strong>Temperatures</strong>. Find <strong>U1</strong> and read its <strong>Tj</strong> and <strong>Tj max</strong> in the same row.</li>
+<li>In <strong>Conditions &gt; Surroundings</strong>, check for <strong>25 °C</strong> and a horizontal board with components facing up. Leave radiation on.</li>
+<li>Under <strong>Air model</strong>, choose <strong>Correlations (fast)</strong>. Under <strong>Mesh</strong>, use <strong>Standard</strong> quality. Under <strong>Convection</strong>, set <strong>Mode</strong> to <strong>Natural (still air)</strong>.</li>
+<li>Press <strong>Run</strong> or <strong>F5</strong>. When the run finishes, open <strong>Board</strong> in 2D and select <strong>F.Cu</strong>, the top copper layer. The flame near U1 marks the hottest point on that layer, about <strong>166.2 °C</strong>.</li>
+<li>Open <strong>Temperatures</strong> and compare U1's <strong>Tj</strong> with <strong>Tj max</strong>. How far over the limit is it?</li>
 </ol>
-<figure><a class="zoom" href="../../../../assets/docs/fyta/temperatures-still.png" aria-label="Enlarge image. U1 is over its limit. Compare the 173.4 °C junction with the 125 °C limit."><img loading="lazy" src="../../../../assets/docs/fyta/temperatures-still.png" alt="U1 is over its limit. Compare the 173.4 °C junction with the 125 °C limit."><i style="left:36.0%;top:76.0%;width:24.0%;height:16.0%"></i></a><figcaption>U1 is over its limit. Compare the 173.4 °C junction with the 125 °C limit.</figcaption></figure>
-<p>The peak on the top copper is about <strong>166.2 °C</strong>. The chip inside U1 is hotter, at <strong>173.4 °C</strong>. Heat has to pass through the package to reach the board. That temperature difference is why the junction reading matters.</p>
-<h2 id="change-only-the-airflow">Change only the airflow</h2>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/temperatures-still.png" aria-label="Enlarge image. U1 reaches 173.4 °C in still air, 48.4 °C above its limit."><img loading="lazy" src="../../../../assets/docs/fyta/temperatures-still.png" alt="U1 reaches 173.4 °C in still air, 48.4 °C above its limit."><i style="left:36.0%;top:76.0%;width:24.0%;height:16.0%"></i></a><figcaption>U1 reaches 173.4 °C in still air, 48.4 °C above its limit.</figcaption></figure>
+<p>Heat passes through the package to reach the copper. That's why the junction inside U1 runs hotter than the board.</p>
+<h2 id="create-a-moving-air-scenario">Create a moving-air scenario</h2>
+<p>In <strong>Scenarios</strong>, choose <strong>New scenario…</strong>, name it <strong>Moving air</strong> and press <strong>OK</strong>.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/qfn-new-scenario.png" aria-label="Enlarge image. The still-air result stays in the Base design row when you create a scenario."><img loading="lazy" src="../../../../assets/docs/fyta/qfn-new-scenario.png" alt="The still-air result stays in the Base design row when you create a scenario."><i style="left:73.4%;top:46.5%;width:8.5%;height:15.0%"></i></a><figcaption>The still-air result stays in the Base design row when you create a scenario.</figcaption></figure>
+<p>FYTA opens the same <strong>Conditions</strong> tab you used for the base design.</p>
 <ol>
-<li>Return to <strong>Conditions &gt; Convection</strong>. Set <strong>Mode</strong> to <strong>Forced (moving air)</strong>.</li>
-<li>Under <strong>Moving air</strong>, set <strong>Air given as</strong> to <strong>Air speed</strong>. Enter <strong>2 m/s</strong> in <strong>Air speed</strong> near the top of the page.</li>
-<li>Keep <strong>Flow direction</strong> at <strong>0°</strong> along the positive X axis. Tick <strong>The bottom face sees the same air</strong>. Keep the ambient temperature at <strong>25 °C</strong>.</li>
+<li>Check that <strong>Editing</strong> shows <strong>Moving air</strong>. Under <strong>Convection</strong>, set <strong>Mode</strong> to <strong>Forced (moving air)</strong>.</li>
+<li>Leave <strong>Air given as</strong> on <strong>Air speed</strong> and enter <strong>2 m/s</strong> in <strong>Air speed</strong> near the top. Keep <strong>Flow direction</strong> at <strong>0°</strong> and <strong>The bottom face sees the same air</strong> ticked.</li>
+<li>Check <strong>Changes from base</strong> on the right. You should see just two changes, the convection mode and air speed.</li>
 </ol>
-<figure><a class="zoom" href="../../../../assets/docs/fyta/conditions-forced.png" aria-label="Enlarge image. Use the same 2 m/s air speed on both faces of the board."><img loading="lazy" src="../../../../assets/docs/fyta/conditions-forced.png" alt="Use the same 2 m/s air speed on both faces of the board."><i style="left:49.0%;top:9.0%;width:25.0%;height:11.0%"></i><i style="left:37.0%;top:94.0%;width:32.0%;height:5.0%"></i></a><figcaption>Use the same 2 m/s air speed on both faces of the board.</figcaption></figure>
-<p>Press <strong>F5</strong> again. Wait for the new result before reading <strong>Temperatures</strong>. If you see <em>out of date</em>, you're still looking at the previous run.</p>
-<figure><a class="zoom" href="../../../../assets/docs/fyta/temperatures-forced.png" aria-label="Enlarge image. With moving air, U1&#x27;s junction falls to 156.8 °C and its status is still Fail."><img loading="lazy" src="../../../../assets/docs/fyta/temperatures-forced.png" alt="With moving air, U1&#x27;s junction falls to 156.8 °C and its status is still Fail."><i style="left:36.0%;top:76.0%;width:24.0%;height:16.0%"></i></a><figcaption>With moving air, U1&#x27;s junction falls to 156.8 °C and its status is still Fail.</figcaption></figure>
-<h2 id="compare-the-two-runs">Compare the two runs</h2>
-<p>Drag the divider to compare the top copper on a fixed <strong>25–175 °C</strong> scale. Watch the area around U1 as well as the hot centre. The flame identifies the peak on the copper.</p>
-<figure><div class="comparison"><div class="ba" style="--pos:50%">
-  <img src="../../../../assets/docs/fyta/qfn-moving.png" alt="2 m/s" draggable="false">
-  <div class="ba-before"><img src="../../../../assets/docs/fyta/qfn-still.png" alt="Still air" draggable="false"></div>
-  <span class="ba-tag l">Still air</span><span class="ba-tag r">2 m/s</span>
-  <div class="ba-handle" aria-hidden="true"><span></span></div>
-  <input type="range" min="0" max="100" value="50" aria-label="Compare Still air and 2 m/s">
-</div></div><figcaption>Top copper temperature in still air on the left and at 2 m/s on the right.</figcaption></figure>
-<div class="table-scroll"><table>
-<thead>
-<tr>
-<th>Reading</th>
-<th style="text-align:right">Still air</th>
-<th style="text-align:right">2 m/s</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Top copper peak</td>
-<td style="text-align:right">166.2 °C</td>
-<td style="text-align:right">149.6 °C</td>
-</tr>
-<tr>
-<td>U1 junction</td>
-<td style="text-align:right">173.4 °C</td>
-<td style="text-align:right">156.8 °C</td>
-</tr>
-<tr>
-<td>Margin to 125 °C</td>
-<td style="text-align:right">−48.4 °C</td>
-<td style="text-align:right">−31.8 °C</td>
-</tr>
-<tr>
-<td>Budget used</td>
-<td style="text-align:right">148%</td>
-<td style="text-align:right">132%</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>Is the airflow enough?</strong> U1 cools by about <strong>16.5 °C</strong> using the unrounded readings, but it still exceeds its limit by <strong>31.8 °C</strong>. A cooler board can still have an overheated chip. These are model predictions for this example. Small differences in your last decimal place are normal.</p>
-<h2 id="try-a-change-yourself">Try a change yourself</h2>
-<p>Keep the airflow at 2 m/s. On <strong>Parts</strong>, change U1's <strong>Power</strong> to <strong>7 W</strong> and rerun. Before you check the result, predict whether the junction will fall below 125 °C. What happened to the margin? Clear the edited power cell to restore the design value of <strong>10 W</strong> when you finish.</p>
-<blockquote>
-<p><strong>Check your prediction.</strong> At 7 W the junction is about <strong>117.7 °C</strong>. That leaves <strong>7.3 °C</strong> of margin. The warning remains because U1 uses about <strong>93%</strong> of its thermal budget.</p>
-</blockquote>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/qfn-scenario-air.png" aria-label="Enlarge image. The top bar shows the active scenario. Check the two changes on the right."><img loading="lazy" src="../../../../assets/docs/fyta/qfn-scenario-air.png" alt="The top bar shows the active scenario. Check the two changes on the right."><i style="left:4.2%;top:15.0%;width:18.0%;height:4.7%"></i><i style="left:19.8%;top:28.5%;width:19.5%;height:10.2%"></i><i style="left:79.3%;top:22.0%;width:14.5%;height:21.7%"></i></a><figcaption>The top bar shows the active scenario. Check the two changes on the right.</figcaption></figure>
+<p>Press <strong>Run Scenario</strong> or <strong>F5</strong>. In <strong>Scenarios</strong>, set <strong>Compare part</strong> to <strong>U1</strong>. Read the <strong>ΔT</strong> and <strong>Margin</strong> columns for <strong>Moving air</strong>. Did the airflow bring U1 below its limit?</p>
+<h2 id="compare-on-board-with-swipe">Compare on Board with Swipe</h2>
+<p>Select the <strong>Moving air</strong> row and click <strong>Compare on Board</strong>. FYTA opens <strong>Board</strong> in 2D with <strong>Swipe</strong> selected.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/qfn-compare-on-board.png" aria-label="Enlarge image. Compare on Board opens both results together. Show on Board opens the scenario alone."><img loading="lazy" src="../../../../assets/docs/fyta/qfn-compare-on-board.png" alt="Compare on Board opens both results together. Show on Board opens the scenario alone."><i style="left:20.6%;top:87.1%;width:10.0%;height:6.3%"></i></a><figcaption>Compare on Board opens both results together. Show on Board opens the scenario alone.</figcaption></figure>
+<p>Select <strong>F.Cu</strong>. In FYTA, drag the white handle across U1. The <strong>base design</strong> is on the left and <strong>Moving air</strong> is on the right. Both sides share one temperature scale. Double-click the handle to centre it.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/qfn-swipe.png" aria-label="Enlarge image. The warm area around U1 shrinks on the right. The peak on F.Cu falls from 166.2 °C to 149.6 °C."><img loading="lazy" src="../../../../assets/docs/fyta/qfn-swipe.png" alt="The warm area around U1 shrinks on the right. The peak on F.Cu falls from 166.2 °C to 149.6 °C."></a><figcaption>The warm area around U1 shrinks on the right. The peak on F.Cu falls from 166.2 °C to 149.6 °C.</figcaption></figure>
+<p>Point at the copper beside U1. The readout below the board compares both runs at that spot. At the point shown, the copper cooled from <strong>94.6 °C</strong> to <strong>78.0 °C</strong>. <strong>ΔT</strong> is the scenario temperature minus the base temperature, here <strong>−16.6 K</strong>.</p>
+<p>Read <strong>Base Tj</strong> and <strong>Scenario Tj</strong> in the <strong>Parts</strong> bar. U1 falls from <strong>173.4 °C</strong> to <strong>156.8 °C</strong>. A <strong>ΔT of −16.5 K</strong> means it runs about 16.5 °C cooler. A <strong>margin of −31.8 K</strong> means it's still 31.8 °C too hot. FYTA calculates the change before rounding.</p>
+<p>Open the <strong>Swipe</strong> menu at the top left of the canvas. Choose <strong>Change from design</strong> to map <strong>ΔT</strong> across the layer. Where did the board cool most?</p>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/qfn-swipe-delta.png" aria-label="Enlarge image. The star marks the largest change on F.Cu. Blue shows cooling and red shows warming on the default scale."><img loading="lazy" src="../../../../assets/docs/fyta/qfn-swipe-delta.png" alt="The star marks the largest change on F.Cu. Blue shows cooling and red shows warming on the default scale."></a><figcaption>The star marks the largest change on F.Cu. Blue shows cooling and red shows warming on the default scale.</figcaption></figure>
+<p>Use the same menu to see <strong>Temperature</strong> or <strong>Heat flow</strong> for <strong>Moving air</strong> alone. The name in the top menu bar tells you which scenario is active.</p>
+<h2 id="try-7-w-in-a-second-scenario">Try 7 W in a second scenario</h2>
+<ol>
+<li>Return to <strong>Scenarios</strong>, select <strong>Moving air</strong> and choose <strong>Duplicate…</strong>. Name the copy <strong>Moving air, 7 W</strong>.</li>
+<li>In <strong>Parts</strong>, check that <strong>Editing</strong> shows the copy. Set U1's <strong>Power (W)</strong> to <strong>7</strong>. The copy keeps the 2 m/s airflow.</li>
+</ol>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/qfn-scenario-power.png" aria-label="Enlarge image. Only the copy uses 7 W. Check the power cell and Changes from base."><img loading="lazy" src="../../../../assets/docs/fyta/qfn-scenario-power.png" alt="Only the copy uses 7 W. Check the power cell and Changes from base."><i style="left:4.2%;top:27.2%;width:18.0%;height:8.6%"></i><i style="left:43.8%;top:75.5%;width:8.8%;height:9.5%"></i><i style="left:79.5%;top:80.0%;width:14.5%;height:15.0%"></i></a><figcaption>Only the copy uses 7 W. Check the power cell and Changes from base.</figcaption></figure>
+<p>Predict whether U1 will now be below 125 °C. Press <strong>Run Scenario</strong> and compare the three rows for <strong>U1</strong>.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/qfn-scenario-results.png" aria-label="Enlarge image. At 7 W the junction reaches 117.7 °C. The margin turns positive at +7.3 K."><img loading="lazy" src="../../../../assets/docs/fyta/qfn-scenario-results.png" alt="At 7 W the junction reaches 117.7 °C. The margin turns positive at +7.3 K."><i style="left:63.7%;top:72.7%;width:35.3%;height:20.5%"></i></a><figcaption>At 7 W the junction reaches 117.7 °C. The margin turns positive at +7.3 K.</figcaption></figure>
+<p><strong>Why does FYTA still show Warn?</strong> U1 uses about <strong>93%</strong> of its thermal budget, above the 85% warning threshold.</p>
+<p>FYTA always compares a scenario with the base design. The <strong>−55.7 K</strong> change includes both airflow and reduced power. Compare the two moving-air rows to see the effect of power alone. Reducing U1 from 10 W to 7 W cooled it by a further <strong>39.1 °C</strong>.</p>
+<p>Choose <strong>Compare on Board</strong> again. Use the top menu bar to switch between the two scenarios without leaving <strong>Board</strong>. Select <strong>Base design</strong> there to return to still air at 10 W.</p>
 <p>For another way to remove heat, try <a href="../copper-or-vias/">comparing a copper pour with thermal vias</a>.</p>
 </div>
 <a class="next" href="../../tutorials/regulator-loss/">Calculate regulator losses <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#open-the-qfn-example">Open the QFN example</a><a href="#check-the-heat-load">Check the heat load</a><a href="#run-in-still-air">Run in still air</a><a href="#change-only-the-airflow">Change only the airflow</a><a href="#compare-the-two-runs">Compare the two runs</a><a href="#try-a-change-yourself">Try a change yourself</a></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#open-the-qfn-example">Open the QFN example</a><a href="#check-the-heat-load">Check the heat load</a><a href="#run-in-still-air">Run in still air</a><a href="#create-a-moving-air-scenario">Create a moving-air scenario</a><a href="#compare-on-board-with-swipe">Compare on Board with Swipe</a><a href="#try-7-w-in-a-second-scenario">Try 7 W in a second scenario</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
-<span>FYTA v1.5.0</span>
+<span>FYTA · Scenarios and Swipe</span>
 <a href="https://github.com/anarthrous-eda/FYTA/releases/latest">Download for Windows ↗</a></footer>
 <dialog aria-label="Search documentation">
 <div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>

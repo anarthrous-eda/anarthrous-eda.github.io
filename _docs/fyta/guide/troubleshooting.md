@@ -2,17 +2,30 @@ When a result surprises you, keep the current setup with **File > Save a Copy**.
 
 ## Run is grey
 
-FYTA disables **Run** and **F5** when the solution is current. Reopening a design can restore the last run for that variant. Hover over **Run** to check it. Hold **Ctrl** and click **Run** to solve again with unchanged inputs.
+When the selected design or scenario is up to date, the top **Run** or **Run Scenario** button turns grey and **F5** is disabled. Reopening a design can restore the last run for that variant. Hover over **Run** to check it. Hold **Ctrl** and click **Run** to solve again with unchanged inputs.
 
-After an edit the previous solution can stay visible. An amber **out of date** caption means those numbers belong to the earlier setup. The icon beside **Run** describes the next air model. The results caption names the previous one. Press **F5** and wait for the new result.
+After a base design edit the previous solution can stay visible. An amber **out of date** caption means those numbers belong to the earlier setup. The icon beside **Run** describes the next air model. The results caption names the previous one. Press **F5** and wait for the new result.
 
 ![After a change, the results caption turns amber and Run becomes available. A narrow tab strip can shorten the warning.](out-of-date.png "40.2 7 16.3 82.5,89.5 26 10.1 63")
+
+## My scenario shows copper or has no Swipe
+
+1. Check the name in the top menu bar. The same choice applies to **Board**, **Temperatures** and the setup tabs. If the scenario says **Not run**, **Board** shows copper and **Temperatures** has no results. Press **F5** or select its row in **Scenarios** and click **Run Scenario**.
+2. If you edited the base or reopened the project, run the scenario again if needed. FYTA updates a missing or outdated base as part of the comparison.
+3. With a finished scenario selected, click **Compare on Board**. Both runs need matching layers in the same order. Different mesh sizes are fine. **Show on Board** displays one result. Choose **Swipe** from the canvas menu for the divider.
+4. If you switched to 3D, choose **Swipe** again for 2D. If the divider is at the edge, double-click its handle to centre it.
+
+If your **Scenarios** tab has no **Compare on Board** button, check the build. FYTA v1.5.0 predates Swipe. See [Compare scenarios](../scenarios/).
+
+## An import, edit or report command is grey
+
+Choose **Base design** in the top menu bar to enable board editing, imports, **Auto Setup** and report generation. Use **Parts**, **Stackup** and **Conditions** for changes to an individual scenario.
 
 ## Parts are missing or show no power
 
 On **Parts**, clear **Parts with power only** and **ICs only**, then use **Clear column filters** if available. Check the count beside **Export table**.
 
-![This filter shows one of nine QFN parts. Clear it to find the eight unpowered capacitors.](parts.png "14.8 35.4 13.6 11.5,81 58 12 12.7")
+![This filter shows one of nine QFN parts. Clear it to find the eight unpowered capacitors.](qfn-base-load.png "20.3 44.8 11.6 8.4,85.1 65.4 7.7 8.6")
 
 If the count is still low, check the fitted variant. For plain Gerbers, use **File > Import > Pick-and-Place** and verify the units, side and position against the copper. For imported losses, check unmatched designators and the threshold for transferring small loads into **Spread power**.
 
@@ -26,7 +39,7 @@ If the count is still low, check the fitted variant. For plain Gerbers, use **Fi
 | A whole row looks wrong | Flow direction and air heating | Compare the inlet and downstream rows with [solved air](../air-models/). |
 | Heatsink hardly helps | Mounting and interface | Check **Heatsink (W)** before changing the fin count. |
 
-If the map appears uniformly hot or cold, check the scale endpoints and the active layer. Return **Showing** to the design before comparing with the results table.
+If the map appears uniformly hot or cold, check the scale endpoints and the active layer. Check the active design in the top menu bar. In **Swipe**, compare the pointer with the same copper location and the **Parts** bar with the junction on **Temperatures**.
 
 ## My results differ from a tutorial
 

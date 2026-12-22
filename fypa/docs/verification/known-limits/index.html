@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Known limits · FYPA documentation</title>
-<meta name="description" content="Where FYPA is wrong, by how much and in which direction. Also what nobody has checked yet.">
+<meta name="description" content="Size and direction of the known errors, effects of manufacturing tolerances and configurations not yet compared.">
 <link rel="icon" href="../../../../assets/pa-icon.svg" type="image/svg+xml">
 
 <meta name="color-scheme" content="light dark">
@@ -67,18 +67,18 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <path d="m15 15 6 6"/></svg><span>Search</span>
 <kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
 <main id="main" class="wrap"><div class="reader">
-<nav class="side" aria-label="Verification"><span class="category">Results</span><a href="../../verification/">How accurate is FYPA?</a><span class="category">DC results</span><a href="../../verification/voltage-drop/">Voltage drop</a><a href="../../verification/current-density/">Current density</a><a href="../../verification/via-current/">Via current</a><a href="../../verification/vias-in-3d/">Vias in true 3D</a><span class="category">Geometry, AC and more</span><a href="../../verification/geometry/">Copper against Altium</a><a href="../../verification/ac/">Impedance and capacitors</a><a href="../../verification/other-features/">Regulators, heat and What-If</a><span class="category">Your own checks</span><a href="../../verification/self-check/">The self-check on every board</a><a href="../../verification/check-it-yourself/">Check it yourself</a><a aria-current="page" href="../../verification/known-limits/">Known limits</a></nav>
+<nav class="side" aria-label="Verification"><span class="category">Results</span><a href="../../verification/">Solver verification</a><span class="category">DC results</span><a href="../../verification/voltage-drop/">Voltage drop</a><a href="../../verification/current-density/">Current density</a><a href="../../verification/via-current/">Via current</a><a href="../../verification/vias-in-3d/">Vias and pads in 3D</a><span class="category">Geometry, AC and other features</span><a href="../../verification/geometry/">Copper geometry</a><a href="../../verification/ac/">Impedance and capacitor mounting</a><a href="../../verification/other-features/">Regulators, self-heating and scenarios</a><span class="category">Procedures and limitations</span><a href="../../verification/self-check/">Solve self-check</a><a href="../../verification/check-it-yourself/">Reproducing the results</a><a aria-current="page" href="../../verification/known-limits/">Known limits</a></nav>
 <article class="verification"><a class="back" href="../../verification/">← Verification</a>
-<h1>Known limits</h1><p class="summary">Where FYPA is wrong, by how much and in which direction. Also what nobody has checked yet.</p>
-<details class="mobile-toc"><summary>On this page</summary><a href="#errors-to-allow-for">Errors to allow for</a><a href="#what-a-real-board-adds">What a real board adds</a><a href="#what-has-not-been-checked">What has not been checked</a><a href="#what-changed-after-v2-8-0">What changed after v2.8.0</a></details>
-<div class="prose"><p>Every tool has places where it is wrong. These are the ones found in FYPA so far. <strong>None of the errors in the first table gives a warning</strong>, so read them before you rely on a tight margin.</p>
-<h2 id="errors-to-allow-for">Errors to allow for</h2>
+<h1>Known limits</h1><p class="summary">Size and direction of the known errors, effects of manufacturing tolerances and configurations not yet compared.</p>
+<details class="mobile-toc"><summary>On this page</summary><a href="#known-errors">Known errors</a><a href="#manufacturing-and-temperature-tolerances">Manufacturing and temperature tolerances</a><a href="#configurations-not-compared">Configurations not compared</a><a href="#errors-corrected-after-v2-8-0">Errors corrected after v2.8.0</a></details>
+<div class="prose"><p>This page lists the known errors and the configurations that have not been compared. <strong>FYPA gives no warning for the errors in the first table.</strong></p>
+<h2 id="known-errors">Known errors</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
-<th>Where</th>
-<th>What FYPA does</th>
-<th>Safe direction?</th>
+<th>Configuration</th>
+<th>Error</th>
+<th>Conservative</th>
 </tr>
 </thead>
 <tbody>
@@ -139,9 +139,9 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </tr>
 </tbody>
 </table></div>
-<p>A sharp inside corner has no finite current density. The number FYPA shows there depends on the mesh.</p>
-<h2 id="what-a-real-board-adds">What a real board adds</h2>
-<p>A finished board is never exactly the drawing. These changes were solved on the Sandbox, one at a time. They are larger than most errors on these pages.</p>
+<p>A sharp inside corner has no finite current density. The value FYPA shows there depends on the mesh.</p>
+<h2 id="manufacturing-and-temperature-tolerances">Manufacturing and temperature tolerances</h2>
+<p>Each change was solved separately on the Sandbox. The effects are larger than most of the errors in this section.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -168,18 +168,18 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </tr>
 </tbody>
 </table></div>
-<p><strong>Enter the finished copper thickness and the working temperature.</strong> They matter more than the mesh. With those entered and 25 µm plating, we expect a measured board to agree within about 10 % on pours and via paths. That is an estimate. It has not been tested.</p>
-<h2 id="what-has-not-been-checked">What has not been checked</h2>
+<p><strong>Enter the finished copper thickness and the working temperature.</strong> Their effect exceeds that of the mesh. With those entered and 25 µm plating, the estimated agreement with a measured board is about 10 % on pours and via paths. This estimate has not been tested.</p>
+<h2 id="configurations-not-compared">Configurations not compared</h2>
 <ul>
-<li><strong>No bench measurement</strong> of our own, for DC or AC.</li>
-<li><strong>No comparison on a complete, real product board.</strong> The cases are test shapes and an example board.</li>
+<li><strong>Bench measurements</strong>, for DC or AC.</li>
+<li><strong>A complete product board.</strong> The cases are test shapes and example boards.</li>
 <li><strong>3D shapes:</strong> filled and capped vias, a via at a plane's edge, clearance holes round other nets' vias and sloping etched edges.</li>
 <li><strong>Internal planes and drill files</strong> against Altium's own Gerbers.</li>
-<li><strong>The newest test copper on the Sandbox</strong> was written into the file by a script. Altium's design rule check has not been run on it.</li>
+<li><strong>The newest test copper on the Altium Sandbox</strong> was added to the file by a script. Altium's design rule check has not been run on it.</li>
 <li><strong>AC:</strong> split planes, crowded holes under a capacitor, neighbouring capacitors, and the chip's own vias.</li>
 </ul>
-<h2 id="what-changed-after-v2-8-0">What changed after v2.8.0</h2>
-<p>The current download is v2.8.0. These errors were found by this work and fixed afterwards, so <strong>they are still in v2.8.0</strong>:</p>
+<h2 id="errors-corrected-after-v2-8-0">Errors corrected after v2.8.0</h2>
+<p>The current download is v2.8.0. These errors were identified by the comparisons and corrected afterwards. <strong>They are present in v2.8.0</strong>:</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -189,7 +189,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </thead>
 <tbody>
 <tr>
-<td>Current passing a via takes a shortcut across it</td>
+<td>Current passing a via crosses the hole without loss</td>
 <td>Drop across a field of vias 14 to 34 % low. Busiest via up to 6.7 % low</td>
 </tr>
 <tr>
@@ -222,10 +222,10 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </tr>
 </tbody>
 </table></div>
-<p>The full list, with the evidence for each, is in <a href="https://github.com/anarthrous-eda/FYPA/blob/31298a6/docs/validation.md#known-limits">FYPA's validation document</a>.</p>
+<p>The full list, with supporting evidence, is in <a href="https://github.com/anarthrous-eda/FYPA/blob/31298a6/docs/validation.md#known-limits">FYPA's validation document</a>.</p>
 </div>
-<a class="next" href="../../verification/">Back to the results <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#errors-to-allow-for">Errors to allow for</a><a href="#what-a-real-board-adds">What a real board adds</a><a href="#what-has-not-been-checked">What has not been checked</a><a href="#what-changed-after-v2-8-0">What changed after v2.8.0</a></nav>
+<a class="next" href="../../verification/">Verification summary <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#known-errors">Known errors</a><a href="#manufacturing-and-temperature-tolerances">Manufacturing and temperature tolerances</a><a href="#configurations-not-compared">Configurations not compared</a><a href="#errors-corrected-after-v2-8-0">Errors corrected after v2.8.0</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
 <span>FYPA v2.8.0</span>

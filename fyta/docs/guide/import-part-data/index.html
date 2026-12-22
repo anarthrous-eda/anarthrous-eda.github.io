@@ -62,7 +62,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <img class="on-light" src="../../../../assets/fyta-wordmark.svg" alt="FYTA">
 <img class="on-dark" src="../../../../assets/fyta-wordmark-dark.svg" alt="FYTA"></a>
 <a href="../../" class="brand">Documentation</a>
-<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/">Tutorials</a><a href="../../guide/" aria-current="page">User guide</a></nav>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/">Tutorials</a><a href="../../guide/" aria-current="page">User guide</a><a href="../../verification/">Verification</a></nav>
 <button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
 <path d="m15 15 6 6"/></svg><span>Search</span>
 <kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
@@ -71,10 +71,10 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <article class="guide"><a class="back" href="../../guide/">← User guide</a>
 <h1>Import part data</h1><p class="summary">Bring in power from a spreadsheet, review units and resolve changed values.</p><div class="lesson"><a class="worked" href="../../tutorials/regulator-loss/"><span>Tutorial</span> Calculate regulator losses</a><a class="download" href="../../../../assets/docs/fyta/examples/Sandbox_Board.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
 <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download Sandbox board <small>ZIP</small></a></div>
-<details class="mobile-toc"><summary>On this page</summary><a href="#prepare-the-sheet">Prepare the sheet</a><a href="#match-the-columns">Match the columns</a><a href="#review-what-will-change">Review what will change</a><a href="#bring-in-a-power-analysis">Bring in a power analysis</a></details>
+<details class="mobile-toc"><summary>On this page</summary><a href="#prepare-the-sheet">Prepare the sheet</a><a href="#match-the-columns">Match the columns</a><a href="#review-what-will-change">Review what will change</a><a href="#compare-a-different-load">Compare a different load</a><a href="#bring-in-a-power-analysis">Bring in a power analysis</a></details>
 <div class="prose"><p>A power spreadsheet is useful when several people supply losses or when the same board has multiple operating modes. Match each row to a designator and review the differences before changing the setup.</p>
 <h2 id="prepare-the-sheet">Prepare the sheet</h2>
-<p>Open a fresh <strong>Sandbox board (4-layer)</strong> and save a working copy. The <a href="../../../../assets/docs/fyta/sandbox-losses.csv" download="">sample CSV</a> describes the lower-loss operating point from the regulator exercise. Save the CSV locally or copy this table, including its heading row, into a spreadsheet.</p>
+<p>Open a fresh <strong>Sandbox board (4-layer)</strong> and save a working copy. Choose <strong>Base design</strong> in the top menu bar. Imports change the base setup, so finish them before running your scenarios. The <a href="../../../../assets/docs/fyta/sandbox-losses.csv" download="">sample CSV</a> describes the lower-loss operating point from the regulator exercise. Save the CSV locally or copy this table, including its heading row, into a spreadsheet.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -111,15 +111,18 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <li>Review the small-parts threshold. A part below it can move into <strong>Spread power</strong> and lose its individual heat load. A row named <strong>OTHER</strong> can also add to the spread.</li>
 </ul>
 <p>Press <strong>Apply</strong>. Confirm U2 is <strong>0.6 W</strong> and the total is <strong>6.6 W</strong>. At 25 °C with still air, components up, radiation on, <strong>Correlations (fast)</strong> and <strong>Standard</strong> mesh, U2 should reach about <strong>73.1 °C</strong>.</p>
+<h2 id="compare-a-different-load">Compare a different load</h2>
+<p>To keep the imported <strong>0.6 W</strong> as the reference, run this base first. Choose <strong>Scenarios &gt; New scenario…</strong> and name it <strong>Original regulator</strong>. On <strong>Parts</strong>, check <strong>Simple</strong> is ticked for U2 and enter <strong>1.2 W</strong> in its <strong>Power</strong> cell. Press <strong>F5</strong>.</p>
+<p>Choose <strong>U2</strong> under <strong>Compare part</strong>. The junction rises by about <strong>32.5 K</strong>. Select the scenario and press <strong>Compare on Board</strong> to inspect the warmer region with <strong>Swipe</strong>. The <a href="../../tutorials/regulator-loss/">regulator tutorial</a> starts at 1.2 W and reduces the loss, so its ΔT has the opposite sign.</p>
 <h2 id="bring-in-a-power-analysis">Bring in a power analysis</h2>
-<p>For a solved FYPA design, use <strong>File &gt; Import &gt; FYPA Results</strong> with the <code>.fyheat</code> file. Review part powers and copper heating separately. Copper heating places the electrical losses in the traces, planes and vias. If you previously allowed for those losses under <strong>Spread power</strong>, remove that allowance before adding them again.</p>
-<p>Check any board revision warning. The imported copper losses correspond to the copper temperature used for the electrical analysis. They stay fixed as the FYTA board warms.</p>
+<p>Return to <strong>Base design</strong> for imports. For a solved FYPA design, use <strong>File &gt; Import &gt; FYPA Results</strong> with the <code>.fyheat</code> file. Review part powers and copper heating separately. Copper heating places the electrical losses in the traces, planes and vias. If you previously allowed for those losses under <strong>Spread power</strong>, remove that allowance before adding them again.</p>
+<p>Check any board revision warning. The imported copper losses correspond to the copper temperature used for the electrical analysis. They stay fixed as the FYTA board warms. If you use <strong>Power multiplier</strong> in a scenario, FYTA scales imported copper heating by the square of the multiplier. For example, <strong>× 0.5</strong> halves part and spread power and quarters imported copper heating.</p>
 </div>
 <a class="next" href="../../guide/package-models/">Choose a package model <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#prepare-the-sheet">Prepare the sheet</a><a href="#match-the-columns">Match the columns</a><a href="#review-what-will-change">Review what will change</a><a href="#bring-in-a-power-analysis">Bring in a power analysis</a></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#prepare-the-sheet">Prepare the sheet</a><a href="#match-the-columns">Match the columns</a><a href="#review-what-will-change">Review what will change</a><a href="#compare-a-different-load">Compare a different load</a><a href="#bring-in-a-power-analysis">Bring in a power analysis</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
-<span>FYTA v1.5.0</span>
+<span>FYTA · Scenarios and Swipe</span>
 <a href="https://github.com/anarthrous-eda/FYTA/releases/latest">Download for Windows ↗</a></footer>
 <dialog aria-label="Search documentation">
 <div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>

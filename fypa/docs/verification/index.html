@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How accurate is FYPA? · FYPA documentation</title>
-<meta name="description" content="What has been checked, what it was checked against and how large the errors are, on one page.">
+<title>Solver verification · FYPA documentation</title>
+<meta name="description" content="FYPA results are compared with analytical solutions, published values and independent field solvers. This page summarises the errors.">
 <link rel="icon" href="../../../assets/pa-icon.svg" type="image/svg+xml">
 
 <meta name="color-scheme" content="light dark">
@@ -67,16 +67,16 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <path d="m15 15 6 6"/></svg><span>Search</span>
 <kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
 <main id="main" class="wrap"><div class="reader">
-<nav class="side" aria-label="Verification"><span class="category">Results</span><a aria-current="page" href="../verification/">How accurate is FYPA?</a><span class="category">DC results</span><a href="../verification/voltage-drop/">Voltage drop</a><a href="../verification/current-density/">Current density</a><a href="../verification/via-current/">Via current</a><a href="../verification/vias-in-3d/">Vias in true 3D</a><span class="category">Geometry, AC and more</span><a href="../verification/geometry/">Copper against Altium</a><a href="../verification/ac/">Impedance and capacitors</a><a href="../verification/other-features/">Regulators, heat and What-If</a><span class="category">Your own checks</span><a href="../verification/self-check/">The self-check on every board</a><a href="../verification/check-it-yourself/">Check it yourself</a><a href="../verification/known-limits/">Known limits</a></nav>
+<nav class="side" aria-label="Verification"><span class="category">Results</span><a aria-current="page" href="../verification/">Solver verification</a><span class="category">DC results</span><a href="../verification/voltage-drop/">Voltage drop</a><a href="../verification/current-density/">Current density</a><a href="../verification/via-current/">Via current</a><a href="../verification/vias-in-3d/">Vias and pads in 3D</a><span class="category">Geometry, AC and other features</span><a href="../verification/geometry/">Copper geometry</a><a href="../verification/ac/">Impedance and capacitor mounting</a><a href="../verification/other-features/">Regulators, self-heating and scenarios</a><span class="category">Procedures and limitations</span><a href="../verification/self-check/">Solve self-check</a><a href="../verification/check-it-yourself/">Reproducing the results</a><a href="../verification/known-limits/">Known limits</a></nav>
 <article class="verification"><a class="back" href="../">← Documentation</a>
-<h1>How accurate is FYPA?</h1><p class="summary">What has been checked, what it was checked against and how large the errors are, on one page.</p>
-<details class="mobile-toc"><summary>On this page</summary><a href="#where-fypa-is-close">Where FYPA is close</a><a href="#where-to-take-care">Where to take care</a><a href="#what-each-kind-of-evidence-proves">What each kind of evidence proves</a><a href="#how-to-read-an-error">How to read an error</a><a href="#which-version-this-covers">Which version this covers</a></details>
-<div class="prose"><p>A power-integrity tool is only useful if its numbers are right. These pages compare FYPA with formulas, published values and other field solvers. They give the error each time, including where it is large.</p>
+<h1>Solver verification</h1><p class="summary">FYPA results are compared with analytical solutions, published values and independent field solvers. This page summarises the errors.</p>
+<details class="mobile-toc"><summary>On this page</summary><a href="#results-within-5">Results within 5 %</a><a href="#results-with-larger-or-unconservative-errors">Results with larger or unconservative errors</a><a href="#types-of-evidence">Types of evidence</a><a href="#error-definitions">Error definitions</a><a href="#applicable-version">Applicable version</a></details>
+<div class="prose"><p><strong>Verification</strong> assesses how closely FYPA reproduces known solutions for stated geometry and boundary conditions. The references are formulas, published values and other field solvers. <strong>Validation</strong> against measurements on physical boards has not been carried out.</p>
 <blockquote>
-<p><strong>No bench measurement of our own has been made yet.</strong> Everything here shows how well FYPA solves the copper it is given. It does not show how closely your finished board will match the drawing.</p>
+<p>The results show how accurately FYPA solves the copper it is given. They do not show how closely a finished board matches its drawing.</p>
 </blockquote>
-<h2 id="where-fypa-is-close">Where FYPA is close</h2>
-<p>These are FYPA's normal settings, the ones you get if you change nothing: the default mesh for DC and Balanced accuracy for AC.</p>
+<h2 id="results-within-5">Results within 5 %</h2>
+<p>Default settings: the default mesh for DC and Balanced accuracy for AC.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -123,7 +123,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </tr>
 </tbody>
 </table></div>
-<h2 id="where-to-take-care">Where to take care</h2>
+<h2 id="results-with-larger-or-unconservative-errors">Results with larger or unconservative errors</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -155,7 +155,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </tr>
 <tr>
 <td><a href="current-density/">Current density</a> at a sharp inside corner</td>
-<td>No true value exists</td>
+<td>No finite value exists</td>
 <td>Depends on the mesh</td>
 </tr>
 <tr>
@@ -185,55 +185,61 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </tr>
 </tbody>
 </table></div>
-<p>A drop that reads low is the unsafe direction: the real board loses more voltage than FYPA shows. The <a href="known-limits/">known limits</a> say which way each error goes.</p>
-<h2 id="what-each-kind-of-evidence-proves">What each kind of evidence proves</h2>
+<p>A voltage drop that reads low is unconservative: the board loses more voltage than FYPA predicts. The <a href="known-limits/">known limits</a> state the direction of each error.</p>
+<h2 id="types-of-evidence">Types of evidence</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Evidence</th>
-<th>What it shows</th>
-<th>What it cannot show</th>
+<th>Establishes</th>
+<th>Does not establish</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Formula</strong></td>
-<td>FYPA does the mathematics correctly</td>
-<td>That the mathematics suits your board. Many of these formulas treat copper as a flat sheet, as FYPA does, so both could be wrong together</td>
+<td>The equations are solved correctly</td>
+<td>That the equations represent the board. Many of these formulas treat copper as a flat sheet, as FYPA does, so both can share an error</td>
 </tr>
 <tr>
 <td><strong>Published value</strong></td>
-<td>The same, against numbers other people worked out</td>
-<td>The same limit</td>
+<td>The same, against values derived by others</td>
+<td>The same limitation</td>
 </tr>
 <tr>
 <td><strong>Independent code</strong></td>
-<td>Another program gets the same answer. In full 3D, that a flat sheet is a fair model of real copper</td>
+<td>Agreement with a separate program. In full 3D, that a flat sheet represents real copper adequately</td>
 <td>That the inputs, such as copper thickness, are right</td>
 </tr>
 <tr>
 <td><strong>Measurement</strong></td>
-<td>That the whole model matches real hardware</td>
-<td>Nothing beyond the board that was measured</td>
+<td>Agreement of the whole model with hardware</td>
+<td>Agreement for any other board</td>
 </tr>
 </tbody>
 </table></div>
 <p>FEMM, Elmer, FastHenry and scikit-rf are independent programs. FYPA was compared with them. Their authors have not reviewed or endorsed FYPA.</p>
-<h2 id="how-to-read-an-error">How to read an error</h2>
-<p>An error of <strong>-1 %</strong> means FYPA reads 1 % below the reference. Two terms appear on every page:</p>
+<h2 id="error-definitions">Error definitions</h2>
+<p>Signed error is the FYPA result minus the reference value, as a percentage of the reference. An error of <strong>-1 %</strong> means FYPA reads 1 % below the reference.</p>
 <ul>
-<li><strong>Default mesh</strong>: triangles up to 0.6 mm, smaller on narrow copper. This is Standard quality.</li>
-<li><strong>Pass mark</strong>: the largest error a case may have. FYPA's test suite runs the cases again on every change, so one that breaks is noticed.</li>
+<li>
+<p><strong>Default mesh</strong>: triangles up to 0.6 mm, smaller on narrow copper. This is <strong>Standard</strong> quality.</p>
+</li>
+<li>
+<p><strong>Pass mark</strong>: the largest error permitted for a case. FYPA's test suite repeats the cases after every change.</p>
+</li>
+<li>
+<p><strong>Square</strong>: a piece of copper as long as it is wide. Every square of one layer has the same resistance, whatever its size.</p>
+</li>
 </ul>
-<p>A <strong>square</strong> is a piece of copper as long as it is wide. Every square of one layer has the same resistance, whatever its size.</p>
-<p>The small drawings show the shape of each case. Thin parts are drawn thicker so that you can see them.</p>
-<h2 id="which-version-this-covers">Which version this covers</h2>
+<p>The drawings show the shape of each case. Thin parts are drawn thicker for clarity.</p>
+<h2 id="applicable-version">Applicable version</h2>
 <blockquote>
-<p>These figures belong to FYPA's source code of <strong>22 December 2026</strong> (revision <code>31298a6</code>). The download, <strong>v2.8.0</strong>, is older. It does not have the current via and capacitor models, the self-check or the <code>validate</code> command. The <a href="known-limits/#what-changed-after-v2-8-0">known limits</a> list the errors that have been fixed since.</p>
+<p>These figures apply to FYPA's source code of <strong>22 December 2026</strong> (revision <code>31298a6</code>). The download, <strong>v2.8.0</strong>, is older. It does not have the current via and capacitor models, the self-check or the <code>validate</code> command. The <a href="known-limits/index.html#errors-corrected-after-v2-8-0">known limits</a> list the errors corrected since.</p>
 </blockquote>
 </div>
 <a class="next" href="../verification/voltage-drop/">Voltage drop <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#where-fypa-is-close">Where FYPA is close</a><a href="#where-to-take-care">Where to take care</a><a href="#what-each-kind-of-evidence-proves">What each kind of evidence proves</a><a href="#how-to-read-an-error">How to read an error</a><a href="#which-version-this-covers">Which version this covers</a></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#results-within-5">Results within 5 %</a><a href="#results-with-larger-or-unconservative-errors">Results with larger or unconservative errors</a><a href="#types-of-evidence">Types of evidence</a><a href="#error-definitions">Error definitions</a><a href="#applicable-version">Applicable version</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../">Copperhead PCB Analysis Suite</a>
 <span>FYPA v2.8.0</span>

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en-GB" style="--accent:#A34532;--accent-hi:#db988a;--bright:#ff7a1a;--r1:#1b2a8c;--r2:#00a6d6;--r3:#ff7a1a;--r4:#e8261b;--ramp:linear-gradient(90deg,#1b2a8c,#00a6d6,#ffe14d,#ff7a1a,#e8261b);--ramp-text:linear-gradient(90deg,#00a6d6,#ffe14d,#ff7a1a,#e8261b);">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reproducing the results · FYTA documentation</title>
+<meta name="description" content="Analytical calculation, example board settings and commands for running the reference studies.">
+<link rel="icon" href="../../../../assets/ta-icon.svg" type="image/svg+xml">
+
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-color', dark ? 'dark' : 'light');
+  })();
+</script>
+<style>/* before / after */
+.ba{position:relative;overflow:hidden;user-select:none;line-height:0;border-radius:inherit}
+.ba>img,.ba-before img{display:block;width:100%;height:auto}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-before img{width:100%;height:100%}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}
+.ba-handle span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.ba-handle span::before{content:"\2039\00a0\203A";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 20px/1 system-ui;color:#111}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-tag{position:absolute;bottom:14px;font:600 12px/1 Inter,"Segoe UI",system-ui;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px}
+
+html[data-color="dark"]{--paper:#2a2b2f;--card:#323438;--ink:#ecebe6;--muted:#adaaa3;--line:#45474d;--tx-accent:var(--accent-hi);--hl:color-mix(in srgb,var(--accent-hi) 30%,transparent)}
+html[data-color="dark"] .pill{background:#3c3e43;color:#c6c3bb}
+html[data-color="dark"] .pill.released{background:#33473a;color:#a6dcb2}
+html[data-color="dark"] .pill.pre{background:#4a3d30;color:#f3c18a}
+html[data-color="dark"] .pill.early{background:#333e57;color:#bccafc}
+a.pill.version{text-decoration:none;font-variant-numeric:tabular-nums}
+a.pill.version:hover{color:var(--ink)}
+.pill.version[hidden]{display:none}
+.spec dd.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html[data-color="dark"] .fig .img,html[data-color="dark"] .feat .vis,html[data-color="dark"] .compare .vis{background:#1f2023}
+html[data-color="dark"] .vfig{background:#1f2023;border-color:var(--line)}
+html[data-color="dark"] .vfig img{filter:invert(.88) hue-rotate(180deg) saturate(1.3)}
+html[data-color="dark"] .btn.ghost{border-color:#6a6c72}
+html[data-color="dark"] .code{background:#1c1d20;border-color:var(--line)}
+html[data-color="dark"] table.v th{border-bottom-color:#73757b}
+html[data-color="dark"] .nav{background:rgba(42,43,47,.94);backdrop-filter:blur(10px)}
+html[data-color="dark"] .cta .btn{color:#121418}
+html[data-color="dark"] .cta .btn.ghost{color:#fff}
+html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display:none!important}
+.theme-toggle{width:38px;height:38px;flex:none;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.theme-toggle:hover{color:var(--ink);border-color:var(--ink)}
+.theme-toggle:focus-visible{outline:2px solid var(--tx-accent);outline-offset:2px}
+.theme-toggle svg{width:18px;height:18px}
+</style>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css">
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"></div><div class="wrap mast">
+<a class="identity" href="../../../" aria-label="FYTA overview">
+<img class="gem" src="../../../../assets/copperhead-gem.svg" alt="">
+<img class="on-light" src="../../../../assets/fyta-wordmark.svg" alt="FYTA">
+<img class="on-dark" src="../../../../assets/fyta-wordmark-dark.svg" alt="FYTA"></a>
+<a href="../../" class="brand">Documentation</a>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/">Tutorials</a><a href="../../guide/">User guide</a><a href="../../verification/" aria-current="page">Verification</a></nav>
+<button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg><span>Search</span>
+<kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
+<main id="main" class="wrap"><div class="reader">
+<nav class="side" aria-label="Verification"><span class="category">Solver benchmarks</span><a href="../../verification/">Solver verification and experimental validation</a><a href="../../verification/conduction/">Board conduction</a><a href="../../verification/spreading/">Spreading resistance</a><a href="../../verification/air/">Convection and radiation</a><a href="../../verification/packages/">Package thermal resistance</a><a href="../../verification/cooling/">Copper coins, heatsinks and fans</a><span class="category">Experimental validation</span><a href="../../verification/single-part/">Single PQFP in still and forced air</a><a href="../../verification/populated/">Populated board in natural convection</a><a href="../../verification/module/">Vented eight-board module</a><span class="category">Verification procedures and limitations</span><a href="../../verification/self-check/">Steady-state energy balance</a><a aria-current="page" href="../../verification/check-it-yourself/">Reproducing the results</a><a href="../../verification/known-limits/">Validation limits</a></nav>
+<article class="verification"><a class="back" href="../../verification/">← Verification</a>
+<h1>Reproducing the results</h1><p class="summary">Analytical calculation, example board settings and commands for running the reference studies.</p>
+<details class="mobile-toc"><summary>On this page</summary><a href="#analytical-reference-for-the-two-ply-laminate">Analytical reference for the two-ply laminate</a><a href="#vented-module-simulation">Vented module simulation</a><a href="#reference-calculations-and-test-commands">Reference calculations and test commands</a><a href="#wqfn-16-via-and-mesh-check">WQFN-16 via and mesh check</a><a href="#lm1117-tab-check">LM1117 tab check</a></details>
+<div class="prose"><h2 id="analytical-reference-for-the-two-ply-laminate">Analytical reference for the two-ply laminate</h2>
+<p>For the <a href="../conduction/">two-ply laminate</a>, the applied heat flux is 2 W / (0.04 m × 0.04 m) = 1,250 W/m². The combined area-specific thermal resistance is (0.0015 / 0.3 + 0.0002 / 0.8) m²·K/W. Their product gives a through-thickness temperature difference of <strong>6.5625 K</strong>, independent of ambient temperature.</p>
+<h2 id="vented-module-simulation">Vented module simulation</h2>
+<ol>
+<li>Download the example from the <a href="../../tutorials/vented-module/">vented module tutorial</a>. Retain the specified vent openings and ambient temperature of 24 °C.</li>
+<li>Solve the base design. On <strong>Temperatures</strong>, subtract ambient temperature from the F.Cu mean. The expected rise is approximately 55.5 K.</li>
+<li>Select the 0.09 W scenario and repeat the calculation. The expected rise is approximately 25.4 K. The <a href="../module/">sensor averages</a> use a different sampling method.</li>
+</ol>
+<h2 id="reference-calculations-and-test-commands">Reference calculations and test commands</h2>
+<p>Run the following commands from a local checkout of the <a href="https://github.com/anarthrous-eda/FYTA/tree/91382874ecfe84c77bdbfcac9edba915fb0c85a8">reference FYTA revision</a> with the project dependencies installed.</p>
+<pre><code class="language-text">uv run python tools/validation_numbers.py
+uv run pytest tests/test_fem_closed_form.py tests/test_convection.py tests/test_jedec.py
+</code></pre>
+<p>The first command includes the FYPA cross-check. The <a href="https://github.com/anarthrous-eda/FYTA/blob/91382874ecfe84c77bdbfcac9edba915fb0c85a8/docs/validation-report.md">validation report</a> documents the experimental references and modelling assumptions. Run each study separately in a working copy because the scripts can update the stored results.</p>
+<pre><code class="language-text">uv run python -m studies.meinders_cube.run
+uv run python -m studies.eveloy_semi.run
+uv run python -m studies.eveloy_populated.run
+uv run python -m studies.vented_chassis.run
+</code></pre>
+<h2 id="wqfn-16-via-and-mesh-check">WQFN-16 via and mesh check</h2>
+<p>The <a href="../packages/index.html#wqfn-16-sensitivity-to-thermal-vias">package comparison</a> uses the DRV8833 in the 4 mm WQFN-16 package. The downloadable JEDEC tutorial uses the HTSSOP-16 version. To repeat the WQFN-16 runs, start <code>uv run python</code> in the <a href="https://github.com/anarthrous-eda/FYTA/tree/91382874ecfe84c77bdbfcac9edba915fb0c85a8">reference FYTA checkout</a> and paste the code below. It builds the boards in memory.</p>
+<p>The <a href="https://github.com/anarthrous-eda/FYTA/blob/91382874ecfe84c77bdbfcac9edba915fb0c85a8/docs/validation.md#%CF%88jb-and-%CF%88jt-on-the-same-board">validation report’s Ψ table</a> still lists <strong>25.4 K/W</strong> for the four-via WQFN-16. That result predates changes to <a href="https://github.com/anarthrous-eda/FYTA/commit/09b5f36871b837275e252b1f3669c063e888a8ce">heat spreading in the laminate</a> and <a href="https://github.com/anarthrous-eda/FYTA/commit/51606fba7371537a8c338038a990419a2a7c7d6a">convection from the package</a>. The code at the reference revision gives <strong>28.73 K/W</strong> with the same board.</p>
+<pre><code class="language-python">from dataclasses import replace
+from unittest.mock import patch
+from fyta.analysis import run_analysis
+from fyta.copper import build_copper
+from fyta.settings import ThermalSettings
+from tests.jedec_board import LANDS, jedec_board
+
+package = &quot;WQFN-16 4x4&quot;
+power = 40 / 37.2
+parts = {&quot;U1&quot;: {&quot;package&quot;: package, &quot;power_w&quot;: power}}
+
+def report(board, mesh=&quot;standard&quot;, exposed=True):
+    settings = ThermalSettings(ambient_c=25, orientation=&quot;horizontal&quot;,
+                               h_mode=&quot;natural&quot;, radiation=True,
+                               mesh_quality=mesh, exposed_pad_path=exposed)
+    analysis = run_analysis(board, build_copper(board).shapes, None,
+                            settings=settings, part_setups=parts)
+    row, = analysis.part_rows
+    assert analysis.result.converged and row.board_edge_on == &quot;pad&quot;
+    tj, tref = row.t_junction_c, row.t_board_edge_c
+    theta = (tj - settings.ambient_c) / row.power_w
+    assert abs(row.psi_jb - (tj - tref) / row.power_w) &lt; 1e-8
+    path = &quot;exposed&quot; if exposed else &quot;all pads&quot;
+    print(board.extract.pads[-1].width_mm, len(board.extract.vias), mesh, path,
+          f&quot;{theta:.2f} {row.psi_jb:.2f} {tj:.2f} {tref:.2f}&quot;)
+
+base = jedec_board(package)
+lands, _ = LANDS[package]
+larger = lands[:-1] + [replace(lands[-1], w=2.8, h=2.8)]
+with patch.dict(LANDS, {package: (larger, True)}):
+    nine = jedec_board(package)
+
+# Keep the baseline via positions under the larger copper land.
+four = jedec_board(package)
+four.extract = replace(four.extract, pads=nine.extract.pads)
+assert len(base.extract.vias) == 4 and len(nine.extract.vias) == 9
+assert four.extract.vias == base.extract.vias
+print(&quot;Land (mm), vias, mesh, path, thetaJA, psiJB, Tj, Tref&quot;)
+report(base)
+report(base, &quot;fine&quot;)
+report(four)
+report(nine)
+report(base, exposed=False)
+</code></pre>
+<p>The last four columns give θJA and ΨJB in K/W, then the junction and lead pad temperatures in °C. Compare the first four runs with the <a href="../packages/index.html#junction-and-lead-pad-temperatures">layout results</a>. The final run changes only the <a href="../packages/index.html#effect-of-the-package-model">package heat path</a> on the original board.</p>
+<p>For the baseline, the junction is 77.20 °C and the lead pad average is 46.30 °C. Dividing their difference by 1.075 W gives approximately <strong>28.7 K/W</strong>. The <strong>T board</strong> reading under the exposed pad is 73.48 °C. Use the lead pad average for ΨJB.</p>
+<h2 id="lm1117-tab-check">LM1117 tab check</h2>
+<p>Use the <a href="https://github.com/anarthrous-eda/FYTA/tree/91382874ecfe84c77bdbfcac9edba915fb0c85a8">reference FYTA checkout</a> and start <code>uv run python</code>. The following code reproduces the <a href="../packages/index.html#dpak-and-d2pak-tab-copper">DPAK and D2PAK comparison</a> in memory. <strong>Set <code>vias=False</code> explicitly for the baseline.</strong> The board generator defaults to a full via array for both packages.</p>
+<ul>
+<li>The baseline lands measure 6.2 × 5.8 mm and 10.8 × 9.0 mm. Power is 40 K divided by the data-sheet θJA for each package, about 0.887 W and 0.969 W respectively.</li>
+<li>For the TI examples, keep the tab edge furthest from the leads fixed and ignore the corner radii. The <a href="https://www.ti.com/lit/ds/symlink/lm1117.pdf#page=42">NDP land</a> is 5.5 × 5.7 mm. The <a href="https://www.ti.com/lit/ds/symlink/lm1117.pdf#page=36">KTT land</a> is 6.99 mm long and 8.33 mm wide, widening to 10.8 mm over the last 1.91 mm. The lead pads and traces stay in their FYTA positions.</li>
+<li>Each via has a 0.3 mm drill and 25 µm plating. The full arrays use 1.2 mm pitch. The final run adds a top-layer pour to the original DPAK land, extending away from the leads.</li>
+</ul>
+<pre><code class="language-python">from dataclasses import replace
+from math import isclose
+from fyta.analysis import run_analysis
+from fyta.copper import build_copper
+from fyta.importers.altium.extract import Pt2D
+from fyta.settings import ThermalSettings
+from fyta.thermal.materials import packages
+from tests.design_builder import DesignBuilder
+from tests.jedec_board import jedec_board
+
+dpak, d2pak = &quot;TO-252 (DPAK)&quot;, &quot;TO-263 (D2PAK)&quot;
+
+def example_land(package):
+    board = jedec_board(package, vias=False)
+    pads = board.extract.pads
+    tab = pads[-1]
+    x, y = tab.center.x, tab.center.y + tab.height_mm / 2
+    if package == dpak:
+        new = replace(tab, center=Pt2D(x, y - 5.7/2),
+                      width_mm=5.5, height_mm=5.7)
+    else:
+        a, b = 10.8/2, 8.33/2
+        corners = [(-a, 0), (-a, 1.91), (-b, 1.91), (-b, 6.99),
+                   (b, 6.99), (b, 1.91), (a, 1.91), (a, 0)]
+        outline = tuple(Pt2D(x + dx, y - dy) for dx, dy in corners)
+        new = replace(tab, center=Pt2D(x, y - 6.99/2), height_mm=6.99,
+                      custom_outlines=((tab.layer_id, outline, ()),))
+    board.extract = replace(board.extract, pads=pads[:-1] + (new,))
+    return board
+
+def one_via(package):
+    board = jedec_board(package, vias=True)
+    tab = board.extract.pads[-1]
+    via = replace(board.extract.vias[0], center=tab.center)
+    board.extract = replace(board.extract, vias=(via,))
+    return board
+
+def extra_copper():
+    board = jedec_board(dpak, vias=False)
+    tab = board.extract.pads[-1]
+    x, y = tab.center.x, tab.center.y - tab.height_mm / 2
+    pour = DesignBuilder().pour(&quot;EP&quot;, x - 5.4, y, x + 5.4, y + 9, layer=1)
+    region = replace(pour.regions[0], net_index=tab.net_index)
+    regions = board.extract.regions + (region,)
+    board.extract = replace(board.extract, regions=regions)
+    return board
+
+def report(label, board, mesh=&quot;standard&quot;, exposed=True):
+    package = board.extract.pcb_components[0].footprint
+    power = 40 / packages()[package].theta_ja
+    parts = {&quot;U1&quot;: {&quot;package&quot;: package, &quot;power_w&quot;: power}}
+    settings = ThermalSettings(ambient_c=25, orientation=&quot;horizontal&quot;,
+                               h_mode=&quot;natural&quot;, radiation=True,
+                               mesh_quality=mesh, exposed_pad_path=exposed)
+    shapes = build_copper(board).shapes
+    result = run_analysis(board, shapes, None, settings=settings, part_setups=parts)
+    row, = result.part_rows
+    assert result.result.converged and (&quot;exposed pad&quot; in row.level) == exposed
+    assert isclose(row.to_board_w + row.to_case_w, power, rel_tol=1e-6)
+    theta = (row.t_junction_c - 25) / power
+    if label == &quot;baseline&quot;:
+        print(package, &quot;tab rise per W&quot;, round((row.t_board_c - 25) / power, 2),
+              &quot;board share&quot;, f&quot;{row.to_board_w / power:.1%}&quot;)
+    print(label, len(board.extract.vias), f&quot;{theta:.2f} {row.psi_jb:.2f}&quot;)
+
+for package, count, area in [(dpak, 25, 31.35), (d2pak, 72, 62.9444)]:
+    base = jedec_board(package, vias=False)
+    array = jedec_board(package, vias=True)
+    example = example_land(package)
+    assert not base.extract.vias and len(array.extract.vias) == count
+    assert isclose(build_copper(example).shapes[1, &quot;EP&quot;].area, area)
+    report(&quot;baseline&quot;, base)
+    report(&quot;fine&quot;, base, mesh=&quot;fine&quot;)
+    report(&quot;example&quot;, example)
+    report(&quot;single&quot;, one_via(package))
+    report(&quot;array&quot;, array)
+    report(&quot;all-pads&quot;, base, exposed=False)
+
+poured = extra_copper()
+assert isclose(build_copper(poured).shapes[1, &quot;EP&quot;].area, 97.2)
+report(&quot;pour&quot;, poured)
+</code></pre>
+<p>Each run prints the label, via count, θJA and ΨJB in K/W. The baseline also reports the tab temperature rise per watt and the fraction of power entering the board. Compare the last run with the D2PAK baseline to check the effect of equal copper area.</p>
+<p><strong>Board reference for ΨJB.</strong> The no-via runs give 40.09 K/W for DPAK and 19.40 K/W for D2PAK, compared with <a href="https://www.ti.com/lit/ds/symlink/lm1117.pdf#page=4">TI’s 29.4 and 23.2 K/W</a>. The <a href="https://github.com/anarthrous-eda/FYTA/blob/91382874ecfe84c77bdbfcac9edba915fb0c85a8/docs/validation.md#%CF%88jb-and-%CF%88jt-on-the-same-board">older Ψ table</a> used full via arrays for both packages. Rerunning those arrays gives 12.30 and 7.70 K/W at the reference revision.</p>
+</div>
+<a class="next" href="../../verification/known-limits/">Validation limits <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#analytical-reference-for-the-two-ply-laminate">Analytical reference for the two-ply laminate</a><a href="#vented-module-simulation">Vented module simulation</a><a href="#reference-calculations-and-test-commands">Reference calculations and test commands</a><a href="#wqfn-16-via-and-mesh-check">WQFN-16 via and mesh check</a><a href="#lm1117-tab-check">LM1117 tab check</a></nav>
+</div></main>
+<footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
+<span>FYTA · Scenarios and Swipe</span>
+<a href="https://github.com/anarthrous-eda/FYTA/releases/latest">Download for Windows ↗</a></footer>
+<dialog aria-label="Search documentation">
+<div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg>
+<input type="search" id="query" aria-label="Search guides" placeholder="Search guides and tutorials" autofocus>
+<button id="close-search" aria-label="Close search">Esc</button></div>
+<div id="results"></div></dialog>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    var label = function () {
+      btn.setAttribute('aria-label', root.getAttribute('data-color') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+    label();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-color') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-color', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-color', e.matches ? 'dark' : 'light'); label(); }
+    });
+  })();
+</script><script>
+  /* Opened from disk (file://), a link to a folder shows a file listing rather
+     than the page: point such links at the folder's index.html. Online,
+     where the server does that itself, this does nothing. */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!/^([a-z]+:|#|\/\/)/i.test(h) && /\/$/.test(h)) a.setAttribute('href', h + 'index.html');
+    });
+  }
+</script>
+<script>
+document.querySelectorAll('.ba').forEach(function (ba) {
+  var r = ba.querySelector('input');
+  var set = function () { ba.style.setProperty('--pos', r.value + '%'); };
+  r.addEventListener('input', set); set();
+});
+document.querySelectorAll('[data-tabs]').forEach(function (root) {
+  var tabs = root.querySelectorAll('[role=tab]'), panels = root.querySelectorAll('[role=tabpanel]');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x, j) { x.setAttribute('aria-selected', i === j); panels[j].hidden = i !== j; });
+    });
+  });
+});
+</script>
+<script src="../../../../assets/docs/fyta/search.js"></script>
+<script src="../../../../assets/docs/docs.js"></script>
+</body></html>

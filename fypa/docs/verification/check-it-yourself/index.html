@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Check it yourself · FYPA documentation</title>
-<meta name="description" content="Take three readings with a calculator beside you, then run every formula case on your own computer.">
+<title>Reproducing the results · FYPA documentation</title>
+<meta name="description" content="Three readings on the Sandbox, two boards with printed reference values and the command for every formula case.">
 <link rel="icon" href="../../../../assets/pa-icon.svg" type="image/svg+xml">
 
 <meta name="color-scheme" content="light dark">
@@ -67,17 +67,17 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <path d="m15 15 6 6"/></svg><span>Search</span>
 <kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
 <main id="main" class="wrap"><div class="reader">
-<nav class="side" aria-label="Verification"><span class="category">Results</span><a href="../../verification/">How accurate is FYPA?</a><span class="category">DC results</span><a href="../../verification/voltage-drop/">Voltage drop</a><a href="../../verification/current-density/">Current density</a><a href="../../verification/via-current/">Via current</a><a href="../../verification/vias-in-3d/">Vias in true 3D</a><span class="category">Geometry, AC and more</span><a href="../../verification/geometry/">Copper against Altium</a><a href="../../verification/ac/">Impedance and capacitors</a><a href="../../verification/other-features/">Regulators, heat and What-If</a><span class="category">Your own checks</span><a href="../../verification/self-check/">The self-check on every board</a><a aria-current="page" href="../../verification/check-it-yourself/">Check it yourself</a><a href="../../verification/known-limits/">Known limits</a></nav>
+<nav class="side" aria-label="Verification"><span class="category">Results</span><a href="../../verification/">Solver verification</a><span class="category">DC results</span><a href="../../verification/voltage-drop/">Voltage drop</a><a href="../../verification/current-density/">Current density</a><a href="../../verification/via-current/">Via current</a><a href="../../verification/vias-in-3d/">Vias and pads in 3D</a><span class="category">Geometry, AC and other features</span><a href="../../verification/geometry/">Copper geometry</a><a href="../../verification/ac/">Impedance and capacitor mounting</a><a href="../../verification/other-features/">Regulators, self-heating and scenarios</a><span class="category">Procedures and limitations</span><a href="../../verification/self-check/">Solve self-check</a><a aria-current="page" href="../../verification/check-it-yourself/">Reproducing the results</a><a href="../../verification/known-limits/">Known limits</a></nav>
 <article class="verification"><a class="back" href="../../verification/">← Verification</a>
-<h1>Check it yourself</h1><p class="summary">Take three readings with a calculator beside you, then run every formula case on your own computer.</p>
-<details class="mobile-toc"><summary>On this page</summary><a href="#three-readings-on-the-sandbox">Three readings on the Sandbox</a><a href="#two-boards-with-the-answers-printed-on-them">Two boards with the answers printed on them</a><a href="#run-every-formula-case">Run every formula case</a><a href="#check-your-own-board">Check your own board</a></details>
-<div class="prose"><p>You do not have to take these pages on trust. The first check needs five minutes and a calculator. The second runs every formula case on your own computer.</p>
-<h2 id="three-readings-on-the-sandbox">Three readings on the Sandbox</h2>
+<h1>Reproducing the results</h1><p class="summary">Three readings on the Sandbox, two boards with printed reference values and the command for every formula case.</p>
+<details class="mobile-toc"><summary>On this page</summary><a href="#three-readings-on-the-altium-sandbox">Three readings on the Altium Sandbox</a><a href="#boards-with-printed-reference-values">Boards with printed reference values</a><a href="#formula-cases">Formula cases</a><a href="#mesh-convergence-procedure">Mesh convergence procedure</a></details>
+<div class="prose"><p>The procedures below compare FYPA with hand calculations, with reference values printed on two example boards and with every formula case in the test suite.</p>
+<h2 id="three-readings-on-the-altium-sandbox">Three readings on the Altium Sandbox</h2>
 <p>Download the <a href="../../../../assets/docs/fypa/examples/Sandbox.zip">Altium Sandbox</a> or open the copy in FYPA's <code>ExampleDesigns</code> folder. You do not need Altium. Open <code>Sandbox.PrjPcb</code> and press <strong>Run</strong>. Every test strip is fed with 1 A, so millivolts are also milliohms.</p>
 <p><strong>1. A voltage drop.</strong> On the <strong>Board</strong> tab choose <strong>Voltage</strong>. Point at (10, 124) and then at (110, 124), the two ends of a strip 1 mm wide and 100 mm long.</p>
 <ul>
 <li>By hand: 0.47263 mΩ × 100 squares × 1 A = <strong>47.26 mV</strong></li>
-<li>FYPA: <strong>47.12 mV</strong>, 0.31 % low. The small round pads shorten the strip slightly. <a href="../voltage-drop/#a-proof-you-can-redo-with-a-calculator">Subtract the 50 mm strip</a> and the difference goes away.</li>
+<li>FYPA: <strong>47.12 mV</strong>, 0.31 % low. The small round pads shorten the strip slightly. <a href="../voltage-drop/index.html#difference-between-two-strip-lengths">Subtracting the 50 mm strip</a> removes the difference.</li>
 </ul>
 <p><strong>2. A current density.</strong> Choose <strong>Current Density</strong> and point at the middle of the same strip, (60, 124).</p>
 <ul>
@@ -86,12 +86,12 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </ul>
 <p><strong>3. A via current.</strong> Open the <strong>Vias</strong> tab and find net <code>P1V_VIA</code>. It has two vias, one after the other.</p>
 <ul>
-<li>By hand: there is one path, so each carries <strong>1 A</strong></li>
+<li>By hand: the vias are in series, so each carries <strong>1 A</strong></li>
 <li>FYPA: <strong>1.0000 A</strong> in each</li>
 </ul>
 <p>The <a href="../../tutorials/sheet-resistance/">sheet resistance tutorial</a> works through more of this board.</p>
-<h2 id="two-boards-with-the-answers-printed-on-them">Two boards with the answers printed on them</h2>
-<p>Both are KiCad boards. The right answers, from a field solver, are printed on the board, so you can compare them with FYPA on the screen. They show FYPA where it is weakest, not where it is best.</p>
+<h2 id="boards-with-printed-reference-values">Boards with printed reference values</h2>
+<p>Two KiCad example boards have reference values from a field solver printed on them. They include configurations in which FYPA has some of its larger errors.</p>
 <ul>
 <li><strong><code>KiCad_HeavyCopper</code></strong> has groups of vias in 2 oz copper. The busiest via of a close group reads up to 3.5 % low.</li>
 <li><strong><code>KiCad_CapMounting</code></strong> has one 0402 capacitor mounted five ways. FYPA is within 4 % on four and 5 % low on the fifth. Its <a href="https://github.com/anarthrous-eda/FYPA/blob/31298a6/ExampleDesigns/KiCad_CapMounting/README.md">README</a> shows which figures to add up.</li>
@@ -99,17 +99,17 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <blockquote>
 <p>These boards are newer than the v2.8.0 download. Until the next release, take them from <a href="https://github.com/anarthrous-eda/FYPA">FYPA's source code</a>, and run that version too: v2.8.0 gives different answers on them.</p>
 </blockquote>
-<h2 id="run-every-formula-case">Run every formula case</h2>
+<h2 id="formula-cases">Formula cases</h2>
 <blockquote>
 <p>The <code>validate</code> command is newer than the v2.8.0 download. Until the next release, run it from <a href="https://github.com/anarthrous-eda/FYPA">FYPA's source code</a>.</p>
 </blockquote>
 <p>From the source folder:</p>
 <pre><code>uv run FYPA.py validate
 </code></pre>
-<p>It builds small boards with known answers, solves them on your machine and prints each result beside its reference. It takes about half a minute. At revision <code>31298a6</code> the last line begins:</p>
+<p>The command builds small boards with known solutions, solves them and prints each result beside its reference. It takes about half a minute. At revision <code>31298a6</code> the last line begins:</p>
 <pre><code>161 checks, 0 outside their pass mark
 </code></pre>
-<p>It ends with an error code if any check fails, so a script can use it.</p>
+<p>It returns an error code if any check fails.</p>
 <p>The three outside programs are not needed to repeat the other comparisons. Their stored answers are in FYPA's <code>studies</code> folder, with the scripts that made them:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -133,18 +133,18 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </tr>
 </tbody>
 </table></div>
-<p>If you have the program installed, each script can also solve its cases again from the start.</p>
-<h2 id="check-your-own-board">Check your own board</h2>
+<p>Where the program is installed, each script can also solve its cases again.</p>
+<h2 id="mesh-convergence-procedure">Mesh convergence procedure</h2>
 <ol>
-<li>Solve at <strong>Standard</strong> quality and write down the result that matters.</li>
+<li>Solve the board at <strong>Standard</strong> quality and record the result of interest.</li>
 <li>Change only <strong>Solve quality</strong> to <strong>Accurate</strong> and solve again.</li>
-<li>If the answer moves by more than your margin, the mesh is too coarse there.</li>
+<li>Compare the two results. If they differ by more than the design margin, the mesh is too coarse in that area.</li>
 </ol>
-<p><a href="../../guide/solve/">Run and check the mesh</a> shows this on an example.</p>
-<p>If you find a number that looks wrong, please <a href="https://github.com/anarthrous-eda/FYPA/issues">open an issue</a>. Bench measurements are especially welcome.</p>
+<p><a href="../../guide/solve/">Run and check the mesh</a> gives an example.</p>
+<p>Report discrepancies as <a href="https://github.com/anarthrous-eda/FYPA/issues">issues on GitHub</a>. Bench measurements are of particular interest.</p>
 </div>
 <a class="next" href="../../verification/known-limits/">Known limits <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#three-readings-on-the-sandbox">Three readings on the Sandbox</a><a href="#two-boards-with-the-answers-printed-on-them">Two boards with the answers printed on them</a><a href="#run-every-formula-case">Run every formula case</a><a href="#check-your-own-board">Check your own board</a></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#three-readings-on-the-altium-sandbox">Three readings on the Altium Sandbox</a><a href="#boards-with-printed-reference-values">Boards with printed reference values</a><a href="#formula-cases">Formula cases</a><a href="#mesh-convergence-procedure">Mesh convergence procedure</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
 <span>FYPA v2.8.0</span>

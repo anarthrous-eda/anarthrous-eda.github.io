@@ -27,13 +27,19 @@ Subtract the ambient temperature from Tj, then divide by the power.
 
 **(63.5 − 25) ÷ 0.988 ≈ 39.0 °C/W**.
 
-That is about **4% below** the data sheet figure. The example uses a nominal JEDEC layout. The precise land pattern and plane depths can differ from the vendor’s model.
+That is about **4% below** the data sheet figure for this HTSSOP-16. For the same device in a WQFN-16 package, FYTA predicts a rise **30.5% above** the data sheet figure on a four-via board. The [package comparison](../../verification/packages/) shows how the copper land and via pattern affect the result.
 
 ## Try half power
 
-On **Parts**, type `494mW` in U1’s **Power** cell and press **Enter**. Confirm the value is **0.494 W**, run again and repeat the calculation.
+1. Keep **0.988 W** as the base design. In **Scenarios**, choose **New scenario…** and name it **Half power**.
+2. Open **Parts**, check **Editing** shows **Half power**, type `494mW` in U1’s **Power** cell and press **Enter**. Confirm **0.494 W** and press **F5**.
+3. In **Scenarios**, set **Compare part** to **U1**. Subtract **25 °C** from each **Tj** and divide each rise by its own power. What happens to θJA?
 
-![Top copper around the exposed pad at full and half power. The white outline marks U1.](powerpad-full.png "compare|powerpad-half.png|988 mW|494 mW")
+![The two junction readings give a drop of about 19 K. The change is calculated before rounding.](jedec-compare.png "68 37 14.5 39.5")
+
+Select **Half power** and click **Compare on Board**. On **F.Cu**, drag the **Swipe** handle across the exposed pad. The shared scale shows how the warm area shrinks. Point at the pad and compare that reading with **Scenario Tj** below it. Only the junction reading belongs in the θJA calculation.
+
+![The same pad at full power on the left and half power on the right. The Parts bar gives the two junction temperatures.](jedec-half-swipe.png)
 
 | Reading | 988 mW | 494 mW |
 | --- | ---: | ---: |

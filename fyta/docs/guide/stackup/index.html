@@ -62,7 +62,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <img class="on-light" src="../../../../assets/fyta-wordmark.svg" alt="FYTA">
 <img class="on-dark" src="../../../../assets/fyta-wordmark-dark.svg" alt="FYTA"></a>
 <a href="../../" class="brand">Documentation</a>
-<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/">Tutorials</a><a href="../../guide/" aria-current="page">User guide</a></nav>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/">Tutorials</a><a href="../../guide/" aria-current="page">User guide</a><a href="../../verification/">Verification</a></nav>
 <button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
 <path d="m15 15 6 6"/></svg><span>Search</span>
 <kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
@@ -86,10 +86,15 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <h2 id="apply-fabrication-data">Apply fabrication data</h2>
 <p>Click a laminate material to choose a replacement. Double-click a thickness to edit it. <strong>Auto mirror</strong> applies subsequent changes to the matching ply on the opposite side. Leave it off for an asymmetric construction. The amber comparison marks show differences worth checking against the drawing.</p>
 <p>Use the key below the table to select all plies of one type. Clear the selection before editing a single row. In a CAD project, use the reset arrow beside an edited thickness to recover the design value.</p>
+<p>If the drawing gives two possible build-ups, enter the nominal one in <strong>Base design</strong>. Run it, then choose <strong>Scenarios &gt; New scenario…</strong>. Open <strong>Stackup</strong> and check <strong>Editing</strong> before entering the alternative thickness. Check <strong>Changes from base</strong> for unintended mirrored edits.</p>
 <h2 id="test-the-via-plating">Test the via plating</h2>
 <p>Switch to a working copy of the <strong>QFN 10 W (KiCad)</strong> download. Open <strong>Conditions &gt; Materials and vias</strong>. The drill diameter describes the hole. The plating thickness describes the copper wall that carries heat between layers. Use the fabricator’s finished plating figures for each via type.</p>
-<figure><a class="zoom" href="../../../../assets/docs/fyta/page-materials.png" aria-label="Enlarge image. Keep copper barrels enabled. Edit the through and component hole plating for this trial, leaving the blind and buried via settings alone."><img loading="lazy" src="../../../../assets/docs/fyta/page-materials.png" alt="Keep copper barrels enabled. Edit the through and component hole plating for this trial, leaving the blind and buried via settings alone."><i style="left:29.0%;top:25.1%;width:46.0%;height:6.6%"></i><i style="left:29.1%;top:32.1%;width:69.6%;height:5.6%"></i></a><figcaption>Keep copper barrels enabled. Edit the through and component hole plating for this trial, leaving the blind and buried via settings alone.</figcaption></figure>
-<p>Run U1 at <strong>10 W</strong> in still air at <strong>25 °C</strong>, horizontal, components up, radiation on, <strong>Correlations (fast)</strong> and <strong>Standard</strong> mesh. Change just the through plating and rerun. Scroll right on <strong>Temperatures</strong> for <strong>Vias (W)</strong>.</p>
+<ol>
+<li>On <strong>Base design</strong>, keep copper barrels enabled and through plating at <strong>0.025 mm</strong>. Run U1 at <strong>10 W</strong> in still air at <strong>25 °C</strong>, horizontal, components up, radiation on, <strong>Correlations (fast)</strong> and <strong>Standard</strong> mesh.</li>
+<li>In <strong>Scenarios</strong>, choose <strong>New scenario…</strong> and name it <strong>15 µm plating</strong>. On <strong>Conditions &gt; Materials and vias</strong>, change only <strong>Plating, through and component holes</strong> to <strong>0.015 mm</strong>. Press <strong>F5</strong>.</li>
+</ol>
+<figure><a class="zoom" href="../../../../assets/docs/fyta/qfn-materials.png" aria-label="Enlarge image. Changes from base confirms the 25 µm to 15 µm change. Leave the blind, buried and microvia settings alone."><img loading="lazy" src="../../../../assets/docs/fyta/qfn-materials.png" alt="Changes from base confirms the 25 µm to 15 µm change. Leave the blind, buried and microvia settings alone."><i style="left:18.1%;top:46.5%;width:23.5%;height:5.0%"></i><i style="left:81.4%;top:29.0%;width:17.4%;height:8.6%"></i></a><figcaption>Changes from base confirms the 25 µm to 15 µm change. Leave the blind, buried and microvia settings alone.</figcaption></figure>
+<p>Select the scenario and click <strong>Compare on Board</strong>. Use <strong>Swipe</strong> around U1 on <strong>F.Cu</strong>, then switch to <strong>B.Cu</strong> to inspect the other end of the barrels. Open <strong>Temperatures</strong> and scroll right to <strong>Vias (W)</strong>. Switch between the two runs in the top menu bar.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -111,13 +116,13 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </tr>
 </tbody>
 </table></div>
-<p>The thinner wall carries less heat and costs about <strong>7.9 °C</strong> at the junction. Restore <strong>0.025 mm</strong> for the other examples. Check the via fill separately. An epoxy plug and a copper-filled bore give very different paths through the board.</p>
+<p>The thinner wall carries less heat and costs about <strong>7.9 °C</strong> at the junction. Select <strong>Base design</strong> for the original <strong>0.025 mm</strong> plating. Check the via fill separately. An epoxy plug and a copper-filled bore give very different paths through the board.</p>
 </div>
 <a class="next" href="../../guide/board-view/">Inspect the board <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
 <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#read-the-cross-section">Read the cross-section</a><a href="#read-the-conductivity-columns">Read the conductivity columns</a><a href="#apply-fabrication-data">Apply fabrication data</a><a href="#test-the-via-plating">Test the via plating</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
-<span>FYTA v1.5.0</span>
+<span>FYTA · Scenarios and Swipe</span>
 <a href="https://github.com/anarthrous-eda/FYTA/releases/latest">Download for Windows ↗</a></footer>
 <dialog aria-label="Search documentation">
 <div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>

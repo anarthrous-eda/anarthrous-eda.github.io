@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Check the mesh and run · FYTA documentation</title>
-<meta name="description" content="Review assumptions and see how mesh quality affects the result.">
+<meta name="description" content="Review assumptions and compare a Fine mesh scenario with a Standard mesh.">
 <link rel="icon" href="../../../../assets/ta-icon.svg" type="image/svg+xml">
 
 <meta name="color-scheme" content="light dark">
@@ -62,14 +62,14 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <img class="on-light" src="../../../../assets/fyta-wordmark.svg" alt="FYTA">
 <img class="on-dark" src="../../../../assets/fyta-wordmark-dark.svg" alt="FYTA"></a>
 <a href="../../" class="brand">Documentation</a>
-<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/">Tutorials</a><a href="../../guide/" aria-current="page">User guide</a></nav>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/">Tutorials</a><a href="../../guide/" aria-current="page">User guide</a><a href="../../verification/">Verification</a></nav>
 <button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
 <path d="m15 15 6 6"/></svg><span>Search</span>
 <kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
 <main id="main" class="wrap"><div class="reader">
 <nav class="side" aria-label="User guide"><span class="category">Board and stackup</span><a href="../../guide/set-up-a-board/">Set up your own board</a><a href="../../guide/sandbox-board/">Build a sandbox board</a><a href="../../guide/stackup/">Check the stackup and vias</a><a href="../../guide/board-view/">Inspect the board</a><span class="category">Parts and power</span><a href="../../guide/heat-loads/">Enter heat loads</a><a href="../../guide/import-part-data/">Import part data</a><a href="../../guide/package-models/">Choose a package model</a><a href="../../guide/heatsinks/">Fit a heatsink</a><span class="category">Cooling and solver</span><a href="../../guide/surroundings/">Set the cooling conditions</a><a href="../../guide/enclosures/">Model a box or cold plate</a><a href="../../guide/air-models/">Choose an air model</a><a aria-current="page" href="../../guide/run/">Check the mesh and run</a><span class="category">Results and review</span><a href="../../guide/temperatures/">Read the temperature results</a><a href="../../guide/scenarios/">Compare scenarios</a><a href="../../guide/reports/">Prepare a report</a><a href="../../guide/troubleshooting/">Troubleshoot a run</a></nav>
 <article class="guide"><a class="back" href="../../guide/">← User guide</a>
-<h1>Check the mesh and run</h1><p class="summary">Review assumptions and see how mesh quality affects the result.</p><div class="lesson"><a class="worked" href="../../tutorials/first-simulation/"><span>Tutorial</span> Your first thermal simulation</a><a class="download" href="../../../../assets/docs/fyta/examples/KiCad_QFN_10W.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<h1>Check the mesh and run</h1><p class="summary">Review assumptions and compare a Fine mesh scenario with a Standard mesh.</p><div class="lesson"><a class="worked" href="../../tutorials/first-simulation/"><span>Tutorial</span> Your first thermal simulation</a><a class="download" href="../../../../assets/docs/fyta/examples/KiCad_QFN_10W.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
 <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download QFN 10 W <small>ZIP</small></a></div>
 <details class="mobile-toc"><summary>On this page</summary><a href="#review-the-checklist">Review the Checklist</a><a href="#size-the-board-mesh">Size the board mesh</a><a href="#run-and-check-convergence">Run and check convergence</a><a href="#test-the-mesh-against-the-decision">Test the mesh against the decision</a></details>
 <div class="prose"><p>A completed solve answers the question you set up. Before relying on the answer, check the assumptions in the inputs, whether the calculation settled and how much a finer board mesh changes the quantity you care about.</p>
@@ -109,7 +109,12 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <figure><a class="zoom" href="../../../../assets/docs/fyta/model-notes.png" aria-label="Enlarge image. The solver reports convergence and a small energy balance error. The final line of the bottom-face calculation also flags a correlation outside its range."><img loading="lazy" src="../../../../assets/docs/fyta/model-notes.png" alt="The solver reports convergence and a small energy balance error. The final line of the bottom-face calculation also flags a correlation outside its range."><i style="left:2.0%;top:21.6%;width:92.5%;height:11.8%"></i><i style="left:2.0%;top:33.4%;width:92.5%;height:17.0%"></i></a><figcaption>The solver reports convergence and a small energy balance error. The final line of the bottom-face calculation also flags a correlation outside its range.</figcaption></figure>
 <p>Here the numerical solution has settled, but the bottom-face correlation is outside its stated range. Treat that as uncertainty in the cooling prediction. Increasing the number of triangles will not extend the range of a convection formula.</p>
 <h2 id="test-the-mesh-against-the-decision">Test the mesh against the decision</h2>
-<p>Record the two temperatures, change only <strong>Mesh &gt; Quality</strong> to <strong>Fine</strong> and run again.</p>
+<ol>
+<li>Keep <strong>Standard</strong> as the base. In <strong>Scenarios</strong>, choose <strong>New scenario…</strong> and name it <strong>Fine mesh</strong>.</li>
+<li>In <strong>Conditions &gt; Mesh</strong>, set <strong>Quality</strong> to <strong>Fine</strong>. Check <strong>Changes from base</strong> shows just the board mesh quality. Leave the air model unchanged. Press <strong>F5</strong>.</li>
+<li>In <strong>Scenarios</strong>, set <strong>Compare part</strong> to <strong>U1</strong>. Select <strong>Fine mesh</strong> and click <strong>Compare on Board</strong>. Use <strong>Swipe</strong> on <strong>F.Cu</strong> to inspect the pad edges. The two meshes have different triangles but cover the same layers.</li>
+<li>If the colours look identical, point at a pad for the local difference or choose <strong>Change from design</strong>. Read the scale in kelvin. Even a small change can span the whole colour scale.</li>
+</ol>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -132,13 +137,13 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </tbody>
 </table></div>
 <p>The unrounded junction change is about <strong>0.35 K</strong>. Both runs exceed the <strong>125 °C</strong> limit by more than 48 °C. Further mesh refinement is unlikely to reverse that decision. If your available margin were only 0.3 K, the same change would merit investigation.</p>
-<p>Restore <strong>Standard</strong> for the other examples. For a solved air run, check the <a href="../air-models/">air grid and solve quality</a> as a separate test.</p>
+<p>Select <strong>Base design</strong> in the top menu bar for the original <strong>Standard</strong> result. For a solved air run, check the <a href="../air-models/">air grid and solve quality</a> as a separate test.</p>
 </div>
 <a class="next" href="../../guide/temperatures/">Read the temperature results <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
 <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#review-the-checklist">Review the Checklist</a><a href="#size-the-board-mesh">Size the board mesh</a><a href="#run-and-check-convergence">Run and check convergence</a><a href="#test-the-mesh-against-the-decision">Test the mesh against the decision</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
-<span>FYTA v1.5.0</span>
+<span>FYTA · Scenarios and Swipe</span>
 <a href="https://github.com/anarthrous-eda/FYTA/releases/latest">Download for Windows ↗</a></footer>
 <dialog aria-label="Search documentation">
 <div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>

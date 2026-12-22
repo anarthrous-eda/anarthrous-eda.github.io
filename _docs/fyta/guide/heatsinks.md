@@ -2,7 +2,7 @@ A heatsink can only remove the heat that reaches its base. Before choosing a lar
 
 ## Identify the mounting
 
-Open a working copy of **Sandbox board (4-layer)**. Choose **Correlations (fast)** with **Standard** mesh, 25 °C still air, a horizontal board and radiation on. Select **U1** on **Parts** and press **Heatsink**.
+Open a working copy of **Sandbox board (4-layer)**. Choose **Correlations (fast)** with **Standard** mesh, 25 °C still air, a horizontal board and radiation on. On **Parts**, check **Editing** shows **Base design**. Select **U1** and press **Heatsink…**.
 
 ![U1 has a 7 × 7 × 10 mm plate-fin heatsink mounted on its case. Check the mounting and interface before editing the fins.](heatsink-fit.png "1.6 12 47.8 20.4,9.7 38.1 38.9 6.2,50.2 31.5 48.8 32.6")
 
@@ -25,10 +25,16 @@ Use **Create** for a new geometry or **Edit** to change an existing one. With co
 
 ## Measure the benefit in watts
 
-Keep the supplied heatsink and press **F5**. Scroll right in the **Temperatures** parts table. Read **Heatsink (W)**, **T case** and the heatsink temperature on the same row.
+Close the dialog with the supplied heatsink unchanged and press **F5**. Scroll right in the **Temperatures** parts table. Read **Heatsink (W)**, **T case** and the heatsink temperature on the same row.
 
 ![U1 dissipates 5 W. Just 0.614 W enters its heatsink, with the case at 181.9 °C and the heatsink at 180.5 °C.](sandbox-result.png "33.5 3 15.7 44,73.5 3 8 44,90.5 3 9.3 44")
 
 About **12%** of U1’s power takes this route. The small temperature difference across the joint is consistent with that low heat flow. The heatsink itself is very hot, so examine its connection to the air.
 
-In the [25 mm heatsink trial](../../tutorials/heatsink-size/), the same interface carries **2.45 W** and the junction falls from **191.8 °C** to **127.7 °C**. That still exceeds U1’s **85 °C** limit. Recheck the junction after every change, even if the case reading looks much better.
+## Compare a larger heatsink
+
+1. In **Scenarios**, choose **New scenario…** and name it **25 mm heatsink**. Select U1 in **Parts** and open **Heatsink… > Edit…**. Follow the [25 mm trial](../../tutorials/heatsink-size/index.html#enlarge-the-heatsink) to increase the length and width while keeping the height, fin count and interface unchanged. Leave **Keep in the heatsink library** clear.
+2. Press **F5** and set **Compare part** to **U1**. Click **Compare on Board** and drag **Swipe** across the package. Which cools more, the copper beneath U1 or the junction?
+3. In **Temperatures**, use the top menu bar to switch between **Base design** and **25 mm heatsink**. The larger heatsink takes **2.45 W** and the junction falls from **191.8 °C** to **127.7 °C**. That still exceeds U1’s **85 °C** limit.
+
+To try less power with the larger heatsink still fitted, select **25 mm heatsink** in **Scenarios** and choose **Duplicate…**. Change U1’s power on the copy. Compare the two 25 mm rows to see the effect of reducing power alone.
