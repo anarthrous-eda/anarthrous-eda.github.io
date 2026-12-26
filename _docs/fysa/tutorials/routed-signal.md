@@ -37,7 +37,7 @@ The rest of this tutorial uses **What-if mode**.
 
 ![The routed signal is now a circuit that you can edit. The board design does not change.](routed-link.png)
 
-In **Table**, the overshoot is **1106.7 mV**. This is larger than on **SI**, because **SI** limits it with an estimated clamp diode. The ideal What-if receiver has no clamp.
+In **Table**, the overshoot is **1101.9 mV**. This is larger than on **SI**, because **SI** limits it with an estimated clamp diode. The ideal What-if receiver has no clamp.
 
 ## Add a series resistor
 
@@ -52,8 +52,10 @@ The demo board already has a 33 Ω resistor on **SPI_SCK**. Send that net to Wha
 
 | Signal | Overshoot | Flight time |
 | --- | ---: | ---: |
-| SPI_MOSI as routed | 1106.7 mV | 417 ps |
-| SPI_MOSI with 33 Ω | 0.8 mV | 339 ps |
-| SPI_SCK, 33 Ω on the board | 0.9 mV | 325 ps |
+| SPI_MOSI as routed | 1101.9 mV | 417 ps |
+| SPI_MOSI with 33 Ω | 1.0 mV | 499 ps |
+| SPI_SCK, 33 Ω on the board | 1.3 mV | 485 ps |
+
+The resistor removes the overshoot, but it slows the edge at the receiver. The signal therefore takes longer to reach the threshold.
 
 You can now set a [PRBS or bit pattern](../../guide/stimulus/) and read an eye for the routed signal. Any change you decide to keep must also be made in your schematic and layout.

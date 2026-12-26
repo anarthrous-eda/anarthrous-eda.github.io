@@ -128,7 +128,7 @@ example = "differential-eye"
 mode = "What-if mode"
 slug = "troubleshooting"
 title = "What-if troubleshooting"
-summary = "Resolve a missing eye, an unexpected flight time, a zero margin or an IBIS warning."
+summary = "Resolve a missing eye, a zero margin, a large overshoot or an IBIS warning."
 example = "first-simulation"
 
 [[guide]]

@@ -10,7 +10,7 @@ Each results tab also has its own button. Use **Check signal integrity** on **SI
 
 Open **SI** and select a net. The left plot shows the rising edge at each receiver.
 
-![The table lists the nets with the largest overshoot first. The plots show the selected net.](board-si.png "0.4 11.2 10.0 3.7,0.4 32.7 71 15.5")
+![The table lists the nets with the largest overshoot first. The plots show the selected net.](board-si.png "0.4 11.2 10.0 3.7,0.8 29.9 98.4 17.3")
 
 | Column | Meaning |
 | --- | --- |

@@ -44,4 +44,4 @@ A pause at the driver lasts for one round trip. Divide it by two and by the dela
 | **Flight** | Time from the driver pin to the receiver’s middle threshold |
 | **Rise 20-80** | Rise time of the first edge at the receiver |
 
-**Flight** includes the time that the receiver’s edge takes to reach its threshold, so it is longer than the delay of the line alone.
+**Flight** starts early in the driver’s edge and includes the time that the receiver’s edge takes to reach its threshold. It is therefore longer than the delay of the line alone. You can read it with a step or a data pattern.
