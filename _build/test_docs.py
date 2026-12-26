@@ -69,7 +69,27 @@ FYPA_EXAMPLES = {
     },
     "KiCad_QFN_10W": FYTA_EXAMPLES["KiCad_QFN_10W"],
 }
-EXAMPLES = {"fyta": FYTA_EXAMPLES, "fypa": FYPA_EXAMPLES}
+FYSA_EXAMPLES = {
+    "Demo_Board": {
+        "3dmodels/capacitor_0.8x1.6x0.5mm.step",
+        "3dmodels/connector_3x7x4mm.step",
+        "3dmodels/connector_4x8x5mm.step",
+        "3dmodels/ic_2.4x3.4x1.1mm.step",
+        "3dmodels/ic_3x3.6x1mm.step",
+        "3dmodels/ic_8.6x12.6x1.2mm.step",
+        "3dmodels/ic_8.6x8.6x1.2mm.step",
+        "3dmodels/resistor_0.8x1.6x0.5mm.step",
+        "3dmodels/resistor_1.6x0.8x0.5mm.step",
+        "Demo_Board.example.fysa",
+        "Demo_Board.kicad_pcb",
+        "Demo_Board.kicad_pro",
+        "README.md",
+    },
+    "First_Link": {"README.md", "First_Link.whatif", "First_Link_33R.whatif"},
+    "IBIS_Link": {"README.md", "Example_Buffers.ibs", "IBIS_Link.whatif"},
+    "LVDS_Link": {"README.md", "LVDS_Link.whatif"},
+}
+EXAMPLES = {"fyta": FYTA_EXAMPLES, "fypa": FYPA_EXAMPLES, "fysa": FYSA_EXAMPLES}
 SECTIONS = ("tutorials", "guide", "verification")
 
 

@@ -1,0 +1,57 @@
+On a routed design, FYSA takes the line from the copper and stackup. You tell it which pins drive, which pins receive, and how strong each driver is. This tutorial uses the SPI signals of a four-layer KiCad board.
+
+## Open the demo board
+
+1. On the FYSA start page, choose **Try an example board… > Demo board**. If using the downloaded ZIP, extract it, choose **Open Design…** and select **Demo_Board.kicad_pcb**.
+2. On **Board**, click the end of the **SPI_MOSI** trace at U1. You can also type the name in **Signals** and select it there.
+
+## Check the driver and receiver pins
+
+Look at **Selection** in the side panel. It shows the net, then the selected pin. U1.2 should read **driver**. Purple triangles mark drivers on the board and yellow triangles mark receivers.
+
+![SPI_MOSI is selected. The buttons under the pin set it as a driver or a receiver.](board-pin.png "0.4 71.0 19.7 14.2")
+
+On your own design, select a pin and click **Driver** or **Receiver** to change it.
+
+## Check the driver strength
+
+Open **Simulation > Models**. **Parts** gives U1 an edge of **0.4 ns**. **Pin overrides** gives U1.2 an output resistance of **18 Ω**. You can assign an IBIS file to a part here instead.
+
+![Parts sets the model or edge time of a whole part. Pin overrides changes a single pin.](board-models.png "2.1 20.9 95.9 40.5,2.1 72.5 95.9 15.2")
+
+## Check the SPI signals
+
+Open **SI** and click **Check signal integrity**. Select **SPI_MOSI**. It should show an overshoot of **21.2%** and a suggested series resistor of **30 Ω**.
+
+![The rising edge is on the left and the eye at the clock rate is on the right. The dashed trace includes the suggested resistor.](board-si.png "0.4 11.2 10.0 3.7")
+
+This eye repeats at the clock rate set for the net. To choose a PRBS or your own bit pattern, send the signal to What-if.
+
+## Send the signal to What-if
+
+1. Return to **Board** and select **SPI_MOSI**.
+2. Choose **Signals > Send to What-if…** (**Ctrl+Shift+W**). Answer **No** when asked to bring the coupled signals.
+3. Check the new window. The driver has the 18 Ω and 400 ps from the board. The trace is now one line of **48.5 Ω** and **184 ps**.
+
+![The routed signal is now a circuit that you can edit. The board design does not change.](routed-link.png)
+
+In **Table**, the overshoot is **1106.7 mV**. This is larger than on **SI**, because **SI** limits it with an estimated clamp diode. The ideal What-if receiver has no clamp.
+
+## Add a series resistor
+
+1. Select the wire next to U1_2 and press **Delete**.
+2. Add a **Resistor**, set it to **33 Ω** and connect it between U1_2 and the line.
+
+![The routed signal is on the left and the version with 33 Ω is on the right.](routed-wave.png "compare|routed-33r.png|As routed|33 Ω|50")
+
+The demo board already has a 33 Ω resistor on **SPI_SCK**. Send that net to What-if to compare the two.
+
+## Check your results
+
+| Signal | Overshoot | Flight time |
+| --- | ---: | ---: |
+| SPI_MOSI as routed | 1106.7 mV | 417 ps |
+| SPI_MOSI with 33 Ω | 0.8 mV | 339 ps |
+| SPI_SCK, 33 Ω on the board | 0.9 mV | 325 ps |
+
+You can now set a [PRBS or bit pattern](../../guide/stimulus/) and read an eye for the routed signal. Any change you decide to keep must also be made in your schematic and layout.

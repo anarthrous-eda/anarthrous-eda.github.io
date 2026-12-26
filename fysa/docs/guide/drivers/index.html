@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en-GB" style="--accent:#365D8D;--accent-hi:#90afd5;--bright:#fca636;--r1:#8f0da4;--r2:#e16462;--r3:#fca636;--r4:#f0f921;--ramp:linear-gradient(90deg,#8f0da4,#e16462,#fca636,#f0f921);--ramp-text:linear-gradient(90deg,#e16462,#fca636,#f0f921);">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drivers · FYSA documentation</title>
+<meta name="description" content="Describe a single-ended or differential transmitter by its levels, resistance and edges.">
+<link rel="icon" href="../../../../assets/sa-icon.svg" type="image/svg+xml">
+
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-color', dark ? 'dark' : 'light');
+  })();
+</script>
+<style>/* before / after */
+.ba{position:relative;overflow:hidden;user-select:none;line-height:0;border-radius:inherit}
+.ba>img,.ba-before img{display:block;width:100%;height:auto}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-before img{width:100%;height:100%}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}
+.ba-handle span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.ba-handle span::before{content:"\2039\00a0\203A";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 20px/1 system-ui;color:#111}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-tag{position:absolute;bottom:14px;font:600 12px/1 Inter,"Segoe UI",system-ui;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px}
+
+html[data-color="dark"]{--paper:#2a2b2f;--card:#323438;--ink:#ecebe6;--muted:#adaaa3;--line:#45474d;--tx-accent:var(--accent-hi);--hl:color-mix(in srgb,var(--accent-hi) 30%,transparent)}
+html[data-color="dark"] .pill{background:#3c3e43;color:#c6c3bb}
+html[data-color="dark"] .pill.released{background:#33473a;color:#a6dcb2}
+html[data-color="dark"] .pill.pre{background:#4a3d30;color:#f3c18a}
+html[data-color="dark"] .pill.early{background:#333e57;color:#bccafc}
+a.pill.version{text-decoration:none;font-variant-numeric:tabular-nums}
+a.pill.version:hover{color:var(--ink)}
+.pill.version[hidden]{display:none}
+.spec dd.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html[data-color="dark"] .fig .img,html[data-color="dark"] .feat .vis,html[data-color="dark"] .compare .vis{background:#1f2023}
+html[data-color="dark"] .vfig{background:#1f2023;border-color:var(--line)}
+html[data-color="dark"] .vfig img{filter:invert(.88) hue-rotate(180deg) saturate(1.3)}
+html[data-color="dark"] .btn.ghost{border-color:#6a6c72}
+html[data-color="dark"] .code{background:#1c1d20;border-color:var(--line)}
+html[data-color="dark"] table.v th{border-bottom-color:#73757b}
+html[data-color="dark"] .nav{background:rgba(42,43,47,.94);backdrop-filter:blur(10px)}
+html[data-color="dark"] .cta .btn{color:#121418}
+html[data-color="dark"] .cta .btn.ghost{color:#fff}
+html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display:none!important}
+.theme-toggle{width:38px;height:38px;flex:none;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.theme-toggle:hover{color:var(--ink);border-color:var(--ink)}
+.theme-toggle:focus-visible{outline:2px solid var(--tx-accent);outline-offset:2px}
+.theme-toggle svg{width:18px;height:18px}
+</style>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css">
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"></div><div class="wrap mast">
+<div class="identity">
+<a href="../../../../" aria-label="Copperhead PCB Analysis Suite home"><img class="gem" src="../../../../assets/copperhead-gem.svg" alt=""></a>
+<a href="../../../" aria-label="FYSA overview">
+<img class="on-light" src="../../../../assets/fysa-wordmark.svg" alt="FYSA">
+<img class="on-dark" src="../../../../assets/fysa-wordmark-dark.svg" alt="FYSA"></a></div>
+<a href="../../" class="brand">Documentation</a>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/">Tutorials</a><a href="../../guide/" aria-current="page">User guide</a></nav>
+<button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg><span>Search</span>
+<kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
+<main id="main" class="wrap"><div class="reader">
+<nav class="side" aria-label="User guide"><span class="category">Set up a link</span><a href="../../guide/set-up-a-link/">Draw a link</a><a aria-current="page" href="../../guide/drivers/">Drivers</a><a href="../../guide/receivers/">Receivers and termination</a><a href="../../guide/ibis-models/">IBIS models</a><a href="../../guide/stimulus/">Patterns and bit rates</a><a href="../../guide/board-signals/">Drivers and receivers on a board</a><span class="category">Run and read results</span><a href="../../guide/run/">Engines, corners and sweeps</a><a href="../../guide/waveforms/">Waveforms and reflections</a><a href="../../guide/eye-diagrams/">Eye diagrams and margins</a><a href="../../guide/troubleshooting/">Troubleshooting</a></nav>
+<article class="guide"><a class="back" href="../../guide/">← User guide</a>
+<h1>Drivers</h1><p class="summary">Describe a single-ended or differential transmitter by its levels, resistance and edges.</p><div class="lesson"><a class="worked" href="../../tutorials/differential-eye/"><span>Tutorial</span> Read a differential eye</a><a class="download" href="../../../../assets/docs/fysa/examples/LVDS_Link.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download LVDS link <small>ZIP</small></a></div>
+<details class="mobile-toc"><summary>On this page</summary><a href="#add-a-driver">Add a driver</a><a href="#describe-a-single-ended-driver">Describe a single-ended driver</a><a href="#describe-a-differential-driver">Describe a differential driver</a><a href="#choose-what-the-driver-sends">Choose what the driver sends</a><a href="#know-the-limits-of-an-ideal-driver">Know the limits of an ideal driver</a></details>
+<div class="prose"><p>A driver is the transmitting end of a link. It can be an ideal source that you describe with a few numbers, or an <a href="../ibis-models/">IBIS model</a> of a real part.</p>
+<h2 id="add-a-driver">Add a driver</h2>
+<p>Double-click <strong>Driver</strong> in <strong>Blocks</strong> and connect its pin to the line. Select it and choose <strong>ideal</strong> or <strong>ibis</strong> for <strong>Model</strong> in the <strong>Inspector</strong>.</p>
+<h2 id="describe-a-single-ended-driver">Describe a single-ended driver</h2>
+<p>Leave <strong>Differential</strong> unticked and enter the values below.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th style="text-align:right">Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Low level</strong></td>
+<td style="text-align:right">0 V</td>
+<td>Output for a zero with no load</td>
+</tr>
+<tr>
+<td><strong>High level</strong></td>
+<td style="text-align:right">3.3 V</td>
+<td>Output for a one with no load</td>
+</tr>
+<tr>
+<td><strong>Output resistance (per leg)</strong></td>
+<td style="text-align:right">40 Ω</td>
+<td>Resistance between the source and the pin</td>
+</tr>
+<tr>
+<td><strong>Rise time 10-90 %</strong></td>
+<td style="text-align:right">500 ps</td>
+<td>Time from 10% to 90% of a rising edge</td>
+</tr>
+<tr>
+<td><strong>Fall time 10-90 %</strong></td>
+<td style="text-align:right">500 ps</td>
+<td>Time from 90% to 10% of a falling edge</td>
+</tr>
+</tbody>
+</table></div>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/driver-setup.png" aria-label="Enlarge image. The levels, resistance and edge times describe an ideal single-ended driver."><img loading="lazy" src="../../../../assets/docs/fysa/driver-setup.png" alt="The levels, resistance and edge times describe an ideal single-ended driver."><i style="left:78.2%;top:37.6%;width:20.3%;height:41.8%"></i></a><figcaption>The levels, resistance and edge times describe an ideal single-ended driver.</figcaption></figure>
+<p>A data sheet may give a 20–80% edge. For a straight ramp, multiply it by <strong>1.33</strong> to get the 10–90% time.</p>
+<p>If you only know the drive current, estimate the resistance. Divide the voltage lost in the output by that current. For example, a pin that falls 0.4 V below its supply at 12 mA has a resistance of about <strong>33 Ω</strong>.</p>
+<h2 id="describe-a-differential-driver">Describe a differential driver</h2>
+<p>Tick <strong>Differential</strong>. The two levels are replaced by a swing and a common mode.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th style="text-align:right">Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Open-circuit swing |Vp-Vn|</strong></td>
+<td style="text-align:right">0.7 V</td>
+<td>Difference between the legs with no load</td>
+</tr>
+<tr>
+<td><strong>Common mode</strong></td>
+<td style="text-align:right">1.2 V</td>
+<td>Average voltage of the two legs</td>
+</tr>
+<tr>
+<td><strong>Output resistance (per leg)</strong></td>
+<td style="text-align:right">40 Ω</td>
+<td>Resistance in each leg</td>
+</tr>
+<tr>
+<td><strong>Skew of N after P</strong></td>
+<td style="text-align:right">0 ps</td>
+<td>Delay of the negative leg</td>
+</tr>
+</tbody>
+</table></div>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/diff-ends.png" aria-label="Enlarge image. The driver is on the left. Its swing is quoted with no load, so the receiver sees a smaller value."><img loading="lazy" src="../../../../assets/docs/fysa/diff-ends.png" alt="The driver is on the left. Its swing is quoted with no load, so the receiver sees a smaller value."><i style="left:3.0%;top:37.4%;width:43.5%;height:17.4%"></i></a><figcaption>The driver is on the left. Its swing is quoted with no load, so the receiver sees a smaller value.</figcaption></figure>
+<p>A data sheet normally gives the swing into 100 Ω. Convert it to the open-circuit value with this formula, where R is the termination and Rout is the resistance of one leg.</p>
+<p><code>Open-circuit swing = loaded swing × (R + 2 × Rout) / R</code></p>
+<p>For a loaded swing of 0.35 V with 100 Ω and 40 Ω per leg, enter <strong>0.63 V</strong>.</p>
+<h2 id="choose-what-the-driver-sends">Choose what the driver sends</h2>
+<p>The <a href="../stimulus/">stimulus</a> belongs to the whole link. Each driver then has its own options.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Data</strong></td>
+<td><strong>main</strong> sends the stimulus. <strong>other</strong> sends an unrelated pattern. <strong>quiet low</strong> and <strong>quiet high</strong> hold the output</td>
+</tr>
+<tr>
+<td><strong>Invert pattern</strong></td>
+<td>Swaps ones and zeros</td>
+</tr>
+<tr>
+<td><strong>Start delay</strong></td>
+<td>Sends the pattern later</td>
+</tr>
+<tr>
+<td><strong>Driving</strong></td>
+<td>Untick to switch the output off</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use <strong>other</strong> for an aggressor and <strong>quiet low</strong> or <strong>quiet high</strong> for a victim when you study crosstalk.</p>
+<h2 id="know-the-limits-of-an-ideal-driver">Know the limits of an ideal driver</h2>
+<p>An ideal driver has straight edges and one fixed resistance. It does not include package parasitics, clamp diodes or current limits. Use an IBIS model when those affect your result.</p>
+</div>
+<a class="next" href="../../guide/receivers/">Receivers and termination <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#add-a-driver">Add a driver</a><a href="#describe-a-single-ended-driver">Describe a single-ended driver</a><a href="#describe-a-differential-driver">Describe a differential driver</a><a href="#choose-what-the-driver-sends">Choose what the driver sends</a><a href="#know-the-limits-of-an-ideal-driver">Know the limits of an ideal driver</a></nav>
+</div></main>
+<footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
+<span>FYSA · Early development</span>
+<a href="mailto:anarthrous@proton.me?subject=Early%20Access%20Request%20to%20FYSA&amp;body=GitHub%20username%3A%20">Request early access ↗</a></footer>
+<dialog aria-label="Search documentation">
+<div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg>
+<input type="search" id="query" aria-label="Search guides" placeholder="Search guides and tutorials" autofocus>
+<button id="close-search" aria-label="Close search">Esc</button></div>
+<div id="results"></div></dialog>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    var label = function () {
+      btn.setAttribute('aria-label', root.getAttribute('data-color') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+    label();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-color') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-color', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-color', e.matches ? 'dark' : 'light'); label(); }
+    });
+  })();
+</script><script>
+  /* Opened from disk (file://), a link to a folder shows a file listing rather
+     than the page: point such links at the folder's index.html. Online,
+     where the server does that itself, this does nothing. */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!/^([a-z]+:|#|\/\/)/i.test(h) && /\/$/.test(h)) a.setAttribute('href', h + 'index.html');
+    });
+  }
+</script>
+<script>
+document.querySelectorAll('.ba').forEach(function (ba) {
+  var r = ba.querySelector('input');
+  var set = function () { ba.style.setProperty('--pos', r.value + '%'); };
+  r.addEventListener('input', set); set();
+});
+document.querySelectorAll('[data-tabs]').forEach(function (root) {
+  var tabs = root.querySelectorAll('[role=tab]'), panels = root.querySelectorAll('[role=tabpanel]');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x, j) { x.setAttribute('aria-selected', i === j); panels[j].hidden = i !== j; });
+    });
+  });
+});
+</script>
+<script src="../../../../assets/docs/fysa/search.js"></script>
+<script src="../../../../assets/docs/docs.js"></script>
+</body></html>

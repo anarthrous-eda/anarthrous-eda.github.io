@@ -1,0 +1,127 @@
+version = "0.0"
+edition = "Early development"
+topic = "PCB signal analysis"
+plot_description = "Simulated signal at the receiver"
+caption = "LVDS link · 3.2 Gb/s · PRBS7"
+hero = "hero-eye.png"
+hero_alt = "Eye diagram of a differential link at 3.2 Gb/s, two bits wide, with the crossings at half and one and a half unit intervals."
+
+[[tutorials]]
+slug = "first-simulation"
+title = "Your first signal simulation"
+summary = "Draw a driver, a line and a receiver. Follow one edge along the line, read the reflections, then check an eye diagram with a PRBS pattern."
+level = "Beginner"
+minutes = 15
+board = "First link"
+image = "card-first.png"
+plot = "plot-first.png"
+plot_alt = "Voltage against time at the driver pin and the receiver after one rising edge. The receiver rises about one nanosecond later, reaches 5.2 V and rings about 3.3 V."
+plot_title = "First link · One edge"
+plot_note = "The receiver sees the edge about 1 ns after the driver sends it. It overshoots to 5.2 V because the driver does not match the line."
+download = "First_Link.zip"
+
+[[tutorials]]
+slug = "differential-eye"
+title = "Read a differential eye"
+summary = "Set up an LVDS pair, raise the bit rate, change the termination and sweep the line length until the eye fails."
+level = "Beginner"
+minutes = 15
+board = "LVDS link"
+image = "card-lvds.png"
+plot = "plot-lvds.png"
+plot_alt = "Eye diagram of the LVDS link at 3.2 Gb/s, with dashed lines at the receiver thresholds of plus and minus 0.1 V."
+plot_title = "LVDS link · 3.2 Gb/s"
+plot_note = "The dashed lines are the receiver’s ±0.1 V thresholds. The pattern must stay outside them at the sampling point."
+download = "LVDS_Link.zip"
+
+[[tutorials]]
+slug = "ibis-buffers"
+title = "Use IBIS models"
+summary = "Replace the ideal driver and receiver with IBIS buffers. Run three corners and compare the Live and Accurate engines."
+level = "Intermediate"
+minutes = 15
+board = "IBIS link"
+image = "card-ibis.png"
+plot = "plot-ibis.png"
+plot_alt = "Voltage at the receiver die against time for the typical, slow-weak and fast-strong corners. The fast-strong corner peaks highest, at about 2.5 V."
+plot_title = "IBIS link · Three corners"
+plot_note = "Each trace uses one corner of the same IBIS file. The fast-strong buffer switches soonest and overshoots furthest."
+download = "IBIS_Link.zip"
+
+[[tutorials]]
+slug = "routed-signal"
+title = "Simulate a routed signal"
+summary = "Open a board, set the driver and receiver pins, and send a routed SPI signal to What-if. Then try a series resistor."
+level = "Intermediate"
+minutes = 15
+board = "Demo board"
+image = "card-routed.png"
+plot = "plot-routed.png"
+plot_alt = "Voltage at the receiver pin of SPI_MOSI as routed and with a 33 ohm series resistor. The resistor removes the overshoot."
+plot_title = "Demo board · SPI_MOSI"
+plot_note = "The routed signal overshoots by 1.1 V. A 33 Ω resistor at the driver removes the overshoot and slows the edge."
+download = "Demo_Board.zip"
+
+[[guide]]
+chapter = "Set up a link"
+image = "card-first.png"
+slug = "set-up-a-link"
+title = "Draw a link"
+summary = "Start from a template or a blank sheet, place blocks, connect pins and describe the line."
+example = "first-simulation"
+
+[[guide]]
+slug = "drivers"
+title = "Drivers"
+summary = "Describe a single-ended or differential transmitter by its levels, resistance and edges."
+example = "differential-eye"
+
+[[guide]]
+slug = "receivers"
+title = "Receivers and termination"
+summary = "Set the input load, thresholds and termination that the results are judged against."
+example = "differential-eye"
+
+[[guide]]
+slug = "ibis-models"
+title = "IBIS models"
+summary = "Choose a buffer from an IBIS file, check what FYSA reads and see what it leaves out."
+example = "ibis-buffers"
+
+[[guide]]
+slug = "stimulus"
+title = "Patterns and bit rates"
+summary = "Send a step, a clock, a PRBS or your own bits, and give each driver its data."
+example = "first-simulation"
+
+[[guide]]
+slug = "board-signals"
+title = "Drivers and receivers on a board"
+summary = "Set pin roles and models on a routed design, then send a signal to What-if."
+example = "routed-signal"
+
+[[guide]]
+chapter = "Run and read results"
+image = "card-ringing.png"
+slug = "run"
+title = "Engines, corners and sweeps"
+summary = "Choose Live or Accurate, run the model corners and vary a value."
+example = "ibis-buffers"
+
+[[guide]]
+slug = "waveforms"
+title = "Waveforms and reflections"
+summary = "Choose probes, measure delay with two cursors and identify reflections."
+example = "first-simulation"
+
+[[guide]]
+slug = "eye-diagrams"
+title = "Eye diagrams and margins"
+summary = "Read the eye opening, the pass or fail result and each column of the table."
+example = "differential-eye"
+
+[[guide]]
+slug = "troubleshooting"
+title = "Troubleshooting"
+summary = "Resolve a missing eye, an unexpected flight time, a zero margin or an IBIS warning."
+example = "first-simulation"

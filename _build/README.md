@@ -230,3 +230,26 @@ with all eight fitted, then for Quasi-static with C2, C4, C6 and C8 omitted.
 The plotted target uses 5% ripple and a 0.5 A step up to 100 MHz.
 The single-capacitor plot is a separate series RLC estimate using C1's
 effective capacitance, 28 mΩ ESR and the package ESL with and without L1.
+
+### FYSA examples
+
+The figures and readings use FYSA 75c50b0 (early development, no release
+number) with the dark theme. Rebuild the four ZIPs from a FYSA checkout with
+`python _build/make_fysa_examples.py ../FYSA`. It takes the Demo Board, LICENSE
+and NOTICE from that checkout's HEAD and writes the What-if links itself. The
+buffers in `Example_Buffers.ibs` are made up for the tutorial.
+
+The first link uses a 3.3 V, 15 Ω, 500 ps driver, 150 mm of 50 Ω line at an
+effective Dk of 3.6 and a 3 pF receiver. Its step readings use the automatic
+window. Its eye uses PRBS7 at 500 Mb/s with 127 bits. The LVDS link is the
+supplied template, with loss of 0.008 dB/mm at 1 GHz. Its bit rate, termination
+and length trials start from 3.2 Gb/s, 100 Ω and 150 mm. The IBIS readings are
+the maximum at `U2.die` for a step. State the engine with each one.
+
+The routed readings send SPI_MOSI to What-if without its aggressors. SI limits
+overshoot with its receiver clamp estimate, so 21.2% there and 1106.7 mV in
+What-if describe the same net.
+
+Read flight time with a step. At 75c50b0, a data pattern gives a short reading
+when the line delay is longer than about one bit. The guide says so. Check both
+readings and remove that note if FYSA changes.

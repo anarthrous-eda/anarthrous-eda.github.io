@@ -192,6 +192,7 @@ TOOLS = {
         cta_h="Early access is open.",
         cta_p="Send your GitHub username to request access to the repository.",
         cta=("Request early access", ACCESS),
+        docs="docs/",
         cta2=("FYSA on GitHub", GH + "FYSA"),
         head_a="Signal integrity,", head_em="from trace to eye.", head_b="",
         lede=("FYSA traces noise to its source (crosstalk, the supply, the return path) and checks "

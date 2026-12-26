@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en-GB" style="--accent:#365D8D;--accent-hi:#90afd5;--bright:#fca636;--r1:#8f0da4;--r2:#e16462;--r3:#fca636;--r4:#f0f921;--ramp:linear-gradient(90deg,#8f0da4,#e16462,#fca636,#f0f921);--ramp-text:linear-gradient(90deg,#e16462,#fca636,#f0f921);">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read a differential eye · FYSA documentation</title>
+<meta name="description" content="Set up an LVDS pair, raise the bit rate, change the termination and sweep the line length until the eye fails.">
+<link rel="icon" href="../../../../assets/sa-icon.svg" type="image/svg+xml">
+
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-color', dark ? 'dark' : 'light');
+  })();
+</script>
+<style>/* before / after */
+.ba{position:relative;overflow:hidden;user-select:none;line-height:0;border-radius:inherit}
+.ba>img,.ba-before img{display:block;width:100%;height:auto}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-before img{width:100%;height:100%}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}
+.ba-handle span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.ba-handle span::before{content:"\2039\00a0\203A";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 20px/1 system-ui;color:#111}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-tag{position:absolute;bottom:14px;font:600 12px/1 Inter,"Segoe UI",system-ui;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px}
+
+html[data-color="dark"]{--paper:#2a2b2f;--card:#323438;--ink:#ecebe6;--muted:#adaaa3;--line:#45474d;--tx-accent:var(--accent-hi);--hl:color-mix(in srgb,var(--accent-hi) 30%,transparent)}
+html[data-color="dark"] .pill{background:#3c3e43;color:#c6c3bb}
+html[data-color="dark"] .pill.released{background:#33473a;color:#a6dcb2}
+html[data-color="dark"] .pill.pre{background:#4a3d30;color:#f3c18a}
+html[data-color="dark"] .pill.early{background:#333e57;color:#bccafc}
+a.pill.version{text-decoration:none;font-variant-numeric:tabular-nums}
+a.pill.version:hover{color:var(--ink)}
+.pill.version[hidden]{display:none}
+.spec dd.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html[data-color="dark"] .fig .img,html[data-color="dark"] .feat .vis,html[data-color="dark"] .compare .vis{background:#1f2023}
+html[data-color="dark"] .vfig{background:#1f2023;border-color:var(--line)}
+html[data-color="dark"] .vfig img{filter:invert(.88) hue-rotate(180deg) saturate(1.3)}
+html[data-color="dark"] .btn.ghost{border-color:#6a6c72}
+html[data-color="dark"] .code{background:#1c1d20;border-color:var(--line)}
+html[data-color="dark"] table.v th{border-bottom-color:#73757b}
+html[data-color="dark"] .nav{background:rgba(42,43,47,.94);backdrop-filter:blur(10px)}
+html[data-color="dark"] .cta .btn{color:#121418}
+html[data-color="dark"] .cta .btn.ghost{color:#fff}
+html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display:none!important}
+.theme-toggle{width:38px;height:38px;flex:none;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.theme-toggle:hover{color:var(--ink);border-color:var(--ink)}
+.theme-toggle:focus-visible{outline:2px solid var(--tx-accent);outline-offset:2px}
+.theme-toggle svg{width:18px;height:18px}
+</style>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css">
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"></div><div class="wrap mast">
+<div class="identity">
+<a href="../../../../" aria-label="Copperhead PCB Analysis Suite home"><img class="gem" src="../../../../assets/copperhead-gem.svg" alt=""></a>
+<a href="../../../" aria-label="FYSA overview">
+<img class="on-light" src="../../../../assets/fysa-wordmark.svg" alt="FYSA">
+<img class="on-dark" src="../../../../assets/fysa-wordmark-dark.svg" alt="FYSA"></a></div>
+<a href="../../" class="brand">Documentation</a>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/" aria-current="page">Tutorials</a><a href="../../guide/">User guide</a></nav>
+<button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg><span>Search</span>
+<kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
+<main id="main" class="wrap"><div class="reader">
+<nav class="side" aria-label="Tutorials"><a class="category" href="../../tutorials/">Tutorials</a><span class="level beginner">Beginner</span><a href="../../tutorials/first-simulation/">Your first signal simulation</a><a aria-current="page" href="../../tutorials/differential-eye/">Read a differential eye</a><span class="level intermediate">Intermediate</span><a href="../../tutorials/ibis-buffers/">Use IBIS models</a><a href="../../tutorials/routed-signal/">Simulate a routed signal</a></nav>
+<article class="tutorials"><a class="back" href="../../tutorials/">← Tutorials</a>
+<h1>Read a differential eye</h1><p class="summary">Set up an LVDS pair, raise the bit rate, change the termination and sweep the line length until the eye fails.</p><div class="lesson"><span class="meta"><span class="level beginner">Beginner</span><span>~15 min</span></span><a class="download" href="../../../../assets/docs/fysa/examples/LVDS_Link.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download LVDS link <small>ZIP</small></a></div><figure class="result">
+<a href="../../../../assets/docs/fysa/plot-lvds.png" class="zoom">
+<img src="../../../../assets/docs/fysa/plot-lvds.png" alt="Eye diagram of the LVDS link at 3.2 Gb/s, with dashed lines at the receiver thresholds of plus and minus 0.1 V."></a>
+<figcaption><b>LVDS link · 3.2 Gb/s</b>The dashed lines are the receiver’s ±0.1 V thresholds. The pattern must stay outside them at the sampling point.</figcaption></figure>
+<details class="mobile-toc"><summary>On this page</summary><a href="#open-the-lvds-link">Open the LVDS link</a><a href="#check-the-transmitter-and-receiver">Check the transmitter and receiver</a><a href="#read-the-eye-at-800-mb-s">Read the eye at 800 Mb/s</a><a href="#raise-the-bit-rate">Raise the bit rate</a><a href="#remove-the-termination">Remove the termination</a><a href="#sweep-the-line-length">Sweep the line length</a><a href="#check-your-results">Check your results</a></details>
+<div class="prose"><p>LVDS sends each bit as the difference between two wires. This tutorial uses one LVDS link to show how bit rate, termination and length change the eye.</p>
+<h2 id="open-the-lvds-link">Open the LVDS link</h2>
+<ol>
+<li>On the FYSA start page, find <strong>What-if</strong> and choose <strong>New… &gt; LVDS point to point</strong>. If using the downloaded ZIP, choose <strong>Open…</strong> and select <strong>LVDS_Link.whatif</strong>.</li>
+<li>Save a working copy with <strong>Ctrl+Shift+S</strong>.</li>
+<li>Select <strong>TX</strong>. Check that <strong>Differential</strong> is ticked. One thick wire now carries both legs of the pair.</li>
+</ol>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/lvds-window.png" aria-label="Enlarge image. TX is selected. The thick wires each carry a pair, and the eye is already up to date."><img loading="lazy" src="../../../../assets/docs/fysa/lvds-window.png" alt="TX is selected. The thick wires each carry a pair, and the eye is already up to date."><i style="left:77.9%;top:30.6%;width:20.8%;height:17.7%"></i></a><figcaption>TX is selected. The thick wires each carry a pair, and the eye is already up to date.</figcaption></figure>
+<h2 id="check-the-transmitter-and-receiver">Check the transmitter and receiver</h2>
+<p>The open-circuit swing is the voltage between the two legs with nothing connected. The 100 Ω termination loads the driver, so the receiver sees less. With 40 Ω in each leg, the level is 0.7 × 100 / (100 + 80), or <strong>0.39 V</strong>.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/diff-ends.png" aria-label="Enlarge image. The driver is on the left. The receiver is on the right, with 100 Ω across the pair and a threshold of 0.1 V."><img loading="lazy" src="../../../../assets/docs/fysa/diff-ends.png" alt="The driver is on the left. The receiver is on the right, with 100 Ω across the pair and a threshold of 0.1 V."><i style="left:3.0%;top:37.4%;width:43.5%;height:17.4%"></i><i style="left:51.5%;top:53.5%;width:47.0%;height:18.0%"></i></a><figcaption>The driver is on the left. The receiver is on the right, with 100 Ω across the pair and a threshold of 0.1 V.</figcaption></figure>
+<p>The receiver needs a difference above <strong>+0.1 V</strong> for a one and below <strong>−0.1 V</strong> for a zero.</p>
+<h2 id="read-the-eye-at-800-mb-s">Read the eye at 800 Mb/s</h2>
+<p>Open <strong>Results &gt; Eye</strong>. The stimulus is a PRBS7 pattern at <strong>800 Mb/s</strong>. Find <strong>Height</strong> and <strong>Width</strong> above the plot. They should read about <strong>0.737 V</strong> and <strong>0.995 UI</strong>.</p>
+<p>Open <strong>Table</strong> and find <strong>Worst margin</strong>. It should be <strong>268.4 mV</strong>. This is the smallest distance from the signal to a threshold at the sampling point.</p>
+<h2 id="raise-the-bit-rate">Raise the bit rate</h2>
+<ol>
+<li>Click the stimulus button in the toolbar and set <strong>Bit rate</strong> to <strong>3200 Mb/s</strong>.</li>
+<li>Return to <strong>Schematic</strong> and look at the eye again.</li>
+</ol>
+<figure><div class="comparison"><div class="ba" style="--pos:50%">
+  <img src="../../../../assets/docs/fysa/lvds-eye-3200.png" alt="3.2 Gb/s" draggable="false">
+  <div class="ba-before"><img src="../../../../assets/docs/fysa/lvds-eye-800.png" alt="800 Mb/s" draggable="false"></div>
+  <span class="ba-tag l">800 Mb/s</span><span class="ba-tag r">3.2 Gb/s</span>
+  <div class="ba-handle" aria-hidden="true"><span></span></div>
+  <input type="range" min="0" max="100" value="50" aria-label="Compare 800 Mb/s and 3.2 Gb/s">
+</div></div><figcaption>The 800 Mb/s eye is on the left and the 3.2 Gb/s eye is on the right. Shorter bits leave less time to settle.</figcaption></figure>
+<p>The height falls to <strong>424 mV</strong> and the margin to <strong>108.9 mV</strong>. The 250 ps edges now fill most of a 312.5 ps bit.</p>
+<h2 id="remove-the-termination">Remove the termination</h2>
+<ol>
+<li>Select <strong>RX</strong>. Make a note of <strong>On-die termination across the pair</strong>, then set it to <strong>0</strong>. This leaves the pair open.</li>
+<li>Compare the eye with the previous one.</li>
+</ol>
+<figure><div class="comparison"><div class="ba" style="--pos:50%">
+  <img src="../../../../assets/docs/fysa/lvds-eye-open.png" alt="Open" draggable="false">
+  <div class="ba-before"><img src="../../../../assets/docs/fysa/lvds-eye-3200.png" alt="100 Ω" draggable="false"></div>
+  <span class="ba-tag l">100 Ω</span><span class="ba-tag r">Open</span>
+  <div class="ba-handle" aria-hidden="true"><span></span></div>
+  <input type="range" min="0" max="100" value="50" aria-label="Compare 100 Ω and Open">
+</div></div><figcaption>The terminated pair is on the left and the open pair is on the right. The open pair is taller but its crossings spread.</figcaption></figure>
+<p>The eye is taller at <strong>562 mV</strong>, because nothing loads the driver. It is also narrower, at <strong>0.73 UI</strong> instead of 0.86 UI. Reflections move the crossings, which leaves less time to sample each bit. Put the termination back to <strong>100 Ω</strong>.</p>
+<h2 id="sweep-the-line-length">Sweep the line length</h2>
+<ol>
+<li>Select <strong>T1</strong> and click <strong>⇄</strong> beside <strong>Length</strong>.</li>
+<li>Enter <code>150, 300, 600</code> for <strong>Values</strong> and click <strong>OK</strong>.</li>
+<li>Open <strong>Table</strong>. There is one row for each length.</li>
+</ol>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/sweep-dialog.png" aria-label="Enlarge image. Each value in the list becomes one run. The parameter name starts with the block, T1."><img loading="lazy" src="../../../../assets/docs/fysa/sweep-dialog.png" alt="Each value in the list becomes one run. The parameter name starts with the block, T1."></a><figcaption>Each value in the list becomes one run. The parameter name starts with the block, T1.</figcaption></figure><figure><a class="zoom" href="../../../../assets/docs/fysa/sweep-table.png" aria-label="Enlarge image. The 600 mm run fails. Select a row to show that run on the plots."><img loading="lazy" src="../../../../assets/docs/fysa/sweep-table.png" alt="The 600 mm run fails. Select a row to show that run on the plots."></a><figcaption>The 600 mm run fails. Select a row to show that run on the plots.</figcaption></figure>
+<p>Open <strong>Eye</strong> and use <strong>Run</strong> to switch between the lengths. The line’s loss grows with length and removes more of the fast edges than of the steady levels.</p>
+<figure><div class="comparison"><div class="ba" style="--pos:50%">
+  <img src="../../../../assets/docs/fysa/lvds-eye-600.png" alt="600 mm" draggable="false">
+  <div class="ba-before"><img src="../../../../assets/docs/fysa/lvds-eye-3200.png" alt="150 mm" draggable="false"></div>
+  <span class="ba-tag l">150 mm</span><span class="ba-tag r">600 mm</span>
+  <div class="ba-handle" aria-hidden="true"><span></span></div>
+  <input type="range" min="0" max="100" value="50" aria-label="Compare 150 mm and 600 mm">
+</div></div><figcaption>The 150 mm line is on the left and the 600 mm line is on the right.</figcaption></figure>
+<h2 id="check-your-results">Check your results</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Setup</th>
+<th style="text-align:right">Eye height</th>
+<th style="text-align:right">Eye width</th>
+<th style="text-align:right">Worst margin</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>800 Mb/s, 150 mm</td>
+<td style="text-align:right">737 mV</td>
+<td style="text-align:right">0.995 UI</td>
+<td style="text-align:right">268.4 mV</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>3.2 Gb/s, 150 mm</td>
+<td style="text-align:right">424 mV</td>
+<td style="text-align:right">0.86 UI</td>
+<td style="text-align:right">108.9 mV</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>3.2 Gb/s, 150 mm, no termination</td>
+<td style="text-align:right">562 mV</td>
+<td style="text-align:right">0.73 UI</td>
+<td style="text-align:right">165.1 mV</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>3.2 Gb/s, 300 mm</td>
+<td style="text-align:right">303 mV</td>
+<td style="text-align:right">0.80 UI</td>
+<td style="text-align:right">48.1 mV</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>3.2 Gb/s, 600 mm</td>
+<td style="text-align:right">124 mV</td>
+<td style="text-align:right">0.63 UI</td>
+<td style="text-align:right">−39.2 mV</td>
+<td>FAIL</td>
+</tr>
+</tbody>
+</table></div>
+<p>The open pair passes on margin, although its width is worse. Check the height, width and margin together. FYSA’s result here covers the thresholds. It does not check an interface standard’s eye mask.</p>
+<p>Next, <a href="../ibis-buffers/">replace the ideal ends with IBIS models</a> or read more about <a href="../../guide/eye-diagrams/">eye diagrams and margins</a>.</p>
+</div>
+<a class="next" href="../../tutorials/ibis-buffers/">Use IBIS models <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#open-the-lvds-link">Open the LVDS link</a><a href="#check-the-transmitter-and-receiver">Check the transmitter and receiver</a><a href="#read-the-eye-at-800-mb-s">Read the eye at 800 Mb/s</a><a href="#raise-the-bit-rate">Raise the bit rate</a><a href="#remove-the-termination">Remove the termination</a><a href="#sweep-the-line-length">Sweep the line length</a><a href="#check-your-results">Check your results</a></nav>
+</div></main>
+<footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
+<span>FYSA · Early development</span>
+<a href="mailto:anarthrous@proton.me?subject=Early%20Access%20Request%20to%20FYSA&amp;body=GitHub%20username%3A%20">Request early access ↗</a></footer>
+<dialog aria-label="Search documentation">
+<div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg>
+<input type="search" id="query" aria-label="Search guides" placeholder="Search guides and tutorials" autofocus>
+<button id="close-search" aria-label="Close search">Esc</button></div>
+<div id="results"></div></dialog>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    var label = function () {
+      btn.setAttribute('aria-label', root.getAttribute('data-color') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+    label();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-color') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-color', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-color', e.matches ? 'dark' : 'light'); label(); }
+    });
+  })();
+</script><script>
+  /* Opened from disk (file://), a link to a folder shows a file listing rather
+     than the page: point such links at the folder's index.html. Online,
+     where the server does that itself, this does nothing. */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!/^([a-z]+:|#|\/\/)/i.test(h) && /\/$/.test(h)) a.setAttribute('href', h + 'index.html');
+    });
+  }
+</script>
+<script>
+document.querySelectorAll('.ba').forEach(function (ba) {
+  var r = ba.querySelector('input');
+  var set = function () { ba.style.setProperty('--pos', r.value + '%'); };
+  r.addEventListener('input', set); set();
+});
+document.querySelectorAll('[data-tabs]').forEach(function (root) {
+  var tabs = root.querySelectorAll('[role=tab]'), panels = root.querySelectorAll('[role=tabpanel]');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x, j) { x.setAttribute('aria-selected', i === j); panels[j].hidden = i !== j; });
+    });
+  });
+});
+</script>
+<script src="../../../../assets/docs/fysa/search.js"></script>
+<script src="../../../../assets/docs/docs.js"></script>
+</body></html>
