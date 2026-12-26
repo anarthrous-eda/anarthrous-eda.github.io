@@ -1,0 +1,42 @@
+**Board mode** analyses the copper of a finished or part-routed design. FYSA reads the traces, vias and stackup, so you do not draw the line. To test a link before there is a board, use [What-if mode](../set-up-a-link/).
+
+## Compare Board mode with What-if mode
+
+| Task | Board mode | What-if mode |
+| --- | --- | --- |
+| Source of the line | Routing and stackup of your design | Values or a cross-section that you enter |
+| Signals in one run | Every tagged signal and pair | One link |
+| Ideal driver | Swing, resistance and edge | Levels or swing, common mode, resistance, rise and fall |
+| IBIS model | Linear version of the buffer | Linear (**Live**) or full tables (**Accurate**) |
+| Pattern | PRBS7 at the clock rate on **SI**. PRBS7 to 15 on **Channels** | Step, clock, PRBS or your own bits |
+| Corners and value sweeps | Send the signal to What-if | In the toolbar |
+| How to run | **Run**, when you are ready | After each edit, or **F5** |
+
+## Open the design
+
+1. On the FYSA start page, find **Board** and click **Open Design…**. You can also choose **File > Open Design** (**Ctrl+O**).
+2. Select an Altium `.PrjPcb` or `.PcbDoc`, a KiCad `.kicad_pcb` or an Allegro `.brd`.
+
+To practise, click **Try an example board…** and choose **Demo board**. Its signals, pins and part data are already set.
+
+FYSA does not change the design. It saves your setup in a `.fysa` file beside it.
+
+## Clear the Checklist
+
+Open **Checklist**. It lists what the design does not say and the default that FYSA uses instead.
+
+![The tiles show which analyses are ready. Each row names the missing value and the tab where you set it.](board-checklist.png "0.4 13.6 41 9.2,0.4 24.2 98.8 7.9")
+
+Work through the **high** and **medium** items first. Click **Open** on a row to go to the right tab. **Dismiss** an item when you accept its default.
+
+## Tag the signals
+
+A fast signal that can disturb others is an **aggressor**. A sensitive signal is a **victim**. The **SI** tab checks the aggressors, so tag every fast single-ended signal that you want to check.
+
+1. On **Board**, click a trace. Hold **Ctrl** to select several.
+2. Press **A** for an aggressor or **V** for a victim. The buttons under **Selection** do the same.
+3. For a large design, use **Simulation > Signals** to tag by net class or by a name pattern such as `SCLK*`.
+
+Differential pairs do not need a tag for **Channels**. FYSA finds them from the design.
+
+Next, [set the drivers and receivers](../board-signals/).

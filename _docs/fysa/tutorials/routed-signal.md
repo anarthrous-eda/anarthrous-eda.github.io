@@ -1,4 +1,4 @@
-On a routed design, FYSA takes the line from the copper and stackup. You tell it which pins drive, which pins receive, and how strong each driver is. This tutorial uses the SPI signals of a four-layer KiCad board.
+This tutorial starts in **Board mode**. On a routed design, FYSA takes the line from the copper and stackup. You tell it which pins drive, which pins receive, and how strong each driver is. The example uses the SPI signals of a four-layer KiCad board.
 
 ## Open the demo board
 
@@ -25,9 +25,11 @@ Open **SI** and click **Check signal integrity**. Select **SPI_MOSI**. It should
 
 ![The rising edge is on the left and the eye at the clock rate is on the right. The dashed trace includes the suggested resistor.](board-si.png "0.4 11.2 10.0 3.7")
 
-This eye repeats at the clock rate set for the net. To choose a PRBS or your own bit pattern, send the signal to What-if.
+This eye uses a PRBS7 pattern at the clock rate set for the board. To choose another pattern or bit rate for this net alone, send it to What-if.
 
 ## Send the signal to What-if
+
+The rest of this tutorial uses **What-if mode**.
 
 1. Return to **Board** and select **SPI_MOSI**.
 2. Choose **Signals > Send to What-if…** (**Ctrl+Shift+W**). Answer **No** when asked to bring the coupled signals.

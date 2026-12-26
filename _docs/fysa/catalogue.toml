@@ -10,6 +10,7 @@ hero_alt = "Eye diagram of a differential link at 3.2 Gb/s, two bits wide, with 
 slug = "first-simulation"
 title = "Your first signal simulation"
 summary = "Draw a driver, a line and a receiver. Follow one edge along the line, read the reflections, then check an eye diagram with a PRBS pattern."
+mode = "What-if mode"
 level = "Beginner"
 minutes = 15
 board = "First link"
@@ -24,6 +25,7 @@ download = "First_Link.zip"
 slug = "differential-eye"
 title = "Read a differential eye"
 summary = "Set up an LVDS pair, raise the bit rate, change the termination and sweep the line length until the eye fails."
+mode = "What-if mode"
 level = "Beginner"
 minutes = 15
 board = "LVDS link"
@@ -38,6 +40,7 @@ download = "LVDS_Link.zip"
 slug = "ibis-buffers"
 title = "Use IBIS models"
 summary = "Replace the ideal driver and receiver with IBIS buffers. Run three corners and compare the Live and Accurate engines."
+mode = "What-if mode"
 level = "Intermediate"
 minutes = 15
 board = "IBIS link"
@@ -51,8 +54,9 @@ download = "IBIS_Link.zip"
 [[tutorials]]
 slug = "routed-signal"
 title = "Simulate a routed signal"
-summary = "Open a board, set the driver and receiver pins, and send a routed SPI signal to What-if. Then try a series resistor."
-level = "Intermediate"
+summary = "Check the pins of a routed SPI signal and read its edge on the board’s SI tab. Then send it to What-if and try a series resistor."
+mode = "Board mode"
+level = "Advanced"
 minutes = 15
 board = "Demo board"
 image = "card-routed.png"
@@ -63,65 +67,97 @@ plot_note = "The routed signal overshoots by 1.1 V. A 33 Ω resistor at the driv
 download = "Demo_Board.zip"
 
 [[guide]]
-chapter = "Set up a link"
+chapter = "What-if mode"
 image = "card-first.png"
+mode = "What-if mode"
 slug = "set-up-a-link"
 title = "Draw a link"
 summary = "Start from a template or a blank sheet, place blocks, connect pins and describe the line."
 example = "first-simulation"
 
 [[guide]]
+mode = "What-if mode"
 slug = "drivers"
 title = "Drivers"
 summary = "Describe a single-ended or differential transmitter by its levels, resistance and edges."
 example = "differential-eye"
 
 [[guide]]
+mode = "What-if mode"
 slug = "receivers"
 title = "Receivers and termination"
 summary = "Set the input load, thresholds and termination that the results are judged against."
 example = "differential-eye"
 
 [[guide]]
+mode = "What-if mode"
 slug = "ibis-models"
 title = "IBIS models"
 summary = "Choose a buffer from an IBIS file, check what FYSA reads and see what it leaves out."
 example = "ibis-buffers"
 
 [[guide]]
+mode = "What-if mode"
 slug = "stimulus"
 title = "Patterns and bit rates"
 summary = "Send a step, a clock, a PRBS or your own bits, and give each driver its data."
 example = "first-simulation"
 
 [[guide]]
-slug = "board-signals"
-title = "Drivers and receivers on a board"
-summary = "Set pin roles and models on a routed design, then send a signal to What-if."
-example = "routed-signal"
-
-[[guide]]
-chapter = "Run and read results"
-image = "card-ringing.png"
+mode = "What-if mode"
 slug = "run"
 title = "Engines, corners and sweeps"
 summary = "Choose Live or Accurate, run the model corners and vary a value."
 example = "ibis-buffers"
 
 [[guide]]
+mode = "What-if mode"
 slug = "waveforms"
 title = "Waveforms and reflections"
 summary = "Choose probes, measure delay with two cursors and identify reflections."
 example = "first-simulation"
 
 [[guide]]
+mode = "What-if mode"
 slug = "eye-diagrams"
 title = "Eye diagrams and margins"
 summary = "Read the eye opening, the pass or fail result and each column of the table."
 example = "differential-eye"
 
 [[guide]]
+mode = "What-if mode"
 slug = "troubleshooting"
-title = "Troubleshooting"
+title = "What-if troubleshooting"
 summary = "Resolve a missing eye, an unexpected flight time, a zero margin or an IBIS warning."
 example = "first-simulation"
+
+[[guide]]
+chapter = "Board mode"
+image = "card-ringing.png"
+mode = "Board mode"
+slug = "board-set-up"
+own_board = true
+title = "Open and prepare a board"
+summary = "Open a routed design, clear the Checklist and tag the signals to analyse."
+example = "routed-signal"
+
+[[guide]]
+mode = "Board mode"
+slug = "board-signals"
+title = "Set board drivers and receivers"
+summary = "Set the role of each pin and give each part an IBIS model or an edge time."
+example = "routed-signal"
+
+[[guide]]
+mode = "Board mode"
+slug = "board-run"
+title = "Run a board and read the results"
+summary = "Run every analysis, then read edges, reflections and eye diagrams on SI and Channels."
+example = "routed-signal"
+
+[[guide]]
+mode = "Board mode"
+slug = "board-to-whatif"
+title = "Send a board signal to What-if"
+summary = "Copy one routed signal into What-if to choose a pattern, use corners and test a change."
+example = "routed-signal"

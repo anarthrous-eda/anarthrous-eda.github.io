@@ -1,4 +1,4 @@
-LVDS sends each bit as the difference between two wires. This tutorial uses one LVDS link to show how bit rate, termination and length change the eye.
+This tutorial uses **What-if mode**, so you do not need a board. LVDS sends each bit as the difference between two wires. One LVDS link shows how bit rate, termination and length change the eye.
 
 ## Open the LVDS link
 

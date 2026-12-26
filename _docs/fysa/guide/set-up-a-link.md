@@ -1,4 +1,4 @@
-A link is a circuit of blocks joined by wires. In **What-if** mode you draw it directly, so you can test an idea before there is a board.
+In **What-if mode** you draw a link as blocks joined by wires, so you can test an idea before there is a board. To analyse a design that is already routed, use [Board mode](../board-set-up/).
 
 ## Start a new link
 

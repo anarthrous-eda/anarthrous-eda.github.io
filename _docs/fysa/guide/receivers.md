@@ -1,4 +1,4 @@
-A receiver loads the line and sets the voltages that the results are judged against. Enter thresholds from the data sheet before you rely on a pass or fail.
+In **What-if mode**, a receiver is a block that loads the line and sets the voltages that the results are judged against. Enter thresholds from the data sheet before you rely on a pass or fail. For a pin on a routed design, see [Set board drivers and receivers](../board-signals/).
 
 ## Add a receiver
 

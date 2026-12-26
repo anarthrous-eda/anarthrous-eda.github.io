@@ -114,9 +114,10 @@ def download(page: dict, media: str) -> str:
 
 
 def meta(page: dict) -> str:
+    mode = f"<span>{escape(page['mode'])}</span>" if page.get("mode") else ""
     return (
         f'<span class="meta"><span class="level {page["level"].lower()}">'
-        f"{page['level']}</span><span>~{page['minutes']} min</span></span>"
+        f"{page['level']}</span>{mode}<span>~{page['minutes']} min</span></span>"
     )
 
 
@@ -178,12 +179,13 @@ def overview(data: dict, media: str) -> str:
     for lesson in lessons:
         first.setdefault(lesson["level"], lesson)
     featured = list(first.values())[:3]
+    own = next((g for g in data["guide"] if g.get("own_board")), data["guide"][0])
     return f"""<div class="intro">
 <div class="intro-copy"><div class="eyebrow">{escape(data["topic"])}</div>
 <h1>{escape(lead["title"])}</h1>
 <p>{escape(lead["summary"])}</p>
 <div class="actions"><a class="primary" href="{lead["path"]}">Start tutorial {build.ARROW}</a>
-<a href="{data["guide"][0]["path"]}">Use your own board</a></div></div>
+<a href="{own["path"]}">Use your own board</a></div></div>
 <figure class="relief"><img src="{media}{data["hero"]}" alt="{escape(data["hero_alt"])}">
 <figcaption>{escape(data["caption"])}</figcaption></figure></div>
 <section class="band"><div class="heading"><h2>Tutorials</h2>
@@ -244,6 +246,10 @@ def topic(data: dict, page: dict, root: str, media: str) -> str:
             f'<div class="lesson"><a class="worked" href="{root}{example["path"]}">'
             f"<span>Tutorial</span> {escape(example['title'])}</a>{download(example, media)}</div>"
         )
+    # Say which mode a guide page covers, for a product with more than one.
+    mode = ""
+    if group == "guide" and page.get("mode"):
+        mode = f'<div class="eyebrow">{escape(page["mode"])}</div>'
     items = data[group]
     pos = items.index(page)
     more = items[pos + 1] if pos + 1 < len(items) else None
@@ -261,7 +267,7 @@ def topic(data: dict, page: dict, root: str, media: str) -> str:
     return f"""<div class="reader">
 <nav class="side" aria-label="{SECTIONS[group]}">{"".join(side)}</nav>
 <article class="{group}">{back}
-<h1>{escape(page["title"])}</h1><p class="summary">{escape(page["summary"])}</p>{info}
+{mode}<h1>{escape(page["title"])}</h1><p class="summary">{escape(page["summary"])}</p>{info}
 <details class="mobile-toc"><summary>On this page</summary>{toc}</details>
 <div class="prose">{page["body"]}</div>
 <a class="next" href="{href}">{next_label} {build.ARROW}</a></article>
@@ -362,14 +368,15 @@ def generate(source: Path) -> None:
                 figures if group == "verification" else None,
             )
             pages.append(entry)
+            label = entry["title"] + (f" ({entry['mode']})" if entry.get("mode") else "")
             entry.update(path=path, group=group, body=html, headings=headings)
             # Index each section so a match can open the relevant paragraph directly.
             parts = re.split(r'<h2 id="[^"]+">.*?</h2>', html)
             if len(parts) != len(headings) + 1:
                 raise ValueError(f"Unrecognised heading in {path}")
-            search.append([path, entry["title"], "", entry["summary"] + " " + plain(parts[0])])
+            search.append([path, label, "", entry["summary"] + " " + plain(parts[0])])
             for (anchor, heading), content in zip(headings, parts[1:], strict=True):
-                search.append([path + "#" + anchor, entry["title"], heading, plain(content)])
+                search.append([path + "#" + anchor, label, heading, plain(content)])
 
     static = ROOT / "assets" / "docs" / key
     write(

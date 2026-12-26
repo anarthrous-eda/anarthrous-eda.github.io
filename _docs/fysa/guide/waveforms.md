@@ -1,4 +1,4 @@
-The **Waveforms** tab shows voltage against time at any pin. Use a **step** stimulus to see one edge travel along the line and reflect.
+In **What-if mode**, the **Waveforms** tab shows voltage against time at any pin. Use a **step** stimulus to see one edge travel along the line and reflect. For a routed design, see [the edge plot on SI](../board-run/index.html#read-an-edge-and-its-reflections).
 
 ## Choose probes
 

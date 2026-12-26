@@ -57,6 +57,11 @@ until the next chapter starts. Set `example` to a tutorial slug to show its
 worked example and download together. Link a sample CSV from Markdown using
 the path relative to the generated page. The renderer marks it for download.
 
+For a product with more than one mode, set `mode` on each tutorial and guide
+entry. It appears above a guide title, on tutorial cards and in search
+results. Set `own_board = true` on the guide entry that “Use your own board”
+should open. Without it, the link opens the first guide topic.
+
 Begin the body with a paragraph or a level-two heading. The renderer adds
 the page title, navigation, downloads and section links. Use short, unique
 level-two headings. Refer to another topic with a relative folder link.

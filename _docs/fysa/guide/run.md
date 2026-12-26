@@ -1,4 +1,4 @@
-**Live** updates the results while you edit. **Accurate** runs when you ask and uses the full IBIS tables. You can run either engine at several corners and values.
+**What-if mode** has two engines. **Live** updates the results while you edit. **Accurate** runs when you ask and uses the full IBIS tables. You can run either engine at several corners and values. To run a routed design, see [Run a board and read the results](../board-run/).
 
 ## Choose an engine
 

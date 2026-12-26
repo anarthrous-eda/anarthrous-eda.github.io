@@ -1,4 +1,4 @@
-A driver is the transmitting end of a link. It can be an ideal source that you describe with a few numbers, or an [IBIS model](../ibis-models/) of a real part.
+In **What-if mode**, a driver is a block at the transmitting end of a link. It can be an ideal source that you describe with a few numbers, or an [IBIS model](../ibis-models/) of a real part. For a pin on a routed design, see [Set board drivers and receivers](../board-signals/).
 
 ## Add a driver
 

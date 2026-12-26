@@ -1,4 +1,4 @@
-An IBIS file describes the pins of a real part as tables of voltage, current and time. FYSA can use one for the driver, the receiver or both.
+This tutorial uses **What-if mode**. An IBIS file describes the pins of a real part as tables of voltage, current and time. FYSA can use one for the driver, the receiver or both.
 
 The supplied **Example_Buffers.ibs** contains made-up 1.8 V CMOS and LVDS buffers for practice. Use your part manufacturer’s file for a real design.
 

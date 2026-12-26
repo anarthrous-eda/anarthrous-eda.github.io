@@ -1,4 +1,4 @@
-Open **Messages** first. It lists missing connections, model warnings and the notes from each run.
+This page covers **What-if mode**. Open **Messages** first. It lists missing connections, model warnings and the notes from each run.
 
 ## The Eye tab is empty
 
