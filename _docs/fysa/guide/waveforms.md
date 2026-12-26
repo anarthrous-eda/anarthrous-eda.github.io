@@ -44,6 +44,4 @@ A pause at the driver lasts for one round trip. Divide it by two and by the dela
 | **Flight** | Time from the driver pin to the receiver’s middle threshold |
 | **Rise 20-80** | Rise time of the first edge at the receiver |
 
-Read **Flight** with the **step** stimulus. With a data pattern, a line longer than about one bit can match an edge with the wrong bit and show a time that is too short.
-
 **Flight** includes the time that the receiver’s edge takes to reach its threshold, so it is longer than the delay of the line alone.

@@ -140,7 +140,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <li>Leave <strong>Edge</strong> blank to use the edge from the IBIS file.</li>
 </ol>
 <p>A resistance or capacitance in <strong>Pin overrides</strong> replaces the IBIS model for that pin. Leave both blank to keep the model.</p>
-<p>Board mode uses a linear version of each buffer. For the full IBIS tables, <a href="../board-to-whatif/">send the signal to What-if</a> and use the <strong>Accurate</strong> engine.</p>
+<p>Board mode first uses a linear version of each buffer. To use the full IBIS tables, select the net on <strong>SI</strong> and click <a href="../board-run/index.html#use-the-full-ibis-tables"><strong>Run Accurate</strong></a>.</p>
 <h2 id="describe-a-driver-without-ibis">Describe a driver without IBIS</h2>
 <ol>
 <li>On <strong>Simulation &gt; Models</strong>, type the pin under <strong>Pin overrides</strong>, such as <code>U1.2</code>, and click <strong>Add pin</strong>.</li>

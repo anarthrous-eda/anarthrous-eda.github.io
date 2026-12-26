@@ -10,10 +10,6 @@ With **Accurate**, press **F5** after each edit. With **Live**, check that **Liv
 
 ![The stimulus button and the run status are on either side of Sweeps.](lvds-window.png "38 4.6 25 2.8")
 
-## The flight time is too short
-
-**Flight** can be wrong for a data pattern when the line delay is longer than about one bit. An LVDS link of 300 mm at 1.6 Gb/s reads **735 ps** with a PRBS and **1976 ps** with a step. Use the **step** stimulus and confirm the reading with the **A/B** cursors.
-
 ## A clean step has almost no margin
 
 This is expected. The **step** margin starts as the edge crosses the threshold, so it is close to zero for a signal without ringback. Choose **prbs** and read the margin again.

@@ -37,7 +37,7 @@ Leave a cell blank to use the next source of data. **PSRR**, **EMIRR**, **Regula
 
 A resistance or capacitance in **Pin overrides** replaces the IBIS model for that pin. Leave both blank to keep the model.
 
-Board mode uses a linear version of each buffer. For the full IBIS tables, [send the signal to What-if](../board-to-whatif/) and use the **Accurate** engine.
+Board mode first uses a linear version of each buffer. To use the full IBIS tables, select the net on **SI** and click [**Run Accurate**](../board-run/index.html#use-the-full-ibis-tables).
 
 ## Describe a driver without IBIS
 

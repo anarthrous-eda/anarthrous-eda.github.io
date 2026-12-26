@@ -25,6 +25,26 @@ If a net is missing, check that it is tagged as an aggressor. You can also type 
 
 FYSA estimates the clamp diodes of a receiver that has no model. This can limit the overshoot on **SI** to one diode drop above the supply.
 
+## Use the full IBIS tables
+
+The check above uses a linear version of each buffer, so that it can run many nets quickly. **Run Accurate** runs the nets you choose again with the full IBIS curves, clamps and switching waveforms. Use it for the final result on a net with IBIS models, and for any net that the first check flags.
+
+1. Click **Check signal integrity**.
+2. Select one or more nets in the table. Hold **Ctrl** or **Shift** to select several.
+3. Under the table, keep **Selected nets**, or choose **Flagged nets** to run every net that the first check flagged.
+4. Set **IBIS corner** to **Typical**, **Slow** or **Fast**. Use **Fast** to check overshoot.
+5. Click **Run Accurate**. Allow several seconds for each net.
+
+![Run Accurate is under the table. The Overshoot column keeps the linear result, and the Accurate columns are beside it.](board-accurate.png "7.4 50.1 24.9 4.0,30.0 30.1 8.2 9.3,45.2 30.1 22.4 9.3")
+
+Both edges appear on the left plot. The eye on the right is the Accurate one. The Accurate result decides whether the net is flagged. The first check always uses the typical corner, so a **Fast** or **Slow** result also includes the change of corner.
+
+In this example, SPI_MOSI has a strong IBIS driver. Its overshoot is **28.5%** in the first check and **35.2%** with the full tables at the fast corner.
+
+**Accurate overshoot** is the worse of the rising and falling edges. Point at an Accurate value to see what the run assumed.
+
+At least one pin on the net needs an [IBIS model](../board-signals/). Without one the result would not change, so FYSA skips the net and says so beside **Check signal integrity**. **Channels** and **Noise** always use linear buffers.
+
 ## Read an eye for a single-ended signal
 
 The right plot on **SI** is an eye with a PRBS7 pattern. Each bit lasts one clock cycle, so the default **50 MHz** clock gives 50 Mb/s. Set **Clock frequency** on **Simulation > Settings**. You cannot choose another pattern on this tab.

@@ -1,6 +1,6 @@
 This page starts in **Board mode** and finishes in **What-if mode**. FYSA copies one routed signal into a new What-if window. Your board and its results do not change.
 
-Use it when you need a choice of pattern, model corners, a sweep or the **Accurate** engine for a signal that is already routed.
+Use it when you need a choice of pattern, all the model corners together or a sweep for a signal that is already routed.
 
 ## Send the signal
 

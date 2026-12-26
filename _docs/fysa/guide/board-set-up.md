@@ -7,9 +7,9 @@
 | Source of the line | Routing and stackup of your design | Values or a cross-section that you enter |
 | Signals in one run | Every tagged signal and pair | One link |
 | Ideal driver | Swing, resistance and edge | Levels or swing, common mode, resistance, rise and fall |
-| IBIS model | Linear version of the buffer | Linear (**Live**) or full tables (**Accurate**) |
+| IBIS model | Linear version of the buffer, or full tables with **Run Accurate** on **SI** | Linear (**Live**) or full tables (**Accurate**) |
 | Pattern | PRBS7 at the clock rate on **SI**. PRBS7 to 15 on **Channels** | Step, clock, PRBS or your own bits |
-| Corners and value sweeps | Send the signal to What-if | In the toolbar |
+| Corners and value sweeps | One IBIS corner at a time with **Run Accurate**. Send the signal to What-if for sweeps | In the toolbar |
 | How to run | **Run**, when you are ready | After each edit, or **F5** |
 
 ## Open the design
