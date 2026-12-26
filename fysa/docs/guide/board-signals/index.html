@@ -72,7 +72,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <article class="guide"><a class="back" href="../../guide/">← User guide</a>
 <div class="eyebrow">Board mode</div><h1>Set board drivers and receivers</h1><p class="summary">Set the role of each pin and give each part an IBIS model or an edge time.</p><div class="lesson"><a class="worked" href="../../tutorials/routed-signal/"><span>Tutorial</span> Simulate a routed signal</a><a class="download" href="../../../../assets/docs/fysa/examples/Demo_Board.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
 <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download Demo board <small>ZIP</small></a></div>
-<details class="mobile-toc"><summary>On this page</summary><a href="#set-pin-roles">Set pin roles</a><a href="#use-an-ibis-model">Use an IBIS model</a><a href="#describe-a-driver-without-ibis">Describe a driver without IBIS</a></details>
+<details class="mobile-toc"><summary>On this page</summary><a href="#set-pin-roles">Set pin roles</a><a href="#open-the-models-page">Open the Models page</a><a href="#use-an-ibis-model">Use an IBIS model</a><a href="#describe-a-driver-without-ibis">Describe a driver without IBIS</a></details>
 <div class="prose"><p>In <strong>Board mode</strong>, a driver or receiver is a pin of a part on your design. You set the role of the pin and the electrical data of the part. To add a driver to a drawn link, see <a href="../drivers/">Drivers</a> in What-if mode.</p>
 <h2 id="set-pin-roles">Set pin roles</h2>
 <ol>
@@ -82,16 +82,73 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </ol>
 <figure><a class="zoom" href="../../../../assets/docs/fysa/board-pin.png" aria-label="Enlarge image. Selection shows the net, its routed length and the role of the selected pin."><img loading="lazy" src="../../../../assets/docs/fysa/board-pin.png" alt="Selection shows the net, its routed length and the role of the selected pin."><i style="left:0.4%;top:71.0%;width:19.7%;height:14.2%"></i></a><figcaption>Selection shows the net, its routed length and the role of the selected pin.</figcaption></figure>
 <p>Each net needs one driver and at least one receiver. For a bus that works in both directions, run it once with each end as the driver.</p>
+<h2 id="open-the-models-page">Open the Models page</h2>
+<p>Click the <strong>Simulation</strong> tab at the top of the window, then the <strong>Models</strong> page beside <strong>Signals</strong> and <strong>Settings</strong>. This page holds the electrical data for your parts and pins.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/board-models.png" aria-label="Enlarge image. Simulation is in the Setup group of tabs. Parts applies to every pin of a component. Pin overrides applies to one pin."><img loading="lazy" src="../../../../assets/docs/fysa/board-models.png" alt="Simulation is in the Setup group of tabs. Parts applies to every pin of a component. Pin overrides applies to one pin."><i style="left:23.4%;top:3.2%;width:7.2%;height:5.2%"></i><i style="left:10.3%;top:10.4%;width:5.0%;height:5.0%"></i><i style="left:2.1%;top:20.9%;width:95.9%;height:40.5%"></i><i style="left:2.1%;top:72.5%;width:95.9%;height:15.2%"></i></a><figcaption>Simulation is in the Setup group of tabs. Parts applies to every pin of a component. Pin overrides applies to one pin.</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Column</th>
+<th>Enter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Parts</strong></td>
+<td><strong>IBIS file</strong></td>
+<td>The manufacturer’s model for the part</td>
+</tr>
+<tr>
+<td><strong>Parts</strong></td>
+<td><strong>IBIS component</strong></td>
+<td>The name of the part inside that file</td>
+</tr>
+<tr>
+<td><strong>Parts</strong></td>
+<td><strong>Edge</strong></td>
+<td>The 10–90% edge of its outputs, in ns</td>
+</tr>
+<tr>
+<td><strong>Pin overrides</strong></td>
+<td><strong>R to ground</strong></td>
+<td>Output resistance of a driver, or load resistance of a receiver</td>
+</tr>
+<tr>
+<td><strong>Pin overrides</strong></td>
+<td><strong>C to ground</strong></td>
+<td>Capacitance at the pin, in pF</td>
+</tr>
+<tr>
+<td><strong>Pin overrides</strong></td>
+<td><strong>Role</strong></td>
+<td>What the pin does when you enter a resistance or capacitance</td>
+</tr>
+<tr>
+<td><strong>Pin overrides</strong></td>
+<td><strong>Edge</strong></td>
+<td>The 10–90% edge of this output, in ns</td>
+</tr>
+</tbody>
+</table></div>
+<p>Leave a cell blank to use the next source of data. <strong>PSRR</strong>, <strong>EMIRR</strong>, <strong>Regulator</strong> and <strong>Power distribution</strong> affect the <strong>Noise</strong> results. You do not need them for an edge or an eye.</p>
 <h2 id="use-an-ibis-model">Use an IBIS model</h2>
 <ol>
-<li>Open <strong>Simulation &gt; Models</strong>.</li>
-<li>In <strong>Parts</strong>, enter the designator and click <strong>Add part</strong>.</li>
-<li>Select the row and click <strong>IBIS file for selected…</strong>. Choose the manufacturer’s file, then check <strong>IBIS component</strong>.</li>
+<li>On <strong>Simulation &gt; Models</strong>, type the designator under <strong>Parts</strong>, such as <code>U1</code>, and click <strong>Add part</strong>.</li>
+<li>Select its row and click <strong>IBIS file for selected…</strong>. Choose the manufacturer’s file.</li>
+<li>Check <strong>IBIS component</strong>. Enter a name if the file contains more than one component. FYSA cannot use the file without it.</li>
+<li>Leave <strong>Edge</strong> blank to use the edge from the IBIS file.</li>
 </ol>
-<figure><a class="zoom" href="../../../../assets/docs/fysa/board-models.png" aria-label="Enlarge image. Parts applies to every pin of a component. Pin overrides applies to one pin."><img loading="lazy" src="../../../../assets/docs/fysa/board-models.png" alt="Parts applies to every pin of a component. Pin overrides applies to one pin."><i style="left:2.1%;top:20.9%;width:95.9%;height:40.5%"></i><i style="left:2.1%;top:72.5%;width:95.9%;height:15.2%"></i></a><figcaption>Parts applies to every pin of a component. Pin overrides applies to one pin.</figcaption></figure>
+<p>A resistance or capacitance in <strong>Pin overrides</strong> replaces the IBIS model for that pin. Leave both blank to keep the model.</p>
 <p>Board mode uses a linear version of each buffer. For the full IBIS tables, <a href="../board-to-whatif/">send the signal to What-if</a> and use the <strong>Accurate</strong> engine.</p>
 <h2 id="describe-a-driver-without-ibis">Describe a driver without IBIS</h2>
-<p>Set the values that you know. A pin value takes priority over its part, and a part takes priority over the settings for the whole board.</p>
+<ol>
+<li>On <strong>Simulation &gt; Models</strong>, type the pin under <strong>Pin overrides</strong>, such as <code>U1.2</code>, and click <strong>Add pin</strong>.</li>
+<li>Enter the output resistance in <strong>R to ground</strong>. Set <strong>Role</strong> to <strong>driver</strong>.</li>
+<li>Enter the edge time in <strong>Edge</strong>. To use one edge for every output of the part, enter it under <strong>Parts</strong> instead.</li>
+<li>Open <strong>Simulation &gt; Settings</strong> to set the <strong>Signal swing</strong>. It applies to the whole board.</li>
+</ol>
+<p>FYSA uses the most specific value that you enter.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -103,13 +160,13 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <tbody>
 <tr>
 <td>One pin</td>
-<td><strong>Models &gt; Pin overrides</strong></td>
+<td><strong>Simulation &gt; Models &gt; Pin overrides</strong></td>
 <td>Resistance, capacitance, role and edge</td>
 </tr>
 <tr>
 <td>One part</td>
-<td><strong>Models &gt; Parts</strong></td>
-<td>Edge</td>
+<td><strong>Simulation &gt; Models &gt; Parts</strong></td>
+<td>IBIS file and edge</td>
 </tr>
 <tr>
 <td>Whole board</td>
@@ -123,7 +180,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <p>Next, <a href="../board-run/">run the board</a>.</p>
 </div>
 <a class="next" href="../../guide/board-run/">Run a board and read the results <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#set-pin-roles">Set pin roles</a><a href="#use-an-ibis-model">Use an IBIS model</a><a href="#describe-a-driver-without-ibis">Describe a driver without IBIS</a></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#set-pin-roles">Set pin roles</a><a href="#open-the-models-page">Open the Models page</a><a href="#use-an-ibis-model">Use an IBIS model</a><a href="#describe-a-driver-without-ibis">Describe a driver without IBIS</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
 <span>FYSA · Early development</span>
