@@ -109,6 +109,18 @@ The figures describe the FYPA revision in `figures.toml`. When FYPA changes,
 run its `validate` command and scripts, update the figures and the revision
 together, then rebuild. Never write a result that has not been run.
 
+### FYSA verification
+
+FYSA has only the Verification section on `main`. FYSA's repository is private, so
+`figures.toml` has a date and no `commit`, and the pages name each source file
+without a link. The text is in `_docs/fysa/verification/`.
+
+`plots.json` holds the charted curves. To refresh it, run FYSA's
+`scripts/crosscheck_ngspice.py --out <folder>` and then
+`_build/fysa_verification_data.py` with FYSA's own Python environment. When FYSA
+changes, rerun its comparison scripts, update the tables, prose, product page and
+date together, then rebuild. Never write a result that has not been run.
+
 ### FYTA verification
 
 The verification entries in the catalogue include an index article. Each
@@ -238,7 +250,7 @@ effective capacitance, 28 mΩ ESR and the package ESL with and without L1.
 
 ### FYSA examples
 
-The figures and readings use FYSA 75c50b0 (early development, no release
+The figures and readings use FYSA 0e5a385 (early development, no release
 number) with the dark theme. Rebuild the four ZIPs from a FYSA checkout with
 `python _build/make_fysa_examples.py ../FYSA`. It takes the Demo Board, LICENSE
 and NOTICE from that checkout's HEAD and writes the What-if links itself. The
@@ -252,9 +264,5 @@ and length trials start from 3.2 Gb/s, 100 Ω and 150 mm. The IBIS readings are
 the maximum at `U2.die` for a step. State the engine with each one.
 
 The routed readings send SPI_MOSI to What-if without its aggressors. SI limits
-overshoot with its receiver clamp estimate, so 21.2% there and 1106.7 mV in
+overshoot with its receiver clamp estimate, so 21.2% there and 1101.9 mV in
 What-if describe the same net.
-
-Read flight time with a step. At 75c50b0, a data pattern gives a short reading
-when the line delay is longer than about one bit. The guide says so. Check both
-readings and remove that note if FYSA changes.

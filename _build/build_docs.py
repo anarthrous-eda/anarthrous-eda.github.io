@@ -166,6 +166,10 @@ def guide_list(items: list[dict], root: str, media: str, *, compact: bool = Fals
 
 
 def overview(data: dict, media: str) -> str:
+    if not data.get("tutorials"):
+        # A product can publish its verification before its tutorials and guide.
+        return f"""<section class="band collection"><div class="eyebrow">{escape(data["topic"])}</div>
+<h1>Documentation</h1>{guide_list(data["verification"], "", media)}</section>"""
     lessons = data["tutorials"]
     lead = lessons[0]
     # Keep each difficulty visible as the introductory collection grows.
@@ -298,6 +302,7 @@ def render_page(key, data, path, *, page=None):
         current = ' aria-current="page"' if group == section else ""
         url = root + (section + "/" if section else "./")
         nav.append(f'<a href="{url}"{current}>{label}</a>')
+    prompt = "Search guides and tutorials" if data.get("tutorials") else "Search documentation"
     product = root + "../"
     heading = escape(title) + " · " if path else ""
     label = (page or {}).get("edition", data.get("edition"))
@@ -332,7 +337,7 @@ def render_page(key, data, path, *, page=None):
 <a href="{tool["cta"][1]}">{tool["cta"][0]} ↗</a></footer>
 <dialog aria-label="Search documentation">
 <div class="search-line">{SEARCH_ICON}
-<input type="search" id="query" aria-label="Search guides" placeholder="Search guides and tutorials" autofocus>
+<input type="search" id="query" aria-label="Search guides" placeholder="{prompt}" autofocus>
 <button id="close-search" aria-label="Close search">Esc</button></div>
 <div id="results"></div></dialog>
 {build.THEME_JS}{build.LOCAL_LINKS_JS}
@@ -382,11 +387,12 @@ def generate(source: Path) -> None:
     write(
         static / "search.js", "const guideIndex = " + json.dumps(search, ensure_ascii=False) + ";\n"
     )
-    for path in ["", "guide/", "tutorials/"]:
+    directories = ["", *(f"{g}/" for g in ("guide", "tutorials") if data.get(g))]
+    for path in directories:
         write(dest / path / "index.html", render_page(key, data, path))
     for page in pages:
         write(dest / page["path"] / "index.html", render_page(key, data, page["path"], page=page))
-    print(f"{key} — {len(pages) + 3} pages, {len(search)} search entries")
+    print(f"{key} — {len(pages) + len(directories)} pages, {len(search)} search entries")
 
 
 if __name__ == "__main__":

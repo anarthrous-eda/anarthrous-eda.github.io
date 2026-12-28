@@ -8,7 +8,8 @@ its parts are large enough to see, and take their colours from docs.css so they 
 FYTA's pages use the `chart` line of a case, which plots its first two columns as bars.
 FYPA's use named drawings. Their data comes from two files beside the pages: figures.toml
 (numbers quoted from FYPA's docs/validation.md) and plots.json (written by
-verification_data.py).
+verification_data.py). FYSA's charts read its own plots.json, written by
+fysa_verification_data.py.
 """
 
 from __future__ import annotations
@@ -22,6 +23,7 @@ from html import escape
 from pathlib import Path
 
 SOURCE = Path(__file__).resolve().parents[1] / "_docs/fypa/verification"
+FYSA = SOURCE.parents[1] / "fysa/verification"
 REPO = "https://github.com/anarthrous-eda/"
 KINDS = {
     "Formula",
@@ -50,9 +52,14 @@ def substitute(text: str, figures: dict) -> str:
 
 
 def source_link(source: str, figures: dict) -> str:
-    """Link to the exact revision of the product that the numbers were taken from."""
+    """Link to the exact revision of the product that the numbers were taken from.
+
+    A product without a `commit` in figures.toml has a private repository. Name the file only.
+    """
     version = figures["version"]
     path = source.partition("#")[0]
+    if "commit" not in version:
+        return f"{escape(path)} in the {version['product']} repository."
     return f'<a href="{REPO}{version["product"]}/blob/{version["commit"]}/{source}">{escape(path)}</a>'
 
 
@@ -75,13 +82,14 @@ def case(text: str, inline, figures: dict) -> str:
     chart = comparison(data) if "chart" in data else ""
     weak = data.get("weak")
     note = f'<p class="case-weak"><b>Limitation</b> {inline(weak)}</p>' if weak else ""
+    source = f" Source: {source_link(data['source'], figures)}" if data.get("source") else ""
     return f"""<section class="case{" is-weak" if weak else ""}{"" if drawing else " no-fig"}">
 {drawing}<div class="case-body"><h3>{escape(data["title"])}</h3>
 <p class="case-ref"><span class="kind">{escape(data["kind"])}</span> {inline(data["reference"])}</p>
 <div class="case-table"><table>
 <thead><tr>{titles}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 <p class="case-plain">{inline(data["plain"])}</p>{note}{chart}
-<p class="case-src">{inline(data["mesh"])} Source: {source_link(data["source"], figures)}</p></div></section>
+<p class="case-src">{inline(data["mesh"])}{source}</p></div></section>
 """
 
 
@@ -746,6 +754,53 @@ def balance() -> Drawing:
     return d
 
 
+# ---------------------------------------------------------------- FYSA
+
+
+def fysa_plot(name: str) -> dict:
+    return json.loads((FYSA / "plots.json").read_text(encoding="utf-8"))[name]
+
+
+def curves(xrange, yrange, xticks, yticks, xlabel, ylabel, series, keys) -> Drawing:
+    """Line chart on linear axes. `series` is a list of (points, style), drawn in order."""
+    d = Drawing(400, 270)
+    left, top, right, bottom = 42, 46, 390, 222
+
+    def at(x, y):
+        return (left + (x - xrange[0]) / (xrange[1] - xrange[0]) * (right - left),
+                bottom - (y - yrange[0]) / (yrange[1] - yrange[0]) * (bottom - top))  # fmt: skip
+
+    axes(d, left, top, right, bottom, [(at(v, yrange[0])[0], f"{v:g}") for v in xticks],
+         [(at(xrange[0], v)[1], f"{v:g}".replace("-", "−")) for v in yticks], xlabel, ylabel)  # fmt: skip
+    for points, style in series:
+        d.trace([at(*p) for p in points], style)
+    key(d, 105, 14, keys)
+    return d
+
+
+def waveform_chart() -> Drawing:
+    data = fysa_plot("waveform")
+    return curves((20, 36), (-2, 6), range(20, 37, 4), range(-2, 7, 2), "Time, ns", "Volts",
+                  [(data["ngspice"], "ref-line wide"), (data["fysa"], "series")],
+                  [("ref-line wide", "ngspice", 90), ("series", "FYSA", 60)])  # fmt: skip
+
+
+def measured_chart() -> Drawing:
+    data = fysa_plot("measured")
+    return curves((0, 14), (-1, 1), range(0, 15, 2), (-1, -0.5, 0, 0.5, 1), "Frequency, GHz",
+                  "Real part of S21",
+                  [(data["measured"], "ref-line wide"), (data["fysa"], "series")],
+                  [("ref-line wide", "Measured", 100), ("series", "FYSA", 60)])  # fmt: skip
+
+
+def via_chart() -> Drawing:
+    data = fysa_plot("via")
+    return curves((0, 20), (0, 0.4), range(0, 21, 5), (0, 0.1, 0.2, 0.3, 0.4), "Frequency, GHz",
+                  "Complex error in S11",
+                  [(data["fast"], "limit"), (data["solved"], "series")],
+                  [("limit", "Fast model", 95), ("series", "Solve in 3D", 80)])  # fmt: skip
+
+
 FIGURES = {
     f.__name__.replace("_", "-"): f
     for f in (
@@ -753,6 +808,7 @@ FIGURES = {
         hole_mesh, hole_chart, layers, corner, ring_vias, pair_vias, ladder_chart, nine_vias,
         series_vias, via_section, via_weight, via_array, via_field, lead_pad, layer_change,
         copper, edges, cavity_chart, cap_section, cap_chart, balance,
+        waveform_chart, measured_chart, via_chart,
     )
 }  # fmt: skip
 

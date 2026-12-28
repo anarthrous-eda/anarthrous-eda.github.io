@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en-GB" style="--accent:#365D8D;--accent-hi:#90afd5;--bright:#fca636;--r1:#8f0da4;--r2:#e16462;--r3:#fca636;--r4:#f0f921;--ramp:linear-gradient(90deg,#8f0da4,#e16462,#fca636,#f0f921);--ramp-text:linear-gradient(90deg,#e16462,#fca636,#f0f921);">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Known limits · FYSA documentation</title>
+<meta name="description" content="Size and direction of the known errors, and configurations that have not been compared.">
+<link rel="icon" href="../../../../assets/sa-icon.svg" type="image/svg+xml">
+
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-color', dark ? 'dark' : 'light');
+  })();
+</script>
+<style>/* before / after */
+.ba{position:relative;overflow:hidden;user-select:none;line-height:0;border-radius:inherit}
+.ba>img,.ba-before img{display:block;width:100%;height:auto}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-before img{width:100%;height:100%}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}
+.ba-handle span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.ba-handle span::before{content:"\2039\00a0\203A";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 20px/1 system-ui;color:#111}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-tag{position:absolute;bottom:14px;font:600 12px/1 Inter,"Segoe UI",system-ui;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px}
+
+html[data-color="dark"]{--paper:#2a2b2f;--card:#323438;--ink:#ecebe6;--muted:#adaaa3;--line:#45474d;--tx-accent:var(--accent-hi);--hl:color-mix(in srgb,var(--accent-hi) 30%,transparent)}
+html[data-color="dark"] .pill{background:#3c3e43;color:#c6c3bb}
+html[data-color="dark"] .pill.released{background:#33473a;color:#a6dcb2}
+html[data-color="dark"] .pill.pre{background:#4a3d30;color:#f3c18a}
+html[data-color="dark"] .pill.early{background:#333e57;color:#bccafc}
+a.pill.version{text-decoration:none;font-variant-numeric:tabular-nums}
+a.pill.version:hover{color:var(--ink)}
+.pill.version[hidden]{display:none}
+.spec dd.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html[data-color="dark"] .fig .img,html[data-color="dark"] .feat .vis,html[data-color="dark"] .compare .vis{background:#1f2023}
+html[data-color="dark"] .vfig{background:#1f2023;border-color:var(--line)}
+html[data-color="dark"] .vfig img{filter:invert(.88) hue-rotate(180deg) saturate(1.3)}
+html[data-color="dark"] .btn.ghost{border-color:#6a6c72}
+html[data-color="dark"] .code{background:#1c1d20;border-color:var(--line)}
+html[data-color="dark"] table.v th{border-bottom-color:#73757b}
+html[data-color="dark"] .nav{background:rgba(42,43,47,.94);backdrop-filter:blur(10px)}
+html[data-color="dark"] .cta .btn{color:#121418}
+html[data-color="dark"] .cta .btn.ghost{color:#fff}
+html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display:none!important}
+.theme-toggle{width:38px;height:38px;flex:none;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.theme-toggle:hover{color:var(--ink);border-color:var(--ink)}
+.theme-toggle:focus-visible{outline:2px solid var(--tx-accent);outline-offset:2px}
+.theme-toggle svg{width:18px;height:18px}
+</style>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css">
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"></div><div class="wrap mast">
+<div class="identity">
+<a href="../../../../" aria-label="Copperhead PCB Analysis Suite home"><img class="gem" src="../../../../assets/copperhead-gem.svg" alt=""></a>
+<a href="../../../" aria-label="FYSA overview">
+<img class="on-light" src="../../../../assets/fysa-wordmark.svg" alt="FYSA">
+<img class="on-dark" src="../../../../assets/fysa-wordmark-dark.svg" alt="FYSA"></a></div>
+<a href="../../" class="brand">Documentation</a>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/">Tutorials</a><a href="../../guide/">User guide</a><a href="../../verification/" aria-current="page">Verification</a></nav>
+<button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg><span>Search</span>
+<kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
+<main id="main" class="wrap"><div class="reader">
+<nav class="side" aria-label="Verification"><span class="category">Results</span><a href="../../verification/">Solver verification and experimental validation</a><span class="category">Solver verification</span><a href="../../verification/impedance/">Impedance and coupling</a><a href="../../verification/loss/">Conductor and dielectric loss</a><a href="../../verification/waveforms/">Waveforms and crosstalk</a><a href="../../verification/eyes/">Eye at a bit error ratio</a><a href="../../verification/vias-and-planes/">Vias, stubs and plane gaps</a><span class="category">Experimental validation</span><a href="../../verification/measured/">Measured boards</a><span class="category">Procedures and limitations</span><a href="../../verification/check-it-yourself/">Reproducing the results</a><a aria-current="page" href="../../verification/known-limits/">Known limits</a></nav>
+<article class="verification"><a class="back" href="../../verification/">← Verification</a>
+<h1>Known limits</h1><p class="summary">Size and direction of the known errors, and configurations that have not been compared.</p>
+<details class="mobile-toc"><summary>On this page</summary><a href="#known-errors">Known errors</a><a href="#board-tolerances">Board tolerances</a><a href="#configurations-not-compared">Configurations not compared</a><a href="#features-without-a-model">Features without a model</a></details>
+<div class="prose"><p>This page lists the known errors and the configurations that have not been compared. A conservative error makes a signal look worse than the reference.</p>
+<h2 id="known-errors">Known errors</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Configuration</th>
+<th>Error</th>
+<th>Conservative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Via stub, fast model</td>
+<td>Resonance 25 to 29 % high</td>
+<td><strong>No</strong>, a stub may resonate inside the band</td>
+</tr>
+<tr>
+<td>Via, fast model</td>
+<td>Impedance 28 % low, or 44 % low without a return via</td>
+<td>Mostly, reflection reads high with return vias. <strong>No</strong> without them, loss is left out</td>
+</tr>
+<tr>
+<td>Via solved in 3D, <strong>Normal</strong> mesh</td>
+<td>Reflection magnitude 2 to 6 dB low on a via with two return vias</td>
+<td><strong>No</strong>, reflection reads low</td>
+</tr>
+<tr>
+<td>Trace across a slot, fast model</td>
+<td>Loss 0.6 dB at 5 GHz where the reference has 1.5 dB</td>
+<td><strong>No</strong>, loss reads low</td>
+</tr>
+<tr>
+<td>Trace across a split, fast model</td>
+<td>Loss 3.7 dB at 5 GHz where the reference has 2.7 dB</td>
+<td>Yes, loss reads high</td>
+</tr>
+<tr>
+<td>Microstrip above 5 GHz</td>
+<td>Phase delay 4 to 7 % short</td>
+<td>Depends on the use</td>
+</tr>
+<tr>
+<td>Ground copper beside a trace</td>
+<td>Left out. Impedance 29 % high with 0.5 mm gaps on a 1.5 mm board</td>
+<td>Depends on the target</td>
+</tr>
+<tr>
+<td>Bare microstrip and unlike-ply stripline</td>
+<td>Total loss 5 to 14 % high from 1 to 10 GHz</td>
+<td>Yes, loss reads high</td>
+</tr>
+<tr>
+<td>Edge connector pads over a thin dielectric</td>
+<td>Reflection well above the measurement with <strong>Model surface pads</strong> on</td>
+<td>Yes, reflection reads high</td>
+</tr>
+<tr>
+<td>Clamps that conduct, <strong>Live</strong> engine</td>
+<td>Overshoot reads high. FYSA shows a warning</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Edges of 100 ps or less on a slow pattern, <strong>Accurate</strong> engine</td>
+<td>Up to 1.7 % of the swing</td>
+<td><strong>No</strong>, peaks read low</td>
+</tr>
+<tr>
+<td>Far-end crosstalk with slow edges</td>
+<td>Peak 2.8 % high in the case tested</td>
+<td>Yes, in that case</td>
+</tr>
+</tbody>
+</table></div>
+<p>For a critical via, stub or plane crossing, use <a href="../vias-and-planes/index.html#solve-in-3d">Solve in 3D</a>.</p>
+<h2 id="board-tolerances">Board tolerances</h2>
+<p>Impedance varies as one over the square root of Dk. FR-4 grades span a Dk of about 3.8 to 4.8, which moves impedance by up to about 9 % from the value at 4.5. Enter the fabricator's Dk, finished copper thickness and finished trace width. Their effect usually exceeds the field solver's error.</p>
+<h2 id="configurations-not-compared">Configurations not compared</h2>
+<ul>
+<li><strong>Measured stripline, differential pairs, vias and crosstalk.</strong> No open data were found.</li>
+<li><strong>A complete product board.</strong> The cases are test structures and synthetic circuits.</li>
+<li><strong>Commercial solvers.</strong></li>
+<li><strong>Measured eyes.</strong> No eye has been compared with an instrument.</li>
+<li><strong>Noise budgets.</strong> Supply and return-path noise have checks against formulas and FYPA, but none against a measurement.</li>
+<li><strong>Interface profiles.</strong> The limits for USB, PCIe, DDR and others are guide values and do not replace a compliance test.</li>
+</ul>
+<h2 id="features-without-a-model">Features without a model</h2>
+<ul>
+<li>Microstrip dispersion, width steps and open ends.</li>
+<li>Ground copper on the trace's own layer.</li>
+<li>Trapezoidal etching. Traces are rectangular.</li>
+<li>Change of Dk with position in the glass weave.</li>
+<li>Radiation. FYSA does not predict emissions.</li>
+</ul>
+</div>
+<a class="next" href="../../verification/">Verification summary <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#known-errors">Known errors</a><a href="#board-tolerances">Board tolerances</a><a href="#configurations-not-compared">Configurations not compared</a><a href="#features-without-a-model">Features without a model</a></nav>
+</div></main>
+<footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
+<span>FYSA · Early development</span>
+<a href="mailto:anarthrous@proton.me?subject=Early%20Access%20Request%20to%20FYSA&amp;body=GitHub%20username%3A%20">Request early access ↗</a></footer>
+<dialog aria-label="Search documentation">
+<div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg>
+<input type="search" id="query" aria-label="Search guides" placeholder="Search guides and tutorials" autofocus>
+<button id="close-search" aria-label="Close search">Esc</button></div>
+<div id="results"></div></dialog>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    var label = function () {
+      btn.setAttribute('aria-label', root.getAttribute('data-color') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+    label();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-color') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-color', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-color', e.matches ? 'dark' : 'light'); label(); }
+    });
+  })();
+</script><script>
+  /* Opened from disk (file://), a link to a folder shows a file listing rather
+     than the page: point such links at the folder's index.html. Online,
+     where the server does that itself, this does nothing. */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!/^([a-z]+:|#|\/\/)/i.test(h) && /\/$/.test(h)) a.setAttribute('href', h + 'index.html');
+    });
+  }
+</script>
+<script>
+document.querySelectorAll('.ba').forEach(function (ba) {
+  var r = ba.querySelector('input');
+  var set = function () { ba.style.setProperty('--pos', r.value + '%'); };
+  r.addEventListener('input', set); set();
+});
+document.querySelectorAll('[data-tabs]').forEach(function (root) {
+  var tabs = root.querySelectorAll('[role=tab]'), panels = root.querySelectorAll('[role=tabpanel]');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x, j) { x.setAttribute('aria-selected', i === j); panels[j].hidden = i !== j; });
+    });
+  });
+});
+</script>
+<script src="../../../../assets/docs/fysa/search.js"></script>
+<script src="../../../../assets/docs/docs.js"></script>
+</body></html>

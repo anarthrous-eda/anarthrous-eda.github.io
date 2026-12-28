@@ -677,8 +677,9 @@ def build_b(key):
     public = t["status"][1] != "early"
     docs = t.get("docs") if SITE else None
     docs_nav = f'<a class="l docs" href="{docs}">Documentation</a>' if docs else ""
+    docs_label = t.get("docs_label", "Tutorials and user guide")
     docs_start = (f'<div class="docs-start">'
-                  f'<a class="btn primary" href="{docs}">Tutorials and user guide {ARROW}</a></div>\n'
+                  f'<a class="btn primary" href="{docs}">{docs_label} {ARROW}</a></div>\n'
                   if docs else "")
     gh_nav = f'<a class="btn ghost sm" href="{t["cta2"][1]}">{GH_SVG}GitHub</a>' if public else ""
     gh_hero = f'<a class="btn ghost" href="{t["cta2"][1]}">{GH_SVG}{t["cta2"][0]}</a>' if public else ""
@@ -707,11 +708,14 @@ def build_b(key):
     if t.get("verify"):
         verify = (f'<div class="ctas" style="margin-top:26px"><a class="btn primary" href="{t["verify"]}">'
                   f'Verification results and procedures {ARROW}</a></div>')
-        if key == "fypa":
+        if key in ("fypa", "fysa"):
             # Five columns: let the figures wrap on a phone so that the error stays in view.
             verify = ('<style>@media(max-width:570px){table.v td:nth-child(3),table.v td:nth-child(4)'
                       '{white-space:normal;font-size:12px}table.v td:nth-child(5){font-size:12px;'
                       'padding-right:0}}</style>') + verify
+        if key == "fysa":
+            verify = ('<style>@media(max-width:570px){table.v th,table.v td,table.v td:first-child'
+                      '{font-size:11px;padding-right:6px;white-space:normal}}</style>') + verify
     vt2 = t.get("vtable2")
     vtable2 = ""
     if vt2:

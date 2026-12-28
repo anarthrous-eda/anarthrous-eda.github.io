@@ -236,7 +236,9 @@ class DocumentationTests(unittest.TestCase):
     def test_tutorial_library(self):
         for source in (ROOT / "_docs").glob("*/catalogue.toml"):
             docs = ROOT / source.parent.name / "docs"
-            lessons = tomllib.loads(source.read_text(encoding="utf-8"))["tutorials"]
+            lessons = tomllib.loads(source.read_text(encoding="utf-8")).get("tutorials")
+            if not lessons:
+                continue
             levels = [lesson["level"] for lesson in lessons]
             self.assertEqual(Page(docs / "index.html").cards, list(dict.fromkeys(levels))[:3])
             self.assertEqual(Page(docs / "tutorials/index.html").cards, levels)
@@ -252,9 +254,11 @@ class DocumentationTests(unittest.TestCase):
         for source in (ROOT / "_docs").glob("*/catalogue.toml"):
             docs = ROOT / source.parent.name / "docs"
             data = tomllib.loads(source.read_text(encoding="utf-8"))
-            topics = [f"guide/{page['slug']}/" for page in data["guide"]]
+            topics = [f"guide/{page['slug']}/" for page in data.get("guide", [])]
             checks = [address("verification", page) for page in data.get("verification", [])]
             self.assertEqual(Page(docs / "index.html").topics, topics + checks)
+            if not topics:
+                continue
             directory = Page(docs / "guide/index.html")
             self.assertEqual(directory.topics, ["../" + topic for topic in topics])
             lessons = {lesson["slug"]: lesson for lesson in data["tutorials"]}
@@ -351,6 +355,22 @@ class DocumentationTests(unittest.TestCase):
             self.assertEqual(html.count('<svg class="draw"'), text.count("chart = "), article)
             if "```case" in text:
                 self.assertIn(f"FYTA/blob/{revision}/docs/validation", html)
+
+    def test_fysa_verification(self):
+        source = ROOT / "_docs/fysa/verification"
+        landing = (ROOT / "fysa/index.html").read_text(encoding="utf-8")
+        self.assertIn('href="docs/verification/"', landing)
+        for article in source.glob("*.md"):
+            folder = ROOT / "fysa/docs/verification"
+            if article.stem != "index":
+                folder /= article.stem
+            html = (folder / "index.html").read_text(encoding="utf-8")
+            text = article.read_text(encoding="utf-8")
+            self.assertNotIn("{{", html)
+            self.assertEqual(html.count('class="case-body"'), text.count("```case"), article)
+            self.assertEqual(html.count('<svg class="draw"'), text.count("](fig:"), article)
+            # The repository is private, so a source file is named and not linked.
+            self.assertNotIn("FYSA/blob/", html)
 
     def test_search_index(self):
         for source in (ROOT / "_docs").glob("*/catalogue.toml"):

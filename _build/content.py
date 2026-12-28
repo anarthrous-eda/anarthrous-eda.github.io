@@ -182,6 +182,9 @@ TOOLS = {
 
     # ------------------------------------------------------------------ FYSA
     "fysa": dict(
+        docs="docs/", verify="docs/verification/",
+        validation_title="Solver verification",
+        limits_title="Known limitations",
         name="FYSA", role="Signal Analyser", expansion="FEM Y-parameter Signal Analyser",
         accent="#365D8D", bright="#fca636", ramp=["#8f0da4", "#e16462", "#fca636", "#f0f921"],
         mark="../assets/fysa-mark.svg", icon="../assets/sa-icon.svg",
@@ -192,7 +195,6 @@ TOOLS = {
         cta_h="Early access is open.",
         cta_p="Send your GitHub username to request access to the repository.",
         cta=("Request early access", ACCESS),
-        docs="docs/",
         cta2=("FYSA on GitHub", GH + "FYSA"),
         head_a="Signal integrity,", head_em="from trace to eye.", head_b="",
         lede=("FYSA traces noise to its source (crosstalk, the supply, the return path) and checks "
@@ -226,7 +228,8 @@ TOOLS = {
                  img="img/fysa-tdr.png", kind="real", cap="Impedance along a PCIe pair, with its two vias and the TDR."),
             dict(k="Field solver", t="Cross-sections solved, not looked up",
                  b="Microstrip, stripline and coupled pairs, with soldermask, solved by a 2D field solver "
-                   "in about a second, within 0.1 % of exact results.",
+                   "in about a second. Stripline is within 0.1 % of exact results, and thin microstrip within "
+                   "0.32 % of the published formula.",
                  li=["Each value shown with its typical accuracy", "An impedance calculator built in"],
                  img="img/fysa-field.png", kind="real", cap="Odd-mode field of an edge-coupled microstrip pair."),
             dict(k="Channels", t="Eyes and a verdict for every link",
@@ -266,20 +269,35 @@ TOOLS = {
               ("python FYSA.py whatif from-board", "Board.PrjPcb clk.whatif --net CLK"),
               ("# every corner, accurate engine, a PDF report", ""),
               ("python FYSA.py whatif run", "clk.whatif --corner all --engine accurate --pdf clk.pdf")],
-        vtable=dict(cols=["Case", "Reference", "FYSA", "Exact", "Error"], rows=[
+        vtable=dict(label="Formulas and independent solvers",
+                    cols=["Case", "Compared with", "FYSA", "Expected", "Error"], rows=[
             ["Stripline w/b = 0.5, Dk 4", "Cohn (exact)", "50.186 &Omega;", "50.216 &Omega;", "&minus;0.06 %"],
             ["Coupled stripline, odd mode", "Cohn (exact)", "40.606 &Omega;", "40.646 &Omega;", "&minus;0.10 %"],
             ["Microstrip w/h = 1, Dk 4.3", "Hammerstad&ndash;Jensen", "71.654 &Omega;", "71.751 &Omega;", "&minus;0.14 %"],
-            ["Microstrip &epsilon;<sub>eff</sub>, Dk 4.3", "Hammerstad&ndash;Jensen", "3.104", "3.105", "&minus;0.02 %"],
-            ["Stripline with thickness, t/b = 0.05", "Wheeler 1978", "45.121 &Omega;", "45.122 &Omega;", "&minus;0.00 %"]]),
+            ["Microstrip under soldermask", "MMTL, field solver", "49.71 &Omega;", "49.98 &Omega;", "&minus;0.5 %"],
+            ["Overshoot on an unterminated line", "ngspice", "5.197 V", "5.195 V", "+0.04 %"],
+            ["Via delay, fast model", "openEMS, 3D", "9.81 ps", "10.13 ps", "&minus;3 %"],
+            ["Via stub resonance, fast model", "openEMS, 3D", "26.0 GHz", "20.8 GHz", "+25 %"]]),
+        vtable2=dict(label="Experimental validation",
+                     cols=["Test configuration", "Source", "Quantity", "Error"], rows=[
+            ["3 mm microstrip, two FR-4 boards", "scikit-rf project", "Impedance", "&minus;2.0 and &minus;0.1 %"],
+            ["Stepped microstrip", "scikit-rf project", "First S<sub>21</sub> minimum", "+5.2 %"],
+            ["Open stubs, four-layer board", "Antmicro", "Resonance", "&minus;3.5 to &minus;7.3 %"],
+            ["Narrow microstrip section", "Ziad Hatab, TU Graz", "Phase delay at 5 and 14 GHz", "&minus;4.1 and &minus;6.8 %"]],
+                     note="Dk and Df were fitted on a plain line where one was measured. The open stubs use the board file's Dk, "
+                          "with <i>Model surface pads</i> off."),
         vimg=None,
         limits=["Early development: access is by request.",
-                "The field solver is quasi-static: conductor loss, roughness and frequency-dependent Dk are left out.",
+                "No measurement has been compared for stripline, differential pairs, vias or crosstalk.",
+                "Microstrip dispersion isn't modelled, so phase delay reads 4 to 7&nbsp;% short from 5 to 14 GHz.",
+                "The fast via model puts a stub's resonance 25 to 29&nbsp;% too high. Solve critical vias in 3D.",
+                "Ground copper on the same layer as a trace isn't modelled.",
                 "Crosstalk estimates add every coupled stretch, so they're an upper bound.",
-                "Reference planes are taken as solid; a trace over a void isn't modelled yet.",
+                "A differential pair that crosses a plane gap is flagged but not modelled.",
                 "Windows build; on Linux and macOS, run it from source."],
         faq=[("Can I use it now?", "FYSA is in early development. Request access with your GitHub username."),
              ("Does it need FYPA?", "No. FYSA runs on its own, and reads FYPA's PDN export when you give it one."),
+             ("How accurate is it?", "Trace impedance is within 0.6 % of two independent field solvers. Vias, loss and frequencies above 5 GHz are further out. The Verification pages list the errors."),
              ("Which buffer models?", "Ideal, IBIS and IBIS-AMI, with the vendor's equaliser libraries.")],
     ),
 

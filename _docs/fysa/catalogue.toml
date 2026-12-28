@@ -189,3 +189,52 @@ slug = "board-to-whatif"
 title = "Copy a board signal to What-if"
 summary = "Copy a routed signal into What-if to choose a pattern, use corners and test a change."
 example = "routed-signal"
+
+[[verification]]
+chapter = "Results"
+slug = "index"
+title = "Solver verification and experimental validation"
+summary = "FYSA results are compared with exact solutions, independent field and circuit solvers, and published measurements. This page summarises the errors."
+
+[[verification]]
+chapter = "Solver verification"
+slug = "impedance"
+title = "Impedance and coupling"
+summary = "Characteristic impedance, effective Dk and coupling of microstrip and stripline, against exact results and two independent field solvers."
+
+[[verification]]
+slug = "loss"
+title = "Conductor and dielectric loss"
+summary = "Resistance and total attenuation from 100 MHz to 10 GHz against a full-wave 2D solver."
+
+[[verification]]
+slug = "waveforms"
+title = "Waveforms and crosstalk"
+summary = "What-if waveforms compared point by point with ngspice, including reflections, crosstalk and conducting IBIS clamps."
+
+[[verification]]
+slug = "eyes"
+title = "Eye at a bit error ratio"
+summary = "The statistical eye against the Gaussian error function, peak distortion and counted errors in 1.2 million bits."
+
+[[verification]]
+slug = "vias-and-planes"
+title = "Vias, stubs and plane gaps"
+summary = "FYSA's fast models and its 3D solves against fine-mesh openEMS runs to 20 GHz."
+
+[[verification]]
+chapter = "Experimental validation"
+slug = "measured"
+title = "Measured boards"
+summary = "Single-ended microstrip on three FR-4 boards, measured and published by other groups."
+
+[[verification]]
+chapter = "Procedures and limitations"
+slug = "check-it-yourself"
+title = "Reproducing the results"
+summary = "A circuit to run in both FYSA and ngspice, an impedance to check by formula and the commands for each comparison."
+
+[[verification]]
+slug = "known-limits"
+title = "Known limits"
+summary = "Size and direction of the known errors, and configurations that have not been compared."

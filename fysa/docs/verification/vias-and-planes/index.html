@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en-GB" style="--accent:#365D8D;--accent-hi:#90afd5;--bright:#fca636;--r1:#8f0da4;--r2:#e16462;--r3:#fca636;--r4:#f0f921;--ramp:linear-gradient(90deg,#8f0da4,#e16462,#fca636,#f0f921);--ramp-text:linear-gradient(90deg,#e16462,#fca636,#f0f921);">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vias, stubs and plane gaps · FYSA documentation</title>
+<meta name="description" content="FYSA&#x27;s fast models and its 3D solves against fine-mesh openEMS runs to 20 GHz.">
+<link rel="icon" href="../../../../assets/sa-icon.svg" type="image/svg+xml">
+
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-color', dark ? 'dark' : 'light');
+  })();
+</script>
+<style>/* before / after */
+.ba{position:relative;overflow:hidden;user-select:none;line-height:0;border-radius:inherit}
+.ba>img,.ba-before img{display:block;width:100%;height:auto}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-before img{width:100%;height:100%}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}
+.ba-handle span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.ba-handle span::before{content:"\2039\00a0\203A";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 20px/1 system-ui;color:#111}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-tag{position:absolute;bottom:14px;font:600 12px/1 Inter,"Segoe UI",system-ui;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px}
+
+html[data-color="dark"]{--paper:#2a2b2f;--card:#323438;--ink:#ecebe6;--muted:#adaaa3;--line:#45474d;--tx-accent:var(--accent-hi);--hl:color-mix(in srgb,var(--accent-hi) 30%,transparent)}
+html[data-color="dark"] .pill{background:#3c3e43;color:#c6c3bb}
+html[data-color="dark"] .pill.released{background:#33473a;color:#a6dcb2}
+html[data-color="dark"] .pill.pre{background:#4a3d30;color:#f3c18a}
+html[data-color="dark"] .pill.early{background:#333e57;color:#bccafc}
+a.pill.version{text-decoration:none;font-variant-numeric:tabular-nums}
+a.pill.version:hover{color:var(--ink)}
+.pill.version[hidden]{display:none}
+.spec dd.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html[data-color="dark"] .fig .img,html[data-color="dark"] .feat .vis,html[data-color="dark"] .compare .vis{background:#1f2023}
+html[data-color="dark"] .vfig{background:#1f2023;border-color:var(--line)}
+html[data-color="dark"] .vfig img{filter:invert(.88) hue-rotate(180deg) saturate(1.3)}
+html[data-color="dark"] .btn.ghost{border-color:#6a6c72}
+html[data-color="dark"] .code{background:#1c1d20;border-color:var(--line)}
+html[data-color="dark"] table.v th{border-bottom-color:#73757b}
+html[data-color="dark"] .nav{background:rgba(42,43,47,.94);backdrop-filter:blur(10px)}
+html[data-color="dark"] .cta .btn{color:#121418}
+html[data-color="dark"] .cta .btn.ghost{color:#fff}
+html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display:none!important}
+.theme-toggle{width:38px;height:38px;flex:none;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.theme-toggle:hover{color:var(--ink);border-color:var(--ink)}
+.theme-toggle:focus-visible{outline:2px solid var(--tx-accent);outline-offset:2px}
+.theme-toggle svg{width:18px;height:18px}
+</style>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css">
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"></div><div class="wrap mast">
+<div class="identity">
+<a href="../../../../" aria-label="Copperhead PCB Analysis Suite home"><img class="gem" src="../../../../assets/copperhead-gem.svg" alt=""></a>
+<a href="../../../" aria-label="FYSA overview">
+<img class="on-light" src="../../../../assets/fysa-wordmark.svg" alt="FYSA">
+<img class="on-dark" src="../../../../assets/fysa-wordmark-dark.svg" alt="FYSA"></a></div>
+<a href="../../" class="brand">Documentation</a>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/">Tutorials</a><a href="../../guide/">User guide</a><a href="../../verification/" aria-current="page">Verification</a></nav>
+<button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg><span>Search</span>
+<kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
+<main id="main" class="wrap"><div class="reader">
+<nav class="side" aria-label="Verification"><span class="category">Results</span><a href="../../verification/">Solver verification and experimental validation</a><span class="category">Solver verification</span><a href="../../verification/impedance/">Impedance and coupling</a><a href="../../verification/loss/">Conductor and dielectric loss</a><a href="../../verification/waveforms/">Waveforms and crosstalk</a><a href="../../verification/eyes/">Eye at a bit error ratio</a><a aria-current="page" href="../../verification/vias-and-planes/">Vias, stubs and plane gaps</a><span class="category">Experimental validation</span><a href="../../verification/measured/">Measured boards</a><span class="category">Procedures and limitations</span><a href="../../verification/check-it-yourself/">Reproducing the results</a><a href="../../verification/known-limits/">Known limits</a></nav>
+<article class="verification"><a class="back" href="../../verification/">← Verification</a>
+<h1>Vias, stubs and plane gaps</h1><p class="summary">FYSA&#x27;s fast models and its 3D solves against fine-mesh openEMS runs to 20 GHz.</p>
+<details class="mobile-toc"><summary>On this page</summary><a href="#fast-model-of-a-via">Fast model of a via</a><a href="#fast-model-of-a-slot-and-a-split">Fast model of a slot and a split</a><a href="#solve-in-3d">Solve in 3D</a><a href="#limits-of-the-comparison">Limits of the comparison</a></details>
+<div class="prose"><p>FYSA has two methods for a via or a trace that crosses a gap in its reference plane. The <strong>fast model</strong> is a short equivalent circuit used in every run. <strong>Solve in 3D</strong> runs the openEMS full-wave solver on that part of the board and uses the result in later simulations.</p>
+<p>The reference is a set of fine-mesh openEMS runs on a four-layer, 1.4 mm board. The via has a 0.3 mm barrel, 0.6 mm pads and 1.0 mm clearance holes. Three mesh sizes agree within about 3 % for the via and 0.02 dB for the slot.</p>
+<figure class="chart"><svg class="draw" viewBox="0 0 400 270" role="img" aria-label="Error in the reflection of a via with two return vias, 1 to 20 GHz. The value is the magnitude of the complex difference from the reference, for the fast model and a Normal 3D solve."><line class="grid" x1="42" y1="222" x2="390" y2="222"></line><text class="label" x="36" y="226" text-anchor="end">0</text><line class="grid" x1="42" y1="178" x2="390" y2="178"></line><text class="label" x="36" y="182" text-anchor="end">0.1</text><line class="grid" x1="42" y1="134" x2="390" y2="134"></line><text class="label" x="36" y="138" text-anchor="end">0.2</text><line class="grid" x1="42" y1="90" x2="390" y2="90"></line><text class="label" x="36" y="94" text-anchor="end">0.3</text><line class="grid" x1="42" y1="46" x2="390" y2="46"></line><text class="label" x="36" y="50" text-anchor="end">0.4</text><line class="thin" x1="42" y1="222" x2="42" y2="226"></line><text class="label" x="42" y="241" text-anchor="middle">0</text><line class="thin" x1="129" y1="222" x2="129" y2="226"></line><text class="label" x="129" y="241" text-anchor="middle">5</text><line class="thin" x1="216" y1="222" x2="216" y2="226"></line><text class="label" x="216" y="241" text-anchor="middle">10</text><line class="thin" x1="303" y1="222" x2="303" y2="226"></line><text class="label" x="303" y="241" text-anchor="middle">15</text><line class="thin" x1="390" y1="222" x2="390" y2="226"></line><text class="label" x="390" y="241" text-anchor="middle">20</text><line class="axis" x1="42" y1="222" x2="390" y2="222"></line><text class="label" x="216" y="258" text-anchor="middle">Frequency, GHz</text><text class="label" x="18" y="35" text-anchor="start">Complex error in S11</text><path class="limit" d="M59.4 212.98L61.14 212.14L62.88 211.22L64.62 210.3L66.36 209.33L68.1 208.36L69.84 207.44L71.58 206.56L73.32 205.63L75.06 204.71L76.8 203.74L78.54 202.77L80.28 201.76L82.02 200.79L83.76 199.82L85.5 198.86L87.24 197.93L88.98 196.96L90.72 195.95L92.46 194.94L94.2 193.93L95.94 192.96L97.68 191.95L99.42 190.98L101.16 189.97L102.9 189L104.64 187.99L106.38 186.98L108.12 185.96L109.86 184.95L111.6 183.98L113.34 183.02L115.08 182.05L116.82 181.04L118.56 180.07L120.3 179.1L122.04 178.13L123.78 177.16L125.52 176.24L127.26 175.32L129 174.39L130.74 173.47L132.48 172.54L134.22 171.62L135.96 170.74L137.7 169.86L139.44 169.02L141.18 168.14L142.92 167.31L144.66 166.47L146.4 165.64L148.14 164.84L149.88 164.05L151.62 163.26L153.36 162.47L155.1 161.72L156.84 160.97L158.58 160.22L160.32 159.48L162.06 158.77L163.8 158.07L165.54 157.36L167.28 156.66L169.02 156L170.76 155.34L172.5 154.64L174.24 153.98L175.98 153.36L177.72 152.7L179.46 152.04L181.2 151.42L182.94 150.81L184.68 150.19L186.42 149.58L188.16 148.92L189.9 148.3L191.64 147.73L193.38 147.11L195.12 146.5L196.86 145.88L198.6 145.26L200.34 144.69L202.08 144.08L203.82 143.46L205.56 142.84L207.3 142.23L209.04 141.61L210.78 141.04L212.52 140.42L214.26 139.81L216 139.19L217.74 138.58L219.48 137.96L221.22 137.34L222.96 136.73L224.7 136.11L226.44 135.5L228.18 134.88L229.92 134.26L231.66 133.65L233.4 133.03L235.14 132.42L236.88 131.8L238.62 131.18L240.36 130.57L242.1 130L243.84 129.38L245.58 128.81L247.32 128.19L249.06 127.62L250.8 127.05L252.54 126.48L254.28 125.9L256.02 125.38L257.76 124.8L259.5 124.28L261.24 123.75L262.98 123.22L264.72 122.69L266.46 122.21L268.2 121.72L269.94 121.24L271.68 120.76L273.42 120.32L275.16 119.83L276.9 119.39L278.64 119L280.38 118.56L282.12 118.16L283.86 117.76L285.6 117.37L287.34 117.02L289.08 116.62L290.82 116.31L292.56 115.96L294.3 115.61L296.04 115.3L297.78 114.99L299.52 114.68L301.26 114.42L303 114.11L304.74 113.85L306.48 113.58L308.22 113.32L309.96 113.06L311.7 112.84L313.44 112.62L315.18 112.4L316.92 112.18L318.66 111.96L320.4 111.74L322.14 111.52L323.88 111.34L325.62 111.12L327.36 110.94L329.1 110.77L330.84 110.59L332.58 110.42L334.32 110.24L336.06 110.06L337.8 109.93L339.54 109.76L341.28 109.58L343.02 109.45L344.76 109.27L346.5 109.14L348.24 109.01L349.98 108.88L351.72 108.74L353.46 108.61L355.2 108.48L356.94 108.35L358.68 108.26L360.42 108.13L362.16 108.04L363.9 107.91L365.64 107.82L367.38 107.73L369.12 107.69L370.86 107.6L372.6 107.56L374.34 107.47L376.08 107.42L377.82 107.38L379.56 107.38L381.3 107.34L383.04 107.34L384.78 107.34L386.52 107.34L388.26 107.38L390 107.38" fill-rule="evenodd"></path><path class="series" d="M59.4 220.55L61.14 220.5L62.88 220.42L64.62 220.28L66.36 220.11L68.1 219.93L69.84 219.76L71.58 219.62L73.32 219.49L75.06 219.32L76.8 219.1L78.54 218.88L80.28 218.66L82.02 218.44L83.76 218.22L85.5 218.04L87.24 217.82L88.98 217.6L90.72 217.34L92.46 217.07L94.2 216.81L95.94 216.54L97.68 216.32L99.42 216.06L101.16 215.84L102.9 215.58L104.64 215.27L106.38 215L108.12 214.74L109.86 214.48L111.6 214.21L113.34 213.95L115.08 213.73L116.82 213.46L118.56 213.2L120.3 212.94L122.04 212.67L123.78 212.41L125.52 212.19L127.26 211.97L129 211.75L130.74 211.53L132.48 211.31L134.22 211.09L135.96 210.91L137.7 210.69L139.44 210.52L141.18 210.34L142.92 210.21L144.66 210.03L146.4 209.86L148.14 209.72L149.88 209.59L151.62 209.46L153.36 209.37L155.1 209.24L156.84 209.15L158.58 209.06L160.32 208.98L162.06 208.89L163.8 208.8L165.54 208.76L167.28 208.71L169.02 208.67L170.76 208.62L172.5 208.58L174.24 208.54L175.98 208.49L177.72 208.45L179.46 208.4L181.2 208.4L182.94 208.36L184.68 208.36L186.42 208.32L188.16 208.27L189.9 208.27L191.64 208.23L193.38 208.23L195.12 208.18L196.86 208.14L198.6 208.1L200.34 208.05L202.08 208.01L203.82 207.92L205.56 207.88L207.3 207.83L209.04 207.74L210.78 207.66L212.52 207.57L214.26 207.48L216 207.39L217.74 207.3L219.48 207.22L221.22 207.08L222.96 207L224.7 206.86L226.44 206.73L228.18 206.6L229.92 206.47L231.66 206.34L233.4 206.2L235.14 206.07L236.88 205.94L238.62 205.81L240.36 205.68L242.1 205.5L243.84 205.37L245.58 205.24L247.32 205.1L249.06 204.97L250.8 204.84L252.54 204.71L254.28 204.58L256.02 204.44L257.76 204.31L259.5 204.18L261.24 204.09L262.98 203.96L264.72 203.87L266.46 203.74L268.2 203.65L269.94 203.56L271.68 203.48L273.42 203.39L275.16 203.3L276.9 203.26L278.64 203.21L280.38 203.12L282.12 203.08L283.86 203.04L285.6 202.99L287.34 202.99L289.08 202.95L290.82 202.95L292.56 202.95L294.3 202.95L296.04 202.95L297.78 202.95L299.52 202.95L301.26 202.99L303 202.99L304.74 203.04L306.48 203.08L308.22 203.12L309.96 203.17L311.7 203.21L313.44 203.26L315.18 203.3L316.92 203.34L318.66 203.39L320.4 203.48L322.14 203.52L323.88 203.56L325.62 203.65L327.36 203.7L329.1 203.74L330.84 203.83L332.58 203.87L334.32 203.92L336.06 203.96L337.8 204L339.54 204.05L341.28 204.14L343.02 204.18L344.76 204.22L346.5 204.27L348.24 204.31L349.98 204.36L351.72 204.4L353.46 204.44L355.2 204.49L356.94 204.53L358.68 204.58L360.42 204.62L362.16 204.66L363.9 204.71L365.64 204.8L367.38 204.84L369.12 204.88L370.86 204.97L372.6 205.06L374.34 205.15L376.08 205.24L377.82 205.32L379.56 205.46L381.3 205.54L383.04 205.68L384.78 205.81L386.52 205.94L388.26 206.12L390 206.25" fill-rule="evenodd"></path><line class="limit" x1="105" y1="10" x2="120" y2="10"></line><text class="label" x="125" y="14" text-anchor="start">Fast model</text><line class="series" x1="200" y1="10" x2="215" y2="10"></line><text class="label" x="220" y="14" text-anchor="start">Solve in 3D</text></svg><figcaption>Error in the reflection of a via with two return vias, 1 to 20 GHz. The value is the magnitude of the complex difference from the reference, for the fast model and a Normal 3D solve.</figcaption></figure>
+<h2 id="fast-model-of-a-via">Fast model of a via</h2>
+<section class="case is-weak no-fig">
+<div class="case-body"><h3>Signal via through two planes</h3>
+<p class="case-ref"><span class="kind">Independent code</span> openEMS, 3D finite-difference time-domain, fine mesh.</p>
+<div class="case-table"><div class="table-scroll"><table>
+<thead><tr><th scope="col"></th><th scope="col">Expected</th><th scope="col">FYSA</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">Added delay, two return vias</th><td>10.13 ps</td><td>9.81 ps</td><td>−3 %</td></tr><tr><th scope="row">Impedance, two return vias</th><td>56.5 Ω</td><td>40.1 Ω</td><td>−28 % (approx.)</td></tr><tr><th scope="row">Impedance, no return via</th><td>65.0 Ω</td><td>35.2 Ω</td><td>−44 % (approx.)</td></tr><tr><th scope="row">Resonance of a 1.4 mm stub</th><td>20.8 GHz</td><td>26.0 GHz</td><td>+25 %</td></tr></tbody></table></div></div>
+<p class="case-plain">The fast model treats the barrel as a coaxial line. Its delay is close to the reference. The reference impedance is an equivalent value derived from delay and low-frequency reflection.</p><p class="case-weak"><b>Limitation</b> The stub resonance is unconservative: a stub that FYSA places above the signal's band may lie inside it. The fast model also omits power lost between the planes. Without a return via, the reference shows 1.42 dB of insertion loss at 10 GHz and the fast model 0.16 dB.</p>
+<p class="case-src">Lossless materials in both programs. <strong>Via pad capacitance</strong> off, the default. Source: docs/validation-crosscheck.md in the FYSA repository.</p></div></section>
+<h2 id="fast-model-of-a-slot-and-a-split">Fast model of a slot and a split</h2>
+<section class="case is-weak no-fig">
+<div class="case-body"><h3>Insertion loss of a trace across a gap in its plane</h3>
+<p class="case-ref"><span class="kind">Independent code</span> openEMS. A 1 × 8 mm slot, and a 1 mm split across the whole plane.</p>
+<div class="case-table"><div class="table-scroll"><table>
+<thead><tr><th scope="col"></th><th scope="col">Expected</th><th scope="col">FYSA</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">Slot, 1 GHz</th><td>0.05 dB</td><td>0.03 dB</td><td>−0.02 dB</td></tr><tr><th scope="row">Slot, 5 GHz</th><td>1.50 dB</td><td>0.62 dB</td><td>−0.88 dB</td></tr><tr><th scope="row">Slot, 10 GHz</th><td>5.53 dB</td><td>2.08 dB</td><td>−3.45 dB</td></tr><tr><th scope="row">Split, 1 GHz</th><td>0.70 dB</td><td>0.83 dB</td><td>+0.13 dB</td></tr><tr><th scope="row">Split, 5 GHz</th><td>2.65 dB</td><td>3.66 dB</td><td>+1.01 dB</td></tr><tr><th scope="row">Split, 10 GHz</th><td>4.00 dB</td><td>5.82 dB</td><td>+1.82 dB</td></tr></tbody></table></div></div>
+<p class="case-plain">The delay added by the slot is 11.86 ps, 3 % below the reference. Slot loss is within 0.1 dB to 2 GHz.</p><p class="case-weak"><b>Limitation</b> Above 2 GHz the fast model understates the loss of a slot because it omits radiation between the planes. It overstates the loss of a split. A longer 0.5 × 12 mm slot is worse at 5 GHz, with 0.62 dB from FYSA against 2.62 dB. A differential pair crossing a gap is flagged but not modelled.</p>
+<p class="case-src"><strong>Model plane gaps</strong> on, the default. Source: docs/validation.md in the FYSA repository.</p></div></section>
+<h2 id="solve-in-3d">Solve in 3D</h2>
+<section class="case is-weak no-fig">
+<div class="case-body"><h3>RMS complex error to 20 GHz, reflection / transmission</h3>
+<p class="case-ref"><span class="kind">Independent code</span> The same fine-mesh openEMS runs, with a separately written geometry and mesh.</p>
+<div class="case-table"><div class="table-scroll"><table>
+<thead><tr><th scope="col">Structure</th><th scope="col">Fast model</th><th scope="col">Solve in 3D, Normal</th><th scope="col">Solve in 3D, Fine</th></tr></thead><tbody><tr><th scope="row">Via, two return vias</th><td>0.188 / 0.069</td><td>0.033 / 0.017</td><td>0.022 / 0.022</td></tr><tr><th scope="row">Via, no return via</th><td>0.304 / 0.136</td><td>0.029 / 0.011</td><td>0.018 / 0.015</td></tr><tr><th scope="row">Via with a stub</th><td>0.242 / 0.133</td><td>0.033 / 0.037</td><td>0.015 / 0.018</td></tr><tr><th scope="row">1 × 8 mm slot</th><td>0.242 / 0.337</td><td>0.020 / 0.026</td><td>0.022 / 0.027</td></tr></tbody></table></div></div>
+<p class="case-plain">The 3D solve reduces the error by a factor of 3 to 13. Each Normal solve took 6 to 7 s on a 20-thread Windows PC. A via on a dense 14-layer board takes longer.</p><p class="case-weak"><b>Limitation</b> On the via with two return vias, the Normal solve reads the magnitude of the reflection 2 to 6 dB low between 2 and 20 GHz. The complex error is small because the reflection itself is small. Both sides use openEMS. This verifies the way FYSA extracts, meshes and connects the structure. It does not verify openEMS, and no via result has been compared with a measurement.</p>
+<p class="case-src">openEMS 0.37.0, lossless. Source: docs/solver-3d.md in the FYSA repository.</p></div></section>
+<h2 id="limits-of-the-comparison">Limits of the comparison</h2>
+<p>One via geometry and one stackup were used. Differential vias, back-drilled vias and connector footprints have no independent reference. The 3D solve straightens the traces beside the via and leaves out neighbouring signals.</p>
+</div>
+<a class="next" href="../../verification/measured/">Measured boards <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#fast-model-of-a-via">Fast model of a via</a><a href="#fast-model-of-a-slot-and-a-split">Fast model of a slot and a split</a><a href="#solve-in-3d">Solve in 3D</a><a href="#limits-of-the-comparison">Limits of the comparison</a></nav>
+</div></main>
+<footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
+<span>FYSA · Early development</span>
+<a href="mailto:anarthrous@proton.me?subject=Early%20Access%20Request%20to%20FYSA&amp;body=GitHub%20username%3A%20">Request early access ↗</a></footer>
+<dialog aria-label="Search documentation">
+<div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg>
+<input type="search" id="query" aria-label="Search guides" placeholder="Search guides and tutorials" autofocus>
+<button id="close-search" aria-label="Close search">Esc</button></div>
+<div id="results"></div></dialog>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    var label = function () {
+      btn.setAttribute('aria-label', root.getAttribute('data-color') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+    label();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-color') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-color', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-color', e.matches ? 'dark' : 'light'); label(); }
+    });
+  })();
+</script><script>
+  /* Opened from disk (file://), a link to a folder shows a file listing rather
+     than the page: point such links at the folder's index.html. Online,
+     where the server does that itself, this does nothing. */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!/^([a-z]+:|#|\/\/)/i.test(h) && /\/$/.test(h)) a.setAttribute('href', h + 'index.html');
+    });
+  }
+</script>
+<script>
+document.querySelectorAll('.ba').forEach(function (ba) {
+  var r = ba.querySelector('input');
+  var set = function () { ba.style.setProperty('--pos', r.value + '%'); };
+  r.addEventListener('input', set); set();
+});
+document.querySelectorAll('[data-tabs]').forEach(function (root) {
+  var tabs = root.querySelectorAll('[role=tab]'), panels = root.querySelectorAll('[role=tabpanel]');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x, j) { x.setAttribute('aria-selected', i === j); panels[j].hidden = i !== j; });
+    });
+  });
+});
+</script>
+<script src="../../../../assets/docs/fysa/search.js"></script>
+<script src="../../../../assets/docs/docs.js"></script>
+</body></html>
