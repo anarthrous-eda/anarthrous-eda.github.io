@@ -48,8 +48,8 @@ kind = "Independent code"
 reference = "ngspice, on the same two-receiver net. A time step three times smaller did not change the reference."
 columns = ["Edge and bit rate, PRBS7", "Live", "Accurate"]
 rows = [["500 ps at 1 Gb/s", "0.12 %", "0.12 %"], ["200 ps at 1 Gb/s", "0.04 %", "0.04 %"], ["100 ps at 1 Gb/s", "0.02 %", "0.47 %"], ["50 ps at 1 Gb/s", "0.01 %", "1.70 %"], ["50 ps at 4 Gb/s", "0.33 %", "0.28 %"]]
-plain = "Each value is the largest difference as a percentage of the swing. **Accurate** loses accuracy when the edge is a small fraction of the bit."
-weak = "On the 50 ps, 1 Gb/s case **Accurate** reads the peak 0.1 V low on 5.9 V, which is unconservative. The cause has not been established. For linear buffers with edges this fast, use **Live**."
+plain = "Each value is the largest difference as a percentage of the swing. **Accurate** loses accuracy when the edge is a small fraction of the bit and the net has narrow resonances."
+weak = "On the 50 ps, 1 Gb/s case **Accurate** reads the peak 0.1 V low on 5.9 V, which is unconservative. The cause is the fixed set of frequencies at which **Accurate** samples the net: over a long pattern it steps past narrow resonances. For linear buffers with edges this fast, use **Live**."
 mesh = "The net is unterminated, so reflections persist and the effect is pronounced."
 ```
 

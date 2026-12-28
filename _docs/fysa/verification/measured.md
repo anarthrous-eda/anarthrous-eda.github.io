@@ -43,7 +43,7 @@ reference = "One-port measurement, 0.2 to 6 GHz, with the connector included. Th
 columns = ["Stub", "Measured", "FYSA, first / second port", "Error"]
 rows = [["Long", "1.994 GHz", "1.924 / 1.913 GHz", "−3.5 / −4.1 %"], ["Short", "5.147 GHz", "4.850 / 4.769 GHz", "−5.8 / −7.3 %"]]
 plain = "The RMS error of the reflection magnitude is 0.07 to 0.08 over the full band."
-weak = "These results have **Model surface pads** switched off. At the default setting FYSA models each edge connector's 2.3 mm wide pad as a wide line. Reflection below 0.5 GHz then reads 0.27 and 0.33 where 0.06 and 0.13 were measured, and the magnitude error rises to between 0.31 and 0.44. The cause has not been established. Compare both settings on boards with edge connectors over a thin dielectric."
+weak = "These results have **Model surface pads** switched off. At the default setting reflection below 0.5 GHz stays close to the measurement (0.05 and 0.14 where 0.06 and 0.13 were measured) and the magnitude error is 0.08 to 0.09, but the pads at the stub ends lower the resonances further, to 6 % low on the long stub and 11 to 13 % low on the short one. An earlier version of this page reported much higher reflection at the default setting. That comparison had been run without the board's copper, so FYSA could not see that the plane is cut away under the connectors."
 mesh = "Resonance is the largest reflection near each stub's quarter wavelength."
 source = "docs/validation.md"
 ```

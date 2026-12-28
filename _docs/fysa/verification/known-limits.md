@@ -12,7 +12,7 @@ This page lists the known errors and the configurations that have not been compa
 | Microstrip above 5 GHz | Phase delay 4 to 7 % short | Depends on the use |
 | Ground copper beside a trace | Left out. Impedance 29 % high with 0.5 mm gaps on a 1.5 mm board | Depends on the target |
 | Bare microstrip and unlike-ply stripline | Total loss 5 to 14 % high from 1 to 10 GHz | Yes, loss reads high |
-| Edge connector pads over a thin dielectric | Reflection well above the measurement with **Model surface pads** on | Yes, reflection reads high |
+| Open stubs on thin microstrip that end on component pads | Resonance 6 to 13 % low with **Model surface pads** on, 4 to 7 % low with it off | Yes, a stub reads longer than it is |
 | Clamps that conduct, **Live** engine | Overshoot reads high. FYSA shows a warning | Yes |
 | Edges of 100 ps or less on a slow pattern, **Accurate** engine | Up to 1.7 % of the swing | **No**, peaks read low |
 | Far-end crosstalk with slow edges | Peak 2.8 % high in the case tested | Yes, in that case |
