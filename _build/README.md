@@ -104,6 +104,18 @@ The figures describe the FYPA revision in `figures.toml`. When FYPA changes,
 run its `validate` command and scripts, update the figures and the revision
 together, then rebuild. Never write a result that has not been run.
 
+### FYSA verification
+
+FYSA has only the Verification section on `main`. FYSA's repository is private, so
+`figures.toml` has a date and no `commit`, and the pages name each source file
+without a link. The text is in `_docs/fysa/verification/`.
+
+`plots.json` holds the charted curves. To refresh it, run FYSA's
+`scripts/crosscheck_ngspice.py --out <folder>` and then
+`_build/fysa_verification_data.py` with FYSA's own Python environment. When FYSA
+changes, rerun its comparison scripts, update the tables, prose, product page and
+date together, then rebuild. Never write a result that has not been run.
+
 ### FYTA verification
 
 The verification entries in the catalogue include an index article. Each
