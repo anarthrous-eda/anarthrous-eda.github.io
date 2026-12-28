@@ -10,7 +10,7 @@ Each results tab also has its own button. Use **Check signal integrity** on **SI
 
 Open **SI** and select a net. The left plot shows the rising edge at each receiver.
 
-![The table lists the nets with the largest overshoot first. The plots show the selected net.](board-si.png "0.4 11.2 10.0 3.7,0.8 29.9 98.4 17.3")
+![The table lists the nets with the largest overshoot first. The plots show the selected net.](board-si.png "0.4 11.2 10.0 3.7,1.2 29.5 97.6 20.8")
 
 | Column | Meaning |
 | --- | --- |
@@ -39,7 +39,7 @@ The check above uses a linear version of each buffer, so that it can run many ne
 
 Both edges appear on the left plot. The eye on the right is the Accurate one. The Accurate result decides whether the net is flagged. The first check always uses the typical corner, so a **Fast** or **Slow** result also includes the change of corner.
 
-In this example, SPI_MOSI has a strong IBIS driver. Its overshoot is **28.5%** in the first check and **35.2%** with the full tables at the fast corner.
+In this example, SPI_MOSI has a strong IBIS driver. Its overshoot is **26.9%** in the first check and **36.5%** with the full tables at the fast corner.
 
 **Accurate overshoot** is the worse of the rising and falling edges. Point at an Accurate value to see what the run assumed.
 
@@ -47,22 +47,41 @@ At least one pin on the net needs an [IBIS model](../board-signals/). Without on
 
 ## Read an eye for a single-ended signal
 
-The right plot on **SI** is an eye with a PRBS7 pattern. Each bit lasts one clock cycle, so the default **50 MHz** clock gives 50 Mb/s. Set **Clock frequency** on **Simulation > Settings**. You cannot choose another pattern on this tab.
+The right plot on **SI** is an eye with a PRBS7 pattern. Each bit lasts one clock cycle, so the default **50 MHz** clock gives 50 Mb/s. Set **Clock frequency** on **Simulation > Settings**. You cannot choose another pattern on this tab. **Eye mask** above the plot tests the opening against an [eye mask](../eye-masks/).
 
 ## Read a PRBS eye for a differential pair
 
 Open **Channels** and select a pair. The eye uses a PRBS and the plot beside it shows the loss.
 
-![The eye is on the left and the loss is on the right. The lines underneath give each check with its value and limit.](board-channels.png "0.7 25.6 97.8 5.8,0.4 90 79 9")
+![The eye is on the left and the loss is on the right. The lines underneath give each check with its value and limit.](board-channels.png "1.1 26.0 97.8 5.6,0.4 51.2 49.7 4.0,0.4 90.9 99.1 8.4")
 
 A pair whose net class matches an interface profile, such as LVDS, runs at the data rate, edge and swing of that profile. FYSA gives it a **pass**, **warning** or **fail**. The limits are a guide for a first check and are not the compliance limits of the standard.
 
 A pair without a profile uses **Data rate** and **PRBS order** from **Simulation > Settings**, under **Channel**. The choices are PRBS7, 9, 11 and 15. The same group sets the transmitter swing, impedance and edge. The pair fails only if the eye is closed.
 
+A pair with a [**Driver setup**](../board-signals/index.html#set-up-an-ideal-driver) uses the swing, resistance and edges that you entered there.
+
 To see a PRBS eye for a single net, type its name in **Also single-ended** and click **Simulate channels**.
+
+## Allow for jitter and an equaliser
+
+**Channels** also estimates the eye for random data at a target bit error ratio. The line below the plots gives its height and width. The defaults include no random jitter or receiver noise, so the estimate is optimistic until you enter them.
+
+Open **Simulation > Settings** and find **Channel equalisation and BER**.
+
+| Setting | Use |
+| --- | --- |
+| **Target BER** | The bit error ratio for the estimate. The default is 1e-12 |
+| **Random jitter (rms)**, **Deterministic jitter (pk-pk)** and **Sinusoidal jitter (pk-pk)** | Jitter between the data and the sampling clock |
+| **Receiver noise (rms)** | Noise at the receiver’s input |
+| **Receive DFE taps** | The decision-feedback equaliser of the receiver. **0** leaves it out |
+
+## Check a DDR interface
+
+FYSA has a first version of a DDR timing check. It runs from the command line only and is not on a tab. Use **SI** for the edges and bus skew of the same nets.
 
 ## Update the results
 
 A change to a model, tag or setting marks the affected results as out of date. Press **Run** again. If you change the layout, save it in your PCB editor and choose **File > Reload Design**.
 
-To test a change on one signal without editing the layout, [send it to What-if](../board-to-whatif/).
+To test a change on one signal without editing the layout, [make a What-if copy](../board-to-whatif/).

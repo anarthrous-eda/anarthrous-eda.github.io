@@ -68,11 +68,11 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <path d="m15 15 6 6"/></svg><span>Search</span>
 <kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
 <main id="main" class="wrap"><div class="reader">
-<nav class="side" aria-label="User guide"><span class="category">What-if mode</span><a aria-current="page" href="../../guide/set-up-a-link/">Draw a link</a><a href="../../guide/drivers/">Drivers</a><a href="../../guide/receivers/">Receivers and termination</a><a href="../../guide/ibis-models/">IBIS models</a><a href="../../guide/stimulus/">Patterns and bit rates</a><a href="../../guide/run/">Engines, corners and sweeps</a><a href="../../guide/waveforms/">Waveforms and reflections</a><a href="../../guide/eye-diagrams/">Eye diagrams and margins</a><a href="../../guide/troubleshooting/">What-if troubleshooting</a><span class="category">Board mode</span><a href="../../guide/board-set-up/">Open and prepare a board</a><a href="../../guide/board-signals/">Set board drivers and receivers</a><a href="../../guide/board-run/">Run a board and read the results</a><a href="../../guide/board-to-whatif/">Send a board signal to What-if</a></nav>
+<nav class="side" aria-label="User guide"><span class="category">What-if mode</span><a aria-current="page" href="../../guide/set-up-a-link/">Draw a link</a><a href="../../guide/drivers/">Drivers</a><a href="../../guide/receivers/">Receivers and termination</a><a href="../../guide/vias/">Vias</a><a href="../../guide/ibis-models/">IBIS models</a><a href="../../guide/stimulus/">Patterns and bit rates</a><a href="../../guide/run/">Engines, corners and sweeps</a><a href="../../guide/waveforms/">Waveforms and reflections</a><a href="../../guide/eye-diagrams/">Eye diagrams and margins</a><a href="../../guide/eye-masks/">Eye masks</a><a href="../../guide/compare/">Compare two versions</a><a href="../../guide/troubleshooting/">What-if troubleshooting</a><span class="category">Board mode</span><a href="../../guide/board-set-up/">Open and prepare a board</a><a href="../../guide/board-signals/">Set board drivers and receivers</a><a href="../../guide/board-run/">Run a board and read the results</a><a href="../../guide/board-vias/">Vias, plane gaps and Solve in 3D</a><a href="../../guide/board-to-whatif/">Copy a board signal to What-if</a></nav>
 <article class="guide"><a class="back" href="../../guide/">← User guide</a>
 <div class="eyebrow">What-if mode</div><h1>Draw a link</h1><p class="summary">Start from a template or a blank sheet, place blocks, connect pins and describe the line.</p><div class="lesson"><a class="worked" href="../../tutorials/first-simulation/"><span>Tutorial</span> Your first signal simulation</a><a class="download" href="../../../../assets/docs/fysa/examples/First_Link.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
 <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download First link <small>ZIP</small></a></div>
-<details class="mobile-toc"><summary>On this page</summary><a href="#start-a-new-link">Start a new link</a><a href="#add-and-connect-blocks">Add and connect blocks</a><a href="#describe-the-line">Describe the line</a><a href="#add-passive-parts-and-stubs">Add passive parts and stubs</a><a href="#save-the-link">Save the link</a></details>
+<details class="mobile-toc"><summary>On this page</summary><a href="#start-a-new-link">Start a new link</a><a href="#add-and-connect-blocks">Add and connect blocks</a><a href="#choose-a-view">Choose a view</a><a href="#describe-the-line">Describe the line</a><a href="#wire-a-differential-pair">Wire a differential pair</a><a href="#add-passive-parts-and-stubs">Add passive parts and stubs</a><a href="#save-the-link">Save the link</a></details>
 <div class="prose"><p>In <strong>What-if mode</strong> you draw a link as blocks joined by wires, so you can test an idea before there is a board. To analyse a design that is already routed, use <a href="../board-set-up/">Board mode</a>.</p>
 <h2 id="start-a-new-link">Start a new link</h2>
 <p>On the FYSA start page, find <strong>What-if</strong> and click <strong>New…</strong>. The templates already contain connected blocks.</p>
@@ -87,6 +87,10 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <tr>
 <td><strong>LVDS point to point</strong></td>
 <td>A differential driver, a 100 Ω pair and a terminated receiver</td>
+</tr>
+<tr>
+<td><strong>LVDS with breakouts</strong></td>
+<td>A differential pair with separate 50 Ω lines on P and N at each end</td>
 </tr>
 <tr>
 <td><strong>Single-ended point to point</strong></td>
@@ -108,9 +112,10 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </table></div>
 <figure><a class="zoom" href="../../../../assets/docs/fysa/launcher.png" aria-label="Enlarge image. New and Open are on the What-if card. Board mode is on the left."><img loading="lazy" src="../../../../assets/docs/fysa/launcher.png" alt="New and Open are on the What-if card. Board mode is on the left."><i style="left:53.6%;top:84.6%;width:8.8%;height:4.7%"></i></a><figcaption>New and Open are on the What-if card. Board mode is on the left.</figcaption></figure>
 <h2 id="add-and-connect-blocks">Add and connect blocks</h2>
-<p>Double-click a block in <strong>Blocks</strong>, or drag it onto the sheet. Drag from one pin to another to draw a wire. Join three or more pins at one point to make a branch.</p>
-<figure><a class="zoom" href="../../../../assets/docs/fysa/place-blocks.png" aria-label="Enlarge image. The palette holds drivers, receivers, lines and passive parts."><img loading="lazy" src="../../../../assets/docs/fysa/place-blocks.png" alt="The palette holds drivers, receivers, lines and passive parts."><i style="left:0.0%;top:6.0%;width:19.7%;height:32.1%"></i></a><figcaption>The palette holds drivers, receivers, lines and passive parts.</figcaption></figure>
-<p>Select a block to edit it in the <strong>Inspector</strong>. You can type a value with a unit, such as <code>2.5 in</code> or <code>1.2 ns</code>, and FYSA converts it.</p>
+<p>Click <strong>Blocks</strong> above the sheet to show the palette. Double-click a block, or drag it onto the sheet. Drag from one pin to another to draw a wire. Join three or more pins at one point to make a branch.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/place-blocks.png" aria-label="Enlarge image. The palette holds drivers, receivers, lines, vias and passive parts."><img loading="lazy" src="../../../../assets/docs/fysa/place-blocks.png" alt="The palette holds drivers, receivers, lines, vias and passive parts."><i style="left:42.8%;top:15.1%;width:6.8%;height:5.2%"></i><i style="left:0.0%;top:16.6%;width:14.0%;height:80.3%"></i></a><figcaption>The palette holds drivers, receivers, lines, vias and passive parts.</figcaption></figure>
+<p>To insert a series part, line or via, drag it onto an existing wire and release it when the wire is highlighted. You do not need to delete the wire first.</p>
+<p>Double-click a block to open its <strong>Properties</strong> in the <strong>Inspector</strong>. The main values of the selected block are also above the sheet. You can type a value with a unit, such as <code>2.5 in</code> or <code>1.2 ns</code>, and FYSA converts it.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -122,6 +127,14 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <tr>
 <td>Fit the schematic to the window</td>
 <td><strong>Home</strong></td>
+</tr>
+<tr>
+<td>Move around the sheet</td>
+<td><strong>Pan</strong>, at the bottom right</td>
+</tr>
+<tr>
+<td>Choose which names and values are shown</td>
+<td><strong>Display</strong>, at the bottom right</td>
 </tr>
 <tr>
 <td>Delete a block or wire</td>
@@ -137,6 +150,31 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </tr>
 </tbody>
 </table></div>
+<h2 id="choose-a-view">Choose a view</h2>
+<p>The buttons above the sheet change what surrounds the circuit. They do not change the circuit.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>View</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Draft</strong></td>
+<td>The drawing alone, for editing</td>
+</tr>
+<tr>
+<td><strong>Probe</strong></td>
+<td>The circuit with its results below. The first run opens this view</td>
+</tr>
+<tr>
+<td><strong>Compare</strong></td>
+<td>Two results together. See <a href="../compare/">Compare two versions</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>A badge under each receiver shows <strong>PASS</strong> or <strong>FAIL</strong> and its smallest margin.</p>
 <h2 id="describe-the-line">Describe the line</h2>
 <p>Select the line and set <strong>Defined by</strong>. Start with <strong>simple</strong> if you know the impedance and length.</p>
 <div class="table-scroll"><table>
@@ -167,13 +205,17 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </table></div>
 <p>The effective Dk sets the speed. The default of <strong>3.6</strong> gives a delay of <strong>6.33 ps/mm</strong>. The default <strong>Loss</strong> is zero, so enter a loss for a long or fast link.</p>
 <p>Tick <strong>Differential pair</strong> for two coupled legs. The line then needs a <strong>Differential impedance</strong> and a <strong>Common-mode impedance</strong>.</p>
+<h2 id="wire-a-differential-pair">Wire a differential pair</h2>
+<p>Use <strong>Differential driver</strong>, <strong>Differential line</strong> and <strong>Differential receiver</strong> from <strong>Blocks</strong>. Each has a <strong>P</strong> pin above an <strong>N</strong> pin. Hold <strong>Shift</strong> and drag from P to P to wire both legs together. Drag without <strong>Shift</strong> to wire one leg.</p>
+<p>To give the legs different lengths, connect each one to its own <strong>Transmission line</strong>. The <strong>LVDS with breakouts</strong> template shows this. Use <strong>Coupled lines</strong> when you want to include the coupling between separate conductors.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/split.png" aria-label="Enlarge image. Each leg has its own 8 mm line at both ends of the pair. Change one length to add skew."><img loading="lazy" src="../../../../assets/docs/fysa/split.png" alt="Each leg has its own 8 mm line at both ends of the pair. Change one length to add skew."></a><figcaption>Each leg has its own 8 mm line at both ends of the pair. Change one length to add skew.</figcaption></figure>
 <h2 id="add-passive-parts-and-stubs">Add passive parts and stubs</h2>
-<p><strong>Resistor</strong>, <strong>Capacitor</strong> and <strong>Inductor</strong> can sit in series with a line. <strong>Termination</strong> connects a node to ground, a supply or a divider. For a stub, connect a second transmission line to the same node and leave its far end open.</p>
+<p><strong>Resistor</strong>, <strong>Capacitor</strong> and <strong>Inductor</strong> can sit in series with a line. <strong>Termination</strong> connects a node to ground, a supply or a divider. For a change of layer, use a <a href="../vias/"><strong>Via</strong></a>. For a stub, connect a second transmission line to the same node and leave its far end open.</p>
 <h2 id="save-the-link">Save the link</h2>
 <p>Choose <strong>File &gt; Save As…</strong> (<strong>Ctrl+Shift+S</strong>). The <code>.whatif</code> file stores the blocks, wires, stimulus, engine, corner and sweeps. It stores the location of an IBIS or Touchstone file and does not copy its contents, so keep those files with it.</p>
 </div>
 <a class="next" href="../../guide/drivers/">Drivers <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#start-a-new-link">Start a new link</a><a href="#add-and-connect-blocks">Add and connect blocks</a><a href="#describe-the-line">Describe the line</a><a href="#add-passive-parts-and-stubs">Add passive parts and stubs</a><a href="#save-the-link">Save the link</a></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#start-a-new-link">Start a new link</a><a href="#add-and-connect-blocks">Add and connect blocks</a><a href="#choose-a-view">Choose a view</a><a href="#describe-the-line">Describe the line</a><a href="#wire-a-differential-pair">Wire a differential pair</a><a href="#add-passive-parts-and-stubs">Add passive parts and stubs</a><a href="#save-the-link">Save the link</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
 <span>FYSA · Early development</span>

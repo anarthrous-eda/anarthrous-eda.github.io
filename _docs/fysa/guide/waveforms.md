@@ -2,17 +2,19 @@ In **What-if mode**, the **Waveforms** tab shows voltage against time at any pin
 
 ## Choose probes
 
-Open **Results > Waveforms** and tick pins in **Probes**. Tick the driver output and the receiver input to compare the two ends. **Follow selection** also shows the pins of the block that you select on the schematic.
+Open the **Waveforms** tab below the schematic. If you cannot see it, click **Probe** above the schematic. The list on the left holds every pin. Tick the driver output and the receiver input to compare the two ends.
 
-For a differential pair, choose **Pairs as Vp - Vn** for the difference, or **Pairs as legs + common mode** for each wire.
+With **Follow selection** ticked, the plot shows the pins of the block that you select on the schematic. Click a pin to see it alone, and **Shift-click** another to add it. Click the pin icon beside a signal to keep it on the plot when the selection changes.
 
-![Each leg and the common mode have their own trace.](lvds-legs.png "0.0 90.2 18.6 5.6")
+For a differential pair, choose **Differential voltage** for the difference, or **P, N and common mode** for each wire.
 
-**Receiver thresholds** draws the limits as dashed lines. **Split traces** gives each probe its own axes.
+![Each leg and the common mode have their own trace.](lvds-legs.png "0.0 85.6 16.9 8.4")
+
+**Receiver thresholds** draws the limits as dashed lines. **Split traces** gives each probe its own axes. Right-click a trace to change its colour, pattern or width.
 
 ## Measure the travel time
 
-Turn on **A/B**. Place **A** on the edge at the driver and **B** on the edge at the receiver. The difference is the delay of the line.
+Hold **Ctrl** and drag a box around the edge to zoom in. **Fit graph** returns to the whole plot. Turn on **Cursors**. Place **A** on the edge at the driver and **B** on the edge at the receiver. The difference is the delay of the line.
 
 ![The difference between A and B is 0.95 ns for 150 mm of line.](step-travel.png)
 
@@ -32,6 +34,14 @@ A change of impedance sends part of an edge back. Its delay tells you where the 
 A pause at the driver lasts for one round trip. Divide it by two and by the delay per millimetre to find the distance. At **6.33 ps/mm**, a pause of 1.9 ns is about **150 mm**.
 
 ![With a 33 Ω series resistor, the receiver rises once and settles. The driver pin still pauses for one round trip.](step-33r.png)
+
+## Measure a block
+
+Open **Inspector > Measurements** and select a block. The table gives the highest and lowest voltage, rise time and overshoot at each of its pins.
+
+![T3 is selected. Its two ends have the same colours on the schematic, in the table and on the plot.](measurements.png "72.9 17.6 27.1 50.5")
+
+For a line, **Model delay** is the one-way delay of the line itself. **50% crossing** is the delay measured between the two waveforms. Reflections can make them differ.
 
 ## Read the numbers
 

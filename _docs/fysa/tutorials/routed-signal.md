@@ -11,7 +11,7 @@ Look at **Selection** in the side panel. It shows the net, then the selected pin
 
 ![SPI_MOSI is selected. The buttons under the pin set it as a driver or a receiver.](board-pin.png "0.4 71.0 19.7 14.2")
 
-On your own design, select a pin and click **Driver** or **Receiver** to change it.
+On your own design, select a pin and click **Driver** or **Receiver** to change it. **Driver setup**, lower in the panel, can describe that driver’s levels and edges. Leave it unticked here.
 
 ## Check the driver strength
 
@@ -25,15 +25,18 @@ Open **SI** and click **Check signal integrity**. Select **SPI_MOSI**. It should
 
 ![The rising edge is on the left and the eye at the clock rate is on the right. The dashed trace includes the suggested resistor.](board-si.png "0.4 11.2 10.0 3.7")
 
-This eye uses a PRBS7 pattern at the clock rate set for the board. To choose another pattern or bit rate for this net alone, send it to What-if.
+This eye uses a PRBS7 pattern at the clock rate set for the board. To choose another pattern or bit rate for this net alone, use a What-if copy as below.
 
-## Send the signal to What-if
+## Copy the signal to What-if
 
 The rest of this tutorial uses **What-if mode**.
 
 1. Return to **Board** and select **SPI_MOSI**.
-2. Choose **Signals > Send to What-if…** (**Ctrl+Shift+W**). Answer **No** when asked to bring the coupled signals.
-3. Check the new window. The driver has the 18 Ω and 400 ps from the board. The trace is now one line of **48.5 Ω** and **184 ps**.
+2. Choose **Signals > Create What-if Schematic…** (**Ctrl+Shift+W**). Leave **Include** at **Whole circuit** and **Also include strongest aggressors** at **None**. Untick **Model surface pads** if it is ticked, so that the trace stays in one piece.
+3. Click **Review circuit**. It should list one driver, **U1_2**, and one receiver, **U2_4**. Click **Open in What-if**.
+4. Check the new window. The driver has the 18 Ω and 400 ps from the board. The trace is now one line of **48.5 Ω** and **184 ps**.
+
+![Review circuit lists what FYSA will copy before it opens the new window.](extract-review.png)
 
 ![The routed signal is now a circuit that you can edit. The board design does not change.](routed-link.png)
 
@@ -41,12 +44,13 @@ In **Table**, the overshoot is **1101.9 mV**. This is larger than on **SI**, bec
 
 ## Add a series resistor
 
-1. Select the wire next to U1_2 and press **Delete**.
-2. Add a **Resistor**, set it to **33 Ω** and connect it between U1_2 and the line.
+1. Click **Compare** to keep the present result as **A**.
+2. Open **Blocks** and drag **Resistor** onto the wire next to U1_2. Release it when the wire is highlighted.
+3. Set it to **33 Ω**.
 
 ![The routed signal is on the left and the version with 33 Ω is on the right.](routed-wave.png "compare|routed-33r.png|As routed|33 Ω|50")
 
-The demo board already has a 33 Ω resistor on **SPI_SCK**. Send that net to What-if to compare the two.
+The demo board already has a 33 Ω resistor on **SPI_SCK**. Create a What-if schematic of that net in the same way to compare the two.
 
 ## Check your results
 

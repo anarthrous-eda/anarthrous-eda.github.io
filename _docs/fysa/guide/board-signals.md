@@ -10,6 +10,31 @@ In **Board mode**, a driver or receiver is a pin of a part on your design. You s
 
 Each net needs one driver and at least one receiver. For a bus that works in both directions, run it once with each end as the driver.
 
+## Choose how to describe a driver
+
+| You have | Use |
+| --- | --- |
+| A manufacturer’s IBIS file | [An IBIS model](#use-an-ibis-model) on the **Models** page |
+| Levels, resistance and edge times from a data sheet | [**Driver setup**](#set-up-an-ideal-driver) on **Board** |
+| One edge time for a whole part | **Parts** on the **Models** page |
+| Nothing yet | The defaults for the whole board |
+
+## Set up an ideal driver
+
+**Driver setup** describes one driver, or both legs of a pair, with the same values as an ideal driver in What-if mode.
+
+1. On **Board**, click the driver’s pad. You can also select a signal that already has a driver.
+2. In the side panel, open **Driver setup** and tick **Set up this driver**. The fields start with the values that FYSA was already using.
+3. Enter the **Low level**, **High level**, **Resistance**, **Rise time** and **Fall time**.
+
+![Driver setup is below Selection. It applies to the pin named at the top, here U1.2.](board-driver.png "0.4 65.4 19.7 28.6")
+
+For a pair, click either leg. **Differential** is ticked when FYSA recognises the pair and both legs are on the same part. Enter the **Open-circuit swing**, **Common mode** and the delay of N in **N after P**. The resistance is for each leg.
+
+![Both legs of this LVDS driver share one setup. The swing is quoted with no load.](board-driver-pair.png "0.4 65.4 19.7 31.8")
+
+A driver setup replaces the IBIS model, edge and board settings for that driver. It also replaces the edge and swing of an interface profile. Untick **Set up this driver** to return to them. **SI** checks each leg of a pair as a separate signal. **Channels** and **Noise** use the whole setup except the common mode, which does not change their results.
+
 ## Open the Models page
 
 Click the **Simulation** tab at the top of the window, then the **Models** page beside **Signals** and **Settings**. This page holds the electrical data for your parts and pins.
@@ -35,11 +60,13 @@ Leave a cell blank to use the next source of data. **PSRR**, **EMIRR**, **Regula
 3. Check **IBIS component**. Enter a name if the file contains more than one component. FYSA cannot use the file without it.
 4. Leave **Edge** blank to use the edge from the IBIS file.
 
-A resistance or capacitance in **Pin overrides** replaces the IBIS model for that pin. Leave both blank to keep the model.
+A resistance or capacitance in **Pin overrides** replaces the IBIS model for that pin. So does a **Driver setup**. Leave them blank to keep the model.
 
 Board mode first uses a linear version of each buffer. To use the full IBIS tables, select the net on **SI** and click [**Run Accurate**](../board-run/index.html#use-the-full-ibis-tables).
 
-## Describe a driver without IBIS
+## Set a resistance or edge on the Models page
+
+Use this page to enter values for many pins, or for a receiver.
 
 1. On **Simulation > Models**, type the pin under **Pin overrides**, such as `U1.2`, and click **Add pin**.
 2. Enter the output resistance in **R to ground**. Set **Role** to **driver**.
@@ -50,12 +77,11 @@ FYSA uses the most specific value that you enter.
 
 | Scope | Where | Values |
 | --- | --- | --- |
+| One driver or pair | **Board > Driver setup** | Levels or swing, common mode, resistance, rise and fall |
 | One pin | **Simulation > Models > Pin overrides** | Resistance, capacitance, role and edge |
 | One part | **Simulation > Models > Parts** | IBIS file and edge |
 | Whole board | **Simulation > Settings** | Swing, driver resistance, edge and receiver capacitance |
 
 The defaults for the whole board are a **3.3 V** swing, a **40 Ω** driver, a **1 ns** edge and a **5 pF** receiver.
-
-Board mode has one edge time for rise and fall. It has no separate high level, low level or common mode for an ideal driver. Use What-if mode when you need them.
 
 Next, [run the board](../board-run/).

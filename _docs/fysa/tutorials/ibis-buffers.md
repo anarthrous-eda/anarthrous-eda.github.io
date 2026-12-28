@@ -10,7 +10,7 @@ The supplied **Example_Buffers.ibs** contains made-up 1.8 V CMOS and LVDS buffer
 
 ## Choose the driver model
 
-1. Select **U1** and set **Model** to **ibis**. Click **…** beside **IBIS file**, or right-click U1 and choose **Choose IBIS Model…**.
+1. Double-click **U1** and set **Model** to **ibis**. Click **…** beside **IBIS file**, or right-click U1 and choose **Choose IBIS Model…**.
 2. Browse to **Example_Buffers.ibs**. Type `cmos` in the search box.
 3. Select **CMOS18_25OHM**. Check the voltage, capacitance and switching tables in the details pane, then click **OK**.
 
@@ -20,15 +20,15 @@ The supplied **Example_Buffers.ibs** contains made-up 1.8 V CMOS and LVDS buffer
 
 Select **U2** and choose **CMOS18_IN** from the same file. Its thresholds and input capacitance come from the model, so the ideal fields disappear.
 
-![Both ends show IBIS. The Inspector gives the file, model and package used by U1.](ibis-driver.png "76.2 31 23.3 22")
+![Both ends show IBIS. The Inspector gives the file, model and package used by U1.](ibis-driver.png "76.5 27.2 23.0 15.5")
 
 ## Run three corners
 
-A corner is one set of process, voltage and temperature limits from the IBIS file. In the toolbar, set **Corner** to **All**. FYSA runs **Typical**, **Slow-weak** and **Fast-strong**.
+A corner is one set of process, voltage and temperature limits from the IBIS file. In the toolbar, set **Corner** to **All corners**. FYSA runs **Typical**, **Slow-weak** and **Fast-strong**.
 
-![Engine and Corner are in the toolbar. Set Corner to All to run the three sets of values.](ibis-toolbar.png "18.1 5.0 16.9 85.0,38.9 5.0 13.1 85.0")
+![Engine, Auto-run and Corner are in the toolbar. Choose All corners to run the three sets of values.](ibis-toolbar.png "4.3 5.6 16.9 83.3,33.2 5.6 13.1 83.3")
 
-Open **Waveforms** and tick **U2.die**. This probe is on the chip, inside the package. The fast-strong corner overshoots furthest.
+Open **Waveforms** and tick **U2.die**. This probe is on the chip, inside the package. The fast-strong corner overshoots furthest. The list beside **Inspector** chooses which run is drawn at full strength.
 
 The automatic step window depends on the edge time, so the driver switches at a different time in each run. Compare the heights here, and read **Flight** in **Table** for the delay.
 
@@ -38,7 +38,7 @@ Open **Messages**. **Live** uses a linear version of each buffer. It warns that 
 
 ![The warning asks for an Accurate run, because the linear model does not limit the overshoot.](ibis-messages.png)
 
-Set **Engine** to **Accurate** and press **F5**. This engine uses the full IBIS tables.
+Set **Engine** to **Accurate** and click **Run** (**F5**). This engine uses the full IBIS tables.
 
 ![Live is on the left and Accurate is on the right. The clamps limit the fast-strong corner most.](ibis-live.png "compare|ibis-accurate.png|Live|Accurate|50")
 

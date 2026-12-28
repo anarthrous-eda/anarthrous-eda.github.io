@@ -4,21 +4,21 @@ This tutorial uses **What-if mode**, so you do not need a board. LVDS sends each
 
 1. On the FYSA start page, find **What-if** and choose **New… > LVDS point to point**. If using the downloaded ZIP, choose **Open…** and select **LVDS_Link.whatif**.
 2. Save a working copy with **Ctrl+Shift+S**.
-3. Select **TX**. Check that **Differential** is ticked. One thick wire now carries both legs of the pair.
+3. Double-click **TX**. Check that **Differential** is ticked. The upper pin is **P** and the lower pin is **N**. Each leg has its own wire.
 
-![TX is selected. The thick wires each carry a pair, and the eye is already up to date.](lvds-window.png "77.9 30.6 20.8 17.7")
+![TX is selected. P and N have separate wires, and the eye is already up to date.](lvds-window.png "82.2 24.7 16.4 2.8,74.6 30.9 24.0 17.7")
 
 ## Check the transmitter and receiver
 
 The open-circuit swing is the voltage between the two legs with nothing connected. The 100 Ω termination loads the driver, so the receiver sees less. With 40 Ω in each leg, the level is 0.7 × 100 / (100 + 80), or **0.39 V**.
 
-![The driver is on the left. The receiver is on the right, with 100 Ω across the pair and a threshold of 0.1 V.](diff-ends.png "3 37.4 43.5 17.4,51.5 53.5 47 18")
+![The driver is on the left. The receiver is on the right, with 100 Ω across the pair and a threshold of 0.1 V.](diff-ends.png "2.8 35.2 43.5 15.5,52.1 50.1 45.5 15.5")
 
 The receiver needs a difference above **+0.1 V** for a one and below **−0.1 V** for a zero.
 
 ## Read the eye at 800 Mb/s
 
-Open **Results > Eye**. The stimulus is a PRBS7 pattern at **800 Mb/s**. Find **Height** and **Width** above the plot. They should read about **0.737 V** and **0.995 UI**.
+Open the **Eye** tab below the schematic. The stimulus is a PRBS7 pattern at **800 Mb/s**. Find **Height** and **Width** above the plot. They should read about **0.737 V** and **0.995 UI**.
 
 Open **Table** and find **Worst margin**. It should be **268.4 mV**. This is the smallest distance from the signal to a threshold at the sampling point.
 
@@ -64,6 +64,6 @@ Open **Eye** and use **Run** to switch between the lengths. The line’s loss gr
 | 3.2 Gb/s, 300 mm | 303 mV | 0.80 UI | 48.1 mV | pass |
 | 3.2 Gb/s, 600 mm | 124 mV | 0.63 UI | −39.2 mV | FAIL |
 
-The open pair passes on margin, although its width is worse. Check the height, width and margin together. FYSA’s result here covers the thresholds. It does not check an interface standard’s eye mask.
+The open pair passes on margin, although its width is worse. Check the height, width and margin together. This result covers the thresholds only. To test the shape of the opening as well, choose an [eye mask](../../guide/eye-masks/).
 
 Next, [replace the ideal ends with IBIS models](../ibis-buffers/) or read more about [eye diagrams and margins](../../guide/eye-diagrams/).

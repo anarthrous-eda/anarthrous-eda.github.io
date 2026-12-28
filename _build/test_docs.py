@@ -72,6 +72,7 @@ FYPA_EXAMPLES = {
 FYSA_EXAMPLES = {
     "Demo_Board": {
         "3dmodels/capacitor_0.8x1.6x0.5mm.step",
+        "3dmodels/connector_2x2x1mm.step",
         "3dmodels/connector_3x7x4mm.step",
         "3dmodels/connector_4x8x5mm.step",
         "3dmodels/ic_2.4x3.4x1.1mm.step",

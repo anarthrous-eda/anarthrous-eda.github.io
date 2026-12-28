@@ -2,7 +2,7 @@ In **What-if mode**, a driver is a block at the transmitting end of a link. It c
 
 ## Add a driver
 
-Double-click **Driver** in **Blocks** and connect its pin to the line. Select it and choose **ideal** or **ibis** for **Model** in the **Inspector**.
+Double-click **Driver** or **Differential driver** in **Blocks** and connect it to the line. Double-click the new block to open its **Properties**, then choose **ideal** or **ibis** for **Model**.
 
 ## Describe a single-ended driver
 
@@ -16,7 +16,7 @@ Leave **Differential** unticked and enter the values below.
 | **Rise time 10-90 %** | 500 ps | Time from 10% to 90% of a rising edge |
 | **Fall time 10-90 %** | 500 ps | Time from 90% to 10% of a falling edge |
 
-![The levels, resistance and edge times describe an ideal single-ended driver.](driver-setup.png "78.2 37.6 20.3 41.8")
+![The levels, resistance and edge times describe an ideal single-ended driver.](driver-setup.png "78.2 30.9 21.3 17.7")
 
 A data sheet may give a 20–80% edge. For a straight ramp, multiply it by **1.33** to get the 10–90% time.
 
@@ -33,7 +33,7 @@ Tick **Differential**. The two levels are replaced by a swing and a common mode.
 | **Output resistance (per leg)** | 40 Ω | Resistance in each leg |
 | **Skew of N after P** | 0 ps | Delay of the negative leg |
 
-![The driver is on the left. Its swing is quoted with no load, so the receiver sees a smaller value.](diff-ends.png "3 37.4 43.5 17.4")
+![The driver is on the left. Its swing is quoted with no load, so the receiver sees a smaller value.](diff-ends.png "2.8 35.2 43.5 15.5")
 
 A data sheet normally gives the swing into 100 Ω. Convert it to the open-circuit value with this formula, where R is the termination and Rout is the resistance of one leg.
 
@@ -56,4 +56,4 @@ Use **other** for an aggressor and **quiet low** or **quiet high** for a victim 
 
 ## Know the limits of an ideal driver
 
-An ideal driver has straight edges and one fixed resistance. It does not include package parasitics, clamp diodes or current limits. Use an IBIS model when those affect your result.
+An ideal driver has straight edges and one fixed resistance. It does not include package parasitics, clamp diodes, current limits or supply noise. Use an IBIS model when those affect your result.

@@ -1,15 +1,17 @@
-**What-if mode** has two engines. **Live** updates the results while you edit. **Accurate** runs when you ask and uses the full IBIS tables. You can run either engine at several corners and values. To run a routed design, see [Run a board and read the results](../board-run/).
+**What-if mode** has two engines. **Live** is fast enough to update the results while you edit. **Accurate** runs when you ask and uses the full IBIS tables. You can run either engine at several corners and values. To run a routed design, see [Run a board and read the results](../board-run/).
 
 ## Choose an engine
 
 | Engine | Runs | IBIS buffers |
 | --- | --- | --- |
 | **Live (linearised)** | A moment after each edit | Straight-line version at the operating point |
-| **Accurate** | On **F5** | Full voltage, current and switching tables |
+| **Accurate** | When you click **Run** or press **F5** | Full voltage, current and switching tables |
 
 Ideal blocks are already linear, so use **Live** for them. With IBIS models, finish with **Accurate**.
 
-![Set the engine and corner in the toolbar.](ibis-toolbar.png "18.1 5.0 16.9 85.0,38.9 5.0 13.1 85.0")
+![Set the engine, Auto-run and corner in the toolbar.](ibis-toolbar.png "4.3 5.6 16.9 83.3,21.2 11.1 8.1 69.4,33.2 5.6 13.1 83.3")
+
+Untick **Auto-run** to make several edits before a run. The linear engine then waits for **Run** too. **Run** changes to **Stop** while a simulation is running, and **Esc** also stops it.
 
 The two engines also treat the pattern differently. **Live** shows a pattern that repeats for ever, so the ringing from the last bit appears at the start. **Accurate** starts from a settled state and runs the pattern once.
 
@@ -19,7 +21,7 @@ Compare them on your own circuit. The largest difference is where clamps conduct
 
 ## Run corners
 
-Set **Corner** to **All** to run the typical, slow-weak and fast-strong values from an IBIS file. Each corner is a row in **Table** and a trace on the plots.
+Set **Corner** to **All corners** to run the typical, slow-weak and fast-strong values from an IBIS file. Each corner is a row in **Table** and a trace on the plots. The list beside **Inspector** chooses the run shown on the schematic and at full strength on the plots.
 
 ## Sweep a value
 

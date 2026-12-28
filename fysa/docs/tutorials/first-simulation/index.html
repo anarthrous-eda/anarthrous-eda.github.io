@@ -80,12 +80,12 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <h2 id="place-the-driver-line-and-receiver">Place the driver, line and receiver</h2>
 <ol>
 <li>On the FYSA start page, find <strong>What-if</strong> and choose <strong>New… &gt; Blank</strong>. If using the downloaded ZIP, choose <strong>Open…</strong> and select <strong>First_Link.whatif</strong> to start from the finished circuit.</li>
-<li>In <strong>Blocks</strong>, double-click <strong>Driver</strong>, then <strong>Transmission line</strong>, then <strong>Receiver</strong>. FYSA names them <strong>U1</strong>, <strong>T1</strong> and <strong>U2</strong>. You can also drag a block onto the sheet.</li>
+<li>A blank sheet opens with <strong>Blocks</strong> on the left. If it is hidden, click <strong>Blocks</strong> above the sheet. Double-click <strong>Driver</strong>, then <strong>Transmission line</strong>, then <strong>Receiver</strong>. FYSA names them <strong>U1</strong>, <strong>T1</strong> and <strong>U2</strong>. You can also drag a block onto the sheet.</li>
 <li>Drag from the pin of U1 to the left pin of T1. Drag from the right pin of T1 to the pin of U2.</li>
 </ol>
-<figure><a class="zoom" href="../../../../assets/docs/fysa/place-blocks.png" aria-label="Enlarge image. The palette is on the left. Each block shows its main values underneath."><img loading="lazy" src="../../../../assets/docs/fysa/place-blocks.png" alt="The palette is on the left. Each block shows its main values underneath."><i style="left:0.0%;top:6.0%;width:19.7%;height:32.1%"></i></a><figcaption>The palette is on the left. Each block shows its main values underneath.</figcaption></figure><figure><a class="zoom" href="../../../../assets/docs/fysa/wire-pins.png" aria-label="Enlarge image. Drag from one pin to the next to draw a wire. The connected link runs from left to right."><img loading="lazy" src="../../../../assets/docs/fysa/wire-pins.png" alt="Drag from one pin to the next to draw a wire. The connected link runs from left to right."></a><figcaption>Drag from one pin to the next to draw a wire. The connected link runs from left to right.</figcaption></figure>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/place-blocks.png" aria-label="Enlarge image. Blocks opens and closes the palette on the left. Each block shows its main values underneath."><img loading="lazy" src="../../../../assets/docs/fysa/place-blocks.png" alt="Blocks opens and closes the palette on the left. Each block shows its main values underneath."><i style="left:42.8%;top:15.1%;width:6.8%;height:5.2%"></i><i style="left:0.0%;top:16.6%;width:14.0%;height:80.3%"></i></a><figcaption>Blocks opens and closes the palette on the left. Each block shows its main values underneath.</figcaption></figure><figure><a class="zoom" href="../../../../assets/docs/fysa/wire-pins.png" aria-label="Enlarge image. Drag from one pin to the next to draw a wire. Here U1 is connected to T1, and T1 still needs a wire to U2."><img loading="lazy" src="../../../../assets/docs/fysa/wire-pins.png" alt="Drag from one pin to the next to draw a wire. Here U1 is connected to T1, and T1 still needs a wire to U2."></a><figcaption>Drag from one pin to the next to draw a wire. Here U1 is connected to T1, and T1 still needs a wire to U2.</figcaption></figure>
 <h2 id="set-the-values">Set the values</h2>
-<p>Select each block in turn and enter its values in the <strong>Inspector</strong>. Leave the other fields as they are.</p>
+<p>Double-click a block to open its <strong>Properties</strong> in the <strong>Inspector</strong>, then select each of the others in turn. Leave the fields that are not listed as they are.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -143,13 +143,13 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </tbody>
 </table></div>
 <p>T1 should show a delay of <strong>949 ps</strong> beneath its symbol.</p>
-<figure><a class="zoom" href="../../../../assets/docs/fysa/driver-setup.png" aria-label="Enlarge image. U1 is selected. The Inspector shows an ideal driver with its levels, output resistance and edge times."><img loading="lazy" src="../../../../assets/docs/fysa/driver-setup.png" alt="U1 is selected. The Inspector shows an ideal driver with its levels, output resistance and edge times."><i style="left:78.2%;top:37.6%;width:20.3%;height:41.8%"></i></a><figcaption>U1 is selected. The Inspector shows an ideal driver with its levels, output resistance and edge times.</figcaption></figure>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/driver-setup.png" aria-label="Enlarge image. U1 is selected. The Inspector shows an ideal driver with its levels, output resistance and edge times."><img loading="lazy" src="../../../../assets/docs/fysa/driver-setup.png" alt="U1 is selected. The Inspector shows an ideal driver with its levels, output resistance and edge times."><i style="left:84.2%;top:9.8%;width:5.8%;height:4.2%"></i><i style="left:78.2%;top:30.9%;width:21.3%;height:17.7%"></i></a><figcaption>U1 is selected. The Inspector shows an ideal driver with its levels, output resistance and edge times.</figcaption></figure>
 <h2 id="send-one-edge-along-the-line">Send one edge along the line</h2>
 <ol>
 <li>Click the stimulus button in the toolbar, to the left of <strong>Sweeps…</strong>. Set <strong>Stimulus</strong> to <strong>step</strong>. The driver now sends one rising edge, and a falling edge once the line has settled.</li>
-<li>Return to <strong>Schematic</strong>. The <strong>Live</strong> engine runs a moment after each change.</li>
-<li>Open <strong>Results &gt; Waveforms</strong>. In <strong>Probes</strong>, tick <strong>U1.out</strong> and <strong>U2.in</strong>.</li>
-<li>Zoom in on the first edge. Turn on <strong>A/B</strong>, then place cursor <strong>A</strong> where U1.out starts to rise and <strong>B</strong> where U2.in starts to rise.</li>
+<li>Return to <strong>Schematic</strong>. With <strong>Auto-run</strong> ticked, the <strong>Live</strong> engine runs a moment after each change. The first run opens <strong>Probe</strong>, with the results below the schematic.</li>
+<li>Open <strong>Waveforms</strong>. In the list of signals, tick <strong>U1.out</strong> and <strong>U2.in</strong>.</li>
+<li>Hold <strong>Ctrl</strong> and drag a box around the first edge to zoom in. Turn on <strong>Cursors</strong>, then place cursor <strong>A</strong> where U1.out starts to rise and <strong>B</strong> where U2.in starts to rise.</li>
 </ol>
 <figure><a class="zoom" href="../../../../assets/docs/fysa/step-travel.png" aria-label="Enlarge image. Cursor A marks the edge at the driver and B marks its arrival at the receiver. The difference is the delay of the line."><img loading="lazy" src="../../../../assets/docs/fysa/step-travel.png" alt="Cursor A marks the edge at the driver and B marks its arrival at the receiver. The difference is the delay of the line."></a><figcaption>Cursor A marks the edge at the driver and B marks its arrival at the receiver. The difference is the delay of the line.</figcaption></figure>
 <p>The cursors should be about <strong>0.95 ns</strong> apart. This is the time the edge takes to travel 150 mm. FYSA shows this travel as the delay between two probes. It does not animate the wave along the line.</p>
@@ -160,25 +160,26 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <li>The edge reaches U2. Almost no current flows into the receiver, so the voltage nearly doubles. U2.in reaches <strong>5.19 V</strong>.</li>
 <li>The reflection returns to U1 about <strong>1.9 ns</strong> after the edge left. The 15 Ω driver is lower than the line impedance, so it sends an inverted reflection back. U2.in falls, then rings.</li>
 </ol>
-<p>Open <strong>Table</strong>. The result is <strong>FAIL</strong> with an overshoot of <strong>1807.5 mV</strong>.</p>
+<p>The badge under U2 reads <strong>FAIL</strong>. Open <strong>Table</strong> for the details. The overshoot is <strong>1807.5 mV</strong>.</p>
 <figure><a class="zoom" href="../../../../assets/docs/fysa/step-table.png" aria-label="Enlarge image. The Table reports the overshoot, flight time and rise time for the step."><img loading="lazy" src="../../../../assets/docs/fysa/step-table.png" alt="The Table reports the overshoot, flight time and rise time for the step."></a><figcaption>The Table reports the overshoot, flight time and rise time for the step.</figcaption></figure>
 <p>The simple receiver has no protection diodes. A real input may limit this voltage, but its diodes would carry the current. An <a href="../ibis-buffers/">IBIS model</a> includes them.</p>
 <h2 id="check-the-eye-with-a-prbs">Check the eye with a PRBS</h2>
 <p>A PRBS is a repeatable pattern that looks random. It tests each bit after many different earlier bits.</p>
 <ol>
 <li>Click the stimulus button again. Set <strong>Stimulus</strong> to <strong>prbs</strong>, <strong>Bit rate</strong> to <strong>500 Mb/s</strong>, <strong>PRBS order</strong> to <strong>7</strong> and <strong>Bits</strong> to <strong>127</strong>.</li>
-<li>Return to <strong>Schematic</strong> and open <strong>Results &gt; Eye</strong>. Set <strong>Receiver</strong> to <strong>U2.in</strong>.</li>
+<li>Return to <strong>Schematic</strong> and open the <strong>Eye</strong> tab below it. Set <strong>Receiver</strong> to <strong>U2.in</strong>.</li>
 </ol>
 <figure><a class="zoom" href="../../../../assets/docs/fysa/stimulus-prbs.png" aria-label="Enlarge image. A PRBS7 pattern repeats after 127 bits, so 127 bits covers the whole pattern once."><img loading="lazy" src="../../../../assets/docs/fysa/stimulus-prbs.png" alt="A PRBS7 pattern repeats after 127 bits, so 127 bits covers the whole pattern once."><i style="left:13.9%;top:10.9%;width:85.1%;height:49.6%"></i></a><figcaption>A PRBS7 pattern repeats after 127 bits, so 127 bits covers the whole pattern once.</figcaption></figure>
 <p>The reflections from earlier bits change the level of each new bit. The eye is <strong>951 mV</strong> high and only <strong>0.24 UI</strong> wide. One UI is the length of one bit, here 2 ns. The result is still <strong>FAIL</strong>.</p>
 <h2 id="add-a-series-resistor">Add a series resistor</h2>
 <p>The driver and a series resistor should add up to about 50 Ω. With a 15 Ω driver, 33 Ω is a close standard value.</p>
 <ol>
-<li>Select the wire between U1 and T1 and press <strong>Delete</strong>.</li>
-<li>Double-click <strong>Resistor</strong> in <strong>Blocks</strong>. Set R1 to <strong>33 Ω</strong>.</li>
-<li>Connect U1 to one side of R1 and the other side of R1 to T1.</li>
+<li>Click <strong>Compare</strong> above the schematic. This keeps the present result as <strong>A</strong>.</li>
+<li>Open <strong>Blocks</strong> and drag <strong>Resistor</strong> onto the wire between U1 and T1. Release it when the wire is highlighted. FYSA inserts it in the wire.</li>
+<li>Set R1 to <strong>33 Ω</strong>. The new result is <strong>B</strong>.</li>
+<li>In the <strong>Inspector</strong>, open <strong>Receivers</strong>. The worst margin of U2 has risen from <strong>−316.8 mV</strong> to <strong>799.9 mV</strong>.</li>
 </ol>
-<figure><a class="zoom" href="../../../../assets/docs/fysa/link-33r.png" aria-label="Enlarge image. R1 sits next to the driver. The status beside Sweeps now reads Pass."><img loading="lazy" src="../../../../assets/docs/fysa/link-33r.png" alt="R1 sits next to the driver. The status beside Sweeps now reads Pass."></a><figcaption>R1 sits next to the driver. The status beside Sweeps now reads Pass.</figcaption></figure><figure><div class="comparison"><div class="ba" style="--pos:50%">
+<figure><a class="zoom" href="../../../../assets/docs/fysa/link-33r.png" aria-label="Enlarge image. R1 sits next to the driver. Receivers lists the margins before and after the change."><img loading="lazy" src="../../../../assets/docs/fysa/link-33r.png" alt="R1 sits next to the driver. Receivers lists the margins before and after the change."><i style="left:73.2%;top:21.5%;width:26.6%;height:27.5%"></i></a><figcaption>R1 sits next to the driver. Receivers lists the margins before and after the change.</figcaption></figure><figure><div class="comparison"><div class="ba" style="--pos:50%">
   <img src="../../../../assets/docs/fysa/eye-33r.png" alt="33 Ω" draggable="false">
   <div class="ba-before"><img src="../../../../assets/docs/fysa/eye-direct.png" alt="Direct" draggable="false"></div>
   <span class="ba-tag l">Direct</span><span class="ba-tag r">33 Ω</span>
@@ -234,7 +235,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </tr>
 </tbody>
 </table></div>
-<p>Save the link with <strong>Ctrl+Shift+S</strong>. The file stores the circuit and its stimulus. Next, <a href="../differential-eye/">set up a differential pair</a> or <a href="../ibis-buffers/">use an IBIS model</a>.</p>
+<p>Click <strong>Clear A</strong> to leave the comparison. Save the link with <strong>Ctrl+Shift+S</strong>. The file stores the circuit and its stimulus. Next, <a href="../differential-eye/">set up a differential pair</a> or <a href="../ibis-buffers/">use an IBIS model</a>.</p>
 </div>
 <a class="next" href="../../tutorials/differential-eye/">Read a differential eye <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
 <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#place-the-driver-line-and-receiver">Place the driver, line and receiver</a><a href="#set-the-values">Set the values</a><a href="#send-one-edge-along-the-line">Send one edge along the line</a><a href="#find-the-reflections">Find the reflections</a><a href="#check-the-eye-with-a-prbs">Check the eye with a PRBS</a><a href="#add-a-series-resistor">Add a series resistor</a><a href="#check-your-results">Check your results</a></nav>

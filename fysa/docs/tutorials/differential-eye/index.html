@@ -81,15 +81,15 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <ol>
 <li>On the FYSA start page, find <strong>What-if</strong> and choose <strong>New… &gt; LVDS point to point</strong>. If using the downloaded ZIP, choose <strong>Open…</strong> and select <strong>LVDS_Link.whatif</strong>.</li>
 <li>Save a working copy with <strong>Ctrl+Shift+S</strong>.</li>
-<li>Select <strong>TX</strong>. Check that <strong>Differential</strong> is ticked. One thick wire now carries both legs of the pair.</li>
+<li>Double-click <strong>TX</strong>. Check that <strong>Differential</strong> is ticked. The upper pin is <strong>P</strong> and the lower pin is <strong>N</strong>. Each leg has its own wire.</li>
 </ol>
-<figure><a class="zoom" href="../../../../assets/docs/fysa/lvds-window.png" aria-label="Enlarge image. TX is selected. The thick wires each carry a pair, and the eye is already up to date."><img loading="lazy" src="../../../../assets/docs/fysa/lvds-window.png" alt="TX is selected. The thick wires each carry a pair, and the eye is already up to date."><i style="left:77.9%;top:30.6%;width:20.8%;height:17.7%"></i></a><figcaption>TX is selected. The thick wires each carry a pair, and the eye is already up to date.</figcaption></figure>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/lvds-window.png" aria-label="Enlarge image. TX is selected. P and N have separate wires, and the eye is already up to date."><img loading="lazy" src="../../../../assets/docs/fysa/lvds-window.png" alt="TX is selected. P and N have separate wires, and the eye is already up to date."><i style="left:82.2%;top:24.7%;width:16.4%;height:2.8%"></i><i style="left:74.6%;top:30.9%;width:24.0%;height:17.7%"></i></a><figcaption>TX is selected. P and N have separate wires, and the eye is already up to date.</figcaption></figure>
 <h2 id="check-the-transmitter-and-receiver">Check the transmitter and receiver</h2>
 <p>The open-circuit swing is the voltage between the two legs with nothing connected. The 100 Ω termination loads the driver, so the receiver sees less. With 40 Ω in each leg, the level is 0.7 × 100 / (100 + 80), or <strong>0.39 V</strong>.</p>
-<figure><a class="zoom" href="../../../../assets/docs/fysa/diff-ends.png" aria-label="Enlarge image. The driver is on the left. The receiver is on the right, with 100 Ω across the pair and a threshold of 0.1 V."><img loading="lazy" src="../../../../assets/docs/fysa/diff-ends.png" alt="The driver is on the left. The receiver is on the right, with 100 Ω across the pair and a threshold of 0.1 V."><i style="left:3.0%;top:37.4%;width:43.5%;height:17.4%"></i><i style="left:51.5%;top:53.5%;width:47.0%;height:18.0%"></i></a><figcaption>The driver is on the left. The receiver is on the right, with 100 Ω across the pair and a threshold of 0.1 V.</figcaption></figure>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/diff-ends.png" aria-label="Enlarge image. The driver is on the left. The receiver is on the right, with 100 Ω across the pair and a threshold of 0.1 V."><img loading="lazy" src="../../../../assets/docs/fysa/diff-ends.png" alt="The driver is on the left. The receiver is on the right, with 100 Ω across the pair and a threshold of 0.1 V."><i style="left:2.8%;top:35.2%;width:43.5%;height:15.5%"></i><i style="left:52.1%;top:50.1%;width:45.5%;height:15.5%"></i></a><figcaption>The driver is on the left. The receiver is on the right, with 100 Ω across the pair and a threshold of 0.1 V.</figcaption></figure>
 <p>The receiver needs a difference above <strong>+0.1 V</strong> for a one and below <strong>−0.1 V</strong> for a zero.</p>
 <h2 id="read-the-eye-at-800-mb-s">Read the eye at 800 Mb/s</h2>
-<p>Open <strong>Results &gt; Eye</strong>. The stimulus is a PRBS7 pattern at <strong>800 Mb/s</strong>. Find <strong>Height</strong> and <strong>Width</strong> above the plot. They should read about <strong>0.737 V</strong> and <strong>0.995 UI</strong>.</p>
+<p>Open the <strong>Eye</strong> tab below the schematic. The stimulus is a PRBS7 pattern at <strong>800 Mb/s</strong>. Find <strong>Height</strong> and <strong>Width</strong> above the plot. They should read about <strong>0.737 V</strong> and <strong>0.995 UI</strong>.</p>
 <p>Open <strong>Table</strong> and find <strong>Worst margin</strong>. It should be <strong>268.4 mV</strong>. This is the smallest distance from the signal to a threshold at the sampling point.</p>
 <h2 id="raise-the-bit-rate">Raise the bit rate</h2>
 <ol>
@@ -181,7 +181,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </tr>
 </tbody>
 </table></div>
-<p>The open pair passes on margin, although its width is worse. Check the height, width and margin together. FYSA’s result here covers the thresholds. It does not check an interface standard’s eye mask.</p>
+<p>The open pair passes on margin, although its width is worse. Check the height, width and margin together. This result covers the thresholds only. To test the shape of the opening as well, choose an <a href="../../guide/eye-masks/">eye mask</a>.</p>
 <p>Next, <a href="../ibis-buffers/">replace the ideal ends with IBIS models</a> or read more about <a href="../../guide/eye-diagrams/">eye diagrams and margins</a>.</p>
 </div>
 <a class="next" href="../../tutorials/ibis-buffers/">Use IBIS models <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>

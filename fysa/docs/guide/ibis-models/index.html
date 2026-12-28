@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IBIS models · FYSA documentation</title>
-<meta name="description" content="Choose a buffer from an IBIS file, check what FYSA reads and see what it leaves out.">
+<meta name="description" content="Choose a buffer from an IBIS file, include the package and supply noise, and see what FYSA leaves out.">
 <link rel="icon" href="../../../../assets/sa-icon.svg" type="image/svg+xml">
 
 <meta name="color-scheme" content="light dark">
@@ -68,15 +68,15 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <path d="m15 15 6 6"/></svg><span>Search</span>
 <kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
 <main id="main" class="wrap"><div class="reader">
-<nav class="side" aria-label="User guide"><span class="category">What-if mode</span><a href="../../guide/set-up-a-link/">Draw a link</a><a href="../../guide/drivers/">Drivers</a><a href="../../guide/receivers/">Receivers and termination</a><a aria-current="page" href="../../guide/ibis-models/">IBIS models</a><a href="../../guide/stimulus/">Patterns and bit rates</a><a href="../../guide/run/">Engines, corners and sweeps</a><a href="../../guide/waveforms/">Waveforms and reflections</a><a href="../../guide/eye-diagrams/">Eye diagrams and margins</a><a href="../../guide/troubleshooting/">What-if troubleshooting</a><span class="category">Board mode</span><a href="../../guide/board-set-up/">Open and prepare a board</a><a href="../../guide/board-signals/">Set board drivers and receivers</a><a href="../../guide/board-run/">Run a board and read the results</a><a href="../../guide/board-to-whatif/">Send a board signal to What-if</a></nav>
+<nav class="side" aria-label="User guide"><span class="category">What-if mode</span><a href="../../guide/set-up-a-link/">Draw a link</a><a href="../../guide/drivers/">Drivers</a><a href="../../guide/receivers/">Receivers and termination</a><a href="../../guide/vias/">Vias</a><a aria-current="page" href="../../guide/ibis-models/">IBIS models</a><a href="../../guide/stimulus/">Patterns and bit rates</a><a href="../../guide/run/">Engines, corners and sweeps</a><a href="../../guide/waveforms/">Waveforms and reflections</a><a href="../../guide/eye-diagrams/">Eye diagrams and margins</a><a href="../../guide/eye-masks/">Eye masks</a><a href="../../guide/compare/">Compare two versions</a><a href="../../guide/troubleshooting/">What-if troubleshooting</a><span class="category">Board mode</span><a href="../../guide/board-set-up/">Open and prepare a board</a><a href="../../guide/board-signals/">Set board drivers and receivers</a><a href="../../guide/board-run/">Run a board and read the results</a><a href="../../guide/board-vias/">Vias, plane gaps and Solve in 3D</a><a href="../../guide/board-to-whatif/">Copy a board signal to What-if</a></nav>
 <article class="guide"><a class="back" href="../../guide/">← User guide</a>
-<div class="eyebrow">What-if mode</div><h1>IBIS models</h1><p class="summary">Choose a buffer from an IBIS file, check what FYSA reads and see what it leaves out.</p><div class="lesson"><a class="worked" href="../../tutorials/ibis-buffers/"><span>Tutorial</span> Use IBIS models</a><a class="download" href="../../../../assets/docs/fysa/examples/IBIS_Link.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<div class="eyebrow">What-if mode</div><h1>IBIS models</h1><p class="summary">Choose a buffer from an IBIS file, include the package and supply noise, and see what FYSA leaves out.</p><div class="lesson"><a class="worked" href="../../tutorials/ibis-buffers/"><span>Tutorial</span> Use IBIS models</a><a class="download" href="../../../../assets/docs/fysa/examples/IBIS_Link.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
 <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download IBIS link <small>ZIP</small></a></div>
-<details class="mobile-toc"><summary>On this page</summary><a href="#choose-a-model">Choose a model</a><a href="#use-a-differential-pair">Use a differential pair</a><a href="#include-the-package">Include the package</a><a href="#choose-corners">Choose corners</a><a href="#check-the-messages">Check the messages</a><a href="#run-an-ibis-ami-model">Run an IBIS-AMI model</a><a href="#know-what-is-left-out">Know what is left out</a></details>
+<details class="mobile-toc"><summary>On this page</summary><a href="#choose-a-model">Choose a model</a><a href="#use-a-differential-pair">Use a differential pair</a><a href="#include-the-package">Include the package</a><a href="#choose-corners">Choose corners</a><a href="#check-the-messages">Check the messages</a><a href="#include-supply-noise">Include supply noise</a><a href="#run-an-ibis-ami-model">Run an IBIS-AMI model</a><a href="#know-what-is-left-out">Know what is left out</a></details>
 <div class="prose"><p>In <strong>What-if mode</strong>, you can use an IBIS model for a driver, a receiver or both. In Board mode you <a href="../board-signals/index.html#use-an-ibis-model">assign the file to a part</a> instead. An IBIS file is supplied by the manufacturer and describes how the pins behave without showing the circuit inside.</p>
 <h2 id="choose-a-model">Choose a model</h2>
 <ol>
-<li>Select the driver or receiver and set <strong>Model</strong> to <strong>ibis</strong>.</li>
+<li>Double-click the driver or receiver and set <strong>Model</strong> to <strong>ibis</strong>.</li>
 <li>Click <strong>…</strong> beside <strong>IBIS file</strong> and browse to the file.</li>
 <li>Type part of a model, pin or voltage in the search box. For a driver, keep <strong>Only models that can drive</strong> ticked.</li>
 <li>Select a row, read the details and click <strong>OK</strong>.</li>
@@ -90,23 +90,33 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <p>Set <strong>Package</strong> to <strong>ibis</strong> to use the resistance, inductance and capacitance in the file. Choose <strong>touchstone</strong> if the manufacturer supplies an S-parameter file, or <strong>none</strong> to leave the package out. Enter a pin in <strong>Package of pin</strong> when the file gives values for each pin.</p>
 <p>With an IBIS receiver, the <strong>die</strong> probe is on the chip and the <strong>in</strong> probe is at the pin. The pass or fail result uses the die.</p>
 <h2 id="choose-corners">Choose corners</h2>
-<p>Set <strong>Corner</strong> in the toolbar to <strong>Typical</strong>, <strong>Slow-weak</strong>, <strong>Fast-strong</strong> or <strong>All</strong>. Use slow-weak to check timing and margin, and fast-strong to check overshoot. Ideal blocks do not change between corners.</p>
+<p>Set <strong>Corner</strong> in the toolbar to <strong>Typical</strong>, <strong>Slow-weak</strong>, <strong>Fast-strong</strong> or <strong>All corners</strong>. Use slow-weak to check timing and margin, and fast-strong to check overshoot. Ideal blocks do not change between corners.</p>
 <h2 id="check-the-messages">Check the messages</h2>
-<p>Open <strong>Messages</strong> after the first run. A clamp warning means that <strong>Live</strong> overstates the overshoot. Set <strong>Engine</strong> to <strong>Accurate</strong> and press <strong>F5</strong>.</p>
-<figure><a class="zoom" href="../../../../assets/docs/fysa/ibis-messages.png" aria-label="Enlarge image. Live reports how much current the clamps would carry and asks for an Accurate run."><img loading="lazy" src="../../../../assets/docs/fysa/ibis-messages.png" alt="Live reports how much current the clamps would carry and asks for an Accurate run."><i style="left:2.0%;top:74.0%;width:98.0%;height:22.0%"></i></a><figcaption>Live reports how much current the clamps would carry and asks for an Accurate run.</figcaption></figure>
+<p>Open <strong>Messages</strong> after the first run. A clamp warning means that <strong>Live</strong> overstates the overshoot. Set <strong>Engine</strong> to <strong>Accurate</strong> and click <strong>Run</strong> (<strong>F5</strong>).</p>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/ibis-messages.png" aria-label="Enlarge image. Live reports how much current the clamps would carry and asks for an Accurate run."><img loading="lazy" src="../../../../assets/docs/fysa/ibis-messages.png" alt="Live reports how much current the clamps would carry and asks for an Accurate run."><i style="left:0.6%;top:70.0%;width:99.0%;height:27.0%"></i></a><figcaption>Live reports how much current the clamps would carry and asks for an Accurate run.</figcaption></figure>
+<h2 id="include-supply-noise">Include supply noise</h2>
+<p>Drivers that switch together pull current through the same supply and ground path. The voltage at the chip dips, and the edges slow down. A <strong>Supply rail</strong> block adds that path. It works with IBIS drivers and the <strong>Accurate</strong> engine.</p>
+<ol>
+<li>Open <strong>Blocks</strong> and add a <strong>Supply rail</strong>. FYSA names it <strong>VR1</strong>. It needs no wires.</li>
+<li>Enter the resistance and inductance of the power and ground paths, and any decoupling. To use a power distribution result from FYPA, choose its file in <strong>PDN Touchstone</strong>.</li>
+<li>Double-click each driver on that supply and type <code>VR1</code> in <strong>Supply rail</strong>.</li>
+<li>Set <strong>Engine</strong> to <strong>Accurate</strong> and click <strong>Run</strong>.</li>
+</ol>
+<p><strong>Table</strong> gains a row for the rail with its noise. By default, FYSA also runs the link with ideal rails and reports how much later the outputs switch. Enter a <strong>Rail noise limit</strong> to make the rail pass or fail.</p>
+<p>FYSA uses the supply current tables in the file (<strong>Composite Current</strong> and <strong>ISSO</strong>) when they are present. Without them, it includes only the current through the output pins, so the noise is under-estimated. <strong>Messages</strong> says when this applies. <strong>Live</strong> always keeps ideal rails.</p>
 <h2 id="run-an-ibis-ami-model">Run an IBIS-AMI model</h2>
 <p>Some fast serial parts add a program for their equaliser, called IBIS-AMI. FYSA runs the manufacturer’s library when <strong>IBIS-AMI equaliser</strong> is <strong>auto</strong>. The library runs inside FYSA with your permissions, so only use files from a manufacturer that you trust.</p>
 <h2 id="know-what-is-left-out">Know what is left out</h2>
 <p>FYSA does not use these parts of an IBIS file:</p>
 <ul>
-<li>supply current and its effect on switching (Composite Current and ISSO)</li>
-<li>extra circuits added with Add Submodel</li>
+<li>extra circuits added with Add Submodel, such as dynamic clamps and bus hold</li>
 <li>stepped or delayed output stages (Driver Schedule)</li>
+<li>circuits held in other files (External Model and External Circuit)</li>
 </ul>
 <p>A file that relies on one of them can give a different result in another simulator. The manufacturer’s own notes usually say which features a model needs.</p>
 </div>
 <a class="next" href="../../guide/stimulus/">Patterns and bit rates <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#choose-a-model">Choose a model</a><a href="#use-a-differential-pair">Use a differential pair</a><a href="#include-the-package">Include the package</a><a href="#choose-corners">Choose corners</a><a href="#check-the-messages">Check the messages</a><a href="#run-an-ibis-ami-model">Run an IBIS-AMI model</a><a href="#know-what-is-left-out">Know what is left out</a></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#choose-a-model">Choose a model</a><a href="#use-a-differential-pair">Use a differential pair</a><a href="#include-the-package">Include the package</a><a href="#choose-corners">Choose corners</a><a href="#check-the-messages">Check the messages</a><a href="#include-supply-noise">Include supply noise</a><a href="#run-an-ibis-ami-model">Run an IBIS-AMI model</a><a href="#know-what-is-left-out">Know what is left out</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
 <span>FYSA · Early development</span>

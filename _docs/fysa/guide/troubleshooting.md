@@ -6,9 +6,25 @@ Check the stimulus. A **step** has no eye. Choose **prbs**, **clock** or **patte
 
 ## The results did not change
 
-With **Accurate**, press **F5** after each edit. With **Live**, check that **Live re-runs after each edit** is ticked on **Settings**. Read the status beside **Sweeps…** in the toolbar.
+With **Accurate**, click **Run** or press **F5** after each edit. With **Live**, check that **Auto-run** is ticked in the toolbar. Read the status beside **Sweeps…** in the toolbar.
 
-![The stimulus button and the run status are on either side of Sweeps.](lvds-window.png "38 4.6 25 2.8")
+![The stimulus button and the run status are on either side of Sweeps.](lvds-window.png "34.2 4.2 24 3.4")
+
+## The plots or the palette are missing
+
+**Draft** hides the results. Click **Probe** above the schematic to show them. Click **Blocks** to show the palette and **Inspector** to show the properties.
+
+## A wire is red
+
+A red wire joins a single-ended pin to a pair, or a leg that no longer exists. Set **Differential** the same way on each block of the link, or delete the wire and draw it again. **Messages** lists the connections to correct.
+
+## The badge reads FAIL · VIN
+
+The logic levels pass, but the input goes beyond **VIN max** or **VIN min** for longer than you allow. See [Check the input voltage limits](../receivers/index.html#check-the-input-voltage-limits).
+
+## The eye mask is not judged
+
+A built-in mask applies to one bit rate and one test point. See [Eye masks](../eye-masks/).
 
 ## A clean step has almost no margin
 

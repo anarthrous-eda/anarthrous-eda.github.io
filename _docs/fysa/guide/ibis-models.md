@@ -2,7 +2,7 @@ In **What-if mode**, you can use an IBIS model for a driver, a receiver or both.
 
 ## Choose a model
 
-1. Select the driver or receiver and set **Model** to **ibis**.
+1. Double-click the driver or receiver and set **Model** to **ibis**.
 2. Click **…** beside **IBIS file** and browse to the file.
 3. Type part of a model, pin or voltage in the search box. For a driver, keep **Only models that can drive** ticked.
 4. Select a row, read the details and click **OK**.
@@ -25,13 +25,26 @@ With an IBIS receiver, the **die** probe is on the chip and the **in** probe is 
 
 ## Choose corners
 
-Set **Corner** in the toolbar to **Typical**, **Slow-weak**, **Fast-strong** or **All**. Use slow-weak to check timing and margin, and fast-strong to check overshoot. Ideal blocks do not change between corners.
+Set **Corner** in the toolbar to **Typical**, **Slow-weak**, **Fast-strong** or **All corners**. Use slow-weak to check timing and margin, and fast-strong to check overshoot. Ideal blocks do not change between corners.
 
 ## Check the messages
 
-Open **Messages** after the first run. A clamp warning means that **Live** overstates the overshoot. Set **Engine** to **Accurate** and press **F5**.
+Open **Messages** after the first run. A clamp warning means that **Live** overstates the overshoot. Set **Engine** to **Accurate** and click **Run** (**F5**).
 
-![Live reports how much current the clamps would carry and asks for an Accurate run.](ibis-messages.png "2 74 98 22")
+![Live reports how much current the clamps would carry and asks for an Accurate run.](ibis-messages.png "0.6 70 99 27")
+
+## Include supply noise
+
+Drivers that switch together pull current through the same supply and ground path. The voltage at the chip dips, and the edges slow down. A **Supply rail** block adds that path. It works with IBIS drivers and the **Accurate** engine.
+
+1. Open **Blocks** and add a **Supply rail**. FYSA names it **VR1**. It needs no wires.
+2. Enter the resistance and inductance of the power and ground paths, and any decoupling. To use a power distribution result from FYPA, choose its file in **PDN Touchstone**.
+3. Double-click each driver on that supply and type `VR1` in **Supply rail**.
+4. Set **Engine** to **Accurate** and click **Run**.
+
+**Table** gains a row for the rail with its noise. By default, FYSA also runs the link with ideal rails and reports how much later the outputs switch. Enter a **Rail noise limit** to make the rail pass or fail.
+
+FYSA uses the supply current tables in the file (**Composite Current** and **ISSO**) when they are present. Without them, it includes only the current through the output pins, so the noise is under-estimated. **Messages** says when this applies. **Live** always keeps ideal rails.
 
 ## Run an IBIS-AMI model
 
@@ -41,8 +54,8 @@ Some fast serial parts add a program for their equaliser, called IBIS-AMI. FYSA 
 
 FYSA does not use these parts of an IBIS file:
 
-- supply current and its effect on switching (Composite Current and ISSO)
-- extra circuits added with Add Submodel
+- extra circuits added with Add Submodel, such as dynamic clamps and bus hold
 - stepped or delayed output stages (Driver Schedule)
+- circuits held in other files (External Model and External Circuit)
 
 A file that relies on one of them can give a different result in another simulator. The manufacturer’s own notes usually say which features a model needs.

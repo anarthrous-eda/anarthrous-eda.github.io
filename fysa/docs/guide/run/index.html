@@ -68,12 +68,12 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <path d="m15 15 6 6"/></svg><span>Search</span>
 <kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
 <main id="main" class="wrap"><div class="reader">
-<nav class="side" aria-label="User guide"><span class="category">What-if mode</span><a href="../../guide/set-up-a-link/">Draw a link</a><a href="../../guide/drivers/">Drivers</a><a href="../../guide/receivers/">Receivers and termination</a><a href="../../guide/ibis-models/">IBIS models</a><a href="../../guide/stimulus/">Patterns and bit rates</a><a aria-current="page" href="../../guide/run/">Engines, corners and sweeps</a><a href="../../guide/waveforms/">Waveforms and reflections</a><a href="../../guide/eye-diagrams/">Eye diagrams and margins</a><a href="../../guide/troubleshooting/">What-if troubleshooting</a><span class="category">Board mode</span><a href="../../guide/board-set-up/">Open and prepare a board</a><a href="../../guide/board-signals/">Set board drivers and receivers</a><a href="../../guide/board-run/">Run a board and read the results</a><a href="../../guide/board-to-whatif/">Send a board signal to What-if</a></nav>
+<nav class="side" aria-label="User guide"><span class="category">What-if mode</span><a href="../../guide/set-up-a-link/">Draw a link</a><a href="../../guide/drivers/">Drivers</a><a href="../../guide/receivers/">Receivers and termination</a><a href="../../guide/vias/">Vias</a><a href="../../guide/ibis-models/">IBIS models</a><a href="../../guide/stimulus/">Patterns and bit rates</a><a aria-current="page" href="../../guide/run/">Engines, corners and sweeps</a><a href="../../guide/waveforms/">Waveforms and reflections</a><a href="../../guide/eye-diagrams/">Eye diagrams and margins</a><a href="../../guide/eye-masks/">Eye masks</a><a href="../../guide/compare/">Compare two versions</a><a href="../../guide/troubleshooting/">What-if troubleshooting</a><span class="category">Board mode</span><a href="../../guide/board-set-up/">Open and prepare a board</a><a href="../../guide/board-signals/">Set board drivers and receivers</a><a href="../../guide/board-run/">Run a board and read the results</a><a href="../../guide/board-vias/">Vias, plane gaps and Solve in 3D</a><a href="../../guide/board-to-whatif/">Copy a board signal to What-if</a></nav>
 <article class="guide"><a class="back" href="../../guide/">← User guide</a>
 <div class="eyebrow">What-if mode</div><h1>Engines, corners and sweeps</h1><p class="summary">Choose Live or Accurate, run the model corners and vary a value.</p><div class="lesson"><a class="worked" href="../../tutorials/ibis-buffers/"><span>Tutorial</span> Use IBIS models</a><a class="download" href="../../../../assets/docs/fysa/examples/IBIS_Link.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
 <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download IBIS link <small>ZIP</small></a></div>
 <details class="mobile-toc"><summary>On this page</summary><a href="#choose-an-engine">Choose an engine</a><a href="#run-corners">Run corners</a><a href="#sweep-a-value">Sweep a value</a><a href="#export-the-results">Export the results</a></details>
-<div class="prose"><p><strong>What-if mode</strong> has two engines. <strong>Live</strong> updates the results while you edit. <strong>Accurate</strong> runs when you ask and uses the full IBIS tables. You can run either engine at several corners and values. To run a routed design, see <a href="../board-run/">Run a board and read the results</a>.</p>
+<div class="prose"><p><strong>What-if mode</strong> has two engines. <strong>Live</strong> is fast enough to update the results while you edit. <strong>Accurate</strong> runs when you ask and uses the full IBIS tables. You can run either engine at several corners and values. To run a routed design, see <a href="../board-run/">Run a board and read the results</a>.</p>
 <h2 id="choose-an-engine">Choose an engine</h2>
 <div class="table-scroll"><table>
 <thead>
@@ -91,13 +91,14 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </tr>
 <tr>
 <td><strong>Accurate</strong></td>
-<td>On <strong>F5</strong></td>
+<td>When you click <strong>Run</strong> or press <strong>F5</strong></td>
 <td>Full voltage, current and switching tables</td>
 </tr>
 </tbody>
 </table></div>
 <p>Ideal blocks are already linear, so use <strong>Live</strong> for them. With IBIS models, finish with <strong>Accurate</strong>.</p>
-<figure><a class="zoom" href="../../../../assets/docs/fysa/ibis-toolbar.png" aria-label="Enlarge image. Set the engine and corner in the toolbar."><img loading="lazy" src="../../../../assets/docs/fysa/ibis-toolbar.png" alt="Set the engine and corner in the toolbar."><i style="left:18.1%;top:5.0%;width:16.9%;height:85.0%"></i><i style="left:38.9%;top:5.0%;width:13.1%;height:85.0%"></i></a><figcaption>Set the engine and corner in the toolbar.</figcaption></figure>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/ibis-toolbar.png" aria-label="Enlarge image. Set the engine, Auto-run and corner in the toolbar."><img loading="lazy" src="../../../../assets/docs/fysa/ibis-toolbar.png" alt="Set the engine, Auto-run and corner in the toolbar."><i style="left:4.3%;top:5.6%;width:16.9%;height:83.3%"></i><i style="left:21.2%;top:11.1%;width:8.1%;height:69.4%"></i><i style="left:33.2%;top:5.6%;width:13.1%;height:83.3%"></i></a><figcaption>Set the engine, Auto-run and corner in the toolbar.</figcaption></figure>
+<p>Untick <strong>Auto-run</strong> to make several edits before a run. The linear engine then waits for <strong>Run</strong> too. <strong>Run</strong> changes to <strong>Stop</strong> while a simulation is running, and <strong>Esc</strong> also stops it.</p>
 <p>The two engines also treat the pattern differently. <strong>Live</strong> shows a pattern that repeats for ever, so the ringing from the last bit appears at the start. <strong>Accurate</strong> starts from a settled state and runs the pattern once.</p>
 <p>Compare them on your own circuit. The largest difference is where clamps conduct.</p>
 <figure><div class="comparison"><div class="ba" style="--pos:50%">
@@ -108,7 +109,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
   <input type="range" min="0" max="100" value="50" aria-label="Compare Live and Accurate">
 </div></div><figcaption>Live is on the left and Accurate is on the right, for the IBIS link at three corners.</figcaption></figure>
 <h2 id="run-corners">Run corners</h2>
-<p>Set <strong>Corner</strong> to <strong>All</strong> to run the typical, slow-weak and fast-strong values from an IBIS file. Each corner is a row in <strong>Table</strong> and a trace on the plots.</p>
+<p>Set <strong>Corner</strong> to <strong>All corners</strong> to run the typical, slow-weak and fast-strong values from an IBIS file. Each corner is a row in <strong>Table</strong> and a trace on the plots. The list beside <strong>Inspector</strong> chooses the run shown on the schematic and at full strength on the plots.</p>
 <h2 id="sweep-a-value">Sweep a value</h2>
 <ol>
 <li>Click <strong>⇄</strong> beside a value in the <strong>Inspector</strong>.</li>

@@ -3,10 +3,10 @@ An eye diagram lays every bit of a pattern on top of the others. The clear area 
 ## Open an eye
 
 1. Set the stimulus to **prbs** with your bit rate. See [Patterns and bit rates](../stimulus/).
-2. Open **Results > Eye**.
+2. Open the **Eye** tab below the schematic.
 3. Choose the **Receiver**. If there are several corners or sweep values, choose the **Run**.
 
-![Receiver and Run choose the data for the eye. Height and Width are above the plot.](sweep-eye-tab.png "10.2 8.2 89.8 5.6")
+![Receiver and Run choose the data for the eye. Height and Width are above the plot.](sweep-eye-tab.png "3.6 5.0 51.6 6.1")
 
 A **step** has no eye, because it has no repeating bits.
 
@@ -27,7 +27,7 @@ The brightness shows how often traces pass through a point. **VIL / VIH** shows 
 
 ## Read the margins
 
-**Table** gives a **pass** or **FAIL** for each receiver.
+The badge under each receiver shows **PASS** or **FAIL** with its worst margin. **Table** gives the details for every run.
 
 - **High margin** is the lowest one minus **Vinh**.
 - **Low margin** is **Vinl** minus the highest zero.
@@ -41,4 +41,4 @@ Use a data pattern for margins. With **step**, the reading starts as the edge cr
 
 The eye includes loss, reflections, crosstalk from drivers in the link and any difference between the legs. It does not include random jitter, noise on the supply or the clock of the receiver. Leave some width for them.
 
-The result compares the signal with the receiver’s thresholds. It does not check the setup and hold times of a part or the eye mask of a standard.
+The result compares the signal with the receiver’s thresholds. It does not check the setup and hold times of a part. To test the shape of the opening, choose an [eye mask](../eye-masks/).
