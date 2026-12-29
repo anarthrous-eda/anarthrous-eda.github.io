@@ -91,7 +91,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <li>Click <strong>Solve</strong>. The impedances appear beside <strong>Result</strong> and the field plot follows.</li>
 </ol>
 <p><strong>Pair drive</strong> is available after a pair has been solved. It starts at <strong>Odd mode (+1 V / −1 V)</strong>, which is the drive of a differential signal.</p>
-<figure><a class="zoom" href="../../../../assets/docs/fysa/field-window.png" aria-label="Enlarge image. Calculator is beside Along the path. The settings and the Result are on the left and the odd-mode field is on the right."><img loading="lazy" src="../../../../assets/docs/fysa/field-window.png" alt="Calculator is beside Along the path. The settings and the Result are on the left and the odd-mode field is on the right."><i style="left:8.5%;top:27.2%;width:5.9%;height:3.4%"></i><i style="left:0.5%;top:30.2%;width:22.7%;height:34.0%"></i></a><figcaption>Calculator is beside Along the path. The settings and the Result are on the left and the odd-mode field is on the right.</figcaption></figure>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/field-window.png" aria-label="Enlarge image. Calculator is beside Along the path. The settings and the Result are on the left and the odd-mode field is on the right."><img loading="lazy" src="../../../../assets/docs/fysa/field-window.png" alt="Calculator is beside Along the path. The settings and the Result are on the left and the odd-mode field is on the right."><i style="left:8.4%;top:27.2%;width:5.9%;height:3.4%"></i><i style="left:0.5%;top:30.2%;width:23.1%;height:46.0%"></i></a><figcaption>Calculator is beside Along the path. The settings and the Result are on the left and the odd-mode field is on the right.</figcaption></figure>
 <p><strong>Result</strong> should show a differential impedance, <strong>Zdiff</strong>, of <strong>112.81 Ω</strong>. <strong>Z0</strong> is the impedance of one trace with the other absent, here <strong>61.80 Ω</strong>.</p>
 <h2 id="read-the-field-plot">Read the field plot</h2>
 <div class="table-scroll"><table>
@@ -126,7 +126,8 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </table></div>
 <p>The field is strongest at the corners of the traces and in the dielectric below them. Some field lines run from the positive trace to the negative trace. The others end or start on the plane.</p>
 <p>Move the cursor over the plot to read the field strength and the potential below it. Click to pin the cursor. Midway between the traces, the potential is close to <strong>0 V</strong>.</p>
-<p><strong>Field lines</strong> and <strong>Equipotentials</strong> above the plot hide or show each set of lines.</p>
+<p><strong>Field lines</strong> and <strong>Equipotentials</strong> above the plot hide or show each set of lines. The list beside <strong>Lock scale</strong> changes the colours. FYSA remembers the choice.</p>
+<p>The plot shows more of the cross-section when its panel is wider.</p>
 <h2 id="compare-odd-and-even-mode">Compare odd and even mode</h2>
 <p>Set <strong>Pair drive</strong> to <strong>Even mode (+1 V / +1 V)</strong>. FYSA solves the field again.</p>
 <figure><div class="comparison"><div class="ba" style="--pos:50%">
@@ -179,7 +180,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <p>The calculator takes the reference plane as solid and the traces as rectangles. It does not include copper poured beside the pair. <a href="../../verification/impedance/">Impedance and coupling</a> compares the solver with exact results and other field solvers.</p>
 <h2 id="use-another-board">Use another board</h2>
 <p>Open your own design and enter the width and gap of your pair. The result depends on the stackup, so check <strong>Stackup</strong> first.</p>
-<p>The field plot on the <a href="../../../">FYSA product page</a> uses the same width and gap on the Raspberry Pi Compute Module 5 IO Board. Its reference plane is 0.09 mm below the traces, compared with 0.12 mm on the demo board, so the field and impedances differ. To repeat it, download the KiCad files from <a href="https://pip.raspberrypi.com/categories/1098-design-files">Raspberry Pi</a> and follow the same steps.</p>
+<p>The field plot on the <a href="../../../">FYSA product page</a> uses a 0.147 mm wide pair with a 0.15 mm gap on F.Cu of the Raspberry Pi Compute Module 5 IO Board. Its reference plane is 0.09 mm below the traces, compared with 0.12 mm on the demo board, so the field and impedances differ. To repeat it, download the KiCad files from <a href="https://pip.raspberrypi.com/categories/1098-design-files">Raspberry Pi</a> and follow the same steps with that width and gap.</p>
 <p>Next, <a href="../impedance-along-route/">plot the impedance along a routed signal</a>.</p>
 </div>
 <a class="next" href="../../tutorials/impedance-along-route/">Plot impedance along a route <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>

@@ -15,7 +15,7 @@ This tutorial starts in **Board mode**. The **Impedance** tab has a calculator t
 
 **Pair drive** is available after a pair has been solved. It starts at **Odd mode (+1 V / −1 V)**, which is the drive of a differential signal.
 
-![Calculator is beside Along the path. The settings and the Result are on the left and the odd-mode field is on the right.](field-window.png "8.5 27.2 5.9 3.4,0.5 30.2 22.7 34.0")
+![Calculator is beside Along the path. The settings and the Result are on the left and the odd-mode field is on the right.](field-window.png "8.4 27.2 5.9 3.4,0.5 30.2 23.1 46.0")
 
 **Result** should show a differential impedance, **Zdiff**, of **112.81 Ω**. **Z0** is the impedance of one trace with the other absent, here **61.80 Ω**.
 
@@ -33,7 +33,9 @@ The field is strongest at the corners of the traces and in the dielectric below 
 
 Move the cursor over the plot to read the field strength and the potential below it. Click to pin the cursor. Midway between the traces, the potential is close to **0 V**.
 
-**Field lines** and **Equipotentials** above the plot hide or show each set of lines.
+**Field lines** and **Equipotentials** above the plot hide or show each set of lines. The list beside **Lock scale** changes the colours. FYSA remembers the choice.
+
+The plot shows more of the cross-section when its panel is wider.
 
 ## Compare odd and even mode
 
@@ -73,6 +75,6 @@ The calculator takes the reference plane as solid and the traces as rectangles. 
 
 Open your own design and enter the width and gap of your pair. The result depends on the stackup, so check **Stackup** first.
 
-The field plot on the [FYSA product page](../../../) uses the same width and gap on the Raspberry Pi Compute Module 5 IO Board. Its reference plane is 0.09 mm below the traces, compared with 0.12 mm on the demo board, so the field and impedances differ. To repeat it, download the KiCad files from [Raspberry Pi](https://pip.raspberrypi.com/categories/1098-design-files) and follow the same steps.
+The field plot on the [FYSA product page](../../../) uses a 0.147 mm wide pair with a 0.15 mm gap on F.Cu of the Raspberry Pi Compute Module 5 IO Board. Its reference plane is 0.09 mm below the traces, compared with 0.12 mm on the demo board, so the field and impedances differ. To repeat it, download the KiCad files from [Raspberry Pi](https://pip.raspberrypi.com/categories/1098-design-files) and follow the same steps with that width and gap.
 
 Next, [plot the impedance along a routed signal](../impedance-along-route/).
