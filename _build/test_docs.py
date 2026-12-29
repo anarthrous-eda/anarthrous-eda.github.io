@@ -358,6 +358,7 @@ class DocumentationTests(unittest.TestCase):
 
     def test_fysa_verification(self):
         source = ROOT / "_docs/fysa/verification"
+        revision = tomllib.loads((source / "figures.toml").read_text(encoding="utf-8"))["version"]["commit"]
         landing = (ROOT / "fysa/index.html").read_text(encoding="utf-8")
         self.assertIn('href="docs/verification/"', landing)
         for article in source.glob("*.md"):
@@ -369,8 +370,8 @@ class DocumentationTests(unittest.TestCase):
             self.assertNotIn("{{", html)
             self.assertEqual(html.count('class="case-body"'), text.count("```case"), article)
             self.assertEqual(html.count('<svg class="draw"'), text.count("](fig:"), article)
-            # The repository is private, so a source file is named and not linked.
-            self.assertNotIn("FYSA/blob/", html)
+            if "\nsource = " in text:
+                self.assertIn(f"FYSA/blob/{revision}/docs/", html)
 
     def test_search_index(self):
         for source in (ROOT / "_docs").glob("*/catalogue.toml"):

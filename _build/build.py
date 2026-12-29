@@ -672,8 +672,8 @@ DOCS_NAV_CSS = """
 def build_b(key):
     t = TOOLS[key]
     v = "b"
-    # An early-development tool's repository is private, so its page links to
-    # no GitHub repo: the request-access buttons stand alone.
+    # A tool with the "early" status has a private repository, so its page links to
+    # no GitHub repo: its request-access buttons stand alone.
     public = t["status"][1] != "early"
     docs = t.get("docs") if SITE else None
     docs_nav = f'<a class="l docs" href="{docs}">Documentation</a>' if docs else ""

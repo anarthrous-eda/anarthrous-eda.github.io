@@ -12,8 +12,6 @@ CHECKED = tomllib.loads((Path(__file__).resolve().parents[1] /
 CAPS = CHECKED["capacitor"]
 
 GH = "https://github.com/anarthrous-eda/"
-ACCESS = ("mailto:anarthrous@proton.me?subject=Early%20Access%20Request%20to%20FYSA"
-          "&amp;body=GitHub%20username%3A%20")
 
 # Small HTML visuals used where an image would be a picture of a table.
 CAPCHECK = """
@@ -189,12 +187,8 @@ TOOLS = {
         accent="#365D8D", bright="#fca636", ramp=["#8f0da4", "#e16462", "#fca636", "#f0f921"],
         mark="../assets/fysa-mark.svg", icon="../assets/sa-icon.svg",
         word="../assets/fysa-wordmark.svg", word_dark="../assets/fysa-wordmark-dark.svg",
-        status=("Early development", "early"),
-        # FYSA's repository is private: access is by request, so no "free / open source" claims.
-        licence=("Access", "Early access, by request"),
-        cta_h="Early access is open.",
-        cta_p="Send your GitHub username to request access to the repository.",
-        cta=("Request early access", ACCESS),
+        status=("Released", "released"),
+        cta=("Download for Windows", GH + "FYSA/releases/latest"),
         cta2=("FYSA on GitHub", GH + "FYSA"),
         head_a="Signal integrity,", head_em="from trace to eye.", head_b="",
         lede=("FYSA traces noise to its source (crosstalk, the supply, the return path) and checks "
@@ -287,15 +281,14 @@ TOOLS = {
                      note="Dk and Df were fitted on a plain line where one was measured. The open stubs use the board file's Dk, "
                           "with <i>Model surface pads</i> off."),
         vimg=None,
-        limits=["Early development: access is by request.",
-                "No measurement has been compared for stripline, differential pairs, vias or crosstalk.",
+        limits=["No measurement has been compared for stripline, differential pairs, vias or crosstalk.",
                 "Microstrip dispersion is modelled for single traces only. Coupled traces use low-frequency values.",
                 "The fast via model puts a stub's resonance 5 to 8&nbsp;% too low. Solve critical vias in 3D.",
                 "Ground copper beside a trace is included for single traces in simulations. The Impedance tab leaves it out.",
                 "Crosstalk estimates add every coupled stretch, so they're an upper bound.",
                 "Planes are treated as endless, so the resonances of a real plane aren't modelled.",
                 "Windows build; on Linux and macOS, run it from source."],
-        faq=[("Can I use it now?", "FYSA is in early development. Request access with your GitHub username."),
+        faq=[("What does it cost?", "Nothing. FYSA is free and open source under the AGPL-3.0."),
              ("Does it need FYPA?", "No. FYSA runs on its own, and reads FYPA's PDN export when you give it one."),
              ("How accurate is it?", "Trace impedance is within 0.6 % of two independent field solvers. Via stubs and open stubs are further out. The Verification pages list the errors."),
              ("Which buffer models?", "Ideal, IBIS and IBIS-AMI, with the vendor's equaliser libraries.")],

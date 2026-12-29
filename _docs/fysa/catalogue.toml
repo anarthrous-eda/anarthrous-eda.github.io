@@ -1,5 +1,5 @@
 version = "0.0"
-edition = "Early development"
+edition = "Board and What-if modes"
 topic = "PCB signal analysis"
 plot_description = "Simulated signal at the receiver"
 caption = "LVDS link · 3.2 Gb/s · PRBS7"

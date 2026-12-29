@@ -80,7 +80,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <div class="case-table"><div class="table-scroll"><table>
 <thead><tr><th scope="col"></th><th scope="col">Expected</th><th scope="col">FYSA</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">Microstrip, 0.30 mm on 0.16 mm</th><td>86.82 Ω/m</td><td>87.34 Ω/m</td><td>+0.6 %</td></tr><tr><th scope="row">Microstrip, 0.15 mm on 0.10 mm</th><td>132.19 Ω/m</td><td>132.20 Ω/m</td><td>0.0 %</td></tr><tr><th scope="row">Microstrip, 1.50 mm on 0.80 mm</th><td>19.93 Ω/m</td><td>19.46 Ω/m</td><td>−2.4 %</td></tr><tr><th scope="row">Centred stripline</th><td>131.29 Ω/m</td><td>133.17 Ω/m</td><td>+1.4 %</td></tr><tr><th scope="row">Offset stripline</th><td>143.67 Ω/m</td><td>145.56 Ω/m</td><td>+1.3 %</td></tr><tr><th scope="row">Microstrip pair, odd mode</th><td>117.29 Ω/m</td><td>118.50 Ω/m</td><td>+1.0 %</td></tr><tr><th scope="row">Stripline pair, odd mode</th><td>152.73 Ω/m</td><td>155.21 Ω/m</td><td>+1.6 %</td></tr></tbody></table></div></div>
 <p class="case-plain">From 1 to 10 GHz all lines and both modes of the pairs are within 2.4 %. FYSA takes the resistance from its own field solver, including the effect of one trace of a pair on the other's current.</p><p class="case-weak"><b>Limitation</b> At 100 MHz the resistance is up to 9 % high, because the skin depth is then comparable with the copper thickness.</p>
-<p class="case-src">Smooth copper. Source: docs/validation-crosscheck.md in the FYSA repository.</p></div></section>
+<p class="case-src">Smooth copper. Source: <a href="https://github.com/anarthrous-eda/FYSA/blob/e65fd07dd363c474fae4046db709eca354523b17/docs/validation-crosscheck.md">docs/validation-crosscheck.md</a></p></div></section>
 <h2 id="total-attenuation">Total attenuation</h2>
 <section class="case is-weak no-fig">
 <div class="case-body"><h3>Attenuation at 10 GHz</h3>
@@ -88,15 +88,15 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <div class="case-table"><div class="table-scroll"><table>
 <thead><tr><th scope="col"></th><th scope="col">Expected</th><th scope="col">FYSA</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">Microstrip, 0.30 mm on 0.16 mm</th><td>36.12 dB/m</td><td>35.99 dB/m</td><td>−0.4 %</td></tr><tr><th scope="row">Microstrip, 0.15 mm on 0.10 mm</th><td>37.29 dB/m</td><td>37.16 dB/m</td><td>−0.4 %</td></tr><tr><th scope="row">The same under soldermask</th><td>41.91 dB/m</td><td>41.83 dB/m</td><td>−0.2 %</td></tr><tr><th scope="row">Microstrip, 1.50 mm on 0.80 mm</th><td>33.45 dB/m</td><td>31.82 dB/m</td><td>−4.9 %</td></tr><tr><th scope="row">Centred stripline</th><td>48.46 dB/m</td><td>48.63 dB/m</td><td>+0.3 %</td></tr><tr><th scope="row">Offset stripline, two materials</th><td>46.67 dB/m</td><td>46.88 dB/m</td><td>+0.4 %</td></tr></tbody></table></div></div>
 <p class="case-plain">From 1 GHz the total loss is within 2 % on every line except the 1.50 mm microstrip at 10 GHz. The dielectric part alone is within 0.2 % at 1 GHz. FYSA weights each material's loss by its share of the field, so the part of a microstrip's field in air adds none.</p><p class="case-weak"><b>Limitation</b> The 1.50 mm microstrip reads 4.9 % low at 10 GHz. The two solvers in js-2d-fields differ from each other by up to 7 % on that line.</p>
-<p class="case-src">Smooth copper, Df fitted at 1 GHz in both programs. Source: docs/validation-crosscheck.md in the FYSA repository.</p></div></section>
+<p class="case-src">Smooth copper, Df fitted at 1 GHz in both programs. Source: <a href="https://github.com/anarthrous-eda/FYSA/blob/e65fd07dd363c474fae4046db709eca354523b17/docs/validation-crosscheck.md">docs/validation-crosscheck.md</a></p></div></section>
 <p>On the <a href="../measured/">measured microstrip</a>, FYSA's loss is 16 % high at 1 GHz (0.005 dB/cm), 1 % low at 10 GHz and 9 % low at 14 GHz.</p>
 </div>
 <a class="next" href="../../verification/waveforms/">Waveforms and crosstalk <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
 <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#conductor-resistance">Conductor resistance</a><a href="#total-attenuation">Total attenuation</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
-<span>FYSA · Early development</span>
-<a href="mailto:anarthrous@proton.me?subject=Early%20Access%20Request%20to%20FYSA&amp;body=GitHub%20username%3A%20">Request early access ↗</a></footer>
+<span>FYSA · Board and What-if modes</span>
+<a href="https://github.com/anarthrous-eda/FYSA/releases/latest">Download for Windows ↗</a></footer>
 <dialog aria-label="Search documentation">
 <div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
 <path d="m15 15 6 6"/></svg>

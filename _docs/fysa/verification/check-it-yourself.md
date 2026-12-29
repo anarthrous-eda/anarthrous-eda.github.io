@@ -32,7 +32,7 @@ meas tran peak max v(b)
 
 ## Commands in the FYSA repository
 
-With [access to the repository](../../../index.html#start) and the project dependencies installed, run the comparisons from its folder. The reference results are stored in the repository, so the other field solvers are not needed. `validate_solve3d.py` needs openEMS, which FYSA's **Solve in 3D** window can download.
+[Clone the repository](https://github.com/anarthrous-eda/FYSA#running-from-source) and run `uv sync`, then run the comparisons from its folder. The reference results are stored in the repository, so the other field solvers are not needed. `validate_solve3d.py` needs openEMS, which FYSA's **Solve in 3D** window can download.
 
 ```text
 uv run python scripts/validate_solver2d.py
