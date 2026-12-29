@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en-GB" style="--accent:#365D8D;--accent-hi:#90afd5;--bright:#fca636;--r1:#8f0da4;--r2:#e16462;--r3:#fca636;--r4:#f0f921;--ramp:linear-gradient(90deg,#8f0da4,#e16462,#fca636,#f0f921);--ramp-text:linear-gradient(90deg,#e16462,#fca636,#f0f921);">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plot impedance along a route · FYSA documentation</title>
+<meta name="description" content="Compare each section of a routed pair with its target, read the TDR, then find the vias on a signal and the changes of width on a trace.">
+<link rel="icon" href="../../../../assets/sa-icon.svg" type="image/svg+xml">
+
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-color', dark ? 'dark' : 'light');
+  })();
+</script>
+<style>/* before / after */
+.ba{position:relative;overflow:hidden;user-select:none;line-height:0;border-radius:inherit}
+.ba>img,.ba-before img{display:block;width:100%;height:auto}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-before img{width:100%;height:100%}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}
+.ba-handle span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.ba-handle span::before{content:"\2039\00a0\203A";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 20px/1 system-ui;color:#111}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-tag{position:absolute;bottom:14px;font:600 12px/1 Inter,"Segoe UI",system-ui;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px}
+
+html[data-color="dark"]{--paper:#2a2b2f;--card:#323438;--ink:#ecebe6;--muted:#adaaa3;--line:#45474d;--tx-accent:var(--accent-hi);--hl:color-mix(in srgb,var(--accent-hi) 30%,transparent)}
+html[data-color="dark"] .pill{background:#3c3e43;color:#c6c3bb}
+html[data-color="dark"] .pill.released{background:#33473a;color:#a6dcb2}
+html[data-color="dark"] .pill.pre{background:#4a3d30;color:#f3c18a}
+html[data-color="dark"] .pill.early{background:#333e57;color:#bccafc}
+a.pill.version{text-decoration:none;font-variant-numeric:tabular-nums}
+a.pill.version:hover{color:var(--ink)}
+.pill.version[hidden]{display:none}
+.spec dd.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html[data-color="dark"] .fig .img,html[data-color="dark"] .feat .vis,html[data-color="dark"] .compare .vis{background:#1f2023}
+html[data-color="dark"] .vfig{background:#1f2023;border-color:var(--line)}
+html[data-color="dark"] .vfig img{filter:invert(.88) hue-rotate(180deg) saturate(1.3)}
+html[data-color="dark"] .btn.ghost{border-color:#6a6c72}
+html[data-color="dark"] .code{background:#1c1d20;border-color:var(--line)}
+html[data-color="dark"] table.v th{border-bottom-color:#73757b}
+html[data-color="dark"] .nav{background:rgba(42,43,47,.94);backdrop-filter:blur(10px)}
+html[data-color="dark"] .cta .btn{color:#121418}
+html[data-color="dark"] .cta .btn.ghost{color:#fff}
+html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display:none!important}
+.theme-toggle{width:38px;height:38px;flex:none;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.theme-toggle:hover{color:var(--ink);border-color:var(--ink)}
+.theme-toggle:focus-visible{outline:2px solid var(--tx-accent);outline-offset:2px}
+.theme-toggle svg{width:18px;height:18px}
+</style>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css">
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"></div><div class="wrap mast">
+<div class="identity">
+<a href="../../../../" aria-label="Copperhead PCB Analysis Suite home"><img class="gem" src="../../../../assets/copperhead-gem.svg" alt=""></a>
+<a href="../../../" aria-label="FYSA overview">
+<img class="on-light" src="../../../../assets/fysa-wordmark.svg" alt="FYSA">
+<img class="on-dark" src="../../../../assets/fysa-wordmark-dark.svg" alt="FYSA"></a></div>
+<a href="../../" class="brand">Documentation</a>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/" aria-current="page">Tutorials</a><a href="../../guide/">User guide</a><a href="../../verification/">Verification</a></nav>
+<button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg><span>Search</span>
+<kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
+<main id="main" class="wrap"><div class="reader">
+<nav class="side" aria-label="Tutorials"><a class="category" href="../../tutorials/">Tutorials</a><span class="level beginner">Beginner</span><a href="../../tutorials/first-simulation/">Your first signal simulation</a><a href="../../tutorials/differential-eye/">Read a differential eye</a><span class="level intermediate">Intermediate</span><a href="../../tutorials/ibis-buffers/">Use IBIS models</a><a href="../../tutorials/field-plot/">Plot the field around a trace pair</a><a aria-current="page" href="../../tutorials/impedance-along-route/">Plot impedance along a route</a><span class="level advanced">Advanced</span><a href="../../tutorials/routed-signal/">Simulate a routed signal</a></nav>
+<article class="tutorials"><a class="back" href="../../tutorials/">← Tutorials</a>
+<h1>Plot impedance along a route</h1><p class="summary">Compare each section of a routed pair with its target, read the TDR, then find the vias on a signal and the changes of width on a trace.</p><div class="lesson"><span class="meta"><span class="level intermediate">Intermediate</span><span>Board mode</span><span>~15 min</span></span><a class="download" href="../../../../assets/docs/fysa/examples/Demo_Board.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download Demo board <small>ZIP</small></a></div><figure class="result">
+<a href="../../../../assets/docs/fysa/plot-route.png" class="zoom">
+<img src="../../../../assets/docs/fysa/plot-route.png" alt="Differential impedance against distance for the LINK pair. Most sections are at 99.5 ohms inside the 90 to 110 ohm target band, and the TDR trace runs slightly above them and dips at both ends."></a>
+<figcaption><b>Demo board · LINK_P / LINK_N</b>The sections come from the field solver. The TDR dips at the pads and rises slowly along the line because of loss.</figcaption></figure>
+<details class="mobile-toc"><summary>On this page</summary><a href="#compute-the-impedances">Compute the impedances</a><a href="#plot-a-differential-pair">Plot a differential pair</a><a href="#read-the-tdr">Read the TDR</a><a href="#find-the-vias-on-a-signal">Find the vias on a signal</a><a href="#mark-a-position-on-the-board">Mark a position on the board</a><a href="#check-the-changes-of-width">Check the changes of width</a><a href="#check-your-results">Check your results</a><a href="#use-another-board">Use another board</a></details>
+<div class="prose"><p>This tutorial uses <strong>Board mode</strong>. The <strong>Impedance</strong> tab plots the impedance of each section of a route from the driver to the receiver. It adds a simulated TDR, which shows what a time-domain reflectometer with a 35 ps edge would read. The example uses three signals on the demo board: a differential pair, a signal with two vias and a trace that changes width.</p>
+<h2 id="compute-the-impedances">Compute the impedances</h2>
+<ol>
+<li>On the FYSA start page, choose <strong>Try an example board… &gt; Demo board</strong>. If using the downloaded ZIP, extract it, choose <strong>Open Design…</strong> and select <strong>Demo_Board.kicad_pcb</strong>.</li>
+<li>Open <strong>Impedance</strong> and click <strong>Compute impedances</strong>.</li>
+<li>Drag the divider under the table upwards to make the plot larger.</li>
+</ol>
+<p>The table has a row for each net, layer and trace width. <strong>Target</strong> comes from the name of the net class. <strong>SPI_50Z</strong> gives 50 Ω, and <strong>LVDS_100Z_DIFF</strong> gives 100 Ω differential. The tolerance is ±10% unless you change it in <strong>Class targets…</strong>.</p>
+<h2 id="plot-a-differential-pair">Plot a differential pair</h2>
+<p>Select <strong>LINK_P</strong>. FYSA finds the other leg, <strong>LINK_N</strong>, and plots both as a pair under <strong>Along the path</strong>.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/route-pair.png" aria-label="Enlarge image. Compute impedances fills the table. Selecting LINK_P plots the pair from U1 to J2."><img loading="lazy" src="../../../../assets/docs/fysa/route-pair.png" alt="Compute impedances fills the table. Selecting LINK_P plots the pair from U1 to J2."><i style="left:0.4%;top:11.2%;width:10.2%;height:3.7%"></i><i style="left:0.8%;top:42.8%;width:90.4%;height:3.5%"></i></a><figcaption>Compute impedances fills the table. Selecting LINK_P plots the pair from U1 to J2.</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Part of the plot</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Section Zdiff</strong></td>
+<td>Differential impedance of each section, from the field solver</td>
+</tr>
+<tr>
+<td><strong>TDR · 35 ps</strong></td>
+<td>Simulated TDR from the driver end</td>
+</tr>
+<tr>
+<td>Shaded band</td>
+<td>The target and its tolerance</td>
+</tr>
+<tr>
+<td>Bar below the plot</td>
+<td>Layer and trace width along the route</td>
+</tr>
+</tbody>
+</table></div>
+<p>Most of the pair is at <strong>99.5 Ω</strong>. The sections at <strong>112.5 Ω</strong> and <strong>115.0 Ω</strong> are short lengths at the ends and the bend, where the legs are further apart. FYSA counts <strong>6 sections outside target</strong>. Click that button to step through them. The net still passes, because the table compares the average over the coupled lengths, <strong>99.4 Ω</strong>.</p>
+<h2 id="read-the-tdr">Read the TDR</h2>
+<p>The TDR differs from the sections in three ways.</p>
+<ul>
+<li><strong>It blurs short features.</strong> With a 35 ps edge, anything shorter than about 3 mm on this pair is smoothed out. The 0.3 mm sections at the bend hardly show.</li>
+<li><strong>It includes the pads.</strong> The pads at U1 and J2 are wider than the traces, so the TDR dips at both ends. It starts at <strong>86.7 Ω</strong>.</li>
+<li><strong>It rises along the line.</strong> Series loss adds to the reading, as on a real instrument. At 30 mm the TDR reads <strong>101.4 Ω</strong> over a section of 99.5 Ω.</li>
+</ul>
+<p>Use the sections to check the trace geometry against the target. Use the TDR to compare with a measurement.</p>
+<h2 id="find-the-vias-on-a-signal">Find the vias on a signal</h2>
+<p>Select a row of <strong>SPI_CS</strong>. This signal changes from F.Cu to B.Cu and back. Dotted lines mark <strong>Via 1</strong> and <strong>Via 2</strong>.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/route-vias.png" aria-label="Enlarge image. SPI_CS has the same trace impedance on both layers. The TDR rises at each via."><img loading="lazy" src="../../../../assets/docs/fysa/route-vias.png" alt="SPI_CS has the same trace impedance on both layers. The TDR rises at each via."></a><figcaption>SPI_CS has the same trace impedance on both layers. The TDR rises at each via.</figcaption></figure>
+<p>Both trace layers are at <strong>50.1 Ω</strong>. The TDR peaks at <strong>59.5 Ω</strong> just after Via 1, so the change of layer causes the mismatch and not the trace width. There is no ground via close by for the return current. <a href="../../guide/board-vias/">Vias, plane gaps and Solve in 3D</a> describes the via settings and how to solve this via in 3D.</p>
+<h2 id="mark-a-position-on-the-board">Mark a position on the board</h2>
+<ol>
+<li>Move the cursor over the plot. The line below it gives the section impedance, the TDR, the layer and the width.</li>
+<li>Click at the TDR peak after Via 1. The cursor stays there and the button at the lower right reads <strong>Pinned</strong>.</li>
+<li>Open <strong>Board</strong>. A yellow ring marks the same position on the copper.</li>
+</ol>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/route-board.png" aria-label="Enlarge image. The ring marks the position of the pinned cursor on SPI_CS."><img loading="lazy" src="../../../../assets/docs/fysa/route-board.png" alt="The ring marks the position of the pinned cursor on SPI_CS."><i style="left:59.4%;top:53.9%;width:3.2%;height:5.0%"></i></a><figcaption>The ring marks the position of the pinned cursor on SPI_CS.</figcaption></figure>
+<h2 id="check-the-changes-of-width">Check the changes of width</h2>
+<ol>
+<li>Return to <strong>Impedance</strong>. <strong>STEPPED</strong> has no target, because its net class has none.</li>
+<li>Enter <strong>50</strong> in the fallback target box, to the right of <strong>Class targets…</strong>. It applies ±10% to every net without a target of its own.</li>
+<li>Select a row of <strong>STEPPED</strong>.</li>
+</ol>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/route-steps.png" aria-label="Enlarge image. The fallback target applies to STEPPED. Two of its three widths fail."><img loading="lazy" src="../../../../assets/docs/fysa/route-steps.png" alt="The fallback target applies to STEPPED. Two of its three widths fail."><i style="left:75.0%;top:11.2%;width:7.3%;height:3.7%"></i><i style="left:0.8%;top:28.8%;width:90.4%;height:10.5%"></i></a><figcaption>The fallback target applies to STEPPED. Two of its three widths fail.</figcaption></figure>
+<p>The trace starts at 0.19 mm wide, narrows to 0.08 mm, widens to 0.125 mm and returns to 0.19 mm. A narrower trace has a higher impedance. The two narrow sections fail the 50 Ω target. The TDR changes gradually at each step because of its 35 ps edge.</p>
+<p>FYSA saves the fallback target with the project. Clear the box to remove it.</p>
+<h2 id="check-your-results">Check your results</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Signal</th>
+<th style="text-align:right">Position</th>
+<th style="text-align:right">Section</th>
+<th style="text-align:right">TDR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LINK_P / LINK_N</td>
+<td style="text-align:right">30 mm</td>
+<td style="text-align:right">99.5 Ω</td>
+<td style="text-align:right">101.4 Ω</td>
+</tr>
+<tr>
+<td>SPI_CS, after Via 1</td>
+<td style="text-align:right">11 mm</td>
+<td style="text-align:right">50.1 Ω</td>
+<td style="text-align:right">59.5 Ω</td>
+</tr>
+<tr>
+<td>STEPPED, 0.19 mm wide</td>
+<td style="text-align:right">6 mm</td>
+<td style="text-align:right">51.4 Ω</td>
+<td style="text-align:right">51.6 Ω</td>
+</tr>
+<tr>
+<td>STEPPED, 0.08 mm wide</td>
+<td style="text-align:right">18 mm</td>
+<td style="text-align:right">73.4 Ω</td>
+<td style="text-align:right">73.7 Ω</td>
+</tr>
+<tr>
+<td>STEPPED, 0.125 mm wide</td>
+<td style="text-align:right">30 mm</td>
+<td style="text-align:right">62.2 Ω</td>
+<td style="text-align:right">63.5 Ω</td>
+</tr>
+</tbody>
+</table></div>
+<p>The section impedances take the reference planes as solid. The TDR is a simulation, so confirm a critical route by measurement.</p>
+<h2 id="use-another-board">Use another board</h2>
+<p>Open your own design and set the <a href="../../guide/board-signals/">driver and receiver pins</a>, which give the direction of the plot. If the names of your net classes do not include an impedance, enter the targets in <strong>Class targets…</strong>.</p>
+<p>The plot on the <a href="../../../">FYSA product page</a> shows the PCIe transmit pair of the Raspberry Pi Compute Module 5 IO Board. To repeat it, download the KiCad files from <a href="https://pip.raspberrypi.com/categories/1098-design-files">Raspberry Pi</a>, compute the impedances and select <strong>/CM5_HighSpeed/PCIE_TX_P</strong>.</p>
+<p>To see the field around a trace pair, use the <a href="../field-plot/">cross-section calculator</a>. To see how a signal’s edges behave, <a href="../routed-signal/">simulate a routed signal</a>.</p>
+</div>
+<a class="next" href="../../tutorials/routed-signal/">Simulate a routed signal <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#compute-the-impedances">Compute the impedances</a><a href="#plot-a-differential-pair">Plot a differential pair</a><a href="#read-the-tdr">Read the TDR</a><a href="#find-the-vias-on-a-signal">Find the vias on a signal</a><a href="#mark-a-position-on-the-board">Mark a position on the board</a><a href="#check-the-changes-of-width">Check the changes of width</a><a href="#check-your-results">Check your results</a><a href="#use-another-board">Use another board</a></nav>
+</div></main>
+<footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
+<span>FYSA · Board and What-if modes</span>
+<a href="https://github.com/anarthrous-eda/FYSA/releases/latest">Download for Windows ↗</a></footer>
+<dialog aria-label="Search documentation">
+<div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg>
+<input type="search" id="query" aria-label="Search guides" placeholder="Search guides and tutorials" autofocus>
+<button id="close-search" aria-label="Close search">Esc</button></div>
+<div id="results"></div></dialog>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    var label = function () {
+      btn.setAttribute('aria-label', root.getAttribute('data-color') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+    label();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-color') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-color', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-color', e.matches ? 'dark' : 'light'); label(); }
+    });
+  })();
+</script><script>
+  /* Opened from disk (file://), a link to a folder shows a file listing rather
+     than the page: point such links at the folder's index.html. Online,
+     where the server does that itself, this does nothing. */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!/^([a-z]+:|#|\/\/)/i.test(h) && /\/$/.test(h)) a.setAttribute('href', h + 'index.html');
+    });
+  }
+</script>
+<script>
+document.querySelectorAll('.ba').forEach(function (ba) {
+  var r = ba.querySelector('input');
+  var set = function () { ba.style.setProperty('--pos', r.value + '%'); };
+  r.addEventListener('input', set); set();
+});
+document.querySelectorAll('[data-tabs]').forEach(function (root) {
+  var tabs = root.querySelectorAll('[role=tab]'), panels = root.querySelectorAll('[role=tabpanel]');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x, j) { x.setAttribute('aria-selected', i === j); panels[j].hidden = i !== j; });
+    });
+  });
+});
+</script>
+<script src="../../../../assets/docs/fysa/search.js"></script>
+<script src="../../../../assets/docs/docs.js"></script>
+</body></html>

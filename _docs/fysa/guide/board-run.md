@@ -4,7 +4,7 @@ A **Board mode** run checks many signals at once. Read single-ended signals on *
 
 Press **Run** at the right of the tabs. FYSA runs **Impedance**, **Coupling**, **Noise**, **SI** and **Channels** in turn, and skips any that are up to date. The button turns grey when all the results are current.
 
-Each results tab also has its own button. Use **Check signal integrity** on **SI** or **Simulate channels** on **Channels** to run only that tab.
+Each results tab also has its own button. Use **Check signal integrity** on **SI** or **Simulate channels** on **Channels** to run only that tab. For **Impedance**, see [Plot impedance along a route](../../tutorials/impedance-along-route/).
 
 ## Read an edge and its reflections
 

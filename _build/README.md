@@ -265,3 +265,8 @@ the maximum at `U2.die` for a step. State the engine with each one.
 The routed readings send SPI_MOSI to What-if without its aggressors. SI limits
 overshoot with its receiver clamp estimate, so 21.2% there and 1101.9 mV in
 What-if describe the same net.
+
+The field plot and impedance tutorials use FYSA 3701c91. The field is a 0.127 mm
+pair with a 0.253 mm gap on F.Cu of the Demo Board. The path readings use the
+default 35 ps TDR edge and the Demo Board's own setup, read at the distances in
+the tutorial's table.
