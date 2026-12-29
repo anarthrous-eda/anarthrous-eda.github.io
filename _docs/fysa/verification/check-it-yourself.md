@@ -49,7 +49,13 @@ uv run pytest
 
 Most take a few seconds. On the source code of {{version.date}}, the test suite gave 1,866 passes, no failures and 36 skipped tests. Many of the tests hold FYSA to the figures in this section.
 
-The script for the other ngspice comparisons is not yet in the repository.
+The ngspice comparisons need the ngspice library that KiCad installs. Give its path to the script, changing the folder to match your KiCad version:
+
+```text
+uv run python scripts/crosscheck_ngspice.py --lib "C:/Program Files/KiCad/10.0/bin/ngspice.dll"
+```
+
+It repeats the comparisons on the [waveforms page](../waveforms/) except those under **Fast edges on a slow pattern**.
 
 ## Hardware validation procedure
 

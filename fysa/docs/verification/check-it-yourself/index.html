@@ -111,7 +111,10 @@ uv run python scripts/validate_measured_microstrip.py
 uv run pytest
 </code></pre>
 <p>Most take a few seconds. On the source code of 29 December 2026, the test suite gave 1,866 passes, no failures and 36 skipped tests. Many of the tests hold FYSA to the figures in this section.</p>
-<p>The script for the other ngspice comparisons is not yet in the repository.</p>
+<p>The ngspice comparisons need the ngspice library that KiCad installs. Give its path to the script, changing the folder to match your KiCad version:</p>
+<pre><code class="language-text">uv run python scripts/crosscheck_ngspice.py --lib &quot;C:/Program Files/KiCad/10.0/bin/ngspice.dll&quot;
+</code></pre>
+<p>It repeats the comparisons on the <a href="../waveforms/">waveforms page</a> except those under <strong>Fast edges on a slow pattern</strong>.</p>
 <h2 id="hardware-validation-procedure">Hardware validation procedure</h2>
 <p>Measure two lengths of the same line so that the connectors can be removed from the result. Fit Dk and Df on the plain line, then predict a different structure on the same board. State the frequency range over which the two agree.</p>
 </div>
