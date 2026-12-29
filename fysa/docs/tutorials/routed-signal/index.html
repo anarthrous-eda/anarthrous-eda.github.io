@@ -90,7 +90,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <p>Open <strong>Simulation &gt; Models</strong>. <strong>Parts</strong> gives U1 an edge of <strong>0.4 ns</strong>. <strong>Pin overrides</strong> gives U1.2 an output resistance of <strong>18 Ω</strong>. You can assign an IBIS file to a part here instead.</p>
 <figure><a class="zoom" href="../../../../assets/docs/fysa/board-models.png" aria-label="Enlarge image. Parts sets the model or edge time of a whole part. Pin overrides changes a single pin."><img loading="lazy" src="../../../../assets/docs/fysa/board-models.png" alt="Parts sets the model or edge time of a whole part. Pin overrides changes a single pin."><i style="left:2.1%;top:20.9%;width:95.9%;height:40.5%"></i><i style="left:2.1%;top:72.5%;width:95.9%;height:15.2%"></i></a><figcaption>Parts sets the model or edge time of a whole part. Pin overrides changes a single pin.</figcaption></figure>
 <h2 id="check-the-spi-signals">Check the SPI signals</h2>
-<p>Open <strong>SI</strong> and click <strong>Check signal integrity</strong>. Select <strong>SPI_MOSI</strong>. It should show an overshoot of <strong>21.2%</strong> and a suggested series resistor of <strong>30 Ω</strong>.</p>
+<p>Open <strong>SI</strong> and click <strong>Check signal integrity</strong>. Select <strong>SPI_MOSI</strong>. It should show an overshoot of <strong>21.2%</strong> and a suggested series resistor of <strong>33 Ω</strong>.</p>
 <figure><a class="zoom" href="../../../../assets/docs/fysa/board-si.png" aria-label="Enlarge image. The rising edge is on the left and the eye at the clock rate is on the right. The dashed trace includes the suggested resistor."><img loading="lazy" src="../../../../assets/docs/fysa/board-si.png" alt="The rising edge is on the left and the eye at the clock rate is on the right. The dashed trace includes the suggested resistor."><i style="left:0.4%;top:11.2%;width:10.0%;height:3.7%"></i></a><figcaption>The rising edge is on the left and the eye at the clock rate is on the right. The dashed trace includes the suggested resistor.</figcaption></figure>
 <p>This eye uses a PRBS7 pattern at the clock rate set for the board. To choose another pattern or bit rate for this net alone, use a What-if copy as below.</p>
 <h2 id="copy-the-signal-to-what-if">Copy the signal to What-if</h2>
@@ -99,10 +99,10 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <li>Return to <strong>Board</strong> and select <strong>SPI_MOSI</strong>.</li>
 <li>Choose <strong>Signals &gt; Create What-if Schematic…</strong> (<strong>Ctrl+Shift+W</strong>). Leave <strong>Include</strong> at <strong>Whole circuit</strong> and <strong>Also include strongest aggressors</strong> at <strong>None</strong>. Untick <strong>Model surface pads</strong> if it is ticked, so that the trace stays in one piece.</li>
 <li>Click <strong>Review circuit</strong>. It should list one driver, <strong>U1_2</strong>, and one receiver, <strong>U2_4</strong>. Click <strong>Open in What-if</strong>.</li>
-<li>Check the new window. The driver has the 18 Ω and 400 ps from the board. The trace is now one line of <strong>48.5 Ω</strong> and <strong>184 ps</strong>.</li>
+<li>Check the new window. The driver has the 18 Ω and 400 ps from the board. The trace is now one line of <strong>50.1 Ω</strong> and <strong>178 ps</strong>.</li>
 </ol>
 <figure><a class="zoom" href="../../../../assets/docs/fysa/extract-review.png" aria-label="Enlarge image. Review circuit lists what FYSA will copy before it opens the new window."><img loading="lazy" src="../../../../assets/docs/fysa/extract-review.png" alt="Review circuit lists what FYSA will copy before it opens the new window."></a><figcaption>Review circuit lists what FYSA will copy before it opens the new window.</figcaption></figure><figure><a class="zoom" href="../../../../assets/docs/fysa/routed-link.png" aria-label="Enlarge image. The routed signal is now a circuit that you can edit. The board design does not change."><img loading="lazy" src="../../../../assets/docs/fysa/routed-link.png" alt="The routed signal is now a circuit that you can edit. The board design does not change."></a><figcaption>The routed signal is now a circuit that you can edit. The board design does not change.</figcaption></figure>
-<p>In <strong>Table</strong>, the overshoot is <strong>1101.9 mV</strong>. This is larger than on <strong>SI</strong>, because <strong>SI</strong> limits it with an estimated clamp diode. The ideal What-if receiver has no clamp.</p>
+<p>In <strong>Table</strong>, the overshoot is <strong>1119.4 mV</strong>. This is larger than on <strong>SI</strong>, because <strong>SI</strong> limits it with an estimated clamp diode. The ideal What-if receiver has no clamp.</p>
 <h2 id="add-a-series-resistor">Add a series resistor</h2>
 <ol>
 <li>Click <strong>Compare</strong> to keep the present result as <strong>A</strong>.</li>
@@ -129,18 +129,18 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <tbody>
 <tr>
 <td>SPI_MOSI as routed</td>
-<td style="text-align:right">1101.9 mV</td>
-<td style="text-align:right">417 ps</td>
+<td style="text-align:right">1119.4 mV</td>
+<td style="text-align:right">415 ps</td>
 </tr>
 <tr>
 <td>SPI_MOSI with 33 Ω</td>
-<td style="text-align:right">1.0 mV</td>
-<td style="text-align:right">499 ps</td>
+<td style="text-align:right">1.1 mV</td>
+<td style="text-align:right">494 ps</td>
 </tr>
 <tr>
 <td>SPI_SCK, 33 Ω on the board</td>
-<td style="text-align:right">1.3 mV</td>
-<td style="text-align:right">485 ps</td>
+<td style="text-align:right">1.5 mV</td>
+<td style="text-align:right">481 ps</td>
 </tr>
 </tbody>
 </table></div>

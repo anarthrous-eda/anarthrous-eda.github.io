@@ -249,8 +249,9 @@ effective capacitance, 28 mΩ ESR and the package ESL with and without L1.
 
 ### FYSA examples
 
-The figures and readings use FYSA 0e5a385 (before the first public
-release) with the dark theme. Rebuild the four ZIPs from a FYSA checkout with
+The board readings and their captures use FYSA v1.0.0 (3701c91) with the dark
+theme. The What-if captures use 0e5a385, and their readings were rerun on v1.0.0
+with no change. Rebuild the four ZIPs from a FYSA checkout with
 `python _build/make_fysa_examples.py ../FYSA`. It takes the Demo Board, LICENSE
 and NOTICE from that checkout's HEAD and writes the What-if links itself. The
 buffers in `Example_Buffers.ibs` are made up for the tutorial.
@@ -263,7 +264,7 @@ and length trials start from 3.2 Gb/s, 100 Ω and 150 mm. The IBIS readings are
 the maximum at `U2.die` for a step. State the engine with each one.
 
 The routed readings send SPI_MOSI to What-if without its aggressors. SI limits
-overshoot with its receiver clamp estimate, so 21.2% there and 1101.9 mV in
+overshoot with its receiver clamp estimate, so 21.2% there and 1119.4 mV in
 What-if describe the same net.
 
 The field plot and impedance tutorials use FYSA 3701c91. The field is a 0.127 mm
