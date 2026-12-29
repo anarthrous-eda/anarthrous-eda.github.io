@@ -52,6 +52,36 @@ plot_note = "Each trace uses one corner of the same IBIS file. The fast-strong b
 download = "IBIS_Link.zip"
 
 [[tutorials]]
+slug = "field-plot"
+title = "Plot the field around a trace pair"
+summary = "Solve an edge-coupled microstrip pair in the cross-section calculator, read its field plot, then compare odd and even mode and change the gap."
+mode = "Board mode"
+level = "Intermediate"
+minutes = 10
+board = "Demo board"
+image = "card-field.png"
+plot = "plot-field.png"
+plot_alt = "Cross-section of two microstrip traces over a reference plane in odd mode. Field lines run from the left trace to the right trace and to the plane, and the field is strongest at the trace corners."
+plot_title = "Microstrip pair · Odd mode"
+plot_note = "Colour shows the field strength. The traces are 0.127 mm wide with a 0.253 mm gap, on F.Cu of the demo board."
+download = "Demo_Board.zip"
+
+[[tutorials]]
+slug = "impedance-along-route"
+title = "Plot impedance along a route"
+summary = "Compare each section of a routed pair with its target, read the TDR, then find the vias on a signal and the changes of width on a trace."
+mode = "Board mode"
+level = "Intermediate"
+minutes = 15
+board = "Demo board"
+image = "card-route.png"
+plot = "plot-route.png"
+plot_alt = "Differential impedance against distance for the LINK pair. Most sections are at 99.5 ohms inside the 90 to 110 ohm target band, and the TDR trace runs slightly above them and dips at both ends."
+plot_title = "Demo board · LINK_P / LINK_N"
+plot_note = "The sections come from the field solver. The TDR dips at the pads and rises slowly along the line because of loss."
+download = "Demo_Board.zip"
+
+[[tutorials]]
 slug = "routed-signal"
 title = "Simulate a routed signal"
 summary = "Check the pins of a routed SPI signal and read its edge on the board’s SI tab. Then copy it to What-if and try a series resistor."

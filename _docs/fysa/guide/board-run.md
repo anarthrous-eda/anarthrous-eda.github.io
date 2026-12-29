@@ -4,7 +4,7 @@ A **Board mode** run checks many signals at once. Read single-ended signals on *
 
 Press **Run** at the right of the tabs. FYSA runs **Impedance**, **Coupling**, **Noise**, **SI** and **Channels** in turn, and skips any that are up to date. The button turns grey when all the results are current.
 
-Each results tab also has its own button. Use **Check signal integrity** on **SI** or **Simulate channels** on **Channels** to run only that tab.
+Each results tab also has its own button. Use **Check signal integrity** on **SI** or **Simulate channels** on **Channels** to run only that tab. For **Impedance**, see [Plot impedance along a route](../../tutorials/impedance-along-route/).
 
 ## Read an edge and its reflections
 
@@ -39,7 +39,7 @@ The check above uses a linear version of each buffer, so that it can run many ne
 
 Both edges appear on the left plot. The eye on the right is the Accurate one. The Accurate result decides whether the net is flagged. The first check always uses the typical corner, so a **Fast** or **Slow** result also includes the change of corner.
 
-In this example, SPI_MOSI has a strong IBIS driver. Its overshoot is **26.9%** in the first check and **36.5%** with the full tables at the fast corner.
+In this example, SPI_MOSI has a strong IBIS driver. Its overshoot is **27.8%** in the first check and **37.0%** with the full tables at the fast corner.
 
 **Accurate overshoot** is the worse of the rising and falling edges. Point at an Accurate value to see what the run assumed.
 
@@ -55,7 +55,7 @@ Open **Channels** and select a pair. The eye uses a PRBS and the plot beside it 
 
 ![The eye is on the left and the loss is on the right. The lines underneath give each check with its value and limit.](board-channels.png "1.1 26.0 97.8 5.6,0.4 51.2 49.7 4.0,0.4 90.9 99.1 8.4")
 
-A pair whose net class matches an interface profile, such as LVDS, runs at the data rate, edge and swing of that profile. FYSA gives it a **pass**, **warning** or **fail**. The limits are a guide for a first check and are not the compliance limits of the standard.
+A pair whose net class matches an interface profile, such as LVDS, runs at the data rate, edge and swing of that profile. FYSA gives it a **pass**, **warning** or **fail**. The limits are a guide for a first check and are not the compliance limits of the standard. The pair in this example has a **warning**, because its impedance reaches **113 Ω** where the legs spread apart at the ends. The guide range is 100 Ω ± 10%.
 
 A pair without a profile uses **Data rate** and **PRBS order** from **Simulation > Settings**, under **Channel**. The choices are PRBS7, 9, 11 and 15. The same group sets the transmitter swing, impedance and edge. The pair fails only if the eye is closed.
 
