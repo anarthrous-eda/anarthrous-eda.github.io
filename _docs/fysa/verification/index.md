@@ -50,4 +50,4 @@ Signed error is the FYSA result minus the reference, as a percentage of the refe
 
 ## Applicable version
 
-The figures were run on FYSA's source code of **{{version.date}}**. Earlier builds lack the current models of vias, plane gaps, microstrip dispersion, width steps and ground copper beside a trace, and their errors are larger. Source files named below each comparison are in the FYSA repository, which is [open on request](../../index.html#start).
+The figures were run on the [FYSA source revision of {{version.date}}](https://github.com/anarthrous-eda/FYSA/tree/{{version.commit}}). Earlier builds lack the current models of vias, plane gaps, microstrip dispersion, width steps and ground copper beside a trace, and their errors are larger. Each comparison links to its source file at that revision.

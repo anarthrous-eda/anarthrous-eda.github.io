@@ -80,7 +80,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <div class="case-table"><div class="table-scroll"><table>
 <thead><tr><th scope="col"></th><th scope="col">Expected</th><th scope="col">FYSA</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">BER 1e-6</th><td>723.32 mV</td><td>723.28 mV</td><td>−0.03 mV</td></tr><tr><th scope="row">BER 1e-12</th><td>583.77 mV</td><td>583.72 mV</td><td>−0.05 mV</td></tr><tr><th scope="row">BER 1e-15</th><td>528.70 mV</td><td>528.65 mV</td><td>−0.06 mV</td></tr></tbody></table></div></div>
 <p class="case-plain">The eye closes as the BER falls, at the rate the formula predicts.</p>
-<p class="case-src">Noise stated as rms. Source: docs/validation.md in the FYSA repository.</p></div></section>
+<p class="case-src">Noise stated as rms. Source: <a href="https://github.com/anarthrous-eda/FYSA/blob/e65fd07dd363c474fae4046db709eca354523b17/docs/validation.md">docs/validation.md</a></p></div></section>
 <h2 id="counted-bit-errors">Counted bit errors</h2>
 <section class="case is-weak no-fig">
 <div class="case-body"><h3>Errors in 1.2 million PRBS23 bits</h3>
@@ -88,7 +88,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <div class="case-table"><div class="table-scroll"><table>
 <thead><tr><th scope="col">Sampling point</th><th scope="col">Errors expected</th><th scope="col">Errors counted</th><th scope="col">Difference</th></tr></thead><tbody><tr><th scope="row">0.250 bit early</th><td>2337</td><td>2374</td><td>+0.8 σ</td></tr><tr><th scope="row">0.125 bit early</th><td>69</td><td>70</td><td>+0.2 σ</td></tr><tr><th scope="row">0.125 bit late</th><td>1387</td><td>1380</td><td>−0.2 σ</td></tr><tr><th scope="row">0.1875 bit late</th><td>12023</td><td>12277</td><td>+2.3 σ</td></tr><tr><th scope="row">Centre, threshold −120 mV</th><td>2933</td><td>2827</td><td>−2.0 σ</td></tr><tr><th scope="row">Centre, threshold +140 mV</th><td>7267</td><td>7329</td><td>+0.7 σ</td></tr></tbody></table></div></div>
 <p class="case-plain">σ is the standard deviation expected from counting. The seven points tested lie within 2.3 σ.</p><p class="case-weak"><b>Limitation</b> This tests BER down to about 6e-5. Lower values rest on the formula above and the worst-case limit below.</p>
-<p class="case-src">The seventh point is +0.3 σ. Source: docs/validation.md in the FYSA repository.</p></div></section>
+<p class="case-src">The seventh point is +0.3 σ. Source: <a href="https://github.com/anarthrous-eda/FYSA/blob/e65fd07dd363c474fae4046db709eca354523b17/docs/validation.md">docs/validation.md</a></p></div></section>
 <h2 id="worst-case-limit">Worst-case limit</h2>
 <p>At a very low BER the statistical eye must approach the worst-case eye from peak distortion. On a pulse with twelve random reflections the two heights are 647.79 and 647.80 mV at a BER of 1e-15. On an RC channel they are 620.78 and 622.25 mV.</p>
 <h2 id="limits-of-the-comparison">Limits of the comparison</h2>
@@ -102,8 +102,8 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#gaussian-noise">Gaussian noise</a><a href="#counted-bit-errors">Counted bit errors</a><a href="#worst-case-limit">Worst-case limit</a><a href="#limits-of-the-comparison">Limits of the comparison</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
-<span>FYSA · Early development</span>
-<a href="mailto:anarthrous@proton.me?subject=Early%20Access%20Request%20to%20FYSA&amp;body=GitHub%20username%3A%20">Request early access ↗</a></footer>
+<span>FYSA · Board and What-if modes</span>
+<a href="https://github.com/anarthrous-eda/FYSA/releases/latest">Download for Windows ↗</a></footer>
 <dialog aria-label="Search documentation">
 <div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
 <path d="m15 15 6 6"/></svg>

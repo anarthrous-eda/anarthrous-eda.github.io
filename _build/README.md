@@ -111,9 +111,8 @@ together, then rebuild. Never write a result that has not been run.
 
 ### FYSA verification
 
-FYSA has only the Verification section on `main`. FYSA's repository is private, so
-`figures.toml` has a date and no `commit`, and the pages name each source file
-without a link. The text is in `_docs/fysa/verification/`.
+The text is in `_docs/fysa/verification/`. `figures.toml` holds the FYSA revision the
+figures were run on, and the pages link each source file at that revision.
 
 `plots.json` holds the charted curves. To refresh it, run FYSA's
 `scripts/crosscheck_ngspice.py --out <folder>` and then
@@ -250,8 +249,8 @@ effective capacitance, 28 mΩ ESR and the package ESL with and without L1.
 
 ### FYSA examples
 
-The figures and readings use FYSA 0e5a385 (early development, no release
-number) with the dark theme. Rebuild the four ZIPs from a FYSA checkout with
+The figures and readings use FYSA 0e5a385 (before the first public
+release) with the dark theme. Rebuild the four ZIPs from a FYSA checkout with
 `python _build/make_fysa_examples.py ../FYSA`. It takes the Demo Board, LICENSE
 and NOTICE from that checkout's HEAD and writes the What-if links itself. The
 buffers in `Example_Buffers.ibs` are made up for the tutorial.

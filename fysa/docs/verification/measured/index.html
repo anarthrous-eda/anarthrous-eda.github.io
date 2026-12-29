@@ -81,7 +81,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <div class="case-table"><div class="table-scroll"><table>
 <thead><tr><th scope="col"></th><th scope="col">Expected</th><th scope="col">FYSA</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">1 GHz</th><td>49.4°</td><td>49.3°</td><td>−0.2 %</td></tr><tr><th scope="row">2 GHz</th><td>90.3°</td><td>89.8°</td><td>−0.6 %</td></tr><tr><th scope="row">5 GHz</th><td>229.0°</td><td>228.7°</td><td>−0.1 %</td></tr><tr><th scope="row">10 GHz</th><td>457.5°</td><td>456.7°</td><td>−0.2 %</td></tr><tr><th scope="row">14 GHz</th><td>645.9°</td><td>648.0°</td><td>+0.3 %</td></tr></tbody></table></div></div>
 <p class="case-plain">The RMS complex error of S21 is 0.006 to 5 GHz, 0.013 to 10 GHz and 0.018 to 14 GHz. For S11 it is 0.015, 0.030 and 0.034. On a published similarity scale the result is acceptable in all three bands.</p><p class="case-weak"><b>Limitation</b> This is one board and one geometry. The model that fitted Dk on the separate lines uses the same dispersion formula as FYSA, so agreement on those lines is partly circular. The narrow section was not used in any fit.</p>
-<p class="case-src">Default settings, with <strong>Microstrip dispersion</strong> and <strong>Width steps and open ends</strong> on. Without the width steps the S21 error to 14 GHz is 0.137. Source: docs/validation.md in the FYSA repository.</p></div></section>
+<p class="case-src">Default settings, with <strong>Microstrip dispersion</strong> and <strong>Width steps and open ends</strong> on. Without the width steps the S21 error to 14 GHz is 0.137. Source: <a href="https://github.com/anarthrous-eda/FYSA/blob/e65fd07dd363c474fae4046db709eca354523b17/docs/validation.md">docs/validation.md</a></p></div></section>
 <h2 id="stepped-line-and-coplanar-line-to-5-ghz">Stepped line and coplanar line to 5 GHz</h2>
 <p>The <a href="https://github.com/scikit-rf/scikit-rf">scikit-rf project</a> publishes measurements of milled 1.5 mm FR-4 boards. Dk and Df were fitted on the plain 3 mm line of each board.</p>
 <section class="case is-weak no-fig">
@@ -90,7 +90,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <div class="case-table"><div class="table-scroll"><table>
 <thead><tr><th scope="col"></th><th scope="col">Expected</th><th scope="col">FYSA</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">3 mm line, 2018 board</th><td>48.62 Ω</td><td>48.19 Ω</td><td>−0.9 %</td></tr><tr><th scope="row">3 mm line, 2017 board</th><td>48.82 Ω</td><td>49.33 Ω</td><td>+1.0 %</td></tr><tr><th scope="row">First S21 minimum, stepped line</th><td>1.93 GHz</td><td>2.00 GHz</td><td>+3.6 %</td></tr><tr><th scope="row">Coplanar line, 0.5 mm gaps</th><td>51.43 Ω</td><td>52.88 Ω</td><td>+2.8 %</td></tr></tbody></table></div></div>
 <p class="case-plain">For the stepped line, the RMS complex error is 0.023 for reflection and 0.014 for transmission to 2 GHz. To 5 GHz it is 0.058 and 0.053.</p><p class="case-weak"><b>Limitation</b> The step from 8 mm to 1 mm is outside the range of the published formula FYSA uses. Ground copper beside a trace has been compared with this one coplanar line only. The <strong>Impedance</strong> tab does not include that copper. Simulations do.</p>
-<p class="case-src">Line values are means from 0.5 to 5 GHz. Source: docs/validation.md in the FYSA repository.</p></div></section>
+<p class="case-src">Line values are means from 0.5 to 5 GHz. Source: <a href="https://github.com/anarthrous-eda/FYSA/blob/e65fd07dd363c474fae4046db709eca354523b17/docs/validation.md">docs/validation.md</a></p></div></section>
 <h2 id="open-stubs-on-a-four-layer-board">Open stubs on a four-layer board</h2>
 <p><a href="https://github.com/antmicro/signal-integrity-test-board">Antmicro</a> publishes a KiCad board and its measured reflection. The line is 0.185 mm wide on 0.12 mm of dielectric. Dk 4.18 is the board file's value, and nothing is fitted.</p>
 <section class="case is-weak no-fig">
@@ -99,7 +99,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <div class="case-table"><div class="table-scroll"><table>
 <thead><tr><th scope="col">Stub</th><th scope="col">Measured</th><th scope="col">FYSA, first / second port</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">Long</th><td>1.994 GHz</td><td>1.994 / 1.965 GHz</td><td>0.0 / −1.5 %</td></tr><tr><th scope="row">Short</th><td>5.147 GHz</td><td>4.967 / 4.833 GHz</td><td>−3.5 / −6.1 %</td></tr></tbody></table></div></div>
 <p class="case-plain">The RMS error of the reflection magnitude is 0.07 to 0.09 over the full band.</p><p class="case-weak"><b>Limitation</b> These results have <strong>Model surface pads</strong> switched off. At the default setting the pads at the stub ends lower the resonances further, to 3 to 4 % low on the long stub and 10 to 12 % low on the short one.</p>
-<p class="case-src">Resonance is the largest reflection near each stub's quarter wavelength. Source: docs/validation.md in the FYSA repository.</p></div></section>
+<p class="case-src">Resonance is the largest reflection near each stub's quarter wavelength. Source: <a href="https://github.com/anarthrous-eda/FYSA/blob/e65fd07dd363c474fae4046db709eca354523b17/docs/validation.md">docs/validation.md</a></p></div></section>
 <h2 id="structures-without-measured-data">Structures without measured data</h2>
 <p>No openly licensed measurement with full geometry was found for <strong>stripline, differential pairs, vias or crosstalk</strong>. Results for these rest on the comparisons with formulas and independent programs.</p>
 </div>
@@ -107,8 +107,8 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#stepped-microstrip-to-14-ghz">Stepped microstrip to 14 GHz</a><a href="#stepped-line-and-coplanar-line-to-5-ghz">Stepped line and coplanar line to 5 GHz</a><a href="#open-stubs-on-a-four-layer-board">Open stubs on a four-layer board</a><a href="#structures-without-measured-data">Structures without measured data</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
-<span>FYSA · Early development</span>
-<a href="mailto:anarthrous@proton.me?subject=Early%20Access%20Request%20to%20FYSA&amp;body=GitHub%20username%3A%20">Request early access ↗</a></footer>
+<span>FYSA · Board and What-if modes</span>
+<a href="https://github.com/anarthrous-eda/FYSA/releases/latest">Download for Windows ↗</a></footer>
 <dialog aria-label="Search documentation">
 <div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
 <path d="m15 15 6 6"/></svg>

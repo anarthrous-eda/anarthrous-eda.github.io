@@ -80,7 +80,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <div class="case-table"><div class="table-scroll"><table>
 <thead><tr><th scope="col"></th><th scope="col">Expected</th><th scope="col">FYSA</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">Single, w/b = 0.5, Dk 4</th><td>50.216 Ω</td><td>50.186 Ω</td><td>−0.06 %</td></tr><tr><th scope="row">Single, w/b = 2, Dk 4</th><td>19.290 Ω</td><td>19.272 Ω</td><td>−0.09 %</td></tr><tr><th scope="row">Pair, even mode, s/b = 0.1</th><td>75.581 Ω</td><td>75.533 Ω</td><td>−0.06 %</td></tr><tr><th scope="row">Pair, odd mode, s/b = 0.1</th><td>40.646 Ω</td><td>40.606 Ω</td><td>−0.10 %</td></tr></tbody></table></div></div>
 <p class="case-plain">The error is within 0.10 % on all ten results. FYSA reads slightly low because a finite-element solution approaches the capacitance from above.</p>
-<p class="case-src">Pair with w/b = 0.4 and Dk 3.5. Default tolerance 0.1 %. Source: docs/validation.md in the FYSA repository.</p></div></section>
+<p class="case-src">Pair with w/b = 0.4 and Dk 3.5. Default tolerance 0.1 %. Source: <a href="https://github.com/anarthrous-eda/FYSA/blob/e65fd07dd363c474fae4046db709eca354523b17/docs/validation.md">docs/validation.md</a></p></div></section>
 <h2 id="published-formulas-for-microstrip">Published formulas for microstrip</h2>
 <section class="case no-fig">
 <div class="case-body"><h3>Thin microstrip over a plane</h3>
@@ -88,14 +88,14 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <div class="case-table"><div class="table-scroll"><table>
 <thead><tr><th scope="col"></th><th scope="col">Expected</th><th scope="col">FYSA</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">w/h = 0.5, Dk 4.3</th><td>96.404 Ω</td><td>96.300 Ω</td><td>−0.11 %</td></tr><tr><th scope="row">w/h = 1, Dk 4.3</th><td>71.751 Ω</td><td>71.654 Ω</td><td>−0.14 %</td></tr><tr><th scope="row">w/h = 2, Dk 4.3</th><td>49.192 Ω</td><td>49.083 Ω</td><td>−0.22 %</td></tr><tr><th scope="row">w/h = 5, Dk 10</th><td>17.511 Ω</td><td>17.454 Ω</td><td>−0.32 %</td></tr></tbody></table></div></div>
 <p class="case-plain">The last row is the largest impedance error of the twelve thin microstrip cases.</p>
-<p class="case-src">Trace of negligible thickness. Source: docs/validation.md in the FYSA repository.</p></div></section>
+<p class="case-src">Trace of negligible thickness. Source: <a href="https://github.com/anarthrous-eda/FYSA/blob/e65fd07dd363c474fae4046db709eca354523b17/docs/validation.md">docs/validation.md</a></p></div></section>
 <section class="case is-weak no-fig">
 <div class="case-body"><h3>Microstrip with copper thickness</h3>
 <p class="case-ref"><span class="kind">Formula</span> Wheeler 1977, quoted to about 2 %. Copper thickness t.</p>
 <div class="case-table"><div class="table-scroll"><table>
 <thead><tr><th scope="col"></th><th scope="col">Expected</th><th scope="col">FYSA</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">w/h = 1, t/h = 0.05</th><td>69.970 Ω</td><td>69.747 Ω</td><td>−0.32 %</td></tr><tr><th scope="row">w/h = 1, t/h = 0.2</th><td>66.772 Ω</td><td>66.354 Ω</td><td>−0.63 %</td></tr><tr><th scope="row">w/h = 0.5, t/h = 0.2</th><td>86.762 Ω</td><td>85.999 Ω</td><td>−0.88 %</td></tr></tbody></table></div></div>
 <p class="case-plain">FYSA is within 0.9 % of Wheeler on all five cases.</p><p class="case-weak"><b>Limitation</b> Hammerstad and Jensen's own thickness correction differs from FYSA by up to 3.5 % on this dielectric. The two published formulas disagree with each other. The field solvers below support FYSA's value.</p>
-<p class="case-src">Dk 4.3. Source: docs/validation.md in the FYSA repository.</p></div></section>
+<p class="case-src">Dk 4.3. Source: <a href="https://github.com/anarthrous-eda/FYSA/blob/e65fd07dd363c474fae4046db709eca354523b17/docs/validation.md">docs/validation.md</a></p></div></section>
 <h2 id="independent-field-solvers">Independent field solvers</h2>
 <section class="case is-weak no-fig">
 <div class="case-body"><h3>Board cross-sections against js-2d-fields and MMTL</h3>
@@ -103,7 +103,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <div class="case-table"><div class="table-scroll"><table>
 <thead><tr><th scope="col">Cross-section</th><th scope="col">js-2d-fields</th><th scope="col">MMTL</th><th scope="col">FYSA</th></tr></thead><tbody><tr><th scope="row">Microstrip, 0.30 mm on 0.16 mm</th><td>50.11 Ω</td><td>50.00 Ω</td><td>49.91 Ω</td></tr><tr><th scope="row">Microstrip, 0.15 mm on 0.10 mm</th><td>53.96 Ω</td><td>53.95 Ω</td><td>53.76 Ω</td></tr><tr><th scope="row">The same under soldermask</th><td>51.21 Ω</td><td>Not run</td><td>50.99 Ω</td></tr><tr><th scope="row">Centred stripline, 0.15 mm</th><td>52.22 Ω</td><td>52.56 Ω</td><td>52.26 Ω</td></tr><tr><th scope="row">Offset stripline, two materials</th><td>46.92 Ω</td><td>47.19 Ω</td><td>46.92 Ω</td></tr><tr><th scope="row">Microstrip pair, odd mode</th><td>46.97 Ω</td><td>47.00 Ω</td><td>46.96 Ω</td></tr><tr><th scope="row">Stripline pair, odd mode</th><td>44.59 Ω</td><td>44.62 Ω</td><td>44.63 Ω</td></tr></tbody></table></div></div>
 <p class="case-plain">FYSA is within 0.5 % of js-2d-fields and 0.6 % of MMTL. The two references differ from each other by up to 0.7 %, so these differences do not show which program is nearer the true value.</p><p class="case-weak"><b>Limitation</b> Soldermask is modelled as a layer of even thickness that follows the copper. The shape on a finished board depends on the mask process. MMTL was not run with this shape.</p>
-<p class="case-src">Default tolerance. Source: docs/validation-crosscheck.md in the FYSA repository.</p></div></section>
+<p class="case-src">Default tolerance. Source: <a href="https://github.com/anarthrous-eda/FYSA/blob/e65fd07dd363c474fae4046db709eca354523b17/docs/validation-crosscheck.md">docs/validation-crosscheck.md</a></p></div></section>
 <p>Effective Dk is between 0.6 % low and 0.7 % high on the same cross-sections. For the microstrip pair, the inductive coupling coefficient is 0.1688. MMTL gives 0.1690 and js-2d-fields 0.1723.</p>
 <h2 id="accuracy-shown-in-fysa">Accuracy shown in FYSA</h2>
 <p>FYSA displays a typical accuracy beside each impedance: ±0.5 % for stripline and ±1 % for outer-layer traces, both derived from the comparisons with formulas. When the design does not state the Dk, it widens the figure by 5 %. The figure describes the solver. Etching, laminate and plating tolerances on a finished board are usually larger.</p>
@@ -113,8 +113,8 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#exact-solutions-for-stripline">Exact solutions for stripline</a><a href="#published-formulas-for-microstrip">Published formulas for microstrip</a><a href="#independent-field-solvers">Independent field solvers</a><a href="#accuracy-shown-in-fysa">Accuracy shown in FYSA</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
-<span>FYSA · Early development</span>
-<a href="mailto:anarthrous@proton.me?subject=Early%20Access%20Request%20to%20FYSA&amp;body=GitHub%20username%3A%20">Request early access ↗</a></footer>
+<span>FYSA · Board and What-if modes</span>
+<a href="https://github.com/anarthrous-eda/FYSA/releases/latest">Download for Windows ↗</a></footer>
 <dialog aria-label="Search documentation">
 <div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
 <path d="m15 15 6 6"/></svg>

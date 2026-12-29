@@ -1,4 +1,5 @@
-# The FYSA source the figures were run on. FYSA's repository is private, so pages name the source files without a link.
 [version]
+# The FYSA revision the figures were run on. The pages link their source files at this revision.
+commit = "e65fd07dd363c474fae4046db709eca354523b17"
 product = "FYSA"
 date = "29 December 2026"

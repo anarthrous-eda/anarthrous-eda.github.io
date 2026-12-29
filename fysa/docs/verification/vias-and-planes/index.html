@@ -82,7 +82,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <div class="case-table"><div class="table-scroll"><table>
 <thead><tr><th scope="col"></th><th scope="col">Expected</th><th scope="col">FYSA</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">Added delay, two return vias</th><td>10.13 ps</td><td>9.58 ps</td><td>−5 %</td></tr><tr><th scope="row">Impedance, two return vias</th><td>56.5 Ω</td><td>53.2 Ω</td><td>−6 % (approx.)</td></tr><tr><th scope="row">Impedance, no return via</th><td>65.0 Ω</td><td>62.2 Ω</td><td>−4 % (approx.)</td></tr><tr><th scope="row">Insertion loss at 10 GHz, no return via</th><td>1.42 dB</td><td>1.59 dB</td><td>+0.17 dB</td></tr><tr><th scope="row">Resonance of a 1.4 mm stub</th><td>20.8 GHz</td><td>19.1 GHz</td><td>−8 %</td></tr><tr><th scope="row">Capacitance of the stub</th><td>133 fF</td><td>214 fF</td><td>+61 %</td></tr></tbody></table></div></div>
 <p class="case-plain">The fast model solves the capacitance of the barrel, its pads and the holes in the planes, and the impedance of the space between the planes. It includes the return current through nearby ground vias and the power lost between the planes. The reference impedance is an equivalent value derived from delay and low-frequency reflection.</p><p class="case-weak"><b>Limitation</b> The stub resonance is 5 to 8 % low against the three reference meshes. The stub's reflection below resonance is 2 to 4 dB high, so a stub reads worse than it is. The reflection of a via with return vias reads 4 to 6 dB low up to 5 GHz, where both results are below −26 dB. At 20 GHz the insertion loss reads 0.3 dB high with return vias and 0.9 dB high without. One constant in the model, the distance a trace reaches over the clearance hole, was chosen by comparison with 3D runs.</p>
-<p class="case-src">Lossless materials in both programs. <strong>Vias from their fields</strong> on, the default. Source: docs/validation-crosscheck.md in the FYSA repository.</p></div></section>
+<p class="case-src">Lossless materials in both programs. <strong>Vias from their fields</strong> on, the default. Source: <a href="https://github.com/anarthrous-eda/FYSA/blob/e65fd07dd363c474fae4046db709eca354523b17/docs/validation-crosscheck.md">docs/validation-crosscheck.md</a></p></div></section>
 <h2 id="fast-model-of-a-slot-and-a-split">Fast model of a slot and a split</h2>
 <section class="case is-weak no-fig">
 <div class="case-body"><h3>Insertion loss of a trace across a gap in its plane</h3>
@@ -90,7 +90,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <div class="case-table"><div class="table-scroll"><table>
 <thead><tr><th scope="col"></th><th scope="col">Expected</th><th scope="col">FYSA</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">Slot, 1 GHz</th><td>0.05 dB</td><td>0.03 dB</td><td>−0.02 dB</td></tr><tr><th scope="row">Slot, 5 GHz</th><td>1.50 dB</td><td>1.50 dB</td><td>0.00 dB</td></tr><tr><th scope="row">Slot, 10 GHz</th><td>5.53 dB</td><td>5.71 dB</td><td>+0.18 dB</td></tr><tr><th scope="row">Split, 1 GHz</th><td>0.70 dB</td><td>0.69 dB</td><td>−0.01 dB</td></tr><tr><th scope="row">Split, 5 GHz</th><td>2.65 dB</td><td>2.64 dB</td><td>−0.01 dB</td></tr><tr><th scope="row">Split, 10 GHz</th><td>4.00 dB</td><td>4.05 dB</td><td>+0.05 dB</td></tr></tbody></table></div></div>
 <p class="case-plain">The delay added by the slot is 12.31 ps, against 12.24 ps in the reference. FYSA solves the opening as a slot line, including its resonance and the power it radiates. Two other slots, 1 × 4 mm and 0.5 × 12 mm, are within 0.05 dB to 5 GHz and 0.3 dB at 10 GHz.</p><p class="case-weak"><b>Limitation</b> The planes are endless in both programs, so the resonances of a real plane are not included. A split with capacitors across it has not been compared. A slot reads up to 0.35 dB low in loss between 10 and 20 GHz.</p>
-<p class="case-src"><strong>Model plane gaps</strong> on, the default. Source: docs/validation.md in the FYSA repository.</p></div></section>
+<p class="case-src"><strong>Model plane gaps</strong> on, the default. Source: <a href="https://github.com/anarthrous-eda/FYSA/blob/e65fd07dd363c474fae4046db709eca354523b17/docs/validation.md">docs/validation.md</a></p></div></section>
 <h2 id="differential-pair-across-a-gap">Differential pair across a gap</h2>
 <section class="case is-weak no-fig">
 <div class="case-body"><h3>Differential insertion loss of a pair at 10 GHz</h3>
@@ -98,7 +98,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <div class="case-table"><div class="table-scroll"><table>
 <thead><tr><th scope="col"></th><th scope="col">Expected</th><th scope="col">FYSA</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">1 × 8 mm slot</th><td>0.28 dB</td><td>0.33 dB</td><td>+0.05 dB</td></tr><tr><th scope="row">1 mm split</th><td>0.48 dB</td><td>0.53 dB</td><td>+0.05 dB</td></tr></tbody></table></div></div>
 <p class="case-plain">The RMS difference of all S-parameters to 20 GHz is 0.019 for the slot and 0.020 for the split. The fast model couples the two traces through the opening.</p><p class="case-weak"><b>Limitation</b> FYSA built the geometry for both results, so this check is less independent than the ones above. In What-if mode the two traces do not couple through the opening.</p>
-<p class="case-src"><strong>Model plane gaps</strong> on, the default. Lossless. Source: docs/validation.md in the FYSA repository.</p></div></section>
+<p class="case-src"><strong>Model plane gaps</strong> on, the default. Lossless. Source: <a href="https://github.com/anarthrous-eda/FYSA/blob/e65fd07dd363c474fae4046db709eca354523b17/docs/validation.md">docs/validation.md</a></p></div></section>
 <h2 id="solve-in-3d">Solve in 3D</h2>
 <section class="case is-weak no-fig">
 <div class="case-body"><h3>RMS complex error to 20 GHz, reflection / transmission</h3>
@@ -106,7 +106,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <div class="case-table"><div class="table-scroll"><table>
 <thead><tr><th scope="col">Structure</th><th scope="col">Fast model</th><th scope="col">Solve in 3D, Normal</th><th scope="col">Solve in 3D, Fine</th></tr></thead><tbody><tr><th scope="row">Via, two return vias</th><td>0.035 / 0.026</td><td>0.008 / 0.016</td><td>0.011 / 0.016</td></tr><tr><th scope="row">Via, no return via</th><td>0.029 / 0.045</td><td>0.007 / 0.013</td><td>0.008 / 0.011</td></tr><tr><th scope="row">Via with a stub</th><td>0.098 / 0.108</td><td>0.031 / 0.039</td><td>0.011 / 0.018</td></tr><tr><th scope="row">1 × 8 mm slot</th><td>0.022 / 0.026</td><td>0.015 / 0.015</td><td>0.017 / 0.016</td></tr></tbody></table></div></div>
 <p class="case-plain">A 3D solve gains most on a via with a stub, where <strong>Normal</strong> reduces the error by about a factor of 3. A plain via or a straight slot gains less, because the fast model is already close. Each Normal solve took 6 to 7 s on a 20-thread Windows PC. A via on a dense 14-layer board takes longer.</p><p class="case-weak"><b>Limitation</b> Both sides use openEMS. This verifies the way FYSA extracts, meshes and connects the structure. It does not verify openEMS, and no via result has been compared with a measurement.</p>
-<p class="case-src">openEMS 0.37.0, lossless. Source: docs/solver-3d.md in the FYSA repository.</p></div></section>
+<p class="case-src">openEMS 0.37.0, lossless. Source: <a href="https://github.com/anarthrous-eda/FYSA/blob/e65fd07dd363c474fae4046db709eca354523b17/docs/solver-3d.md">docs/solver-3d.md</a></p></div></section>
 <h2 id="limits-of-the-comparison">Limits of the comparison</h2>
 <p>The tables above use one via geometry and one stackup. Six further via shapes and two differential vias were compared with FYSA's own 3D solves only. Back-drilled vias and connector footprints have no independent reference. The 3D solve straightens the traces beside the via and leaves out neighbouring signals.</p>
 </div>
@@ -114,8 +114,8 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#fast-model-of-a-via">Fast model of a via</a><a href="#fast-model-of-a-slot-and-a-split">Fast model of a slot and a split</a><a href="#differential-pair-across-a-gap">Differential pair across a gap</a><a href="#solve-in-3d">Solve in 3D</a><a href="#limits-of-the-comparison">Limits of the comparison</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
-<span>FYSA · Early development</span>
-<a href="mailto:anarthrous@proton.me?subject=Early%20Access%20Request%20to%20FYSA&amp;body=GitHub%20username%3A%20">Request early access ↗</a></footer>
+<span>FYSA · Board and What-if modes</span>
+<a href="https://github.com/anarthrous-eda/FYSA/releases/latest">Download for Windows ↗</a></footer>
 <dialog aria-label="Search documentation">
 <div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
 <path d="m15 15 6 6"/></svg>
