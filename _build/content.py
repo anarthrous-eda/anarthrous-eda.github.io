@@ -193,8 +193,8 @@ TOOLS = {
         head_a="Signal integrity,", head_em="from trace to eye.", head_b="",
         lede=("FYSA traces noise to its source (crosstalk, the supply, the return path) and checks "
               "that fast signals arrive clean and on time, with impedance, TDR, eye diagrams and "
-              "channel verdicts. Straight from your Altium or KiCad design."),
-        formats=["Altium", "KiCad", "IBIS / IBIS-AMI", "Touchstone"],
+              "channel verdicts. It opens Altium, KiCad, Allegro, IPC-2581 and ODB++ designs."),
+        formats=["Altium", "KiCad", "Allegro", "IPC-2581", "ODB++", "IBIS / IBIS-AMI", "Touchstone"],
         hero=("img/fysa-field.png", "Field lines around an edge-coupled microstrip pair", "real",
               "Odd-mode field around an edge-coupled microstrip pair"),
         stats=[("0.06 %", "stripline Z<sub>0</sub> against Cohn's exact result"),
@@ -217,19 +217,23 @@ TOOLS = {
                    "classes (50Z, 90Z_Diff). Follow a net's impedance along its route with its TDR; "
                    "the cursor marks the place on the board.",
                  li=["Reflections at every receiver, with a suggested series termination",
-                     "Via impedance from each via's real antipad",
-                     "Bus skew, SPI round-trip timing and via-stub resonance"],
+                     "Vias from their fields: antipads, nearby ground vias, stubs and back-drilling",
+                     "Slots, splits and voids in the reference plane included in the simulation",
+                     "Bus skew and SPI round-trip timing, with DDR timing from the command line"],
                  img="img/fysa-tdr.png", kind="real", cap="Impedance along a PCIe pair, with its two vias and the TDR."),
             dict(k="Field solver", t="Cross-sections solved, not looked up",
                  b="Microstrip, stripline and coupled pairs, with soldermask, solved by a 2D field solver "
                    "in about a second. Stripline is within 0.1 % of exact results, and thin microstrip within "
                    "0.32 % of the published formula.",
-                 li=["Each value shown with its typical accuracy", "An impedance calculator built in"],
+                 li=["Each value shown with its typical accuracy", "An impedance calculator built in",
+                     "Solve in 3D: a via, plane crossing or footprint solved with openEMS, a separate download"],
                  img="img/fysa-field.png", kind="real", cap="Odd-mode field of an edge-coupled microstrip pair."),
             dict(k="Channels", t="Eyes and a verdict for every link",
                  b="Differential pairs and channels: impedance, skew, loss, mode conversion and PRBS eyes "
-                   "with transmit FFE and receive CTLE, judged pass, warning or fail against an interface profile.",
+                   "with transmit FFE, receive CTLE and DFE, judged pass, warning or fail against an interface profile.",
                  li=["Profiles for USB, PCIe, DDR, HDMI, LVDS, MIPI and more",
+                     "Eye height and width at a set bit error ratio, with bathtub curves and a jitter budget",
+                     "Eye masks, built in or typed in, with the margin",
                      "Touchstone S-parameter export"],
                  img="img/fysa-eye-hdmi.png", kind="real", cap="An HDMI 2.0 lane at 6 Gb/s, judged against its profile."),
             dict(k="What-if mode", t="Experiment before there is a board",
@@ -237,26 +241,28 @@ TOOLS = {
                    "RLGC or Touchstone, then sweep the corners. The live engine re-runs as you edit.",
                  li=["FPGA IBIS files of hundreds of MB, indexed once and searched by pin",
                      "Typical, slow-weak and fast-strong corners, and sweeps",
+                     "Supply droop and ground bounce from simultaneous switching, in the Accurate engine",
                      "Send any routed signal from a board to What-if"],
                  img="img/fysa-whatif.png", kind="real", cap="A transmitter, a line, a receiver and the eye it gives."),
             dict(k="On the board", t="Results painted on the copper",
                  b="Colour the copper by impedance deviation, by crosstalk or by verdict. A Checklist lists "
                    "what the design doesn't say, most important first, with a button to where each is set.",
-                 li=["Summary tiles on every results tab", "JSON output and exit codes for CI"],
-                 img="img/fysa-viewer.png", kind="real", cap="The board view, with a victim net selected."),
+                 li=["Summary tiles on every results tab", "A realistic 3D board view with component bodies",
+                     "JSON output and exit codes for CI"],
+                 img="img/fysa-viewer.png", kind="real", cap="The board view, coloured by impedance against each net's target."),
         ],
         compare=dict(before="img/fysa-eye-raw.png", after="img/fysa-eye-ctle.png", kind="real",
-                     t="Narrow at the receiver. Wide open with CTLE.",
-                     b="A PCIe transmit pair pushed to 32 Gb/s, PRBS7. Drag to add 10 dB of receive "
-                       "equalisation and the eye widens from 0.63 to 0.90 of a bit. CTLE cuts the low "
-                       "frequencies rather than boosting the high ones, so the eye is smaller in volts, "
-                       "and cleaner."),
+                     t="A 32 Gb/s eye, without and with CTLE",
+                     b="A PCIe transmit pair run at 32 Gb/s with 10 ps edges, PRBS7. Drag to add 10 dB of "
+                       "receive equalisation: the eye widens from 0.52 to 0.87 of a bit, and its opening grows "
+                       "from 157 to 234 mV. CTLE cuts the low frequencies rather than boosting the high ones, "
+                       "so the signal's overall swing is smaller. Both plots use the same voltage scale."),
         feature=dict(img="img/fysa-eye-hdmi.png", kind="real", k="Channels",
                      t="See the eye your receiver sees",
                      b="Loss, reflections and crosstalk all land in one picture, and FYSA tells you whether "
                        "it passes the interface you're building for.",
                      cap="An HDMI 2.0 lane at 6 Gb/s, PRBS7, judged against its interface profile."),
-        steps=[("Open your design", "An Altium .PrjPcb or .PcbDoc, or a KiCad .kicad_pcb."),
+        steps=[("Open your design", "An Altium .PrjPcb or .PcbDoc, a KiCad .kicad_pcb, an Allegro .brd, an IPC-2581 .xml or an ODB++ job."),
                ("Tag what matters", "Click a signal and press A for aggressor or V for victim, or set rules by class and name."),
                ("Run the results tabs", "Impedance, Coupling, Noise, SI and Channels, worst first, each saying what it assumed.")],
         code=[("# a routed board signal, into What-if", ""),
@@ -286,7 +292,7 @@ TOOLS = {
                 "The fast via model puts a stub's resonance 5 to 8&nbsp;% too low. Solve critical vias in 3D.",
                 "Ground copper beside a trace is included for single traces in simulations. The Impedance tab leaves it out.",
                 "Crosstalk estimates add every coupled stretch, so they're an upper bound.",
-                "Planes are treated as endless, so the resonances of a real plane aren't modelled.",
+                "The fast via model treats planes as endless, so it leaves out their resonances. The supply noise model includes them.",
                 "Windows build; on Linux and macOS, run it from source."],
         faq=[("What does it cost?", "Nothing. FYSA is free and open source under the AGPL-3.0."),
              ("Does it need FYPA?", "No. FYSA runs on its own, and reads FYPA's PDN export when you give it one."),
