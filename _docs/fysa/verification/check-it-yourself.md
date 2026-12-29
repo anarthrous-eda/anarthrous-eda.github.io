@@ -55,7 +55,7 @@ The ngspice comparisons need the ngspice library that KiCad installs. Give its p
 uv run python scripts/crosscheck_ngspice.py --lib "C:/Program Files/KiCad/10.0/bin/ngspice.dll"
 ```
 
-It repeats the comparisons on the [waveforms page](../waveforms/) except those under **Fast edges on a slow pattern**.
+It repeats the comparisons on the [waveforms page](../waveforms/), including the fast edges. Add `--step-divisor 3` to run ngspice with a time step three times smaller.
 
 ## Hardware validation procedure
 
