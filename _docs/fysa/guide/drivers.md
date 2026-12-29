@@ -2,7 +2,7 @@ In **What-if mode**, a driver is a block at the transmitting end of a link. It c
 
 ## Add a driver
 
-Double-click **Driver** or **Differential driver** in **Blocks** and connect it to the line. Double-click the new block to open its **Properties**, then choose **ideal** or **ibis** for **Model**.
+Double-click **Driver** in **Blocks** and connect it to the line. Double-click the new block to open its **Properties**, then choose **ideal** or **ibis** for **Model**. For a pair, tick **Differential**.
 
 ## Describe a single-ended driver
 

@@ -2,7 +2,7 @@ In **What-if mode**, a receiver is a block that loads the line and sets the volt
 
 ## Add a receiver
 
-Double-click **Receiver** or **Differential receiver** in **Blocks** and connect it to the far end of the line. Double-click the new block to open its **Properties**. Choose **ideal** or **ibis** for **Model**. See [IBIS models](../ibis-models/) for the second option.
+Double-click **Receiver** in **Blocks** and connect it to the far end of the line. Double-click the new block to open its **Properties**. Choose **ideal** or **ibis** for **Model**. For a pair, tick **Differential**. See [IBIS models](../ibis-models/) for the second option.
 
 ## Set a single-ended input
 

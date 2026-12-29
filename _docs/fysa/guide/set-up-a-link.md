@@ -63,7 +63,7 @@ Tick **Differential pair** for two coupled legs. The line then needs a **Differe
 
 ## Wire a differential pair
 
-Use **Differential driver**, **Differential line** and **Differential receiver** from **Blocks**. Each has a **P** pin above an **N** pin. Hold **Shift** and drag from P to P to wire both legs together. Drag without **Shift** to wire one leg.
+Add a **Driver**, a **Transmission line** and a **Receiver** from **Blocks**. Tick **Differential** in the **Properties** of the driver and the receiver, and **Differential pair** in those of the line. Each block then has a **P** pin above an **N** pin. Hold **Shift** and drag from P to P to wire both legs together. Drag without **Shift** to wire one leg. To insert a line into both legs of an existing pair, hold **Shift** as you drop it on either wire.
 
 To give the legs different lengths, connect each one to its own **Transmission line**. The **LVDS with breakouts** template shows this. Use **Coupled lines** when you want to include the coupling between separate conductors.
 

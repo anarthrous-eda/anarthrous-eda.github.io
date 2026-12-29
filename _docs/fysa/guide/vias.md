@@ -2,7 +2,7 @@ In **What-if mode**, a **Via** block stands for a plated hole that takes a signa
 
 ## Add a via
 
-1. Open **Blocks** and drag **Via** onto the line where the signal changes layer. Release it when the wire is highlighted. Use **Differential via** for a pair.
+1. Open **Blocks** and drag **Via** onto the line where the signal changes layer. Release it when the wire is highlighted. For a pair, hold **Shift** as you drop it, which inserts a via in both legs.
 2. To place it part of the way along a trace, split the trace into two lines and put the via between them.
 3. Double-click the via and enter its dimensions.
 
