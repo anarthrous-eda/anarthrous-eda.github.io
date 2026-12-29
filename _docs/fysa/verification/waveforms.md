@@ -45,9 +45,9 @@ mesh = "Supply 1.8 V, 100 mm lines, no package."
 ```case
 title = "Two-receiver net with faster edges"
 kind = "Independent code"
-reference = "ngspice, on the same two-receiver net. A time step three times smaller did not change the reference."
+reference = "ngspice, on the same two-receiver net. A time step three times smaller moved the reference by less than 0.01 % of the swing."
 columns = ["Edge and bit rate, PRBS7", "Live", "Accurate"]
-rows = [["500 ps at 1 Gb/s", "0.12 %", "0.12 %"], ["200 ps at 1 Gb/s", "0.04 %", "0.05 %"], ["100 ps at 1 Gb/s", "0.02 %", "0.02 %"], ["50 ps at 1 Gb/s", "0.01 %", "0.01 %"], ["50 ps at 4 Gb/s", "0.33 %", "0.29 %"]]
+rows = [["500 ps at 1 Gb/s", "0.12 %", "0.12 %"], ["200 ps at 1 Gb/s", "0.04 %", "0.04 %"], ["100 ps at 1 Gb/s", "0.02 %", "0.02 %"], ["50 ps at 1 Gb/s", "0.01 %", "0.01 %"], ["50 ps at 4 Gb/s", "0.33 %", "0.28 %"]]
 plain = "Each value is the largest difference as a percentage of the swing. Both engines stay within 0.33 %."
 weak = "One net was tested, with linear buffers and lines that have no skin effect or dielectric loss."
 mesh = "The net is unterminated, so reflections persist and the effect is pronounced."
