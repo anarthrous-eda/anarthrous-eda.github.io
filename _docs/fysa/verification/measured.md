@@ -27,7 +27,7 @@ kind = "Published measurement"
 reference = "scikit-rf example data, with connectors removed from the measurement."
 rows = [["3 mm line, 2018 board", "48.62 Ω", "48.19 Ω", "−0.9 %"], ["3 mm line, 2017 board", "48.82 Ω", "49.33 Ω", "+1.0 %"], ["First S21 minimum, stepped line", "1.93 GHz", "2.00 GHz", "+3.6 %"], ["Coplanar line, 0.5 mm gaps", "51.43 Ω", "52.88 Ω", "+2.8 %"]]
 plain = "For the stepped line, the RMS complex error is 0.023 for reflection and 0.014 for transmission to 2 GHz. To 5 GHz it is 0.058 and 0.053."
-weak = "The step from 8 mm to 1 mm is outside the range of the published formula FYSA uses. Ground copper beside a trace has been compared with this one coplanar line only. The **Impedance** tab does not include that copper. Simulations do."
+weak = "The step from 8 mm to 1 mm is outside the range of the published formula FYSA uses. Ground copper beside a trace has been compared with this one coplanar line only. Simulations and **Along the path** on the **Impedance** tab include that copper. The table on that tab does not."
 mesh = "Line values are means from 0.5 to 5 GHz."
 source = "docs/validation.md"
 ```

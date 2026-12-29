@@ -71,7 +71,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <nav class="side" aria-label="Verification"><span class="category">Results</span><a href="../../verification/">Solver verification and experimental validation</a><span class="category">Solver verification</span><a href="../../verification/impedance/">Impedance and coupling</a><a href="../../verification/loss/">Conductor and dielectric loss</a><a href="../../verification/waveforms/">Waveforms and crosstalk</a><a href="../../verification/eyes/">Eye at a bit error ratio</a><a href="../../verification/vias-and-planes/">Vias, stubs and plane gaps</a><span class="category">Experimental validation</span><a href="../../verification/measured/">Measured boards</a><span class="category">Procedures and limitations</span><a href="../../verification/check-it-yourself/">Reproducing the results</a><a aria-current="page" href="../../verification/known-limits/">Known limits</a></nav>
 <article class="verification"><a class="back" href="../../verification/">← Verification</a>
 <h1>Known limits</h1><p class="summary">Size and direction of the known errors, and configurations that have not been compared.</p>
-<details class="mobile-toc"><summary>On this page</summary><a href="#known-errors">Known errors</a><a href="#board-tolerances">Board tolerances</a><a href="#configurations-not-compared">Configurations not compared</a><a href="#features-without-a-model">Features without a model</a></details>
+<details class="mobile-toc"><summary>On this page</summary><a href="#known-errors">Known errors</a><a href="#crosstalk-estimate">Crosstalk estimate</a><a href="#impedance-pass-criterion">Impedance pass criterion</a><a href="#board-tolerances">Board tolerances</a><a href="#configurations-not-compared">Configurations not compared</a><a href="#features-without-a-model">Features without a model</a></details>
 <div class="prose"><p>This page lists the known errors and the configurations that have not been compared. A conservative error makes a signal look worse than the reference.</p>
 <h2 id="known-errors">Known errors</h2>
 <div class="table-scroll"><table>
@@ -119,8 +119,8 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <td>Depends on the target</td>
 </tr>
 <tr>
-<td>Ground copper beside a trace, <strong>Impedance</strong> tab</td>
-<td>Left out. About 30 % high on the same line</td>
+<td>Ground copper beside a trace, table on the <strong>Impedance</strong> tab</td>
+<td>Left out. About 30 % high on the same line. <strong>Along the path</strong> includes it</td>
 <td>Depends on the target</td>
 </tr>
 <tr>
@@ -139,6 +139,11 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <td>Yes</td>
 </tr>
 <tr>
+<td>Crosstalk estimate on the <strong>Coupling</strong> tab, victim not matched</td>
+<td>Far-end peak 2.8 times the estimate in the case below</td>
+<td><strong>No</strong>, crosstalk reads low</td>
+</tr>
+<tr>
 <td>Far-end crosstalk with slow edges</td>
 <td>Peak 1.5 % high in the case tested</td>
 <td>Yes, in that case</td>
@@ -146,6 +151,11 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </tbody>
 </table></div>
 <p>For a critical via, stub or plane crossing, use <a href="../vias-and-planes/index.html#solve-in-3d">Solve in 3D</a>.</p>
+<h2 id="crosstalk-estimate">Crosstalk estimate</h2>
+<p>The <strong>Coupling</strong> tab ranks pairs with a formula that takes both ends of each line as matched. It adds the coupled stretches of a pair as if they arrive together, which reads high when the ends are matched. Reflections at an unmatched end can take the crosstalk above the estimate.</p>
+<p>On the <a href="../waveforms/index.html#crosstalk">coupled pair of the waveforms page</a>, the estimate is 113 mV at the near end and 97 mV at the far end. With a 15 Ω driver and an unterminated receiver on the quiet line, ngspice gives 271 mV at the receiver and FYSA's <strong>Accurate</strong> engine gives 274 mV. The <strong>Noise</strong> tab simulates the ends of the victim. Use it for a pair that matters.</p>
+<h2 id="impedance-pass-criterion">Impedance pass criterion</h2>
+<p>The <strong>Impedance</strong> tab passes a net when at least 95 % of its routed length is within tolerance. It judges a differential pair on the average of its coupled stretches on each layer. A pair can pass with a short stretch outside the target, such as where its legs spread at a connector. On the <strong>Board</strong> tab, <strong>Impedance deviation</strong> colours each stretch by its own impedance.</p>
 <h2 id="board-tolerances">Board tolerances</h2>
 <p>Impedance varies as one over the square root of Dk. FR-4 grades span a Dk of about 3.8 to 4.8, which moves impedance by up to about 9 % from the value at 4.5. Enter the fabricator's Dk, finished copper thickness and finished trace width. Their effect usually exceeds the field solver's error.</p>
 <h2 id="configurations-not-compared">Configurations not compared</h2>
@@ -164,13 +174,14 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <li>Tees and bends as discontinuities.</li>
 <li>Ground copper beside a differential pair. Beside a single trace it is taken as connected to its plane.</li>
 <li>The edges and resonances of finite planes, and coupling through a gap between the traces of a pair in What-if mode.</li>
+<li>Teardrops drawn as copper shapes, in the figures of the trace panel. A taper drawn as tracks is included.</li>
 <li>Trapezoidal etching. Traces are rectangular.</li>
 <li>Change of Dk with position in the glass weave.</li>
 <li>Radiation. FYSA does not predict emissions.</li>
 </ul>
 </div>
 <a class="next" href="../../verification/">Verification summary <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#known-errors">Known errors</a><a href="#board-tolerances">Board tolerances</a><a href="#configurations-not-compared">Configurations not compared</a><a href="#features-without-a-model">Features without a model</a></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#known-errors">Known errors</a><a href="#crosstalk-estimate">Crosstalk estimate</a><a href="#impedance-pass-criterion">Impedance pass criterion</a><a href="#board-tolerances">Board tolerances</a><a href="#configurations-not-compared">Configurations not compared</a><a href="#features-without-a-model">Features without a model</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
 <span>FYSA · Board and What-if modes</span>

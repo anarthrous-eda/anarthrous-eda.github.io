@@ -55,4 +55,4 @@ Effective Dk is between 0.6 % low and 0.7 % high on the same cross-sections. For
 
 FYSA displays a typical accuracy beside each impedance: ±0.5 % for stripline and ±1 % for outer-layer traces, both derived from the comparisons with formulas. When the design does not state the Dk, it widens the figure by 5 %. The figure describes the solver. Etching, laminate and plating tolerances on a finished board are usually larger.
 
-These are low-frequency values, which the **Impedance** tab also shows. Simulations add [microstrip dispersion](../measured/) and, for a single trace, the ground copper poured beside it.
+These are low-frequency values, which the **Impedance** tab also shows. Simulations add [microstrip dispersion](../measured/) and, for a single trace, the ground copper poured beside it. **Along the path** on the **Impedance** tab includes that copper too. The table does not.
