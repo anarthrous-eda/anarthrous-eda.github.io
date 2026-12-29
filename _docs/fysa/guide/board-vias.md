@@ -8,8 +8,11 @@ Open **Simulation > Settings** and find **Channel**. The defaults suit most boar
 | --- | --- | --- |
 | **Model surface pads** | A pad is wider than its trace, so it causes a brief dip in impedance | On |
 | **Via antipads from the copper** | Uses the clearance in the real planes for the impedance of a barrel | On |
-| **Via pad capacitance** | Adds the capacitance of each via pad to the planes around it | Off |
-| **Model plane gaps** | Adds the effect of a slot, void or split under a trace | On |
+| **Vias from their fields** | Solves the capacitance of a via and the path of its return current through nearby vias. Off: a coaxial line | On |
+| **Via pad capacitance** | Adds the capacitance of each via pad to the planes around it. Only used with **Vias from their fields** off | Off |
+| **Model plane gaps** | Adds the effect of a slot, void or split under a trace, including coupling between traces that cross it | On |
+| **Width steps and open ends** | Adds the capacitance and inductance where an outer trace changes width or ends open | On |
+| **Ground copper beside traces** | Solves a single trace with the ground or supply copper poured close beside it | On |
 | **Use 3D results** | Uses the results of **Solve in 3D** in place of the fast models | On |
 
 ## Set back-drilled vias

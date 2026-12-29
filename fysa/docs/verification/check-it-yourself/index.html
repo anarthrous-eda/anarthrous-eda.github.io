@@ -103,12 +103,14 @@ meas tran peak max v(b)
 uv run python scripts/crosscheck_2d.py
 uv run python scripts/crosscheck_3d.py
 uv run python scripts/validate_plane_gap.py
+uv run python scripts/validate_via_fields.py
+uv run python scripts/validate_steps.py
 uv run python scripts/validate_solve3d.py normal
 uv run python scripts/validate_stateye.py
 uv run python scripts/validate_measured_microstrip.py
 uv run pytest
 </code></pre>
-<p>Most take a few seconds. On the source code of 28 December 2026, the test suite gave 1,800 passes, no failures and 36 skipped tests. Many of the tests hold FYSA to the figures in this section.</p>
+<p>Most take a few seconds. On the source code of 29 December 2026, the test suite gave 1,866 passes, no failures and 36 skipped tests. Many of the tests hold FYSA to the figures in this section.</p>
 <p>The script for the other ngspice comparisons is not yet in the repository.</p>
 <h2 id="hardware-validation-procedure">Hardware validation procedure</h2>
 <p>Measure two lengths of the same line so that the connectors can be removed from the result. Fit Dk and Df on the plain line, then predict a different structure on the same board. State the frequency range over which the two agree.</p>

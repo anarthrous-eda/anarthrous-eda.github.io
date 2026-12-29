@@ -795,7 +795,7 @@ def measured_chart() -> Drawing:
 
 def via_chart() -> Drawing:
     data = fysa_plot("via")
-    return curves((0, 20), (0, 0.4), range(0, 21, 5), (0, 0.1, 0.2, 0.3, 0.4), "Frequency, GHz",
+    return curves((0, 20), (0, 0.12), range(0, 21, 5), (0, 0.04, 0.08, 0.12), "Frequency, GHz",
                   "Complex error in S11",
                   [(data["fast"], "limit"), (data["solved"], "series")],
                   [("limit", "Fast model", 95), ("series", "Solve in 3D", 80)])  # fmt: skip

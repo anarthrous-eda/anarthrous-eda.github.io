@@ -39,13 +39,15 @@ uv run python scripts/validate_solver2d.py
 uv run python scripts/crosscheck_2d.py
 uv run python scripts/crosscheck_3d.py
 uv run python scripts/validate_plane_gap.py
+uv run python scripts/validate_via_fields.py
+uv run python scripts/validate_steps.py
 uv run python scripts/validate_solve3d.py normal
 uv run python scripts/validate_stateye.py
 uv run python scripts/validate_measured_microstrip.py
 uv run pytest
 ```
 
-Most take a few seconds. On the source code of {{version.date}}, the test suite gave 1,800 passes, no failures and 36 skipped tests. Many of the tests hold FYSA to the figures in this section.
+Most take a few seconds. On the source code of {{version.date}}, the test suite gave 1,866 passes, no failures and 36 skipped tests. Many of the tests hold FYSA to the figures in this section.
 
 The script for the other ngspice comparisons is not yet in the repository.
 

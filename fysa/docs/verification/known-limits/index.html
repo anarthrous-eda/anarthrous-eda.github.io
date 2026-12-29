@@ -85,47 +85,52 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <tbody>
 <tr>
 <td>Via stub, fast model</td>
-<td>Resonance 25 to 29 % high</td>
-<td><strong>No</strong>, a stub may resonate inside the band</td>
+<td>Resonance 5 to 8 % low and capacitance 61 % high</td>
+<td>Yes, a stub reads worse than it is</td>
 </tr>
 <tr>
 <td>Via, fast model</td>
-<td>Impedance 28 % low, or 44 % low without a return via</td>
-<td>Mostly, reflection reads high with return vias. <strong>No</strong> without them, loss is left out</td>
-</tr>
-<tr>
-<td>Via solved in 3D, <strong>Normal</strong> mesh</td>
-<td>Reflection magnitude 2 to 6 dB low on a via with two return vias</td>
-<td><strong>No</strong>, reflection reads low</td>
-</tr>
-<tr>
-<td>Trace across a slot, fast model</td>
-<td>Loss 0.6 dB at 5 GHz where the reference has 1.5 dB</td>
-<td><strong>No</strong>, loss reads low</td>
-</tr>
-<tr>
-<td>Trace across a split, fast model</td>
-<td>Loss 3.7 dB at 5 GHz where the reference has 2.7 dB</td>
-<td>Yes, loss reads high</td>
-</tr>
-<tr>
-<td>Microstrip above 5 GHz</td>
-<td>Phase delay 4 to 7 % short</td>
+<td>Impedance 4 to 6 % low</td>
 <td>Depends on the use</td>
 </tr>
 <tr>
-<td>Ground copper beside a trace</td>
-<td>Left out. Impedance 29 % high with 0.5 mm gaps on a 1.5 mm board</td>
-<td>Depends on the target</td>
+<td>Via with return vias to 5 GHz, fast model</td>
+<td>Reflection 4 to 6 dB low, where it is below −26 dB</td>
+<td><strong>No</strong>, reflection reads low</td>
 </tr>
 <tr>
-<td>Bare microstrip and unlike-ply stripline</td>
-<td>Total loss 5 to 14 % high from 1 to 10 GHz</td>
+<td>Via at 20 GHz, fast model</td>
+<td>Insertion loss 0.3 dB high, or 0.9 dB high without a return via</td>
 <td>Yes, loss reads high</td>
 </tr>
 <tr>
+<td>Trace across a slot, fast model</td>
+<td>Loss up to 0.35 dB low between 10 and 20 GHz</td>
+<td><strong>No</strong>, loss reads low</td>
+</tr>
+<tr>
+<td>Wide microstrip, 1.5 mm on 0.8 mm</td>
+<td>Total loss 4.9 % low at 10 GHz</td>
+<td><strong>No</strong>, loss reads low</td>
+</tr>
+<tr>
+<td>Ground copper beside a trace</td>
+<td>Impedance 2.8 % high on the one line compared</td>
+<td>Depends on the target</td>
+</tr>
+<tr>
+<td>Ground copper beside a trace, <strong>Impedance</strong> tab</td>
+<td>Left out. About 30 % high on the same line</td>
+<td>Depends on the target</td>
+</tr>
+<tr>
+<td>Large step in trace width, 8 mm to 1 mm</td>
+<td>First transmission minimum 3.6 % high</td>
+<td>Depends on the use</td>
+</tr>
+<tr>
 <td>Open stubs on thin microstrip that end on component pads</td>
-<td>Resonance 6 to 13 % low with <strong>Model surface pads</strong> on, 4 to 7 % low with it off</td>
+<td>Resonance 3 to 12 % low with <strong>Model surface pads</strong> on, 0 to 6 % low with it off</td>
 <td>Yes, a stub reads longer than it is</td>
 </tr>
 <tr>
@@ -134,13 +139,8 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <td>Yes</td>
 </tr>
 <tr>
-<td>Edges of 100 ps or less on a slow pattern, <strong>Accurate</strong> engine</td>
-<td>Up to 1.7 % of the swing</td>
-<td><strong>No</strong>, peaks read low</td>
-</tr>
-<tr>
 <td>Far-end crosstalk with slow edges</td>
-<td>Peak 2.8 % high in the case tested</td>
+<td>Peak 1.5 % high in the case tested</td>
 <td>Yes, in that case</td>
 </tr>
 </tbody>
@@ -159,8 +159,11 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </ul>
 <h2 id="features-without-a-model">Features without a model</h2>
 <ul>
-<li>Microstrip dispersion, width steps and open ends.</li>
-<li>Ground copper on the trace's own layer.</li>
+<li>Dispersion of coupled microstrip. Single traces have it.</li>
+<li>Width steps of coupled traces, inner layers and What-if lines.</li>
+<li>Tees and bends as discontinuities.</li>
+<li>Ground copper beside a differential pair. Beside a single trace it is taken as connected to its plane.</li>
+<li>The edges and resonances of finite planes, and coupling through a gap between the traces of a pair in What-if mode.</li>
 <li>Trapezoidal etching. Traces are rectangular.</li>
 <li>Change of Dk with position in the glass weave.</li>
 <li>Radiation. FYSA does not predict emissions.</li>

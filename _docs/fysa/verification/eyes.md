@@ -34,4 +34,4 @@ At a very low BER the statistical eye must approach the worst-case eye from peak
 
 - No eye has been compared with an oscilloscope or a bit error ratio tester.
 - The method applies to two-level (NRZ) signals.
-- An eye inherits the errors of its channel. See [loss](../loss/), [vias](../vias-and-planes/) and [microstrip phase](../measured/).
+- An eye inherits the errors of its channel. See [loss](../loss/), [vias](../vias-and-planes/) and [measured lines](../measured/).

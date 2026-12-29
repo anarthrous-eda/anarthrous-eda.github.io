@@ -71,7 +71,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <nav class="side" aria-label="Verification"><span class="category">Results</span><a aria-current="page" href="../verification/">Solver verification and experimental validation</a><span class="category">Solver verification</span><a href="../verification/impedance/">Impedance and coupling</a><a href="../verification/loss/">Conductor and dielectric loss</a><a href="../verification/waveforms/">Waveforms and crosstalk</a><a href="../verification/eyes/">Eye at a bit error ratio</a><a href="../verification/vias-and-planes/">Vias, stubs and plane gaps</a><span class="category">Experimental validation</span><a href="../verification/measured/">Measured boards</a><span class="category">Procedures and limitations</span><a href="../verification/check-it-yourself/">Reproducing the results</a><a href="../verification/known-limits/">Known limits</a></nav>
 <article class="verification"><a class="back" href="../">← Documentation</a>
 <h1>Solver verification and experimental validation</h1><p class="summary">FYSA results are compared with exact solutions, independent field and circuit solvers, and published measurements. This page summarises the errors.</p>
-<details class="mobile-toc"><summary>On this page</summary><a href="#results-within-5">Results within 5 %</a><a href="#results-with-larger-or-unconservative-errors">Results with larger or unconservative errors</a><a href="#types-of-evidence">Types of evidence</a><a href="#error-definitions">Error definitions</a><a href="#applicable-version">Applicable version</a></details>
+<details class="mobile-toc"><summary>On this page</summary><a href="#results-within-5">Results within 5 %</a><a href="#results-with-larger-errors">Results with larger errors</a><a href="#types-of-evidence">Types of evidence</a><a href="#error-definitions">Error definitions</a><a href="#applicable-version">Applicable version</a></details>
 <div class="prose"><p><strong>Verification</strong> assesses how closely FYSA reproduces known solutions for stated geometry and circuits. <strong>Validation</strong> compares its predictions with measurements on physical boards. Measured data were found for single-ended microstrip only.</p>
 <h2 id="results-within-5">Results within 5 %</h2>
 <div class="table-scroll"><table>
@@ -101,7 +101,17 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <tr>
 <td><a href="waveforms/">Reflections, multi-drop and near-end crosstalk</a>, 500 ps edges</td>
 <td>ngspice</td>
-<td><strong>0.2 %</strong> of the swing</td>
+<td><strong>0.12 %</strong> of the swing</td>
+</tr>
+<tr>
+<td><a href="waveforms/">Far-end crosstalk</a>, 500 ps edges</td>
+<td>ngspice</td>
+<td><strong>0.8 %</strong> of the swing</td>
+</tr>
+<tr>
+<td><a href="waveforms/index.html#fast-edges-on-a-slow-pattern">Edges of 50 to 200 ps</a>, both engines</td>
+<td>ngspice</td>
+<td><strong>0.33 %</strong> of the swing</td>
 </tr>
 <tr>
 <td><a href="waveforms/">Conducting IBIS clamps</a>, <strong>Accurate</strong> engine</td>
@@ -109,18 +119,43 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <td><strong>0.14 %</strong> of the swing</td>
 </tr>
 <tr>
-<td><a href="loss/">Conductor resistance</a>, 1 to 10 GHz, microstrip and centred stripline</td>
+<td><a href="loss/">Conductor resistance</a>, 1 to 10 GHz</td>
 <td>Full-wave 2D solver</td>
-<td><strong>2.3 %</strong></td>
+<td><strong>2.4 %</strong></td>
+</tr>
+<tr>
+<td><a href="loss/">Total loss</a>, 1 to 10 GHz</td>
+<td>Full-wave 2D solver</td>
+<td><strong>4.9 % low</strong></td>
+</tr>
+<tr>
+<td><a href="vias-and-planes/">Loss across a plane slot or split</a> to 10 GHz, fast model</td>
+<td>openEMS, 3D</td>
+<td><strong>0.3 dB</strong></td>
 </tr>
 <tr>
 <td><a href="measured/">Impedance of a 3 mm microstrip</a>, two boards</td>
 <td>Measurement</td>
-<td><strong>2.0 % low</strong></td>
+<td><strong>1.0 %</strong></td>
+</tr>
+<tr>
+<td><a href="measured/">Phase through a microstrip section</a> to 14 GHz</td>
+<td>Measurement</td>
+<td><strong>0.6 %</strong></td>
+</tr>
+<tr>
+<td><a href="measured/">Impedance of a coplanar line</a>, one board</td>
+<td>Measurement</td>
+<td><strong>2.8 % high</strong></td>
+</tr>
+<tr>
+<td><a href="measured/">First transmission minimum of a stepped line</a></td>
+<td>Measurement</td>
+<td><strong>3.6 % high</strong></td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="results-with-larger-or-unconservative-errors">Results with larger or unconservative errors</h2>
+<h2 id="results-with-larger-errors">Results with larger errors</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -131,49 +166,34 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </thead>
 <tbody>
 <tr>
-<td><a href="loss/">Total loss</a> of bare microstrip and unlike-ply stripline, 1 to 10 GHz</td>
-<td>Full-wave 2D solver</td>
-<td><strong>13.7 % high</strong></td>
-</tr>
-<tr>
-<td><a href="waveforms/">Far-end crosstalk</a>, 500 ps edges</td>
-<td>ngspice</td>
-<td><strong>3.9 %</strong> of the swing</td>
-</tr>
-<tr>
-<td><a href="waveforms/index.html#fast-edges-on-a-slow-pattern">Fast edges on a slow pattern</a>, 50 ps at 1 Gb/s, <strong>Accurate</strong> engine</td>
-<td>ngspice</td>
-<td><strong>1.7 %</strong> of the swing</td>
-</tr>
-<tr>
-<td><a href="measured/">Resonance of an open stub</a> on a board</td>
-<td>Measurement</td>
-<td><strong>7.3 % low</strong></td>
-</tr>
-<tr>
 <td><a href="vias-and-planes/">Via impedance</a>, fast model</td>
 <td>openEMS, 3D</td>
-<td><strong>28 to 44 % low</strong></td>
+<td><strong>5.8 % low</strong></td>
 </tr>
 <tr>
 <td><a href="vias-and-planes/">Via stub resonance</a>, fast model</td>
 <td>openEMS, 3D</td>
-<td><strong>25 to 29 % high</strong></td>
+<td><strong>8 % low</strong></td>
 </tr>
 <tr>
-<td><a href="vias-and-planes/">Loss across a plane slot</a> at 10 GHz, fast model</td>
+<td><a href="vias-and-planes/">Capacitance of a via stub</a>, fast model</td>
 <td>openEMS, 3D</td>
-<td><strong>2.1 dB, reference 5.5 dB</strong></td>
+<td><strong>61 % high</strong></td>
 </tr>
 <tr>
-<td><a href="measured/">Microstrip phase above 5 GHz</a></td>
+<td><a href="measured/">Resonance of an open stub</a> on a board, surface pads off</td>
 <td>Measurement</td>
-<td><strong>6.8 % short</strong> at 14 GHz</td>
+<td><strong>6.1 % low</strong></td>
 </tr>
 <tr>
-<td><a href="measured/">Line with ground copper beside it</a></td>
+<td><a href="measured/">The same stubs</a> at the default settings</td>
 <td>Measurement</td>
-<td><strong>Impedance 29 % high</strong></td>
+<td><strong>11.8 % low</strong></td>
+</tr>
+<tr>
+<td><a href="waveforms/">Conducting IBIS clamps</a>, <strong>Live</strong> engine</td>
+<td>ngspice</td>
+<td><strong>8.8 %</strong> of the swing</td>
 </tr>
 </tbody>
 </table></div>
@@ -210,10 +230,10 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <p>Signed error is the FYSA result minus the reference, as a percentage of the reference. Waveform differences are the largest at any instant, as a percentage of the reference's peak-to-peak swing.</p>
 <p><strong>RMS complex error</strong> is the root mean square of |S(FYSA) − S(reference)| over the stated band. It includes magnitude and phase. A value of 0 is exact, and 1 is the size of a full reflection.</p>
 <h2 id="applicable-version">Applicable version</h2>
-<p>The figures were run on FYSA's source code of <strong>28 December 2026</strong>. An earlier build may lack the plane-gap model, the statistical eye and <strong>Solve in 3D</strong>. Source files named below each comparison are in the FYSA repository, which is <a href="../../index.html#start">open on request</a>.</p>
+<p>The figures were run on FYSA's source code of <strong>29 December 2026</strong>. Earlier builds lack the current models of vias, plane gaps, microstrip dispersion, width steps and ground copper beside a trace, and their errors are larger. Source files named below each comparison are in the FYSA repository, which is <a href="../../index.html#start">open on request</a>.</p>
 </div>
 <a class="next" href="../verification/impedance/">Impedance and coupling <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#results-within-5">Results within 5 %</a><a href="#results-with-larger-or-unconservative-errors">Results with larger or unconservative errors</a><a href="#types-of-evidence">Types of evidence</a><a href="#error-definitions">Error definitions</a><a href="#applicable-version">Applicable version</a></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#results-within-5">Results within 5 %</a><a href="#results-with-larger-errors">Results with larger errors</a><a href="#types-of-evidence">Types of evidence</a><a href="#error-definitions">Error definitions</a><a href="#applicable-version">Applicable version</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../">Copperhead PCB Analysis Suite</a>
 <span>FYSA · Early development</span>

@@ -96,13 +96,28 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <td>On</td>
 </tr>
 <tr>
+<td><strong>Vias from their fields</strong></td>
+<td>Solves the capacitance of a via and the path of its return current through nearby vias. Off: a coaxial line</td>
+<td>On</td>
+</tr>
+<tr>
 <td><strong>Via pad capacitance</strong></td>
-<td>Adds the capacitance of each via pad to the planes around it</td>
+<td>Adds the capacitance of each via pad to the planes around it. Only used with <strong>Vias from their fields</strong> off</td>
 <td>Off</td>
 </tr>
 <tr>
 <td><strong>Model plane gaps</strong></td>
-<td>Adds the effect of a slot, void or split under a trace</td>
+<td>Adds the effect of a slot, void or split under a trace, including coupling between traces that cross it</td>
+<td>On</td>
+</tr>
+<tr>
+<td><strong>Width steps and open ends</strong></td>
+<td>Adds the capacitance and inductance where an outer trace changes width or ends open</td>
+<td>On</td>
+</tr>
+<tr>
+<td><strong>Ground copper beside traces</strong></td>
+<td>Solves a single trace with the ground or supply copper poured close beside it</td>
 <td>On</td>
 </tr>
 <tr>

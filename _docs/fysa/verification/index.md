@@ -7,24 +7,28 @@
 | [Stripline impedance](impedance/), single and coupled | Exact solution | **0.10 %** |
 | [Thin microstrip impedance](impedance/) | Published formula | **0.32 %** |
 | [Impedance of eight board cross-sections](impedance/) | Two independent field solvers | **0.6 %** |
-| [Reflections, multi-drop and near-end crosstalk](waveforms/), 500 ps edges | ngspice | **0.2 %** of the swing |
+| [Reflections, multi-drop and near-end crosstalk](waveforms/), 500 ps edges | ngspice | **0.12 %** of the swing |
+| [Far-end crosstalk](waveforms/), 500 ps edges | ngspice | **0.8 %** of the swing |
+| [Edges of 50 to 200 ps](waveforms/index.html#fast-edges-on-a-slow-pattern), both engines | ngspice | **0.33 %** of the swing |
 | [Conducting IBIS clamps](waveforms/), **Accurate** engine | ngspice | **0.14 %** of the swing |
-| [Conductor resistance](loss/), 1 to 10 GHz, microstrip and centred stripline | Full-wave 2D solver | **2.3 %** |
-| [Impedance of a 3 mm microstrip](measured/), two boards | Measurement | **2.0 % low** |
+| [Conductor resistance](loss/), 1 to 10 GHz | Full-wave 2D solver | **2.4 %** |
+| [Total loss](loss/), 1 to 10 GHz | Full-wave 2D solver | **4.9 % low** |
+| [Loss across a plane slot or split](vias-and-planes/) to 10 GHz, fast model | openEMS, 3D | **0.3 dB** |
+| [Impedance of a 3 mm microstrip](measured/), two boards | Measurement | **1.0 %** |
+| [Phase through a microstrip section](measured/) to 14 GHz | Measurement | **0.6 %** |
+| [Impedance of a coplanar line](measured/), one board | Measurement | **2.8 % high** |
+| [First transmission minimum of a stepped line](measured/) | Measurement | **3.6 % high** |
 
-## Results with larger or unconservative errors
+## Results with larger errors
 
 | Result | Compared with | Worst error |
 | --- | --- | --- |
-| [Total loss](loss/) of bare microstrip and unlike-ply stripline, 1 to 10 GHz | Full-wave 2D solver | **13.7 % high** |
-| [Far-end crosstalk](waveforms/), 500 ps edges | ngspice | **3.9 %** of the swing |
-| [Fast edges on a slow pattern](waveforms/index.html#fast-edges-on-a-slow-pattern), 50 ps at 1 Gb/s, **Accurate** engine | ngspice | **1.7 %** of the swing |
-| [Resonance of an open stub](measured/) on a board | Measurement | **7.3 % low** |
-| [Via impedance](vias-and-planes/), fast model | openEMS, 3D | **28 to 44 % low** |
-| [Via stub resonance](vias-and-planes/), fast model | openEMS, 3D | **25 to 29 % high** |
-| [Loss across a plane slot](vias-and-planes/) at 10 GHz, fast model | openEMS, 3D | **2.1 dB, reference 5.5 dB** |
-| [Microstrip phase above 5 GHz](measured/) | Measurement | **6.8 % short** at 14 GHz |
-| [Line with ground copper beside it](measured/) | Measurement | **Impedance 29 % high** |
+| [Via impedance](vias-and-planes/), fast model | openEMS, 3D | **5.8 % low** |
+| [Via stub resonance](vias-and-planes/), fast model | openEMS, 3D | **8 % low** |
+| [Capacitance of a via stub](vias-and-planes/), fast model | openEMS, 3D | **61 % high** |
+| [Resonance of an open stub](measured/) on a board, surface pads off | Measurement | **6.1 % low** |
+| [The same stubs](measured/) at the default settings | Measurement | **11.8 % low** |
+| [Conducting IBIS clamps](waveforms/), **Live** engine | ngspice | **8.8 %** of the swing |
 
 FYSA can solve a via or plane crossing [in 3D](vias-and-planes/index.html#solve-in-3d) where the fast model is not accurate enough. The [known limits](known-limits/) state the direction of each error.
 
@@ -46,4 +50,4 @@ Signed error is the FYSA result minus the reference, as a percentage of the refe
 
 ## Applicable version
 
-The figures were run on FYSA's source code of **{{version.date}}**. An earlier build may lack the plane-gap model, the statistical eye and **Solve in 3D**. Source files named below each comparison are in the FYSA repository, which is [open on request](../../index.html#start).
+The figures were run on FYSA's source code of **{{version.date}}**. Earlier builds lack the current models of vias, plane gaps, microstrip dispersion, width steps and ground copper beside a trace, and their errors are larger. Source files named below each comparison are in the FYSA repository, which is [open on request](../../index.html#start).
