@@ -8,7 +8,7 @@
 | Signals in one run | Every tagged signal and pair | One link |
 | Ideal driver | Levels or swing, common mode, resistance, rise and fall in **Driver setup** or on **Drivers and receivers** | The same values on the driver block |
 | IBIS model | Linear version of the buffer, or full tables with **Run Accurate** on **Signal Integrity** | Linear (**Live**) or full tables (**Accurate**) |
-| Pattern | A clock or random data for each driver, else PRBS7 at the clock rate on **Signal Integrity**. PRBS7 to 15 on **Channels** | Step, clock, PRBS or your own bits |
+| Pattern | A clock or random data for each driver, else PRBS7 at the clock rate on **Signal Integrity**. PRBS7 to 15 on **All pairs** | Step, clock, PRBS or your own bits |
 | Corners and value sweeps | One IBIS corner at a time with **Run Accurate**. Use a copy in SI Lab for sweeps | In the toolbar |
 | Vias and plane gaps | From the copper, with an optional [3D solve](../board-vias/) | Via blocks that you describe |
 | How to run | **Run**, when you are ready | After each edit, or **F5** |
@@ -48,6 +48,6 @@ A fast signal that can disturb others is an **aggressor**. A sensitive signal is
 2. Press **A** for an aggressor or **V** for a victim. The buttons under **Selection** do the same.
 3. For a large design, use **Simulation > Signals** to tag by net class or by a name pattern such as `SCLK*`.
 
-Differential pairs do not need a tag for **Channels**. FYSA finds them from the design.
+Differential pairs do not need a tag for **Interfaces**. FYSA finds them from the design.
 
 Next, [set the drivers and receivers](../board-signals/).

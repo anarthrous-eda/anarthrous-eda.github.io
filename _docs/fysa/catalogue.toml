@@ -225,7 +225,7 @@ example = "routed-signal"
 mode = "Board mode"
 slug = "board-run"
 title = "Run a board and read the results"
-summary = "Run every analysis, then read edges, reflections and eye diagrams on Signal Integrity and Channels."
+summary = "Run every analysis, then read edges, reflections and eye diagrams on Signal Integrity, and check each bus and link on Interfaces."
 example = "routed-signal"
 
 [[guide]]

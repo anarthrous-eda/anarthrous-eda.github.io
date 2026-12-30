@@ -1,4 +1,4 @@
-An eye mask is a shape in the middle of an eye that the signal must stay out of. It tests height and width together. You can use one on the **Eye** tab in **SI Lab**, and on **Signal Integrity** and **Channels** in **Board mode**.
+An eye mask is a shape in the middle of an eye that the signal must stay out of. It tests height and width together. You can use one on the **Eye** tab in **SI Lab**, and on **Signal Integrity** and **Interfaces > All pairs** in **Board mode**.
 
 ## Choose a mask
 
@@ -41,8 +41,8 @@ Equal values in **Starts at** and **Full height from** make a rectangle. A **Ful
 
 A built-in mask belongs to one bit rate and one test point, such as the pins of the receiver or its connector. On any other eye, FYSA draws it dashed and reports **not judged**. Check the bit rate first, then **The eye is at**.
 
-The USB 3 and HDMI 2.0 masks are judged only on **Channels**. They apply to the eye at a bit error ratio, after the receiver’s equaliser. Set the [jitter and equaliser](../board-run/index.html#allow-for-jitter-and-an-equaliser) before you use them. The LPDDR4 masks are used only by the DDR check on the command line.
+The USB 3 and HDMI 2.0 masks are judged only on **All pairs**. They apply to the eye at a bit error ratio, after the receiver’s equaliser. Set the [jitter and equaliser](../board-run/index.html#allow-for-jitter-and-an-equaliser) before you use them. The LPDDR4 masks are used only by the DDR check.
 
 ## Know the limits of a mask result
 
-The simulated bits have no random jitter or noise. An eye that clears a mask is therefore not a compliance result. On **Channels**, the mask is one of the checks behind the verdict. On **Signal Integrity**, it is shown beside the net’s own result and does not change it.
+The simulated bits have no random jitter or noise. An eye that clears a mask is therefore not a compliance result. On **All pairs**, the mask is one of the checks behind the verdict. On **Signal Integrity**, it is shown beside the net’s own result and does not change it.

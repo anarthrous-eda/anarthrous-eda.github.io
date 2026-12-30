@@ -219,7 +219,7 @@ TOOLS = {
                  li=["Reflections at every receiver, with a suggested series termination",
                      "Vias from their fields: antipads, nearby ground vias, stubs and back-drilling",
                      "Slots, splits and voids in the reference plane included in the simulation",
-                     "Bus skew and SPI round-trip timing, with DDR timing from the command line"],
+                     "Bus skew and SPI round-trip timing"],
                  img="img/fysa-tdr.png", kind="real", cap="Impedance along a PCIe pair, with its two vias and the TDR."),
             dict(k="Field solver", t="Cross-sections solved, not looked up",
                  b="Microstrip, stripline and coupled pairs, with soldermask, solved by a 2D field solver "
@@ -228,10 +228,13 @@ TOOLS = {
                  li=["Each value shown with its typical accuracy", "An impedance calculator built in",
                      "Solve in 3D: a via, plane crossing or footprint solved with openEMS, a separate download"],
                  img="img/fysa-field.png", kind="real", cap="Odd-mode field of an edge-coupled microstrip pair."),
-            dict(k="Channels", t="Eyes and a verdict for every link",
-                 b="Differential pairs and channels: impedance, skew, loss, mode conversion and PRBS eyes "
+            dict(k="Interfaces", t="Checks for each bus and link",
+                 b="A page for each interface found from the net names: I2C, SPI, SD/eMMC, DDR, PCIe, USB, LVDS "
+                   "and MIPI, checked against its own limits as guidance. All pairs covers every differential pair: impedance, skew, loss, mode conversion and PRBS eyes "
                    "with transmit FFE, receive CTLE and DFE, judged pass, warning or fail against an interface profile.",
-                 li=["Profiles for USB, PCIe, DDR, HDMI, LVDS, MIPI and more",
+                 li=["The highest speed the routing supports, and what stops the next one",
+                     "Datasheet figures typed in where the board does not hold them",
+                     "Profiles for USB, PCIe, DDR, HDMI, LVDS, MIPI and more",
                      "Eye height and width at a set bit error ratio, with bathtub curves and a jitter budget",
                      "Eye masks, built in or typed in, with the margin",
                      "Touchstone S-parameter export"],
@@ -257,14 +260,14 @@ TOOLS = {
                        "receive equalisation: the eye widens from 0.52 to 0.87 of a bit, and its opening grows "
                        "from 157 to 234 mV. CTLE cuts the low frequencies rather than boosting the high ones, "
                        "so the signal's overall swing is smaller. Both plots use the same voltage scale."),
-        feature=dict(img="img/fysa-eye-hdmi.png", kind="real", k="Channels",
+        feature=dict(img="img/fysa-eye-hdmi.png", kind="real", k="Interfaces",
                      t="See the eye your receiver sees",
                      b="Loss, reflections and crosstalk all land in one picture, and FYSA tells you whether "
                        "it passes the interface you're building for.",
                      cap="An HDMI 2.0 lane at 6 Gb/s, PRBS7, judged against its interface profile."),
         steps=[("Open your design", "An Altium .PrjPcb or .PcbDoc, a KiCad .kicad_pcb, an Allegro .brd, an IPC-2581 .xml or an ODB++ job."),
                ("Tag what matters", "Click a signal and press A for aggressor or V for victim, or set rules by class and name."),
-               ("Run the results tabs", "Impedance, Coupling, Noise, Signal Integrity and Channels, worst first, each saying what it assumed.")],
+               ("Run the results tabs", "Impedance, Coupling, Noise, Signal Integrity and Interfaces, worst first, each saying what it assumed.")],
         code=[("# a routed board signal, into SI Lab", ""),
               ("python FYSA.py silab from-board", "Board.PrjPcb clk.whatif --net CLK"),
               ("# every corner, accurate engine, a PDF report", ""),

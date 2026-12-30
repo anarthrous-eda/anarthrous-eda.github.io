@@ -1,10 +1,10 @@
-A **Board mode** run checks many signals at once. Read single-ended signals on **Signal Integrity** and differential pairs on **Channels**.
+A **Board mode** run checks many signals at once. Read single-ended signals on **Signal Integrity** and differential pairs, buses and links on **Interfaces**.
 
 ## Run the analyses
 
-Press **Run** at the right of the tabs. FYSA runs **Impedance**, **Coupling**, **Noise**, **Signal Integrity**, **Channels** and **Interfaces** in turn, and skips any that are up to date. The button turns grey when all the results are current.
+Press **Run** at the right of the tabs. FYSA runs **Impedance**, **Coupling**, **Noise**, **Signal Integrity** and **Interfaces** in turn, and skips any that are up to date. The button turns grey when all the results are current.
 
-Each results tab also has its own button. Use **Check signal integrity** on **Signal Integrity** or **Simulate channels** on **Channels** to run only that tab. For **Impedance**, see [Plot impedance along a route](../../tutorials/impedance-along-route/). For **I2C**, see [Test an I2C bus](../../tutorials/i2c-bus/).
+Each results tab also has its own button. Use **Check signal integrity** on **Signal Integrity** or **Check interfaces** on **Interfaces** to run only that tab. For **Impedance**, see [Plot impedance along a route](../../tutorials/impedance-along-route/). For **I2C**, see [Test an I2C bus](../../tutorials/i2c-bus/).
 
 ## Read an edge and its reflections
 
@@ -29,13 +29,25 @@ FYSA estimates the clamp diodes of a receiver that has no model. This can limit 
 
 **Interfaces** has a page for each kind of interface that FYSA finds from the net names. **Check interfaces** runs every page shown.
 
+![The SPI page for the Demo Board. The checks give the time left at the clock chosen, and the overshoot of each line.](interfaces-spi.png "1.9 36.6 61.0 4.1,1.9 62.4 63.6 22.8")
+
 | Page | What it checks |
 | --- | --- |
 | **I2C** | Rise time, levels and pull-ups at 100 kHz, 400 kHz and 1 MHz |
+| **SPI** | Flight time and overshoot of each line, setup and hold at each clock, and the highest clock |
+| **SD/eMMC** | The same in each speed mode, and the pull-ups |
 | **DDR** | Skew, setup and hold margins and eyes of each byte lane, and of the address nets at each memory |
 | **PCIe** | Loss, return loss, skew, impedance and AC coupling capacitors of each lane, and the highest generation the routing supports |
+| **USB** | Loss, skew and impedance for USB 2.0 and USB 3.2, the USB 2.0 eye, protection parts and AC coupling capacitors |
+| **LVDS** | Skew to the clock pair, termination, impedance and eye |
+| **MIPI** | Skew of each D-PHY data lane to the clock lane, and the highest rate |
+| **All pairs** | Every differential pair by itself, with its loss and [PRBS eye](#read-a-prbs-eye-for-a-differential-pair) |
 
-FYSA assigns each net its role from its name. Check the roles on **Nets** for DDR and on **Lanes** for PCIe, and double-click one to correct it. Enter what the board does not contain on **Setup**, such as the memory speed or this board’s share of the PCIe loss budget. If a page is missing, select **Show interfaces not found**.
+FYSA assigns each net its role from its name. Check the roles on **Nets** for DDR, **Lanes** for PCIe, **Lines** for SPI and SD/eMMC, and **Pairs** for USB, LVDS and MIPI. Double-click one to correct it. Enter what the board does not contain on **Setup**, such as the memory speed or this board’s share of the PCIe loss budget.
+
+An SPI or SD/eMMC result also depends on the timing of the parts. Open **Parts** and enter the setup, hold and output delay from each datasheet. Until then, those checks are **not checked** and show the time left for the parts. SD and eMMC devices use the published times of each speed mode, so only the host needs figures.
+
+If a page is missing, select **Show interfaces not found**.
 
 The results are guidance and not a compliance test. **Notes** on each page lists the assumptions.
 
@@ -57,7 +69,7 @@ In this example, SPI_MOSI has a strong IBIS driver. Its overshoot is **27.8%** i
 
 **Accurate overshoot** is the worse of the rising and falling edges. Point at an Accurate value to see what the run assumed.
 
-At least one pin on the net needs an [IBIS model](../board-signals/). Without one the result would not change, so FYSA skips the net and says so beside **Check signal integrity**. **Channels** and **Noise** always use linear buffers.
+At least one pin on the net needs an [IBIS model](../board-signals/). Without one the result would not change, so FYSA skips the net and says so beside **Check signal integrity**. **All pairs** and **Noise** always use linear buffers.
 
 ## Read an eye for a single-ended signal
 
@@ -67,11 +79,13 @@ For a driver set to **Clock**, the plot shows the high and low halves of the clo
 
 ## Read a PRBS eye for a differential pair
 
-Open **Channels** and select a pair. The eye uses a PRBS and the plot beside it shows the loss.
+Open **Interfaces > All pairs** and select a pair. The eye uses a PRBS and the plot beside it shows the loss.
 
-![The eye is on the left and the loss is on the right. The lines underneath give each check with its value and limit.](board-channels.png "1.1 26.0 97.8 5.6,0.4 51.2 49.7 4.0,0.4 90.9 99.1 8.4")
+![The eye is on the left and the loss is on the right. The lines underneath give each check with its value and limit.](board-channels.png "1.8 36.6 96.4 4.1,1.4 55.8 48.6 33.4,1.4 90.2 97.2 7.6")
 
 A pair whose net class matches an interface profile, such as LVDS, runs at the data rate, edge and swing of that profile. FYSA gives it a **pass**, **warning** or **fail**. The limits are a guide for a first check and are not the compliance limits of the standard. The pair in this example has a **warning**, because its impedance reaches **113 Ω** where the legs spread apart at the ends. The guide range is 100 Ω ± 10%.
+
+A pair that another page checks, such as a PCIe lane, shows the verdict of that page once it has run.
 
 A pair without a profile uses **Data rate** and **PRBS order** from **Simulation > Settings**, under **Channel**. The choices are PRBS7, 9, 11 and 15. The same group sets the transmitter swing, impedance and edge. The pair fails only if the eye is closed.
 
@@ -81,7 +95,7 @@ To see a PRBS eye for a single net, type its name in **Also single-ended** and c
 
 ## Allow for jitter and an equaliser
 
-**Channels** also estimates the eye for random data at a target bit error ratio. The line below the plots gives its height and width. The defaults include no random jitter or receiver noise, so the estimate is optimistic until you enter them.
+**All pairs** also estimates the eye for random data at a target bit error ratio. The line below the plots gives its height and width. The defaults include no random jitter or receiver noise, so the estimate is optimistic until you enter them.
 
 Open **Simulation > Settings** and find **Channel equalisation and BER**.
 
@@ -91,10 +105,6 @@ Open **Simulation > Settings** and find **Channel equalisation and BER**.
 | **Random jitter (rms)**, **Deterministic jitter (pk-pk)** and **Sinusoidal jitter (pk-pk)** | Jitter between the data and the sampling clock |
 | **Receiver noise (rms)** | Noise at the receiver’s input |
 | **Receive DFE taps** | The decision-feedback equaliser of the receiver. **0** leaves it out |
-
-## Check a DDR interface
-
-FYSA has a first version of a DDR timing check. It runs from the command line only and is not on a tab. Use **Signal Integrity** for the edges and bus skew of the same nets.
 
 ## Update the results
 

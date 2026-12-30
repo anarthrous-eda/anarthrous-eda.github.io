@@ -263,7 +263,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
     <dl>
       <dt>Status</dt><dd class="status"><span class="pill released">Released</span><a class="pill version" data-repo="anarthrous-eda/FYSA" hidden></a></dd>
       <dt>Reads</dt><dd>Altium, KiCad, Allegro, IPC-2581, ODB++, IBIS / IBIS-AMI, Touchstone</dd>
-      <dt>Analyses</dt><dd>Noise, Impedance &amp; TDR, Field solver, Channels</dd>
+      <dt>Analyses</dt><dd>Noise, Impedance &amp; TDR, Field solver, Interfaces</dd>
       <dt>Outputs</dt><dd>Heatmaps, tables, HTML / PDF reports, JSON</dd>
       <dt>Runs on</dt><dd>Windows; Linux and macOS from source</dd>
       <dt>Licence</dt><dd>AGPL-3.0, free</dd>
@@ -284,15 +284,15 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
   <div class="vis"><span class="tag real">Real capture</span><img src="../assets/tools/fysa-noise.webp" alt="A victim's noise, split by the path it took." loading="lazy"></div>
 </div><div class="sec-h"><span>02</span>Impedance &amp; TDR<i></i></div>
 <div class="feat flip">
-  <div class="txt"><span class="label">FYSA / Impedance &amp; TDR</span><h3>Impedance along the whole route</h3><p>Trace impedance per layer and width against each net's target, read from your net classes (50Z, 90Z_Diff). Follow a net's impedance along its route with its TDR; the cursor marks the place on the board.</p><ul><li>Reflections at every receiver, with a suggested series termination</li><li>Vias from their fields: antipads, nearby ground vias, stubs and back-drilling</li><li>Slots, splits and voids in the reference plane included in the simulation</li><li>Bus skew and SPI round-trip timing, with DDR timing from the command line</li></ul></div>
+  <div class="txt"><span class="label">FYSA / Impedance &amp; TDR</span><h3>Impedance along the whole route</h3><p>Trace impedance per layer and width against each net's target, read from your net classes (50Z, 90Z_Diff). Follow a net's impedance along its route with its TDR; the cursor marks the place on the board.</p><ul><li>Reflections at every receiver, with a suggested series termination</li><li>Vias from their fields: antipads, nearby ground vias, stubs and back-drilling</li><li>Slots, splits and voids in the reference plane included in the simulation</li><li>Bus skew and SPI round-trip timing</li></ul></div>
   <div class="vis"><span class="tag real">Real capture</span><img src="../assets/tools/fysa-tdr.webp" alt="Impedance along a PCIe pair, with its two vias and the TDR." loading="lazy"></div>
 </div><div class="sec-h"><span>03</span>Field solver<i></i></div>
 <div class="feat">
   <div class="txt"><span class="label">FYSA / Field solver</span><h3>Cross-sections solved, not looked up</h3><p>Microstrip, stripline and coupled pairs, with soldermask, solved by a 2D field solver in about a second. Stripline is within 0.1 % of exact results, and thin microstrip within 0.32 % of the published formula.</p><ul><li>Each value shown with its typical accuracy</li><li>An impedance calculator built in</li><li>Solve in 3D: a via, plane crossing or footprint solved with openEMS, a separate download</li></ul></div>
   <div class="vis"><span class="tag real">Real capture</span><img src="../assets/tools/fysa-field.webp" alt="Odd-mode field of an edge-coupled microstrip pair." loading="lazy"></div>
-</div><div class="sec-h"><span>04</span>Channels<i></i></div>
+</div><div class="sec-h"><span>04</span>Interfaces<i></i></div>
 <div class="feat flip">
-  <div class="txt"><span class="label">FYSA / Channels</span><h3>Eyes and a verdict for every link</h3><p>Differential pairs and channels: impedance, skew, loss, mode conversion and PRBS eyes with transmit FFE, receive CTLE and DFE, judged pass, warning or fail against an interface profile.</p><ul><li>Profiles for USB, PCIe, DDR, HDMI, LVDS, MIPI and more</li><li>Eye height and width at a set bit error ratio, with bathtub curves and a jitter budget</li><li>Eye masks, built in or typed in, with the margin</li><li>Touchstone S-parameter export</li></ul></div>
+  <div class="txt"><span class="label">FYSA / Interfaces</span><h3>Checks for each bus and link</h3><p>A page for each interface found from the net names: I2C, SPI, SD/eMMC, DDR, PCIe, USB, LVDS and MIPI, checked against its own limits as guidance. All pairs covers every differential pair: impedance, skew, loss, mode conversion and PRBS eyes with transmit FFE, receive CTLE and DFE, judged pass, warning or fail against an interface profile.</p><ul><li>The highest speed the routing supports, and what stops the next one</li><li>Datasheet figures typed in where the board does not hold them</li><li>Profiles for USB, PCIe, DDR, HDMI, LVDS, MIPI and more</li><li>Eye height and width at a set bit error ratio, with bathtub curves and a jitter budget</li><li>Eye masks, built in or typed in, with the margin</li><li>Touchstone S-parameter export</li></ul></div>
   <div class="vis"><span class="tag real">Real capture</span><img src="../assets/tools/fysa-eye-hdmi.webp" alt="An HDMI 2.0 lane at 6 Gb/s, judged against its profile." loading="lazy"></div>
 </div><div class="sec-h"><span>05</span>SI Lab<i></i></div>
 <div class="feat">
@@ -324,7 +324,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </section>
 
 <div class="sec-h" id="start"><span>09</span>Get started<i></i></div>
-<section class="steps"><div class="step"><b>STEP 01</b><h3>Open your design</h3><p>An Altium .PrjPcb or .PcbDoc, a KiCad .kicad_pcb, an Allegro .brd, an IPC-2581 .xml or an ODB++ job.</p></div><div class="step"><b>STEP 02</b><h3>Tag what matters</h3><p>Click a signal and press A for aggressor or V for victim, or set rules by class and name.</p></div><div class="step"><b>STEP 03</b><h3>Run the results tabs</h3><p>Impedance, Coupling, Noise, Signal Integrity and Channels, worst first, each saying what it assumed.</p></div></section>
+<section class="steps"><div class="step"><b>STEP 01</b><h3>Open your design</h3><p>An Altium .PrjPcb or .PcbDoc, a KiCad .kicad_pcb, an Allegro .brd, an IPC-2581 .xml or an ODB++ job.</p></div><div class="step"><b>STEP 02</b><h3>Tag what matters</h3><p>Click a signal and press A for aggressor or V for victim, or set rules by class and name.</p></div><div class="step"><b>STEP 03</b><h3>Run the results tabs</h3><p>Impedance, Coupling, Noise, Signal Integrity and Interfaces, worst first, each saying what it assumed.</p></div></section>
 <div class="docs-start"><a class="btn primary" href="docs/">Tutorials and user guide <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 <section class="cli"><div><span class="label">Command line</span><h3>Scriptable, end to end.</h3><p>JSON output and exit codes, for scripts and CI.</p></div><pre class="code"><code><span class="c"># a routed board signal, into SI Lab</span>
 <span class="p">&gt;</span> <span class="k">python FYSA.py silab from-board</span> Board.PrjPcb clk.whatif --net CLK

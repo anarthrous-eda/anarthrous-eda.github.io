@@ -273,7 +273,9 @@ pair with a 0.253 mm gap on F.Cu of the Demo Board. The path readings use the
 default 35 ps TDR edge and the Demo Board's own setup, read at the distances in
 the tutorial's table.
 
-The I2C tutorial uses FYSA d7acea4, before a release with the **I2C** tab. Its
+The I2C tutorial uses FYSA d7acea4, before a release with the **Interfaces** tab. The pictures of that
+tab, `i2c-*.png`, `interfaces-spi.png` and `board-channels.png`, use FYSA's
+`feature/interfaces-tab` branch, the last two with the Demo Board. Its
 board is made up and comes from FYSA, where `tools/make_i2c_board.py` writes
 it. Its readings are the slower line, SDA, in the order of the tutorial's
 results table. The probe reading is the board as designed with 10 pF off-board.

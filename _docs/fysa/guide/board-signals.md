@@ -64,7 +64,7 @@ For a pair, click either leg. **Differential** is ticked when FYSA recognises th
 
 ![Both legs of this LVDS driver share one setup. The swing is quoted with no load.](board-driver-pair.png "0.4 53.7 19.7 39.9")
 
-A driver setup replaces the IBIS model, edge and voltage settings for that driver. It also replaces the edge and swing of an interface profile. Untick **Set up this driver** to return to them. **Pattern** and the frequency are separate and apply with or without a driver setup. **Signal Integrity** checks each leg of a pair as a separate signal. **Channels** and **Noise** use the whole setup except the common mode, which does not change their results.
+A driver setup replaces the IBIS model, edge and voltage settings for that driver. It also replaces the edge and swing of an interface profile. Untick **Set up this driver** to return to them. **Pattern** and the frequency are separate and apply with or without a driver setup. **Signal Integrity** checks each leg of a pair as a separate signal. **All pairs**, under **Interfaces**, and **Noise** use the whole setup except the common mode, which does not change their results.
 
 ## Open the Models page
 
