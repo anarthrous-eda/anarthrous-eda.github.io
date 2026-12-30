@@ -245,7 +245,9 @@ TOOLS = {
                    "RLGC or Touchstone, then sweep the corners. The live engine re-runs as you edit.",
                  li=["FPGA IBIS files of hundreds of MB, indexed once and searched by pin",
                      "Typical, slow-weak and fast-strong corners, and sweeps",
-                     "Supply droop and ground bounce from simultaneous switching, in the Accurate engine",
+                     "Supply droop and ground bounce in the Accurate engine. "
+                     'Trace <a href="docs/tutorials/quiet-victim/">noise on a quiet rail</a> or '
+                     'compare <a href="docs/tutorials/simultaneous-switching/">simultaneous and staggered switching</a>.',
                      "Send any routed signal from a board to SI Lab"],
                  img="img/fysa-whatif.png", kind="real", cap="A transmitter, a line, a receiver and the eye it gives."),
             dict(k="On the board", t="Results painted on the copper",

@@ -39,6 +39,6 @@ Use a data pattern for margins. With **step**, the reading starts as the edge cr
 
 ## Know what the eye includes
 
-The eye includes loss, reflections, crosstalk from drivers in the link and any difference between the legs. It does not include random jitter, noise on the supply or the clock of the receiver. Leave some width for them.
+The eye includes loss, reflections, crosstalk from drivers in the link and any difference between the legs. With **Accurate** and IBIS drivers on modelled supply rails, it also includes the effects of supply noise on the drivers. Use [Compare ideal](../../tutorials/simultaneous-switching/) to isolate that change. Allow separate margins for random jitter and the receiver clock.
 
 The result compares the signal with the receiver’s thresholds. It does not check the setup and hold times of a part. To test the shape of the opening, choose an [eye mask](../eye-masks/).

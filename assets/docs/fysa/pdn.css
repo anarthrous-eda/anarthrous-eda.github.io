@@ -1,0 +1,66 @@
+/* Same plot on the printed lesson and the tutorial card. Enhance only the article. */
+.pdn {
+  --first:#0069ac; --second:#af5000; --third:#8137a7; --limit:#b62a43;
+  margin-bottom:24px; padding:18px 20px; background:var(--card);
+  border:1px solid var(--line); border-radius:8px; container-type:inline-size;
+}
+html[data-color="dark"] .pdn {
+  --first:#63caff; --second:#ffb654; --third:#d29aff; --limit:#ff8993;
+}
+.pdn-preview {width:100%}
+.pdn .pdn-tools,.pdn .pdn-strip,.pdn .pdn-values {display:flex; align-items:center; gap:12px}
+.pdn-tools {justify-content:space-between; flex-wrap:wrap; font-size:15px}
+.pdn select,.pdn button {
+  background:var(--card); border:1px solid var(--line); border-radius:5px;
+  font:inherit; font-weight:600; font-size:14px; line-height:1.4;
+  padding:7px 10px; max-width:100%; color:var(--ink); min-height:38px; cursor:pointer;
+}
+.pdn button {color:var(--tx-accent)}
+.pdn select:hover,.pdn button:hover {border-color:var(--tx-accent)}
+.pdn .pdn-chart {
+  display:block; margin:14px 0 10px; width:100%; height:254px; background:var(--paper);
+  stroke:none; border-radius:5px; touch-action:pan-y; cursor:crosshair; user-select:none;
+}
+.pdn-chart text {font:12px var(--mono); fill:var(--muted)}
+.pdn-chart line {stroke:var(--line); stroke-width:1}
+.pdn-chart .zero {stroke:var(--muted); opacity:.7}
+.pdn-chart .limit {stroke:var(--limit); stroke-width:1.6; stroke-dasharray:8 5}
+.pdn-chart .cursor {stroke:var(--ink); stroke-width:1.2}
+.pdn .series-0 {--series:var(--first)}
+.pdn .series-1 {--series:var(--second)}
+.pdn .series-2 {--series:var(--third)}
+.pdn-chart .trace,.pdn-chart circle {stroke:var(--series); stroke-width:2; stroke-linejoin:round}
+.pdn-chart .series-1.trace {stroke-dasharray:7 3}
+.pdn-chart .series-2.trace {stroke-dasharray:3 2}
+.pdn-chart circle {fill:var(--card)}
+.pdn-strip input {width:100%; min-width:0; flex:1; height:32px; accent-color:var(--tx-accent); cursor:pointer; margin:0}
+.pdn-position {font:600 14px var(--mono); min-width:8ch}
+.pdn .pdn-values {margin-top:12px; padding:14px 0 10px; gap:10px; border-top:1px solid var(--line)}
+.pdn-values span {flex:1; line-height:1.5; font-size:14px; color:var(--muted)}
+.pdn-values span::before {
+  content:""; display:inline-block; vertical-align:middle; width:24px;
+  border-top:3px solid var(--series); margin-right:6px;
+}
+.pdn-values .series-1::before {border-top-style:dashed}
+.pdn-values .series-2::before {border-top-style:dotted}
+.pdn-values b {display:block; color:var(--series); font:600 16px/1.5 var(--mono)}
+.pdn figcaption {font-size:14px; line-height:1.5; color:var(--muted)}
+@container (max-width:490px) {
+  .pdn select {width:100%}
+  .pdn .pdn-tools {gap:7px}
+  .pdn .pdn-strip {gap:6px}
+  .pdn-values b {font-size:14px}
+  .pdn .pdn-values {gap:5px}
+  .pdn-position {min-width:0; font-size:13px}
+  .pdn button {font-size:13px; padding:6px}
+}
+@media (max-width:560px) {
+  .pdn {padding:12px 10px}
+}
+@media screen {
+  .pdn.ready .pdn-preview {display:none}
+}
+@media print {
+  .pdn {break-inside:avoid; padding:4px}
+  .pdn.ready .pdn-live,.pdn.ready figcaption {display:none}
+}

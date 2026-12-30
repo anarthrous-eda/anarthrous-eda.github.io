@@ -46,6 +46,12 @@ Drivers that switch together pull current through the same supply and ground pat
 
 FYSA uses the supply current tables in the file (**Composite Current** and **ISSO**) when they are present. Without them, it includes only the current through the output pins, so the noise is under-estimated. **Messages** says when this applies. **Live** always keeps ideal rails.
 
+## Model a shared supply
+
+Use **Multiport PDN** for several locations on one network. Load the Touchstone file, set the nominal voltage and select **Create supply rails**. Check each rail's **Shared PDN** and **PDN port** before assigning the drivers. Include only the local impedance and decoupling that the file leaves out.
+
+Run **Accurate** and open **Results → PDN**. Each row of **Transfer matrix** selects the port where you observe voltage. Each column selects the current source. Use the packaged examples to [trace noise on a quiet rail](../../tutorials/quiet-victim/) and [compare simultaneous and staggered switching](../../tutorials/simultaneous-switching/).
+
 ## Run an IBIS-AMI model
 
 Some fast serial parts add a program for their equaliser, called IBIS-AMI. FYSA runs the manufacturer’s library when **IBIS-AMI equaliser** is **auto**. The library runs inside FYSA with your permissions, so only use files from a manufacturer that you trust.

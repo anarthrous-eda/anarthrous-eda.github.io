@@ -260,6 +260,27 @@ board, Via Transition example, LICENSE and NOTICE from the FYSA checkout's HEAD
 and writes the other three SI Lab links itself. The buffers in
 `Example_Buffers.ibs` are made up for the tutorial.
 
+The quiet victim and simultaneous switching tutorials use FYSA c4a29df.
+To refresh the shared ZIP, plot data and six SI Lab screenshots, use
+the Python environment of a clean FYSA checkout at that revision.
+From the website worktree, adjust the checkout path as needed.
+
+    python _build/make_fysa_pdn.py ../../FYSA
+    python _build/capture_fysa_pdn.py ../../FYSA
+
+The first command archives the committed `ExampleDesigns/Multiport_PDN`
+files with LICENSE and NOTICE, extracts both circuits and runs Accurate.
+`_docs/fysa/pdn-data.json` contains the quiet step, the two complex
+transfer curves as magnitude and phase, and the first 28 ns of both PRBS7
+runs. Peak and eye measurements use the full records. The capture script
+runs the SI Lab widgets offscreen. The table screenshot keeps all rows
+and selects the columns used in the lesson.
+
+Run `python _build/build_docs.py` and `python _build/test_docs.py` in the
+website environment. The build writes the SVG cards and embeds each
+lesson's samples in its HTML for local use. After a data refresh, check
+the readings, screenshot highlights and expected results together.
+
 The transient comparison uses FYSA d1651cd. FYSA packages the board, setup
 and SI Lab circuit in `ExampleDesigns/Via_Transition`. The website ZIP supplies
 the same files for separate use. To regenerate the playback data and two

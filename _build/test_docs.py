@@ -92,6 +92,10 @@ FYSA_EXAMPLES = {
     "I2C_Board": {"README.md", "I2C_Board.kicad_pcb", "I2C_Board.kicad_pro"},
     "IBIS_Link": {"README.md", "Example_Buffers.ibs", "IBIS_Link.whatif"},
     "LVDS_Link": {"README.md", "LVDS_Link.whatif"},
+    "Multiport_PDN": {
+        "01_Quiet_Victim.whatif", "02_Simultaneous_Switching.whatif",
+        "README.md", "shared.ports.json", "shared.s3p", "switch.ibs",
+    },
     "Via_Transition": {
         "Via_Transition.kicad_pcb",
         "Via_Transition.example.fysa",
@@ -396,6 +400,78 @@ class DocumentationTests(unittest.TestCase):
             data = index.read_text(encoding="utf-8").strip()
             entries = json.loads(data.removeprefix("const guideIndex = ").removesuffix(";"))
             self.assertCountEqual([entry[0] for entry in entries], expected)
+
+    def test_fysa_pdn_pages(self):
+        media = ROOT / "assets/docs/fysa"
+        data = json.loads((ROOT / "_docs/fysa/pdn-data.json").read_bytes())
+        product = ROOT / "fysa/index.html"
+        start = {p for p, _ in local_links(product, Page(product))}
+        for slug, kind, views in (
+            ("quiet-victim", "quiet", ["setup", "voltage", "matrix"]),
+            ("simultaneous-switching", "switching", ["table", "current", "eye"]),
+        ):
+            path = ROOT / "fysa/docs/tutorials" / slug / "index.html"
+            self.assertIn(path, start)
+            page = Page(path)
+            self.assertEqual(page.downloads, ["Multiport_PDN.zip"])
+            links = {target for target, _ in local_links(path, page)}
+            for name in ("pdn.js", "pdn.css", f"card-pdn-{kind}.svg"):
+                self.assertIn(media / name, links)
+            for view in views:
+                self.assertIn(media / f"pdn-{kind}-{view}.png", links)
+            html = path.read_text(encoding="utf-8")
+            self.assertIn(f'data-pdn="{kind}"', html)
+            self.assertIn('type="range"', html)
+            embedded = re.findall(r'<script type="application/json">(.*?)</script>', html)
+            self.assertEqual([json.loads(item) for item in embedded], [data[kind]])
+
+    def test_fysa_pdn_results(self):
+        data = json.loads((ROOT / "_docs/fysa/pdn-data.json").read_bytes())
+        self.assertRegex(data["revision"], r"^[0-9a-f]{40}$")
+        quiet, sweep = data["quiet"], data["switching"]
+        # The cursor assumes equally spaced samples on the time and log frequency axes.
+        for record in (quiet, sweep):
+            times = record["time_ns"]
+            for i, t in enumerate(times):
+                self.assertAlmostEqual(t, i / 30, places=6)
+            for run in record.get("cases", [record]):
+                for key in ("droop_mv", "current_ma"):
+                    self.assertEqual([len(trace) for trace in run[key]], [len(times)] * 3)
+                for peak, trace in zip(run["peak_mv"], run["droop_mv"], strict=True):
+                    self.assertAlmostEqual(peak, max(trace), delta=.001)
+        for i, freq in enumerate(quiet["frequency_hz"]):
+            self.assertAlmostEqual(freq / (10 ** (i / 40)), 1)
+        ref = quiet["frequency_hz"].index(1e8)
+        self.assertEqual(quiet["frequency_hz"][-1], 1e11)
+        self.assertEqual([round(z[ref], 2) for z in quiet["z_mohm"]], [376.29, 268.08])
+        self.assertEqual([round(p[ref], 2) for p in quiet["phase_deg"]], [56.36, 53.05])
+        self.assertEqual(quiet["peak_ns"], [4.5] * 3)
+        self.assertEqual([round(v, 2) for v in quiet["peak_mv"]], [16.91, 10.58, 16.09])
+        self.assertEqual([round(max(map(abs, t)), 2) for t in quiet["current_ma"]], [23.94, 0, 0])
+        self.assertEqual(sweep["time_ns"][-1], 28)
+        same, delayed = sweep["cases"]
+        self.assertEqual([same["delay_ps"], delayed["delay_ps"]], [0, 1000])
+        self.assertLess(delayed["peak_mv"][2], sweep["limit_mv"])
+        self.assertGreater(same["peak_mv"][2], sweep["limit_mv"])
+        for run, peaks, eye, width in ((same, [27.3, 22.1, 26.5], 996.4, .9972),
+                                       (delayed, [16.9, 14.8, 16.1], 995.4, .9980)):
+            self.assertEqual([round(v, 1) for v in run["peak_mv"]], peaks)
+            self.assertEqual(run["peak_ns"][2], 252.5)
+            self.assertEqual(round(run["eye_mv"], 1), eye)
+            self.assertEqual(round(run["eye_ui"], 4), width)
+            self.assertEqual(round(run["ideal_eye_mv"], 1), 1000)
+        with ZipFile(ROOT / "assets/docs/fysa/examples/Multiport_PDN.zip") as z:
+            for name in ("01_Quiet_Victim", "02_Simultaneous_Switching"):
+                circuit = json.loads(z.read(f"ExampleDesigns/Multiport_PDN/{name}.whatif"))
+                blocks = {b["id"]: b["params"] for b in circuit["blocks"]}
+                self.assertEqual(blocks["PDN1"]["pdn_file"], "shared.s3p")
+                self.assertEqual(blocks["PDN1"]["voltage_v"], data["nominal_v"])
+                self.assertEqual(blocks["VR3"]["limit_mv"], sweep["limit_mv"])
+                for port in (1, 2, 3):
+                    rail = blocks[f"VR{port}"]
+                    self.assertEqual((rail["pdn_group"], rail["pdn_port"]), ("PDN1", port))
+                if name.startswith("02"):
+                    self.assertEqual(circuit["sweeps"], [{"target": "U2.delay_ps", "values": [0, 1000]}])
 
     def test_fysa_transient_pages(self):
         media = ROOT / "assets/docs/fysa"

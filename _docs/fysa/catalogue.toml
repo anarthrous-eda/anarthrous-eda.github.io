@@ -123,6 +123,30 @@ plot_title = "Demo board · SPI_MOSI"
 plot_note = "The routed signal overshoots by 1.1 V. A 33 Ω resistor at the driver removes the overshoot and slows the edge."
 download = "Demo_Board.zip"
 
+[[tutorials]]
+slug = "quiet-victim"
+title = "Trace noise on a quiet supply rail"
+summary = "Measure a 16.1 mV dip at an unloaded port. Use the transfer matrix to identify which driver causes it on a shared 1.8 V power distribution network."
+mode = "SI Lab"
+level = "Advanced"
+minutes = 10
+board = "Multiport PDN examples"
+image = "card-pdn-quiet.svg"
+pdn_plot = "quiet"
+download = "Multiport_PDN.zip"
+
+[[tutorials]]
+slug = "simultaneous-switching"
+title = "Reduce droop from simultaneous switching"
+summary = "Stagger two drivers by half a bit. Check the 25 mV supply limit at a quiet port and measure the change in receiver eye height."
+mode = "SI Lab"
+level = "Advanced"
+minutes = 15
+board = "Multiport PDN examples"
+image = "card-pdn-switching.svg"
+pdn_plot = "switching"
+download = "Multiport_PDN.zip"
+
 [[guide]]
 chapter = "SI Lab"
 image = "card-first.png"

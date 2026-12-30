@@ -128,7 +128,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <p>For a differential pair, the limits are plus and minus the <strong>Differential threshold</strong>. FYSA takes these readings at the best sampling point in the bit.</p>
 <p>Use a data pattern for margins. With <strong>step</strong>, the reading starts as the edge crosses the threshold, so a clean edge can show a margin of only a few millivolts.</p>
 <h2 id="know-what-the-eye-includes">Know what the eye includes</h2>
-<p>The eye includes loss, reflections, crosstalk from drivers in the link and any difference between the legs. It does not include random jitter, noise on the supply or the clock of the receiver. Leave some width for them.</p>
+<p>The eye includes loss, reflections, crosstalk from drivers in the link and any difference between the legs. With <strong>Accurate</strong> and IBIS drivers on modelled supply rails, it also includes the effects of supply noise on the drivers. Use <a href="../../tutorials/simultaneous-switching/">Compare ideal</a> to isolate that change. Allow separate margins for random jitter and the receiver clock.</p>
 <p>The result compares the signal with the receiver’s thresholds. It does not check the setup and hold times of a part. To test the shape of the opening, choose an <a href="../eye-masks/">eye mask</a>.</p>
 </div>
 <a class="next" href="../../guide/eye-masks/">Eye masks <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>

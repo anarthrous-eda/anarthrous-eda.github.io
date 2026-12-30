@@ -12,6 +12,7 @@ from typing import Any
 from markdown_it import MarkdownIt
 
 import build
+import pdn_plot
 import transient_player
 import verification
 
@@ -240,6 +241,8 @@ def topic(data: dict, page: dict, root: str, media: str) -> str:
         info = f'<div class="lesson">{meta(page)}{download(page, media)}</div>'
         if page.get("transient_player"):
             info += transient_player.player(media)
+        elif page.get("pdn_plot"):
+            info += pdn_plot.figure(media, page)
         elif page.get("plot"):
             description = data.get("plot_description", page["plot_title"])
             alt = page.get("plot_alt", f"{description} for {page['board']}")
@@ -310,6 +313,12 @@ def render_page(key, data, path, *, page=None):
     heading = escape(title) + " · " if path else ""
     label = (page or {}).get("edition", data.get("edition"))
     edition = "· " + escape(label) if label else f'v{escape(data["version"])}'
+    extras = ""
+    if page and page.get("transient_player"):
+        extras = transient_player.styles(media)
+    elif page and page.get("pdn_plot"):
+        extras = (f'<link rel="stylesheet" href="{media}pdn.css">'
+                  f'<script defer src="{media}pdn.js"></script>')
     return f"""<!doctype html>
 <html lang="en-GB" style="{build.style_vars(tool)}">
 <head>
@@ -320,7 +329,7 @@ def render_page(key, data, path, *, page=None):
 <link rel="icon" href="{product}{tool["icon"]}" type="image/svg+xml">
 {build.THEME_HEAD}
 <style>{build.COMPARE_CSS}{build.B2_CSS}</style>
-<link rel="stylesheet" href="{static}docs.css">{transient_player.styles(media) if page and page.get("transient_player") else ""}
+<link rel="stylesheet" href="{static}docs.css">{extras}
 </head>
 <body data-root="{root or "./"}">
 <a class="skip" href="#main">Skip to content</a>
@@ -390,6 +399,9 @@ def generate(source: Path) -> None:
     write(
         static / "search.js", "const guideIndex = " + json.dumps(search, ensure_ascii=False) + ";\n"
     )
+    for page in data.get("tutorials", []):
+        if page.get("pdn_plot"):
+            write(static / page["image"], pdn_plot.preview(page["pdn_plot"]))
     directories = ["", *(f"{g}/" for g in ("guide", "tutorials") if data.get(g))]
     for path in directories:
         write(dest / path / "index.html", render_page(key, data, path))
