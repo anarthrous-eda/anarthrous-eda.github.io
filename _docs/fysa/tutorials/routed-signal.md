@@ -21,26 +21,26 @@ Open **Simulation > Models**. **Parts** gives U1 an edge of **0.4 ns**. **Pin ov
 
 ## Check the SPI signals
 
-Open **SI** and click **Check signal integrity**. Select **SPI_MOSI**. It should show an overshoot of **21.2%** and a suggested series resistor of **33 Ω**.
+Open **Signal Integrity** and click **Check signal integrity**. Select **SPI_MOSI**. It should show an overshoot of **21.2%** and a suggested series resistor of **33 Ω**.
 
 ![The rising edge is on the left and the eye at the clock rate is on the right. The dashed trace includes the suggested resistor.](board-si.png "0.4 11.2 10.0 3.7")
 
-This eye uses a PRBS7 pattern at the clock rate set for the board. To choose another frequency or pattern for this net alone, set it under [**Driver setup**](../../guide/board-signals/index.html#set-the-frequency-and-pattern) or use a What-if copy as below.
+This eye uses a PRBS7 pattern at the clock rate set for the board. To choose another frequency or pattern for this net alone, set it under [**Driver setup**](../../guide/board-signals/index.html#set-the-frequency-and-pattern) or use an SI Lab copy as below.
 
-## Copy the signal to What-if
+## Copy the signal to SI Lab
 
-The rest of this tutorial uses **What-if mode**.
+The rest of this tutorial uses **SI Lab**.
 
 1. Return to **Board** and select **SPI_MOSI**.
-2. Choose **Signals > Create What-if Schematic…** (**Ctrl+Shift+W**). Leave **Include** at **Whole circuit** and **Also include strongest aggressors** at **None**. Untick **Model surface pads** if it is ticked, so that the trace stays in one piece.
-3. Click **Review circuit**. It should list one driver, **U1_2**, and one receiver, **U2_4**. Click **Open in What-if**.
+2. Choose **Signals > Open in SI Lab…** (**Ctrl+Shift+W**). Leave **Include** at **Whole circuit** and **Also include strongest aggressors** at **None**. Untick **Model surface pads** if it is ticked, so that the trace stays in one piece.
+3. Click **Review circuit**. It should list one driver, **U1_2**, and one receiver, **U2_4**. Click **Open in SI Lab**.
 4. Check the new window. The driver has the 18 Ω and 400 ps from the board. The trace is now one line of **50.1 Ω** and **178 ps**.
 
 ![Review circuit lists what FYSA will copy before it opens the new window.](extract-review.png)
 
 ![The routed signal is now a circuit that you can edit. The board design does not change.](routed-link.png)
 
-In **Table**, the overshoot is **1119.4 mV**. This is larger than on **SI**, because **SI** limits it with an estimated clamp diode. The ideal What-if receiver has no clamp.
+In **Table**, the overshoot is **1119.4 mV**. This is larger than on **Signal Integrity**, because **Signal Integrity** limits it with an estimated clamp diode. The ideal SI Lab receiver has no clamp.
 
 ## Add a series resistor
 
@@ -50,7 +50,7 @@ In **Table**, the overshoot is **1119.4 mV**. This is larger than on **SI**, bec
 
 ![The routed signal is on the left and the version with 33 Ω is on the right.](routed-wave.png "compare|routed-33r.png|As routed|33 Ω|50")
 
-The demo board already has a 33 Ω resistor on **SPI_SCK**. Create a What-if schematic of that net in the same way to compare the two.
+The demo board already has a 33 Ω resistor on **SPI_SCK**. Open that net in SI Lab in the same way to compare the two.
 
 ## Check your results
 

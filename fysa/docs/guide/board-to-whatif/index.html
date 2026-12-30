@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Copy a board signal to What-if · FYSA documentation</title>
-<meta name="description" content="Copy a routed signal into What-if to choose a pattern, use corners and test a change.">
+<title>Copy a board signal to SI Lab · FYSA documentation</title>
+<meta name="description" content="Copy a routed signal into SI Lab to choose a pattern, use corners and test a change.">
 <link rel="icon" href="../../../../assets/sa-icon.svg" type="image/svg+xml">
 
 <meta name="color-scheme" content="light dark">
@@ -68,18 +68,18 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <path d="m15 15 6 6"/></svg><span>Search</span>
 <kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
 <main id="main" class="wrap"><div class="reader">
-<nav class="side" aria-label="User guide"><span class="category">What-if mode</span><a href="../../guide/set-up-a-link/">Draw a link</a><a href="../../guide/drivers/">Drivers</a><a href="../../guide/receivers/">Receivers and termination</a><a href="../../guide/vias/">Vias</a><a href="../../guide/ibis-models/">IBIS models</a><a href="../../guide/stimulus/">Patterns and bit rates</a><a href="../../guide/run/">Engines, corners and sweeps</a><a href="../../guide/waveforms/">Waveforms and reflections</a><a href="../../guide/eye-diagrams/">Eye diagrams and margins</a><a href="../../guide/eye-masks/">Eye masks</a><a href="../../guide/compare/">Compare two versions</a><a href="../../guide/troubleshooting/">What-if troubleshooting</a><span class="category">Board mode</span><a href="../../guide/board-set-up/">Open and prepare a board</a><a href="../../guide/dk-and-df/">Dk, Df and frequency</a><a href="../../guide/board-signals/">Set board drivers and receivers</a><a href="../../guide/board-run/">Run a board and read the results</a><a href="../../guide/board-vias/">Vias, plane gaps and Solve in 3D</a><a aria-current="page" href="../../guide/board-to-whatif/">Copy a board signal to What-if</a></nav>
+<nav class="side" aria-label="User guide"><span class="category">SI Lab</span><a href="../../guide/set-up-a-link/">Draw a link</a><a href="../../guide/drivers/">Drivers</a><a href="../../guide/receivers/">Receivers and termination</a><a href="../../guide/vias/">Vias</a><a href="../../guide/ibis-models/">IBIS models</a><a href="../../guide/stimulus/">Patterns and bit rates</a><a href="../../guide/run/">Engines, corners and sweeps</a><a href="../../guide/waveforms/">Waveforms and reflections</a><a href="../../guide/eye-diagrams/">Eye diagrams and margins</a><a href="../../guide/eye-masks/">Eye masks</a><a href="../../guide/compare/">Compare two versions</a><a href="../../guide/troubleshooting/">SI Lab troubleshooting</a><span class="category">Board mode</span><a href="../../guide/board-set-up/">Open and prepare a board</a><a href="../../guide/dk-and-df/">Dk, Df and frequency</a><a href="../../guide/board-signals/">Set board drivers and receivers</a><a href="../../guide/board-run/">Run a board and read the results</a><a href="../../guide/board-vias/">Vias, plane gaps and Solve in 3D</a><a aria-current="page" href="../../guide/board-to-whatif/">Copy a board signal to SI Lab</a></nav>
 <article class="guide"><a class="back" href="../../guide/">← User guide</a>
-<div class="eyebrow">Board mode</div><h1>Copy a board signal to What-if</h1><p class="summary">Copy a routed signal into What-if to choose a pattern, use corners and test a change.</p><div class="lesson"><a class="worked" href="../../tutorials/routed-signal/"><span>Tutorial</span> Simulate a routed signal</a><a class="download" href="../../../../assets/docs/fysa/examples/Demo_Board.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<div class="eyebrow">Board mode</div><h1>Copy a board signal to SI Lab</h1><p class="summary">Copy a routed signal into SI Lab to choose a pattern, use corners and test a change.</p><div class="lesson"><a class="worked" href="../../tutorials/routed-signal/"><span>Tutorial</span> Simulate a routed signal</a><a class="download" href="../../../../assets/docs/fysa/examples/Demo_Board.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
 <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download Demo board <small>ZIP</small></a></div>
 <details class="mobile-toc"><summary>On this page</summary><a href="#choose-what-to-copy">Choose what to copy</a><a href="#review-and-open-the-copy">Review and open the copy</a><a href="#check-what-was-copied">Check what was copied</a><a href="#work-on-the-copy">Work on the copy</a></details>
-<div class="prose"><p>This page starts in <strong>Board mode</strong> and finishes in <strong>What-if mode</strong>. FYSA copies a routed signal into a new What-if window. Your board and its results do not change.</p>
+<div class="prose"><p>This page starts in <strong>Board mode</strong> and finishes in <strong>SI Lab</strong>. FYSA copies a routed signal into a new SI Lab window. Your board and its results do not change.</p>
 <p>Use it when you need a choice of pattern, all the model corners together or a sweep for a signal that is already routed.</p>
 <h2 id="choose-what-to-copy">Choose what to copy</h2>
 <ol>
 <li>Set the <a href="../board-signals/">driver, receiver and models</a> first, because they are copied too.</li>
 <li>Select the net on <strong>Board</strong> or in <strong>Signals</strong>.</li>
-<li>Choose <strong>Signals &gt; Create What-if Schematic…</strong> (<strong>Ctrl+Shift+W</strong>). The same command is on the right-click menu of the board.</li>
+<li>Choose <strong>Signals &gt; Open in SI Lab…</strong> (<strong>Ctrl+Shift+W</strong>). The same command is on the right-click menu of the board.</li>
 <li>Check <strong>Main signal</strong>, then set <strong>Include</strong>.</li>
 </ol>
 <div class="table-scroll"><table>
@@ -134,14 +134,14 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </tbody>
 </table></div>
 <h2 id="review-and-open-the-copy">Review and open the copy</h2>
-<p>Click <strong>Review circuit</strong>. Check that the drivers and receivers are the ones you expect, and read any assumptions below them. Click <strong>Back</strong> to change the choice, or <strong>Open in What-if</strong> to continue.</p>
-<figure><a class="zoom" href="../../../../assets/docs/fysa/extract-review.png" aria-label="Enlarge image. This copy has one line, one driver and one receiver. Nothing opens until you accept it."><img loading="lazy" src="../../../../assets/docs/fysa/extract-review.png" alt="This copy has one line, one driver and one receiver. Nothing opens until you accept it."></a><figcaption>This copy has one line, one driver and one receiver. Nothing opens until you accept it.</figcaption></figure><figure><a class="zoom" href="../../../../assets/docs/fysa/routed-link.png" aria-label="Enlarge image. Look for What-if in the title bar and above the tabs. The routed line, its driver and its receiver are now blocks."><img loading="lazy" src="../../../../assets/docs/fysa/routed-link.png" alt="Look for What-if in the title bar and above the tabs. The routed line, its driver and its receiver are now blocks."><i style="left:36.0%;top:0.2%;width:28.0%;height:3.6%"></i><i style="left:0.4%;top:8.4%;width:7.4%;height:5.6%"></i></a><figcaption>Look for What-if in the title bar and above the tabs. The routed line, its driver and its receiver are now blocks.</figcaption></figure>
+<p>Click <strong>Review circuit</strong>. Check that the drivers and receivers are the ones you expect, and read any assumptions below them. Click <strong>Back</strong> to change the choice, or <strong>Open in SI Lab</strong> to continue.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/extract-review.png" aria-label="Enlarge image. This copy has one line, one driver and one receiver. Nothing opens until you accept it."><img loading="lazy" src="../../../../assets/docs/fysa/extract-review.png" alt="This copy has one line, one driver and one receiver. Nothing opens until you accept it."></a><figcaption>This copy has one line, one driver and one receiver. Nothing opens until you accept it.</figcaption></figure><figure><a class="zoom" href="../../../../assets/docs/fysa/routed-link.png" aria-label="Enlarge image. Look for SI Lab in the title bar and above the tabs. The routed line, its driver and its receiver are now blocks."><img loading="lazy" src="../../../../assets/docs/fysa/routed-link.png" alt="Look for SI Lab in the title bar and above the tabs. The routed line, its driver and its receiver are now blocks."><i style="left:36.0%;top:0.2%;width:28.0%;height:3.6%"></i><i style="left:0.4%;top:8.4%;width:7.4%;height:5.6%"></i></a><figcaption>Look for SI Lab in the title bar and above the tabs. The routed line, its driver and its receiver are now blocks.</figcaption></figure>
 <h2 id="check-what-was-copied">Check what was copied</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
 <th>On the board</th>
-<th>In What-if</th>
+<th>In SI Lab</th>
 </tr>
 </thead>
 <tbody>
@@ -172,10 +172,10 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </tbody>
 </table></div>
 <p>Click a block to highlight its copper on the open board. Right-click it and choose <strong>Show on Board</strong> to go there.</p>
-<p>A What-if schematic has one bit rate or clock frequency. Neighbours that run at another frequency on the board therefore run at the rate of the copied signal, and a message says so. Use <strong>Noise</strong> in Board mode to run them at their own frequencies.</p>
+<p>An SI Lab schematic has one bit rate or clock frequency. Neighbours that run at another frequency on the board therefore run at the rate of the copied signal, and a message says so. Use <strong>Noise</strong> in Board mode to run them at their own frequencies.</p>
 <p>Check the driver resistance and the receiver thresholds before you read a pass or fail.</p>
 <h2 id="work-on-the-copy">Work on the copy</h2>
-<p>The <a href="../set-up-a-link/">What-if pages</a> now apply. You can set a <a href="../stimulus/">PRBS or bit pattern</a>, run <a href="../run/">corners and sweeps</a> and read an <a href="../eye-diagrams/">eye</a>.</p>
+<p>The <a href="../set-up-a-link/">SI Lab pages</a> now apply. You can set a <a href="../stimulus/">PRBS or bit pattern</a>, run <a href="../run/">corners and sweeps</a> and read an <a href="../eye-diagrams/">eye</a>.</p>
 <figure><div class="comparison"><div class="ba" style="--pos:50%">
   <img src="../../../../assets/docs/fysa/routed-33r.png" alt="33 Ω" draggable="false">
   <div class="ba-before"><img src="../../../../assets/docs/fysa/routed-wave.png" alt="As routed" draggable="false"></div>
@@ -191,7 +191,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#choose-what-to-copy">Choose what to copy</a><a href="#review-and-open-the-copy">Review and open the copy</a><a href="#check-what-was-copied">Check what was copied</a><a href="#work-on-the-copy">Work on the copy</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
-<span>FYSA · Board and What-if modes</span>
+<span>FYSA · Board mode and SI Lab</span>
 <a href="https://github.com/anarthrous-eda/FYSA/releases/latest">Download for Windows ↗</a></footer>
 <dialog aria-label="Search documentation">
 <div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>

@@ -1,4 +1,4 @@
-In **What-if mode**, you can use an IBIS model for a driver, a receiver or both. In Board mode you [assign the file to a part](../board-signals/index.html#use-an-ibis-model) instead. An IBIS file is supplied by the manufacturer and describes how the pins behave without showing the circuit inside.
+In **SI Lab**, you can use an IBIS model for a driver, a receiver or both. In Board mode you [assign the file to a part](../board-signals/index.html#use-an-ibis-model) instead. An IBIS file is supplied by the manufacturer and describes how the pins behave without showing the circuit inside.
 
 ## Choose a model
 

@@ -97,7 +97,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <p class="case-ref"><span class="kind">Independent code</span> FYSA's own 3D solve at the Fine setting, which uses openEMS. Two 0.2 mm traces, 1.2 mm between centres.</p>
 <div class="case-table"><div class="table-scroll"><table>
 <thead><tr><th scope="col"></th><th scope="col">Expected</th><th scope="col">FYSA</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">1 × 8 mm slot</th><td>0.28 dB</td><td>0.33 dB</td><td>+0.05 dB</td></tr><tr><th scope="row">1 mm split</th><td>0.48 dB</td><td>0.53 dB</td><td>+0.05 dB</td></tr></tbody></table></div></div>
-<p class="case-plain">The RMS difference of all S-parameters to 20 GHz is 0.019 for the slot and 0.020 for the split. The fast model couples the two traces through the opening.</p><p class="case-weak"><b>Limitation</b> FYSA built the geometry for both results, so this check is less independent than the ones above. In What-if mode the two traces do not couple through the opening.</p>
+<p class="case-plain">The RMS difference of all S-parameters to 20 GHz is 0.019 for the slot and 0.020 for the split. The fast model couples the two traces through the opening.</p><p class="case-weak"><b>Limitation</b> FYSA built the geometry for both results, so this check is less independent than the ones above. In SI Lab the two traces do not couple through the opening.</p>
 <p class="case-src"><strong>Model plane gaps</strong> on, the default. Lossless. Source: <a href="https://github.com/anarthrous-eda/FYSA/blob/e65fd07dd363c474fae4046db709eca354523b17/docs/validation.md">docs/validation.md</a></p></div></section>
 <h2 id="solve-in-3d">Solve in 3D</h2>
 <section class="case is-weak no-fig">
@@ -114,7 +114,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#fast-model-of-a-via">Fast model of a via</a><a href="#fast-model-of-a-slot-and-a-split">Fast model of a slot and a split</a><a href="#differential-pair-across-a-gap">Differential pair across a gap</a><a href="#solve-in-3d">Solve in 3D</a><a href="#limits-of-the-comparison">Limits of the comparison</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
-<span>FYSA · Board and What-if modes</span>
+<span>FYSA · Board mode and SI Lab</span>
 <a href="https://github.com/anarthrous-eda/FYSA/releases/latest">Download for Windows ↗</a></footer>
 <dialog aria-label="Search documentation">
 <div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>

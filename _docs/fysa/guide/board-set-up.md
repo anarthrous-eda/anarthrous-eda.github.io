@@ -1,15 +1,15 @@
-**Board mode** analyses the copper of a finished or part-routed design. FYSA reads the traces, vias and stackup, so you do not draw the line. To test a link before there is a board, use [What-if mode](../set-up-a-link/).
+**Board mode** analyses the copper of a finished or part-routed design. FYSA reads the traces, vias and stackup, so you do not draw the line. To test a link before there is a board, use [SI Lab](../set-up-a-link/).
 
-## Compare Board mode with What-if mode
+## Compare Board mode with SI Lab
 
-| Task | Board mode | What-if mode |
+| Task | Board mode | SI Lab |
 | --- | --- | --- |
 | Source of the line | Routing and stackup of your design | Values or a cross-section that you enter |
 | Signals in one run | Every tagged signal and pair | One link |
 | Ideal driver | Levels or swing, common mode, resistance, rise and fall in **Driver setup** or on **Drivers and receivers** | The same values on the driver block |
-| IBIS model | Linear version of the buffer, or full tables with **Run Accurate** on **SI** | Linear (**Live**) or full tables (**Accurate**) |
-| Pattern | A clock or random data for each driver, else PRBS7 at the clock rate on **SI**. PRBS7 to 15 on **Channels** | Step, clock, PRBS or your own bits |
-| Corners and value sweeps | One IBIS corner at a time with **Run Accurate**. Use a What-if copy for sweeps | In the toolbar |
+| IBIS model | Linear version of the buffer, or full tables with **Run Accurate** on **Signal Integrity** | Linear (**Live**) or full tables (**Accurate**) |
+| Pattern | A clock or random data for each driver, else PRBS7 at the clock rate on **Signal Integrity**. PRBS7 to 15 on **Channels** | Step, clock, PRBS or your own bits |
+| Corners and value sweeps | One IBIS corner at a time with **Run Accurate**. Use a copy in SI Lab for sweeps | In the toolbar |
 | Vias and plane gaps | From the copper, with an optional [3D solve](../board-vias/) | Via blocks that you describe |
 | How to run | **Run**, when you are ready | After each edit, or **F5** |
 
@@ -42,7 +42,7 @@ Work through the **high** and **medium** items first. Click **Open** on a row to
 
 ## Tag the signals
 
-A fast signal that can disturb others is an **aggressor**. A sensitive signal is a **victim**. The **SI** tab checks the aggressors, so tag every fast single-ended signal that you want to check.
+A fast signal that can disturb others is an **aggressor**. A sensitive signal is a **victim**. The **Signal Integrity** tab checks the aggressors, so tag every fast single-ended signal that you want to check.
 
 1. On **Board**, click a trace. Hold **Ctrl** to select several.
 2. Press **A** for an aggressor or **V** for a victim. The buttons under **Selection** do the same.

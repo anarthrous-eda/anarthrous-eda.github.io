@@ -2,7 +2,7 @@
 
     python _build/make_fysa_examples.py ../FYSA
 
-The What-if topologies and the IBIS file are made up for the tutorials. They
+The SI Lab topologies and the IBIS file are made up for the tutorials. They
 describe no real part. LICENSE, NOTICE, the demo board and the I2C board come
 from the last commit of the FYSA checkout given, so uncommitted changes there
 are ignored.
@@ -220,7 +220,7 @@ def first_link() -> dict[str, str]:
         "README.md": """# First link
 
 A 3.3 V driver, 150 mm of 50 ohm line and a receiver, for the first FYSA
-tutorial. Open a file with *File > Open...* in the What-if window.
+tutorial. Open a file with *File > Open...* in the SI Lab window.
 
 | File | Circuit | Stimulus |
 |---|---|---|

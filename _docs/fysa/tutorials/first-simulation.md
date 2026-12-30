@@ -1,8 +1,8 @@
-Use **What-if** mode for this tutorial. It simulates a link that you draw, so you do not need a board design. The link has a 3.3 V driver, 150 mm of 50 Ω line and a receiver.
+Use **SI Lab** for this tutorial. It simulates a link that you draw, so you do not need a board design. The link has a 3.3 V driver, 150 mm of 50 Ω line and a receiver.
 
 ## Place the driver, line and receiver
 
-1. On the FYSA start page, find **What-if** and choose **New… > Blank**. If using the downloaded ZIP, choose **Open…** and select **First_Link.whatif** to start from the finished circuit.
+1. On the FYSA start page, find **SI Lab** and choose **New… > Blank**. If using the downloaded ZIP, choose **Open…** and select **First_Link.whatif** to start from the finished circuit.
 2. A blank sheet opens with **Blocks** on the left. If it is hidden, click **Blocks** above the sheet. Double-click **Driver**, then **Transmission line**, then **Receiver**. FYSA names them **U1**, **T1** and **U2**. You can also drag a block onto the sheet.
 3. Drag from the pin of U1 to the left pin of T1. Drag from the right pin of T1 to the pin of U2.
 

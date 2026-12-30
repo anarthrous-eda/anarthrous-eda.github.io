@@ -8,7 +8,7 @@ Online calculators based on the shorter IPC-2141 formula can differ by several o
 
 This is the first circuit on the [waveforms page](../waveforms/). KiCad includes ngspice, and the standalone program is free.
 
-1. In What-if mode, connect a driver, a transmission line and a receiver.
+1. In SI Lab, connect a driver, a transmission line and a receiver.
 2. Set the driver to 0 to 3.3 V, 15 Ω and 500 ps rise and fall times. Set the line to 50 Ω, 150 mm and an effective Dk of 3.6 with no loss. Set the receiver to 3 pF.
 3. Set the stimulus to a step with a 40 ns window and run the **Accurate** engine. The receiver peaks at **5.193 V**.
 4. Save the netlist below as `reflection.cir` and run `ngspice reflection.cir`. The maximum of `v(b)` is **5.191 V**.

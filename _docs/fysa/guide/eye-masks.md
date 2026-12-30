@@ -1,4 +1,4 @@
-An eye mask is a shape in the middle of an eye that the signal must stay out of. It tests height and width together. You can use one on the **Eye** tab in **What-if mode**, and on **SI** and **Channels** in **Board mode**.
+An eye mask is a shape in the middle of an eye that the signal must stay out of. It tests height and width together. You can use one on the **Eye** tab in **SI Lab**, and on **Signal Integrity** and **Channels** in **Board mode**.
 
 ## Choose a mask
 
@@ -45,4 +45,4 @@ The USB 3 and HDMI 2.0 masks are judged only on **Channels**. They apply to the 
 
 ## Know the limits of a mask result
 
-The simulated bits have no random jitter or noise. An eye that clears a mask is therefore not a compliance result. On **Channels**, the mask is one of the checks behind the verdict. On **SI**, it is shown beside the net’s own result and does not change it.
+The simulated bits have no random jitter or noise. An eye that clears a mask is therefore not a compliance result. On **Channels**, the mask is one of the checks behind the verdict. On **Signal Integrity**, it is shown beside the net’s own result and does not change it.

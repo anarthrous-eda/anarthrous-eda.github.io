@@ -1,5 +1,5 @@
 version = "0.0"
-edition = "Board and What-if modes"
+edition = "Board mode and SI Lab"
 topic = "PCB signal analysis"
 plot_description = "Simulated signal at the receiver"
 caption = "LVDS link · 3.2 Gb/s · PRBS7"
@@ -10,7 +10,7 @@ hero_alt = "Eye diagram of a differential link at 3.2 Gb/s, two bits wide, with 
 slug = "first-simulation"
 title = "Your first signal simulation"
 summary = "Draw a driver, a line and a receiver. Follow one edge along the line, read the reflections, then check an eye diagram with a PRBS pattern."
-mode = "What-if mode"
+mode = "SI Lab"
 level = "Beginner"
 minutes = 15
 board = "First link"
@@ -25,7 +25,7 @@ download = "First_Link.zip"
 slug = "differential-eye"
 title = "Read a differential eye"
 summary = "Set up an LVDS pair, raise the bit rate, change the termination and sweep the line length until the eye fails."
-mode = "What-if mode"
+mode = "SI Lab"
 level = "Beginner"
 minutes = 15
 board = "LVDS link"
@@ -40,7 +40,7 @@ download = "LVDS_Link.zip"
 slug = "ibis-buffers"
 title = "Use IBIS models"
 summary = "Replace the ideal driver and receiver with IBIS buffers. Run three corners and compare the Live and Accurate engines."
-mode = "What-if mode"
+mode = "SI Lab"
 level = "Intermediate"
 minutes = 15
 board = "IBIS link"
@@ -99,7 +99,7 @@ download = "I2C_Board.zip"
 [[tutorials]]
 slug = "routed-signal"
 title = "Simulate a routed signal"
-summary = "Check the pins of a routed SPI signal and read its edge on the board’s SI tab. Then copy it to What-if and try a series resistor."
+summary = "Check the pins of a routed SPI signal and read its edge on the board’s Signal Integrity tab. Then copy it to SI Lab and try a series resistor."
 mode = "Board mode"
 level = "Advanced"
 minutes = 15
@@ -112,88 +112,88 @@ plot_note = "The routed signal overshoots by 1.1 V. A 33 Ω resistor at the driv
 download = "Demo_Board.zip"
 
 [[guide]]
-chapter = "What-if mode"
+chapter = "SI Lab"
 image = "card-first.png"
-mode = "What-if mode"
+mode = "SI Lab"
 slug = "set-up-a-link"
 title = "Draw a link"
 summary = "Start from a template or a blank sheet, place blocks, connect pins and describe the line."
 example = "first-simulation"
 
 [[guide]]
-mode = "What-if mode"
+mode = "SI Lab"
 slug = "drivers"
 title = "Drivers"
 summary = "Describe a single-ended or differential transmitter by its levels, resistance and edges."
 example = "differential-eye"
 
 [[guide]]
-mode = "What-if mode"
+mode = "SI Lab"
 slug = "receivers"
 title = "Receivers and termination"
 summary = "Set the input load, thresholds and termination that the results are judged against."
 example = "differential-eye"
 
 [[guide]]
-mode = "What-if mode"
+mode = "SI Lab"
 slug = "vias"
 title = "Vias"
 summary = "Add a change of layer, enter the barrel and stub, and read the stub’s resonance."
 example = "first-simulation"
 
 [[guide]]
-mode = "What-if mode"
+mode = "SI Lab"
 slug = "ibis-models"
 title = "IBIS models"
 summary = "Choose a buffer from an IBIS file, include the package and supply noise, and see what FYSA leaves out."
 example = "ibis-buffers"
 
 [[guide]]
-mode = "What-if mode"
+mode = "SI Lab"
 slug = "stimulus"
 title = "Patterns and bit rates"
 summary = "Send a step, a clock, a PRBS or your own bits, and give each driver its data."
 example = "first-simulation"
 
 [[guide]]
-mode = "What-if mode"
+mode = "SI Lab"
 slug = "run"
 title = "Engines, corners and sweeps"
 summary = "Choose Live or Accurate, run the model corners and vary a value."
 example = "ibis-buffers"
 
 [[guide]]
-mode = "What-if mode"
+mode = "SI Lab"
 slug = "waveforms"
 title = "Waveforms and reflections"
 summary = "Choose probes, measure delay with two cursors and identify reflections."
 example = "first-simulation"
 
 [[guide]]
-mode = "What-if mode"
+mode = "SI Lab"
 slug = "eye-diagrams"
 title = "Eye diagrams and margins"
 summary = "Read the eye opening, the pass or fail result and each column of the table."
 example = "differential-eye"
 
 [[guide]]
-mode = "What-if mode"
+mode = "SI Lab"
 slug = "eye-masks"
 title = "Eye masks"
 summary = "Test an eye against a typed-in or built-in mask and read how much room is left."
 example = "differential-eye"
 
 [[guide]]
-mode = "What-if mode"
+mode = "SI Lab"
 slug = "compare"
 title = "Compare two versions"
 summary = "Keep one result as a reference and see what each change does to the margins."
 example = "first-simulation"
 
 [[guide]]
-mode = "What-if mode"
+mode = "SI Lab"
 slug = "troubleshooting"
-title = "What-if troubleshooting"
+title = "SI Lab troubleshooting"
 summary = "Resolve a missing eye, a zero margin, a large overshoot or an IBIS warning."
 example = "first-simulation"
 
@@ -225,7 +225,7 @@ example = "routed-signal"
 mode = "Board mode"
 slug = "board-run"
 title = "Run a board and read the results"
-summary = "Run every analysis, then read edges, reflections and eye diagrams on SI and Channels."
+summary = "Run every analysis, then read edges, reflections and eye diagrams on Signal Integrity and Channels."
 example = "routed-signal"
 
 [[guide]]
@@ -238,8 +238,8 @@ example = "routed-signal"
 [[guide]]
 mode = "Board mode"
 slug = "board-to-whatif"
-title = "Copy a board signal to What-if"
-summary = "Copy a routed signal into What-if to choose a pattern, use corners and test a change."
+title = "Copy a board signal to SI Lab"
+summary = "Copy a routed signal into SI Lab to choose a pattern, use corners and test a change."
 example = "routed-signal"
 
 [[verification]]
@@ -262,7 +262,7 @@ summary = "Resistance and total attenuation from 100 MHz to 10 GHz against a ful
 [[verification]]
 slug = "waveforms"
 title = "Waveforms and crosstalk"
-summary = "What-if waveforms compared point by point with ngspice, including reflections, crosstalk and conducting IBIS clamps."
+summary = "SI Lab waveforms compared point by point with ngspice, including reflections, crosstalk and conducting IBIS clamps."
 
 [[verification]]
 slug = "eyes"

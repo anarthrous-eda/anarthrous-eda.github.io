@@ -1,4 +1,4 @@
-In **What-if mode**, **Compare** keeps one result as **A** and shows every later result as **B**. Use it to see what a change does before you keep it.
+In **SI Lab**, **Compare** keeps one result as **A** and shows every later result as **B**. Use it to see what a change does before you keep it.
 
 ## Compare a change
 

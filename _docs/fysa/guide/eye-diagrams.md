@@ -1,4 +1,4 @@
-An eye diagram lays every bit of a pattern on top of the others. The clear area in the middle shows how much voltage and time the receiver has to read each bit. This page covers the **Eye** tab in **What-if mode**. For a routed design, see [Run a board and read the results](../board-run/).
+An eye diagram lays every bit of a pattern on top of the others. The clear area in the middle shows how much voltage and time the receiver has to read each bit. This page covers the **Eye** tab in **SI Lab**. For a routed design, see [Run a board and read the results](../board-run/).
 
 ## Open an eye
 

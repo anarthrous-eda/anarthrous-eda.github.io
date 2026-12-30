@@ -1,8 +1,8 @@
-This tutorial uses **What-if mode**, so you do not need a board. LVDS sends each bit as the difference between two wires. One LVDS link shows how bit rate, termination and length change the eye.
+This tutorial uses **SI Lab**, so you do not need a board. LVDS sends each bit as the difference between two wires. One LVDS link shows how bit rate, termination and length change the eye.
 
 ## Open the LVDS link
 
-1. On the FYSA start page, find **What-if** and choose **New… > LVDS point to point**. If using the downloaded ZIP, choose **Open…** and select **LVDS_Link.whatif**.
+1. On the FYSA start page, find **SI Lab** and choose **New… > LVDS point to point**. If using the downloaded ZIP, choose **Open…** and select **LVDS_Link.whatif**.
 2. Save a working copy with **Ctrl+Shift+S**.
 3. Double-click **TX**. Check that **Differential** is ticked. The upper pin is **P** and the lower pin is **N**. Each leg has its own wire.
 

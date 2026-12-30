@@ -1,14 +1,14 @@
-A **Board mode** run checks many signals at once. Read single-ended signals on **SI** and differential pairs on **Channels**.
+A **Board mode** run checks many signals at once. Read single-ended signals on **Signal Integrity** and differential pairs on **Channels**.
 
 ## Run the analyses
 
-Press **Run** at the right of the tabs. FYSA runs **Impedance**, **Coupling**, **Noise**, **SI**, **Channels** and **Interfaces** in turn, and skips any that are up to date. The button turns grey when all the results are current.
+Press **Run** at the right of the tabs. FYSA runs **Impedance**, **Coupling**, **Noise**, **Signal Integrity**, **Channels** and **Interfaces** in turn, and skips any that are up to date. The button turns grey when all the results are current.
 
-Each results tab also has its own button. Use **Check signal integrity** on **SI** or **Simulate channels** on **Channels** to run only that tab. For **Impedance**, see [Plot impedance along a route](../../tutorials/impedance-along-route/). For **I2C**, see [Test an I2C bus](../../tutorials/i2c-bus/).
+Each results tab also has its own button. Use **Check signal integrity** on **Signal Integrity** or **Simulate channels** on **Channels** to run only that tab. For **Impedance**, see [Plot impedance along a route](../../tutorials/impedance-along-route/). For **I2C**, see [Test an I2C bus](../../tutorials/i2c-bus/).
 
 ## Read an edge and its reflections
 
-Open **SI** and select a net. The left plot shows the rising edge at each receiver.
+Open **Signal Integrity** and select a net. The left plot shows the rising edge at each receiver.
 
 ![The table lists the nets with the largest overshoot first. The plots show the selected net.](board-si.png "0.4 11.2 10.0 3.7,1.2 29.5 97.6 20.8")
 
@@ -23,7 +23,7 @@ Open **SI** and select a net. The left plot shows the rising edge at each receiv
 
 If a net is missing, check that it is tagged as an aggressor. You can also type its name in **Nets** at the top of the tab.
 
-FYSA estimates the clamp diodes of a receiver that has no model. This can limit the overshoot on **SI** to one diode drop above the supply.
+FYSA estimates the clamp diodes of a receiver that has no model. This can limit the overshoot on **Signal Integrity** to one diode drop above the supply.
 
 ## Check an interface against its own limits
 
@@ -61,7 +61,7 @@ At least one pin on the net needs an [IBIS model](../board-signals/). Without on
 
 ## Read an eye for a single-ended signal
 
-The right plot on **SI** is an eye with a PRBS7 pattern. Each bit lasts one clock cycle, so the default **50 MHz** clock gives 50 Mb/s. Set **Clock frequency** on **Simulation > Settings**. A driver with its own [frequency and pattern](../board-signals/index.html#set-the-frequency-and-pattern) uses those instead. The title of the plot then gives the rate.
+The right plot on **Signal Integrity** is an eye with a PRBS7 pattern. Each bit lasts one clock cycle, so the default **50 MHz** clock gives 50 Mb/s. Set **Clock frequency** on **Simulation > Settings**. A driver with its own [frequency and pattern](../board-signals/index.html#set-the-frequency-and-pattern) uses those instead. The title of the plot then gives the rate.
 
 For a driver set to **Clock**, the plot shows the high and low halves of the clock over each other. **Eye mask** above the plot tests the opening of a data signal against an [eye mask](../eye-masks/). It does not apply to a clock.
 
@@ -75,7 +75,7 @@ A pair whose net class matches an interface profile, such as LVDS, runs at the d
 
 A pair without a profile uses **Data rate** and **PRBS order** from **Simulation > Settings**, under **Channel**. The choices are PRBS7, 9, 11 and 15. The same group sets the transmitter swing, impedance and edge. The pair fails only if the eye is closed.
 
-A pair with a [**Driver setup**](../board-signals/index.html#set-up-an-ideal-driver) uses the swing, resistance and edges that you entered there. If its **Pattern** is **Random data**, the pair also runs at the data rate of the driver. This replaces the rate of the settings and of a profile. A pair whose driver is set to **Clock** still runs here with a PRBS. Read that clock on **SI**.
+A pair with a [**Driver setup**](../board-signals/index.html#set-up-an-ideal-driver) uses the swing, resistance and edges that you entered there. If its **Pattern** is **Random data**, the pair also runs at the data rate of the driver. This replaces the rate of the settings and of a profile. A pair whose driver is set to **Clock** still runs here with a PRBS. Read that clock on **Signal Integrity**.
 
 To see a PRBS eye for a single net, type its name in **Also single-ended** and click **Simulate channels**.
 
@@ -94,10 +94,10 @@ Open **Simulation > Settings** and find **Channel equalisation and BER**.
 
 ## Check a DDR interface
 
-FYSA has a first version of a DDR timing check. It runs from the command line only and is not on a tab. Use **SI** for the edges and bus skew of the same nets.
+FYSA has a first version of a DDR timing check. It runs from the command line only and is not on a tab. Use **Signal Integrity** for the edges and bus skew of the same nets.
 
 ## Update the results
 
 A change to a model, tag or setting marks the affected results as out of date. Press **Run** again. If you change the layout, save it in your PCB editor and choose **File > Reload Design**.
 
-To test a change on one signal without editing the layout, [make a What-if copy](../board-to-whatif/).
+To test a change on one signal without editing the layout, [open a copy in SI Lab](../board-to-whatif/).

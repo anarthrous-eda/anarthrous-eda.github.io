@@ -1,4 +1,4 @@
-In **What-if mode**, the stimulus is the data that the drivers send. It applies to the whole link and is saved in the `.whatif` file. Board mode has [fewer pattern choices](../board-run/).
+In **SI Lab**, the stimulus is the data that the drivers send. It applies to the whole link and is saved in the `.whatif` file. Board mode has [fewer pattern choices](../board-run/).
 
 ## Open the stimulus settings
 

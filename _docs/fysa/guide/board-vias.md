@@ -21,7 +21,7 @@ Back-drilling removes the unused end of a via barrel. FYSA reads it from a KiCad
 
 1. Type the nets in **Back-drilled nets**, separated by commas. You can use `*` for any text, such as `PCIE_*`.
 2. Enter your fabricator’s figure in **Stub left by back-drilling**. The default of **0.25 mm** is a placeholder.
-3. Click **Run**. Check the remaining stubs on **SI > Via stubs**.
+3. Click **Run**. Check the remaining stubs on **Signal Integrity > Via stubs**.
 
 ## Solve a structure in 3D
 

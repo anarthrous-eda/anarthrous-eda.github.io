@@ -38,7 +38,7 @@ kind = "Independent code"
 reference = "FYSA's own 3D solve at the Fine setting, which uses openEMS. Two 0.2 mm traces, 1.2 mm between centres."
 rows = [["1 × 8 mm slot", "0.28 dB", "0.33 dB", "+0.05 dB"], ["1 mm split", "0.48 dB", "0.53 dB", "+0.05 dB"]]
 plain = "The RMS difference of all S-parameters to 20 GHz is 0.019 for the slot and 0.020 for the split. The fast model couples the two traces through the opening."
-weak = "FYSA built the geometry for both results, so this check is less independent than the ones above. In What-if mode the two traces do not couple through the opening."
+weak = "FYSA built the geometry for both results, so this check is less independent than the ones above. In SI Lab the two traces do not couple through the opening."
 mesh = "**Model plane gaps** on, the default. Lossless."
 source = "docs/validation.md"
 ```

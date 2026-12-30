@@ -70,16 +70,16 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <main id="main" class="wrap"><div class="reader">
 <nav class="side" aria-label="Tutorials"><a class="category" href="../../tutorials/">Tutorials</a><span class="level beginner">Beginner</span><a href="../../tutorials/first-simulation/">Your first signal simulation</a><a aria-current="page" href="../../tutorials/differential-eye/">Read a differential eye</a><span class="level intermediate">Intermediate</span><a href="../../tutorials/ibis-buffers/">Use IBIS models</a><a href="../../tutorials/field-plot/">Plot the field around a trace pair</a><a href="../../tutorials/impedance-along-route/">Plot impedance along a route</a><a href="../../tutorials/i2c-bus/">Test an I2C bus</a><span class="level advanced">Advanced</span><a href="../../tutorials/routed-signal/">Simulate a routed signal</a></nav>
 <article class="tutorials"><a class="back" href="../../tutorials/">← Tutorials</a>
-<h1>Read a differential eye</h1><p class="summary">Set up an LVDS pair, raise the bit rate, change the termination and sweep the line length until the eye fails.</p><div class="lesson"><span class="meta"><span class="level beginner">Beginner</span><span>What-if mode</span><span>~15 min</span></span><a class="download" href="../../../../assets/docs/fysa/examples/LVDS_Link.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<h1>Read a differential eye</h1><p class="summary">Set up an LVDS pair, raise the bit rate, change the termination and sweep the line length until the eye fails.</p><div class="lesson"><span class="meta"><span class="level beginner">Beginner</span><span>SI Lab</span><span>~15 min</span></span><a class="download" href="../../../../assets/docs/fysa/examples/LVDS_Link.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
 <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download LVDS link <small>ZIP</small></a></div><figure class="result">
 <a href="../../../../assets/docs/fysa/plot-lvds.png" class="zoom">
 <img src="../../../../assets/docs/fysa/plot-lvds.png" alt="Eye diagram of the LVDS link at 3.2 Gb/s, with dashed lines at the receiver thresholds of plus and minus 0.1 V."></a>
 <figcaption><b>LVDS link · 3.2 Gb/s</b>The dashed lines are the receiver’s ±0.1 V thresholds. The pattern must stay outside them at the sampling point.</figcaption></figure>
 <details class="mobile-toc"><summary>On this page</summary><a href="#open-the-lvds-link">Open the LVDS link</a><a href="#check-the-transmitter-and-receiver">Check the transmitter and receiver</a><a href="#read-the-eye-at-800-mb-s">Read the eye at 800 Mb/s</a><a href="#raise-the-bit-rate">Raise the bit rate</a><a href="#remove-the-termination">Remove the termination</a><a href="#sweep-the-line-length">Sweep the line length</a><a href="#check-your-results">Check your results</a></details>
-<div class="prose"><p>This tutorial uses <strong>What-if mode</strong>, so you do not need a board. LVDS sends each bit as the difference between two wires. One LVDS link shows how bit rate, termination and length change the eye.</p>
+<div class="prose"><p>This tutorial uses <strong>SI Lab</strong>, so you do not need a board. LVDS sends each bit as the difference between two wires. One LVDS link shows how bit rate, termination and length change the eye.</p>
 <h2 id="open-the-lvds-link">Open the LVDS link</h2>
 <ol>
-<li>On the FYSA start page, find <strong>What-if</strong> and choose <strong>New… &gt; LVDS point to point</strong>. If using the downloaded ZIP, choose <strong>Open…</strong> and select <strong>LVDS_Link.whatif</strong>.</li>
+<li>On the FYSA start page, find <strong>SI Lab</strong> and choose <strong>New… &gt; LVDS point to point</strong>. If using the downloaded ZIP, choose <strong>Open…</strong> and select <strong>LVDS_Link.whatif</strong>.</li>
 <li>Save a working copy with <strong>Ctrl+Shift+S</strong>.</li>
 <li>Double-click <strong>TX</strong>. Check that <strong>Differential</strong> is ticked. The upper pin is <strong>P</strong> and the lower pin is <strong>N</strong>. Each leg has its own wire.</li>
 </ol>
@@ -188,7 +188,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#open-the-lvds-link">Open the LVDS link</a><a href="#check-the-transmitter-and-receiver">Check the transmitter and receiver</a><a href="#read-the-eye-at-800-mb-s">Read the eye at 800 Mb/s</a><a href="#raise-the-bit-rate">Raise the bit rate</a><a href="#remove-the-termination">Remove the termination</a><a href="#sweep-the-line-length">Sweep the line length</a><a href="#check-your-results">Check your results</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
-<span>FYSA · Board and What-if modes</span>
+<span>FYSA · Board mode and SI Lab</span>
 <a href="https://github.com/anarthrous-eda/FYSA/releases/latest">Download for Windows ↗</a></footer>
 <dialog aria-label="Search documentation">
 <div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>

@@ -1,8 +1,8 @@
-In **What-if mode** you draw a link as blocks joined by wires, so you can test an idea before there is a board. To analyse a design that is already routed, use [Board mode](../board-set-up/).
+In **SI Lab** you draw a link as blocks joined by wires, so you can test an idea before there is a board. To analyse a design that is already routed, use [Board mode](../board-set-up/). FYSA v1.4.0 and earlier call this mode **What-if**.
 
 ## Start a new link
 
-On the FYSA start page, find **What-if** and click **New…**. The templates already contain connected blocks.
+On the FYSA start page, find **SI Lab** and click **New…**. The templates already contain connected blocks.
 
 | Template | Use it for |
 | --- | --- |
@@ -13,7 +13,7 @@ On the FYSA start page, find **What-if** and click **New…**. The templates alr
 | **Crosstalk** | Coupled lines with an aggressor and a victim |
 | **Blank** | Your own circuit |
 
-![New and Open are on the What-if card. Board mode is on the left.](launcher.png "53.6 84.6 8.8 4.7")
+![New and Open are on the SI Lab card. Board mode is on the left.](launcher.png "53.6 81.2 8.8 4.2")
 
 ## Add and connect blocks
 

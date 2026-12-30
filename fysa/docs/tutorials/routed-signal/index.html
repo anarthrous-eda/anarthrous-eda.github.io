@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulate a routed signal · FYSA documentation</title>
-<meta name="description" content="Check the pins of a routed SPI signal and read its edge on the board’s SI tab. Then copy it to What-if and try a series resistor.">
+<meta name="description" content="Check the pins of a routed SPI signal and read its edge on the board’s Signal Integrity tab. Then copy it to SI Lab and try a series resistor.">
 <link rel="icon" href="../../../../assets/sa-icon.svg" type="image/svg+xml">
 
 <meta name="color-scheme" content="light dark">
@@ -70,12 +70,12 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <main id="main" class="wrap"><div class="reader">
 <nav class="side" aria-label="Tutorials"><a class="category" href="../../tutorials/">Tutorials</a><span class="level beginner">Beginner</span><a href="../../tutorials/first-simulation/">Your first signal simulation</a><a href="../../tutorials/differential-eye/">Read a differential eye</a><span class="level intermediate">Intermediate</span><a href="../../tutorials/ibis-buffers/">Use IBIS models</a><a href="../../tutorials/field-plot/">Plot the field around a trace pair</a><a href="../../tutorials/impedance-along-route/">Plot impedance along a route</a><a href="../../tutorials/i2c-bus/">Test an I2C bus</a><span class="level advanced">Advanced</span><a aria-current="page" href="../../tutorials/routed-signal/">Simulate a routed signal</a></nav>
 <article class="tutorials"><a class="back" href="../../tutorials/">← Tutorials</a>
-<h1>Simulate a routed signal</h1><p class="summary">Check the pins of a routed SPI signal and read its edge on the board’s SI tab. Then copy it to What-if and try a series resistor.</p><div class="lesson"><span class="meta"><span class="level advanced">Advanced</span><span>Board mode</span><span>~15 min</span></span><a class="download" href="../../../../assets/docs/fysa/examples/Demo_Board.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<h1>Simulate a routed signal</h1><p class="summary">Check the pins of a routed SPI signal and read its edge on the board’s Signal Integrity tab. Then copy it to SI Lab and try a series resistor.</p><div class="lesson"><span class="meta"><span class="level advanced">Advanced</span><span>Board mode</span><span>~15 min</span></span><a class="download" href="../../../../assets/docs/fysa/examples/Demo_Board.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
 <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download Demo board <small>ZIP</small></a></div><figure class="result">
 <a href="../../../../assets/docs/fysa/plot-routed.png" class="zoom">
 <img src="../../../../assets/docs/fysa/plot-routed.png" alt="Voltage at the receiver pin of SPI_MOSI as routed and with a 33 ohm series resistor. The resistor removes the overshoot."></a>
 <figcaption><b>Demo board · SPI_MOSI</b>The routed signal overshoots by 1.1 V. A 33 Ω resistor at the driver removes the overshoot and slows the edge.</figcaption></figure>
-<details class="mobile-toc"><summary>On this page</summary><a href="#open-the-demo-board">Open the demo board</a><a href="#check-the-driver-and-receiver-pins">Check the driver and receiver pins</a><a href="#check-the-driver-strength">Check the driver strength</a><a href="#check-the-spi-signals">Check the SPI signals</a><a href="#copy-the-signal-to-what-if">Copy the signal to What-if</a><a href="#add-a-series-resistor">Add a series resistor</a><a href="#check-your-results">Check your results</a></details>
+<details class="mobile-toc"><summary>On this page</summary><a href="#open-the-demo-board">Open the demo board</a><a href="#check-the-driver-and-receiver-pins">Check the driver and receiver pins</a><a href="#check-the-driver-strength">Check the driver strength</a><a href="#check-the-spi-signals">Check the SPI signals</a><a href="#copy-the-signal-to-si-lab">Copy the signal to SI Lab</a><a href="#add-a-series-resistor">Add a series resistor</a><a href="#check-your-results">Check your results</a></details>
 <div class="prose"><p>This tutorial starts in <strong>Board mode</strong>. On a routed design, FYSA takes the line from the copper and stackup. You tell it which pins drive, which pins receive, and how strong each driver is. The example uses the SPI signals of a four-layer KiCad board.</p>
 <h2 id="open-the-demo-board">Open the demo board</h2>
 <ol>
@@ -90,19 +90,19 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <p>Open <strong>Simulation &gt; Models</strong>. <strong>Parts</strong> gives U1 an edge of <strong>0.4 ns</strong>. <strong>Pin overrides</strong> gives U1.2 an output resistance of <strong>18 Ω</strong>. You can assign an IBIS file to a part here instead.</p>
 <figure><a class="zoom" href="../../../../assets/docs/fysa/board-models.png" aria-label="Enlarge image. Parts sets the model or edge time of a whole part. Pin overrides changes a single pin."><img loading="lazy" src="../../../../assets/docs/fysa/board-models.png" alt="Parts sets the model or edge time of a whole part. Pin overrides changes a single pin."><i style="left:2.1%;top:20.9%;width:95.9%;height:40.5%"></i><i style="left:2.1%;top:72.5%;width:95.9%;height:15.2%"></i></a><figcaption>Parts sets the model or edge time of a whole part. Pin overrides changes a single pin.</figcaption></figure>
 <h2 id="check-the-spi-signals">Check the SPI signals</h2>
-<p>Open <strong>SI</strong> and click <strong>Check signal integrity</strong>. Select <strong>SPI_MOSI</strong>. It should show an overshoot of <strong>21.2%</strong> and a suggested series resistor of <strong>33 Ω</strong>.</p>
+<p>Open <strong>Signal Integrity</strong> and click <strong>Check signal integrity</strong>. Select <strong>SPI_MOSI</strong>. It should show an overshoot of <strong>21.2%</strong> and a suggested series resistor of <strong>33 Ω</strong>.</p>
 <figure><a class="zoom" href="../../../../assets/docs/fysa/board-si.png" aria-label="Enlarge image. The rising edge is on the left and the eye at the clock rate is on the right. The dashed trace includes the suggested resistor."><img loading="lazy" src="../../../../assets/docs/fysa/board-si.png" alt="The rising edge is on the left and the eye at the clock rate is on the right. The dashed trace includes the suggested resistor."><i style="left:0.4%;top:11.2%;width:10.0%;height:3.7%"></i></a><figcaption>The rising edge is on the left and the eye at the clock rate is on the right. The dashed trace includes the suggested resistor.</figcaption></figure>
-<p>This eye uses a PRBS7 pattern at the clock rate set for the board. To choose another frequency or pattern for this net alone, set it under <a href="../../guide/board-signals/index.html#set-the-frequency-and-pattern"><strong>Driver setup</strong></a> or use a What-if copy as below.</p>
-<h2 id="copy-the-signal-to-what-if">Copy the signal to What-if</h2>
-<p>The rest of this tutorial uses <strong>What-if mode</strong>.</p>
+<p>This eye uses a PRBS7 pattern at the clock rate set for the board. To choose another frequency or pattern for this net alone, set it under <a href="../../guide/board-signals/index.html#set-the-frequency-and-pattern"><strong>Driver setup</strong></a> or use an SI Lab copy as below.</p>
+<h2 id="copy-the-signal-to-si-lab">Copy the signal to SI Lab</h2>
+<p>The rest of this tutorial uses <strong>SI Lab</strong>.</p>
 <ol>
 <li>Return to <strong>Board</strong> and select <strong>SPI_MOSI</strong>.</li>
-<li>Choose <strong>Signals &gt; Create What-if Schematic…</strong> (<strong>Ctrl+Shift+W</strong>). Leave <strong>Include</strong> at <strong>Whole circuit</strong> and <strong>Also include strongest aggressors</strong> at <strong>None</strong>. Untick <strong>Model surface pads</strong> if it is ticked, so that the trace stays in one piece.</li>
-<li>Click <strong>Review circuit</strong>. It should list one driver, <strong>U1_2</strong>, and one receiver, <strong>U2_4</strong>. Click <strong>Open in What-if</strong>.</li>
+<li>Choose <strong>Signals &gt; Open in SI Lab…</strong> (<strong>Ctrl+Shift+W</strong>). Leave <strong>Include</strong> at <strong>Whole circuit</strong> and <strong>Also include strongest aggressors</strong> at <strong>None</strong>. Untick <strong>Model surface pads</strong> if it is ticked, so that the trace stays in one piece.</li>
+<li>Click <strong>Review circuit</strong>. It should list one driver, <strong>U1_2</strong>, and one receiver, <strong>U2_4</strong>. Click <strong>Open in SI Lab</strong>.</li>
 <li>Check the new window. The driver has the 18 Ω and 400 ps from the board. The trace is now one line of <strong>50.1 Ω</strong> and <strong>178 ps</strong>.</li>
 </ol>
 <figure><a class="zoom" href="../../../../assets/docs/fysa/extract-review.png" aria-label="Enlarge image. Review circuit lists what FYSA will copy before it opens the new window."><img loading="lazy" src="../../../../assets/docs/fysa/extract-review.png" alt="Review circuit lists what FYSA will copy before it opens the new window."></a><figcaption>Review circuit lists what FYSA will copy before it opens the new window.</figcaption></figure><figure><a class="zoom" href="../../../../assets/docs/fysa/routed-link.png" aria-label="Enlarge image. The routed signal is now a circuit that you can edit. The board design does not change."><img loading="lazy" src="../../../../assets/docs/fysa/routed-link.png" alt="The routed signal is now a circuit that you can edit. The board design does not change."></a><figcaption>The routed signal is now a circuit that you can edit. The board design does not change.</figcaption></figure>
-<p>In <strong>Table</strong>, the overshoot is <strong>1119.4 mV</strong>. This is larger than on <strong>SI</strong>, because <strong>SI</strong> limits it with an estimated clamp diode. The ideal What-if receiver has no clamp.</p>
+<p>In <strong>Table</strong>, the overshoot is <strong>1119.4 mV</strong>. This is larger than on <strong>Signal Integrity</strong>, because <strong>Signal Integrity</strong> limits it with an estimated clamp diode. The ideal SI Lab receiver has no clamp.</p>
 <h2 id="add-a-series-resistor">Add a series resistor</h2>
 <ol>
 <li>Click <strong>Compare</strong> to keep the present result as <strong>A</strong>.</li>
@@ -116,7 +116,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
   <div class="ba-handle" aria-hidden="true"><span></span></div>
   <input type="range" min="0" max="100" value="50" aria-label="Compare As routed and 33 Ω">
 </div></div><figcaption>The routed signal is on the left and the version with 33 Ω is on the right.</figcaption></figure>
-<p>The demo board already has a 33 Ω resistor on <strong>SPI_SCK</strong>. Create a What-if schematic of that net in the same way to compare the two.</p>
+<p>The demo board already has a 33 Ω resistor on <strong>SPI_SCK</strong>. Open that net in SI Lab in the same way to compare the two.</p>
 <h2 id="check-your-results">Check your results</h2>
 <div class="table-scroll"><table>
 <thead>
@@ -148,10 +148,10 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <p>You can now set a <a href="../../guide/stimulus/">PRBS or bit pattern</a> and read an eye for the routed signal. Any change you decide to keep must also be made in your schematic and layout.</p>
 </div>
 <a class="next" href="../../tutorials/">All tutorials <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#open-the-demo-board">Open the demo board</a><a href="#check-the-driver-and-receiver-pins">Check the driver and receiver pins</a><a href="#check-the-driver-strength">Check the driver strength</a><a href="#check-the-spi-signals">Check the SPI signals</a><a href="#copy-the-signal-to-what-if">Copy the signal to What-if</a><a href="#add-a-series-resistor">Add a series resistor</a><a href="#check-your-results">Check your results</a></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#open-the-demo-board">Open the demo board</a><a href="#check-the-driver-and-receiver-pins">Check the driver and receiver pins</a><a href="#check-the-driver-strength">Check the driver strength</a><a href="#check-the-spi-signals">Check the SPI signals</a><a href="#copy-the-signal-to-si-lab">Copy the signal to SI Lab</a><a href="#add-a-series-resistor">Add a series resistor</a><a href="#check-your-results">Check your results</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
-<span>FYSA · Board and What-if modes</span>
+<span>FYSA · Board mode and SI Lab</span>
 <a href="https://github.com/anarthrous-eda/FYSA/releases/latest">Download for Windows ↗</a></footer>
 <dialog aria-label="Search documentation">
 <div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>

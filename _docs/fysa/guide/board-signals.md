@@ -1,4 +1,4 @@
-In **Board mode**, a driver or receiver is a pin of a part on your design. You set the role of the pin and the electrical data of the part. To add a driver to a drawn link, see [Drivers](../drivers/) in What-if mode.
+In **Board mode**, a driver or receiver is a pin of a part on your design. You set the role of the pin and the electrical data of the part. To add a driver to a drawn link, see [Drivers](../drivers/) in SI Lab.
 
 ## Set up drivers and receivers in one place
 
@@ -21,7 +21,7 @@ The sections below give the same values from the **Board** tab, where you click 
 
 By default every driver uses **Clock frequency** and **Activity** from **Simulation > Settings**. To run signals at different speeds together, set **Pattern** and the frequency for each driver. They work with an IBIS model and with an ideal driver.
 
-| **Pattern** | Enter | Eye on **SI** | Aggressor on **Noise** |
+| **Pattern** | Enter | Eye on **Signal Integrity** | Aggressor on **Noise** |
 | --- | --- | --- | --- |
 | **As in the settings** | **Frequency**, or leave it blank to use the settings | PRBS7, one bit per clock cycle | The **Activity** setting |
 | **Clock** | **Frequency** | The clock itself | A continuous clock |
@@ -52,7 +52,7 @@ Each net needs one driver and at least one receiver. For a bus that works in bot
 
 ## Set up an ideal driver
 
-**Driver setup** describes one driver, or both legs of a pair, with the same values as an ideal driver in What-if mode.
+**Driver setup** describes one driver, or both legs of a pair, with the same values as an ideal driver in SI Lab.
 
 1. On **Board**, click the driver’s pad. You can also select a signal that already has a driver.
 2. In the side panel, open **Driver setup** and tick **Set up this driver**. The fields start with the values that FYSA was already using.
@@ -64,7 +64,7 @@ For a pair, click either leg. **Differential** is ticked when FYSA recognises th
 
 ![Both legs of this LVDS driver share one setup. The swing is quoted with no load.](board-driver-pair.png "0.4 53.7 19.7 39.9")
 
-A driver setup replaces the IBIS model, edge and voltage settings for that driver. It also replaces the edge and swing of an interface profile. Untick **Set up this driver** to return to them. **Pattern** and the frequency are separate and apply with or without a driver setup. **SI** checks each leg of a pair as a separate signal. **Channels** and **Noise** use the whole setup except the common mode, which does not change their results.
+A driver setup replaces the IBIS model, edge and voltage settings for that driver. It also replaces the edge and swing of an interface profile. Untick **Set up this driver** to return to them. **Pattern** and the frequency are separate and apply with or without a driver setup. **Signal Integrity** checks each leg of a pair as a separate signal. **Channels** and **Noise** use the whole setup except the common mode, which does not change their results.
 
 ## Open the Models page
 
@@ -93,7 +93,7 @@ Leave a cell blank to use the next source of data. **PSRR**, **EMIRR**, **Regula
 
 A resistance or capacitance in **Pin overrides** replaces the IBIS model for that pin. So does a **Driver setup**. Leave them blank to keep the model.
 
-Board mode first uses a linear version of each buffer. To use the full IBIS tables, select the net on **SI** and click [**Run Accurate**](../board-run/index.html#use-the-full-ibis-tables).
+Board mode first uses a linear version of each buffer. To use the full IBIS tables, select the net on **Signal Integrity** and click [**Run Accurate**](../board-run/index.html#use-the-full-ibis-tables).
 
 ## Set a resistance or edge on the Models page
 

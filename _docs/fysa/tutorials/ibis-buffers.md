@@ -1,11 +1,11 @@
-This tutorial uses **What-if mode**. An IBIS file describes the pins of a real part as tables of voltage, current and time. FYSA can use one for the driver, the receiver or both.
+This tutorial uses **SI Lab**. An IBIS file describes the pins of a real part as tables of voltage, current and time. FYSA can use one for the driver, the receiver or both.
 
 The supplied **Example_Buffers.ibs** contains made-up 1.8 V CMOS and LVDS buffers for practice. Use your part manufacturer’s file for a real design.
 
 ## Set up the line
 
 1. Extract the ZIP. Keep **Example_Buffers.ibs** and **IBIS_Link.whatif** in the same folder.
-2. On the FYSA start page, find **What-if** and choose **New… > Blank**. Place and connect a driver, a transmission line and a receiver as in [the first tutorial](../first-simulation/). You can also open **IBIS_Link.whatif**, which is the finished circuit.
+2. On the FYSA start page, find **SI Lab** and choose **New… > Blank**. Place and connect a driver, a transmission line and a receiver as in [the first tutorial](../first-simulation/). You can also open **IBIS_Link.whatif**, which is the finished circuit.
 3. Set T1 to **50 Ω** and **150 mm**. Set the stimulus to **step**.
 
 ## Choose the driver model

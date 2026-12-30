@@ -78,7 +78,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <h2 id="reflection-in-fysa-and-ngspice">Reflection in FYSA and ngspice</h2>
 <p>This is the first circuit on the <a href="../waveforms/">waveforms page</a>. KiCad includes ngspice, and the standalone program is free.</p>
 <ol>
-<li>In What-if mode, connect a driver, a transmission line and a receiver.</li>
+<li>In SI Lab, connect a driver, a transmission line and a receiver.</li>
 <li>Set the driver to 0 to 3.3 V, 15 Ω and 500 ps rise and fall times. Set the line to 50 Ω, 150 mm and an effective Dk of 3.6 with no loss. Set the receiver to 3 pF.</li>
 <li>Set the stimulus to a step with a 40 ns window and run the <strong>Accurate</strong> engine. The receiver peaks at <strong>5.193 V</strong>.</li>
 <li>Save the netlist below as <code>reflection.cir</code> and run <code>ngspice reflection.cir</code>. The maximum of <code>v(b)</code> is <strong>5.191 V</strong>.</li>
@@ -122,7 +122,7 @@ uv run pytest
 <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#microstrip-impedance-by-formula">Microstrip impedance by formula</a><a href="#reflection-in-fysa-and-ngspice">Reflection in FYSA and ngspice</a><a href="#commands-in-the-fysa-repository">Commands in the FYSA repository</a><a href="#hardware-validation-procedure">Hardware validation procedure</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
-<span>FYSA · Board and What-if modes</span>
+<span>FYSA · Board mode and SI Lab</span>
 <a href="https://github.com/anarthrous-eda/FYSA/releases/latest">Download for Windows ↗</a></footer>
 <dialog aria-label="Search documentation">
 <div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>

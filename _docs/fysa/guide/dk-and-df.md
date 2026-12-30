@@ -1,8 +1,8 @@
 FYSA takes each **Dk** (relative permittivity) and **Df** (loss tangent) as the value at **1 GHz**. It calculates the values at other frequencies from that pair, so you enter one Dk and one Df for each material.
 
-This applies to the **Stackup** and **Scenarios** tabs in Board mode, and to a line defined by **stackup** in What-if mode.
+This applies to the **Stackup** and **Scenarios** tabs in Board mode, and to a line defined by **stackup** in SI Lab.
 
-A What-if line defined by **simple** has no Df. Enter its loss, and the frequency of that loss in **Loss quoted at**.
+An SI Lab line defined by **simple** has no Df. Enter its loss, and the frequency of that loss in **Loss quoted at**.
 
 ![Point at the icon beside Dk or Df on Stackup to see the frequency.](board-stackup.png "33.7 22.3 8.5 2.8")
 

@@ -1,4 +1,4 @@
-**What-if mode** has two engines. **Live** is fast enough to update the results while you edit. **Accurate** runs when you ask and uses the full IBIS tables. You can run either engine at several corners and values. To run a routed design, see [Run a board and read the results](../board-run/).
+**SI Lab** has two engines. **Live** is fast enough to update the results while you edit. **Accurate** runs when you ask and uses the full IBIS tables. You can run either engine at several corners and values. To run a routed design, see [Run a board and read the results](../board-run/).
 
 ## Choose an engine
 

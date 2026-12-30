@@ -1,4 +1,4 @@
-In **What-if mode**, a **Via** block stands for a plated hole that takes a signal from one layer to another. Its barrel has its own impedance. Any barrel beyond the layers in use is a stub.
+In **SI Lab**, a **Via** block stands for a plated hole that takes a signal from one layer to another. Its barrel has its own impedance. Any barrel beyond the layers in use is a stub.
 
 ## Add a via
 

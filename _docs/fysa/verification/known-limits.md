@@ -46,10 +46,10 @@ Impedance varies as one over the square root of Dk. FR-4 grades span a Dk of abo
 ## Features without a model
 
 - Dispersion of coupled microstrip. Single traces have it.
-- Width steps of coupled traces, inner layers and What-if lines.
+- Width steps of coupled traces, inner layers and SI Lab lines.
 - Tees and bends as discontinuities.
 - Ground copper beside a differential pair. Beside a single trace it is taken as connected to its plane.
-- The edges and resonances of finite planes, and coupling through a gap between the traces of a pair in What-if mode.
+- The edges and resonances of finite planes, and coupling through a gap between the traces of a pair in SI Lab.
 - Teardrops drawn as copper shapes, in the figures of the trace panel. A taper drawn as tracks is included.
 - Trapezoidal etching. Traces are rectangular.
 - Change of Dk with position in the glass weave.

@@ -68,19 +68,19 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <path d="m15 15 6 6"/></svg><span>Search</span>
 <kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
 <main id="main" class="wrap"><div class="reader">
-<nav class="side" aria-label="User guide"><span class="category">What-if mode</span><a href="../../guide/set-up-a-link/">Draw a link</a><a href="../../guide/drivers/">Drivers</a><a href="../../guide/receivers/">Receivers and termination</a><a href="../../guide/vias/">Vias</a><a href="../../guide/ibis-models/">IBIS models</a><a href="../../guide/stimulus/">Patterns and bit rates</a><a href="../../guide/run/">Engines, corners and sweeps</a><a href="../../guide/waveforms/">Waveforms and reflections</a><a href="../../guide/eye-diagrams/">Eye diagrams and margins</a><a href="../../guide/eye-masks/">Eye masks</a><a href="../../guide/compare/">Compare two versions</a><a href="../../guide/troubleshooting/">What-if troubleshooting</a><span class="category">Board mode</span><a aria-current="page" href="../../guide/board-set-up/">Open and prepare a board</a><a href="../../guide/dk-and-df/">Dk, Df and frequency</a><a href="../../guide/board-signals/">Set board drivers and receivers</a><a href="../../guide/board-run/">Run a board and read the results</a><a href="../../guide/board-vias/">Vias, plane gaps and Solve in 3D</a><a href="../../guide/board-to-whatif/">Copy a board signal to What-if</a></nav>
+<nav class="side" aria-label="User guide"><span class="category">SI Lab</span><a href="../../guide/set-up-a-link/">Draw a link</a><a href="../../guide/drivers/">Drivers</a><a href="../../guide/receivers/">Receivers and termination</a><a href="../../guide/vias/">Vias</a><a href="../../guide/ibis-models/">IBIS models</a><a href="../../guide/stimulus/">Patterns and bit rates</a><a href="../../guide/run/">Engines, corners and sweeps</a><a href="../../guide/waveforms/">Waveforms and reflections</a><a href="../../guide/eye-diagrams/">Eye diagrams and margins</a><a href="../../guide/eye-masks/">Eye masks</a><a href="../../guide/compare/">Compare two versions</a><a href="../../guide/troubleshooting/">SI Lab troubleshooting</a><span class="category">Board mode</span><a aria-current="page" href="../../guide/board-set-up/">Open and prepare a board</a><a href="../../guide/dk-and-df/">Dk, Df and frequency</a><a href="../../guide/board-signals/">Set board drivers and receivers</a><a href="../../guide/board-run/">Run a board and read the results</a><a href="../../guide/board-vias/">Vias, plane gaps and Solve in 3D</a><a href="../../guide/board-to-whatif/">Copy a board signal to SI Lab</a></nav>
 <article class="guide"><a class="back" href="../../guide/">← User guide</a>
 <div class="eyebrow">Board mode</div><h1>Open and prepare a board</h1><p class="summary">Open a routed design, clear the Checklist and tag the signals to analyse.</p><div class="lesson"><a class="worked" href="../../tutorials/routed-signal/"><span>Tutorial</span> Simulate a routed signal</a><a class="download" href="../../../../assets/docs/fysa/examples/Demo_Board.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
 <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download Demo board <small>ZIP</small></a></div>
-<details class="mobile-toc"><summary>On this page</summary><a href="#compare-board-mode-with-what-if-mode">Compare Board mode with What-if mode</a><a href="#open-the-design">Open the design</a><a href="#clear-the-checklist">Clear the Checklist</a><a href="#tag-the-signals">Tag the signals</a></details>
-<div class="prose"><p><strong>Board mode</strong> analyses the copper of a finished or part-routed design. FYSA reads the traces, vias and stackup, so you do not draw the line. To test a link before there is a board, use <a href="../set-up-a-link/">What-if mode</a>.</p>
-<h2 id="compare-board-mode-with-what-if-mode">Compare Board mode with What-if mode</h2>
+<details class="mobile-toc"><summary>On this page</summary><a href="#compare-board-mode-with-si-lab">Compare Board mode with SI Lab</a><a href="#open-the-design">Open the design</a><a href="#clear-the-checklist">Clear the Checklist</a><a href="#tag-the-signals">Tag the signals</a></details>
+<div class="prose"><p><strong>Board mode</strong> analyses the copper of a finished or part-routed design. FYSA reads the traces, vias and stackup, so you do not draw the line. To test a link before there is a board, use <a href="../set-up-a-link/">SI Lab</a>.</p>
+<h2 id="compare-board-mode-with-si-lab">Compare Board mode with SI Lab</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Task</th>
 <th>Board mode</th>
-<th>What-if mode</th>
+<th>SI Lab</th>
 </tr>
 </thead>
 <tbody>
@@ -101,17 +101,17 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </tr>
 <tr>
 <td>IBIS model</td>
-<td>Linear version of the buffer, or full tables with <strong>Run Accurate</strong> on <strong>SI</strong></td>
+<td>Linear version of the buffer, or full tables with <strong>Run Accurate</strong> on <strong>Signal Integrity</strong></td>
 <td>Linear (<strong>Live</strong>) or full tables (<strong>Accurate</strong>)</td>
 </tr>
 <tr>
 <td>Pattern</td>
-<td>A clock or random data for each driver, else PRBS7 at the clock rate on <strong>SI</strong>. PRBS7 to 15 on <strong>Channels</strong></td>
+<td>A clock or random data for each driver, else PRBS7 at the clock rate on <strong>Signal Integrity</strong>. PRBS7 to 15 on <strong>Channels</strong></td>
 <td>Step, clock, PRBS or your own bits</td>
 </tr>
 <tr>
 <td>Corners and value sweeps</td>
-<td>One IBIS corner at a time with <strong>Run Accurate</strong>. Use a What-if copy for sweeps</td>
+<td>One IBIS corner at a time with <strong>Run Accurate</strong>. Use a copy in SI Lab for sweeps</td>
 <td>In the toolbar</td>
 </tr>
 <tr>
@@ -169,7 +169,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <figure><a class="zoom" href="../../../../assets/docs/fysa/board-checklist.png" aria-label="Enlarge image. The tiles show which analyses are ready. Each row names the missing value and the tab where you set it."><img loading="lazy" src="../../../../assets/docs/fysa/board-checklist.png" alt="The tiles show which analyses are ready. Each row names the missing value and the tab where you set it."><i style="left:0.4%;top:13.8%;width:41.0%;height:7.0%"></i><i style="left:0.4%;top:24.2%;width:98.8%;height:6.6%"></i></a><figcaption>The tiles show which analyses are ready. Each row names the missing value and the tab where you set it.</figcaption></figure>
 <p>Work through the <strong>high</strong> and <strong>medium</strong> items first. Click <strong>Open</strong> on a row to go to the right tab. <strong>Dismiss</strong> an item when you accept its default.</p>
 <h2 id="tag-the-signals">Tag the signals</h2>
-<p>A fast signal that can disturb others is an <strong>aggressor</strong>. A sensitive signal is a <strong>victim</strong>. The <strong>SI</strong> tab checks the aggressors, so tag every fast single-ended signal that you want to check.</p>
+<p>A fast signal that can disturb others is an <strong>aggressor</strong>. A sensitive signal is a <strong>victim</strong>. The <strong>Signal Integrity</strong> tab checks the aggressors, so tag every fast single-ended signal that you want to check.</p>
 <ol>
 <li>On <strong>Board</strong>, click a trace. Hold <strong>Ctrl</strong> to select several.</li>
 <li>Press <strong>A</strong> for an aggressor or <strong>V</strong> for a victim. The buttons under <strong>Selection</strong> do the same.</li>
@@ -179,10 +179,10 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <p>Next, <a href="../board-signals/">set the drivers and receivers</a>.</p>
 </div>
 <a class="next" href="../../guide/dk-and-df/">Dk, Df and frequency <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#compare-board-mode-with-what-if-mode">Compare Board mode with What-if mode</a><a href="#open-the-design">Open the design</a><a href="#clear-the-checklist">Clear the Checklist</a><a href="#tag-the-signals">Tag the signals</a></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#compare-board-mode-with-si-lab">Compare Board mode with SI Lab</a><a href="#open-the-design">Open the design</a><a href="#clear-the-checklist">Clear the Checklist</a><a href="#tag-the-signals">Tag the signals</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
-<span>FYSA · Board and What-if modes</span>
+<span>FYSA · Board mode and SI Lab</span>
 <a href="https://github.com/anarthrous-eda/FYSA/releases/latest">Download for Windows ↗</a></footer>
 <dialog aria-label="Search documentation">
 <div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>

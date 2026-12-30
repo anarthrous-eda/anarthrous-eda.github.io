@@ -250,10 +250,11 @@ effective capacitance, 28 mΩ ESR and the package ESL with and without L1.
 ### FYSA examples
 
 The board readings and their captures use FYSA v1.0.0 (3701c91) with the dark
-theme. The What-if captures use 0e5a385, and their readings were rerun on v1.0.0
-with no change. Rebuild the five ZIPs from a FYSA checkout with
+theme. The SI Lab plots and dialogs use 0e5a385, and their readings were rerun on
+v1.0.0 with no change. The captures of its whole window were retaken when What-if
+was renamed to SI Lab, after v1.4.0, with the same readings. Rebuild the five ZIPs from a FYSA checkout with
 `python _build/make_fysa_examples.py ../FYSA`. It takes the Demo Board, LICENSE
-and NOTICE from that checkout's HEAD and writes the What-if links itself. The
+and NOTICE from that checkout's HEAD and writes the SI Lab links itself. The
 buffers in `Example_Buffers.ibs` are made up for the tutorial.
 
 The first link uses a 3.3 V, 15 Ω, 500 ps driver, 150 mm of 50 Ω line at an
@@ -263,9 +264,9 @@ supplied template, with loss of 0.008 dB/mm at 1 GHz. Its bit rate, termination
 and length trials start from 3.2 Gb/s, 100 Ω and 150 mm. The IBIS readings are
 the maximum at `U2.die` for a step. State the engine with each one.
 
-The routed readings send SPI_MOSI to What-if without its aggressors. SI limits
-overshoot with its receiver clamp estimate, so 21.2% there and 1119.4 mV in
-What-if describe the same net.
+The routed readings send SPI_MOSI to SI Lab without its aggressors. The Signal
+Integrity tab limits overshoot with its receiver clamp estimate, so 21.2% there and 1119.4 mV in
+SI Lab describe the same net.
 
 The field plot and impedance tutorials use FYSA 3701c91. The field is a 0.127 mm
 pair with a 0.253 mm gap on F.Cu of the Demo Board. The path readings use the

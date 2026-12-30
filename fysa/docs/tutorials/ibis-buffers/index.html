@@ -70,18 +70,18 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <main id="main" class="wrap"><div class="reader">
 <nav class="side" aria-label="Tutorials"><a class="category" href="../../tutorials/">Tutorials</a><span class="level beginner">Beginner</span><a href="../../tutorials/first-simulation/">Your first signal simulation</a><a href="../../tutorials/differential-eye/">Read a differential eye</a><span class="level intermediate">Intermediate</span><a aria-current="page" href="../../tutorials/ibis-buffers/">Use IBIS models</a><a href="../../tutorials/field-plot/">Plot the field around a trace pair</a><a href="../../tutorials/impedance-along-route/">Plot impedance along a route</a><a href="../../tutorials/i2c-bus/">Test an I2C bus</a><span class="level advanced">Advanced</span><a href="../../tutorials/routed-signal/">Simulate a routed signal</a></nav>
 <article class="tutorials"><a class="back" href="../../tutorials/">← Tutorials</a>
-<h1>Use IBIS models</h1><p class="summary">Replace the ideal driver and receiver with IBIS buffers. Run three corners and compare the Live and Accurate engines.</p><div class="lesson"><span class="meta"><span class="level intermediate">Intermediate</span><span>What-if mode</span><span>~15 min</span></span><a class="download" href="../../../../assets/docs/fysa/examples/IBIS_Link.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<h1>Use IBIS models</h1><p class="summary">Replace the ideal driver and receiver with IBIS buffers. Run three corners and compare the Live and Accurate engines.</p><div class="lesson"><span class="meta"><span class="level intermediate">Intermediate</span><span>SI Lab</span><span>~15 min</span></span><a class="download" href="../../../../assets/docs/fysa/examples/IBIS_Link.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
 <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download IBIS link <small>ZIP</small></a></div><figure class="result">
 <a href="../../../../assets/docs/fysa/plot-ibis.png" class="zoom">
 <img src="../../../../assets/docs/fysa/plot-ibis.png" alt="Voltage at the receiver die against time for the typical, slow-weak and fast-strong corners. The fast-strong corner peaks highest, at about 2.5 V."></a>
 <figcaption><b>IBIS link · Three corners</b>Each trace uses one corner of the same IBIS file. The fast-strong buffer switches soonest and overshoots furthest.</figcaption></figure>
 <details class="mobile-toc"><summary>On this page</summary><a href="#set-up-the-line">Set up the line</a><a href="#choose-the-driver-model">Choose the driver model</a><a href="#choose-the-receiver-model">Choose the receiver model</a><a href="#run-three-corners">Run three corners</a><a href="#compare-live-with-accurate">Compare Live with Accurate</a><a href="#try-a-matched-driver">Try a matched driver</a><a href="#check-your-results">Check your results</a></details>
-<div class="prose"><p>This tutorial uses <strong>What-if mode</strong>. An IBIS file describes the pins of a real part as tables of voltage, current and time. FYSA can use one for the driver, the receiver or both.</p>
+<div class="prose"><p>This tutorial uses <strong>SI Lab</strong>. An IBIS file describes the pins of a real part as tables of voltage, current and time. FYSA can use one for the driver, the receiver or both.</p>
 <p>The supplied <strong>Example_Buffers.ibs</strong> contains made-up 1.8 V CMOS and LVDS buffers for practice. Use your part manufacturer’s file for a real design.</p>
 <h2 id="set-up-the-line">Set up the line</h2>
 <ol>
 <li>Extract the ZIP. Keep <strong>Example_Buffers.ibs</strong> and <strong>IBIS_Link.whatif</strong> in the same folder.</li>
-<li>On the FYSA start page, find <strong>What-if</strong> and choose <strong>New… &gt; Blank</strong>. Place and connect a driver, a transmission line and a receiver as in <a href="../first-simulation/">the first tutorial</a>. You can also open <strong>IBIS_Link.whatif</strong>, which is the finished circuit.</li>
+<li>On the FYSA start page, find <strong>SI Lab</strong> and choose <strong>New… &gt; Blank</strong>. Place and connect a driver, a transmission line and a receiver as in <a href="../first-simulation/">the first tutorial</a>. You can also open <strong>IBIS_Link.whatif</strong>, which is the finished circuit.</li>
 <li>Set T1 to <strong>50 Ω</strong> and <strong>150 mm</strong>. Set the stimulus to <strong>step</strong>.</li>
 </ol>
 <h2 id="choose-the-driver-model">Choose the driver model</h2>
@@ -157,7 +157,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#set-up-the-line">Set up the line</a><a href="#choose-the-driver-model">Choose the driver model</a><a href="#choose-the-receiver-model">Choose the receiver model</a><a href="#run-three-corners">Run three corners</a><a href="#compare-live-with-accurate">Compare Live with Accurate</a><a href="#try-a-matched-driver">Try a matched driver</a><a href="#check-your-results">Check your results</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
-<span>FYSA · Board and What-if modes</span>
+<span>FYSA · Board mode and SI Lab</span>
 <a href="https://github.com/anarthrous-eda/FYSA/releases/latest">Download for Windows ↗</a></footer>
 <dialog aria-label="Search documentation">
 <div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
