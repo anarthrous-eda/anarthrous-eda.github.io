@@ -89,7 +89,7 @@ A pair that another page checks, such as a PCIe lane, shows the verdict of that 
 
 A pair without a profile uses **Data rate** and **PRBS order** from **Simulation > Settings**, under **Channel**. The choices are PRBS7, 9, 11 and 15. The same group sets the transmitter swing, impedance and edge. The pair fails only if the eye is closed.
 
-A pair with a [**Driver setup**](../board-signals/index.html#set-up-an-ideal-driver) uses the swing, resistance and edges that you entered there. If its **Pattern** is **Random data**, the pair also runs at the data rate of the driver. This replaces the rate of the settings and of a profile. A pair whose driver is set to **Clock** still runs here with a PRBS. Read that clock on **Signal Integrity**.
+A pair whose driver is set to [**My own values**](../board-signals/index.html#set-up-an-ideal-driver) uses the swing, resistance and edges that you entered there. If its **Pattern** is **Random data**, the pair also runs at the data rate of the driver. This replaces the rate of the settings and of a profile. A pair whose driver is set to **Clock** still runs here with a PRBS. Read that clock on **Signal Integrity**.
 
 To see a PRBS eye for a single net, type its name in **Also single-ended** and click **Simulate channels**.
 

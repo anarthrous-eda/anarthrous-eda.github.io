@@ -9,7 +9,7 @@ Select **Jump to 310 ps** to pause at the nearest saved frame. In A, current spr
 3. Choose **Simulate > Transient Simulator…** or press **Ctrl+Shift+T**. Check that **Circuit** shows **Selection • VIA_TEST** and that the selected via is **VIA**.
 4. On **Via**, check that both references are **GND** and **Stitching** is **As drawn**. The two planes have the same net name but no copper connection between them. Continue to [Set the pulse](#set-the-pulse).
 
-![The Board window with VIA_TEST selected and the Transient Simulator command on the Simulate menu.](transient-board.png "0.6 69.8 18.1 2.9,13.4 3.2 16.1 3.2")
+![The Board window with VIA_TEST selected and the Transient Simulator command on the Simulate menu.](transient-board.png "0.6 64.4 18.1 2.9,13.4 3.2 16.1 3.2")
 
 If using the ZIP, extract it first. Choose **Open Design…** and open `ExampleDesigns/Via_Transition/Via_Transition.kicad_pcb`. Keep `Via_Transition.example.fysa` beside it so FYSA can read the driver and receiver settings.
 

@@ -312,21 +312,24 @@ default 35 ps TDR edge and the Demo Board's own setup, read at the distances in
 the tutorial's table.
 
 The Board check guide uses FYSA 25a853f, the first with that tab, and the Demo Board
-with its own setup. `board-check-limits.png` has the X2 spacing set to 2. The other
-`board-*.png` pictures, except `board-models.png` and `board-pin-override.png`, were
-taken before the tab was added.
+with its own setup. `board-check-limits.png` has the X2 spacing set to 2. `board-si.png`,
+`board-accurate.png`, `board-channels.png`, `board-stackup.png`, `route-pair.png` and
+`route-steps.png` were taken before the tab was added.
 
-`board-models.png`, `board-pin-override.png`, `routed-wave.png` and `routed-33r.png`
-use FYSA 6b6f568, the first with the **Resistance** column in **Pin overrides**, on the
-branch `fix/pin-resistance-label`. From the website worktree, using FYSA's Python
-environment, retake them with
+`board-pin.png`, `board-driver*.png`, `board-drivers.png`, `board-parts.png`,
+`board-checklist.png`, `board-check-place.png`, `route-board.png` and
+`transient-board.png` use FYSA 2e56cd8, the first where drivers are set up only on
+**Simulation > Drivers and receivers**. `routed-wave.png` and `routed-33r.png` use
+FYSA 6b6f568. From the website worktree, using FYSA's Python environment, retake them with
 
+    python _build/capture_fysa_board.py ../../FYSA
     python _build/capture_fysa_routed.py ../../FYSA
 
-The script prints the highlight rectangles for the two **Models** pictures and stops
-if the overshoot differs from the tutorial. Both slider pictures show `U1_2.out` in
-blue and `U2_4.in` in orange on the same axes. Clear the selection in SI Lab when
-taking them by hand, because a selected block shows only its own probes.
+The first script prints the highlight rectangles and takes the names of single steps
+after the checkout. The second stops if the overshoot differs from the tutorial. Both
+slider pictures show `U1_2.out` in blue and `U2_4.in` in orange on the same axes. Clear
+the selection in SI Lab when taking them by hand, because a selected block shows only
+its own probes.
 
 The I2C tutorial uses FYSA d7acea4, before a release with the **Interfaces** tab. The pictures of that
 tab, `i2c-*.png`, `interfaces-spi.png` and `board-channels.png`, use FYSA's

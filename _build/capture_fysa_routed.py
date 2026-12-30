@@ -1,4 +1,4 @@
-"""Capture the pictures of the routed signal tutorial from FYSA and its Demo Board.
+"""Capture the slider pictures of the routed signal tutorial from FYSA and its Demo Board.
 
 Run with FYSA's Python environment and pass the FYSA checkout as the argument.
 Settings and the copy of the board go in a temporary folder. Nothing is shown
@@ -48,33 +48,6 @@ def save(widget, name, rect=None, marks=()):
         100 * (m.x() - rect.x()) / rect.width(), 100 * (m.y() - rect.y()) / rect.height(),
         100 * m.width() / rect.width(), 100 * m.height() / rect.height())) for m in marks]
     print(name, f"{shot.width()} x {shot.height()}", ",".join(boxes), flush=True)
-
-
-def models_page(win):
-    page = win.sim_setup
-    win.tabs.setCurrentIndex(win._tab_simsetup)
-    names = [page.pages.tabText(i) for i in range(page.pages.count())]
-    page.pages.setCurrentIndex(names.index("Models"))
-    pump(300)
-    for w in win.findChildren(QWidget):
-        if "toast" in type(w).__name__.lower():
-            w.hide()
-    pins = page.pins
-    row = next(r for r in range(pins.rowCount()) if pins.item(r, 0).text() == "U1.2")
-    if pins.item(row, 1).text() != "18" or pins.cellWidget(row, 3).currentText() != "driver":
-        raise ValueError("Expected U1.2 to be an 18 ohm driver")
-    bar = page.pages.tabBar()
-    tab = bar.tabRect(names.index("Models"))
-    models = QRect(bar.mapTo(win, tab.topLeft()), tab.size())
-    save(win, "board-models", None,
-         [models, area(win, page.parts, 1), area(win, pins, 1)])
-    group = pins.parentWidget()
-    cells = pins.viewport()
-    box = pins.visualItemRect(pins.item(row, 1))
-    mark = QRect(cells.mapTo(win, box.topLeft()), box.size())
-    g = area(win, group)
-    right = pins.mapTo(win, QPoint(pins.horizontalHeader().length(), 0)).x() + 24
-    save(win, "board-pin-override", QRect(g.x(), g.y(), right - g.x(), g.height()), [mark])
 
 
 def slider(win):
@@ -143,7 +116,8 @@ def plot_picture(lab, name, limits):
     return xlim, ylim
 
 
-def main(repo):
+def main(repo, capture=slider, scheme="original"):
+    """Open the Demo Board of *repo* in a hidden window and run *capture* on it."""
     sys.path.insert(0, str(repo))
     with TemporaryDirectory(ignore_cleanup_errors=True) as folder:
         os.environ["LOCALAPPDATA"] = folder
@@ -162,22 +136,25 @@ def main(repo):
         from fysa.viewer.window import FysaWindow
 
         save_theme_mode("dark")
-        switch_theme("dark")
-        board = Path(folder) / "Demo_Board"
-        shutil.copytree(repo / "ExampleDesigns/Demo_Board", board)
+        switch_theme("dark", scheme)
+        for name in ("Demo_Board", "Via_Transition"):
+            shutil.copytree(repo / "ExampleDesigns" / name, Path(folder) / name)
         win = FysaWindow()
         win.resize(1440, 860)
         win.show()
-        win.open_design(board / "Demo_Board.kicad_pcb")
-        if not win.wait_loaded(60000):
-            raise RuntimeError("The Demo Board did not load")
-        pump(500)
-        models_page(win)
-        slider(win)
+        open_board(win, Path(folder) / "Demo_Board/Demo_Board.kicad_pcb")
+        capture(win)
         app.processEvents()
         sys.stdout.flush()
         shutil.rmtree(folder, ignore_errors=True)
         os._exit(0)      # skip the prompts for unsaved copies
+
+
+def open_board(win, path):
+    win.open_design(path)
+    if not win.wait_loaded(60000):
+        raise RuntimeError(f"{path.name} did not load")
+    pump(500)
 
 
 if __name__ == "__main__":

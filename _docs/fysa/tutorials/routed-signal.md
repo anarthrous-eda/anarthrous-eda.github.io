@@ -9,28 +9,29 @@ This tutorial starts in **Board mode**. On a routed design, FYSA takes the line 
 
 Look at **Selection** in the side panel. It shows the net, then the selected pin. U1.2 should read **driver**. Purple triangles mark drivers on the board and yellow triangles mark receivers.
 
-![SPI_MOSI is selected. The buttons under the pin set it as a driver or a receiver.](board-pin.png "0.4 66.2 18.6 13.9")
+![SPI_MOSI is selected. The buttons under the pin set it as a driver or a receiver.](board-pin.png "0.4 62.9 18.6 17.3")
 
-On your own design, select a pin and click **Driver** or **Receiver** to change it. **Driver setup**, lower in the panel, can describe that driver’s frequency, levels and edges. Leave it unchanged here.
+On your own design, select a pin and click **Driver** or **Receiver** to mark it.
 
 ## Check the driver strength
 
-Open **Simulation > Models**. The two values for this driver are saved with the demo board, so they are already filled in.
+With U1.2 selected, click **Driver**. FYSA opens **Simulation > Drivers and receivers** at this pin. The values for this driver are saved with the demo board, so they are already filled in.
 
-- **Parts** gives U1 an edge of **0.4 ns**.
-- **Pin overrides** has **18** in the **Resistance** column of the **U1.2** row. This is the output resistance of the driver, in series with its output.
+- **Driver model** is **Default, with own R or C**.
+- **Resistance** is **18**. This is the output resistance of the driver in ohms, in series with its output.
+- **Edge** shows **0.4 (from U1)**. This edge is set for the whole part, on the **Parts and power** page.
 
-![Parts sets the model or edge time of a whole part. Pin overrides changes a single pin.](board-models.png "1.9 19.3 96.1 30.1,1.9 57.7 96.1 11.3")
+![Drivers and receivers opens at the selected pin. The driver is above and its receiver is below.](board-driver-page.png "5.1 11.6 9.3 3.4,54.9 19.7 43.1 34.8,54.9 54.9 43.1 39.3")
 
-![The 18 Ω output resistance of U1.2 is in the Resistance column of Pin overrides.](board-pin-override.png "21.1 50.6 18.5 17.9")
+![The 18 Ω output resistance of U1.2 is in Resistance, below Driver model.](board-driver-model.png "22.2 48.9 75.6 9.8,22.2 59.3 75.6 9.2")
 
-On your own design, enter the driver as follows:
+On your own design, choose the **Driver model** that matches your data:
 
-1. Type the pin, such as `U1.2`, in the box under **Pin overrides** and click **Add pin**.
-2. Enter the output resistance in **Resistance**.
-3. Set **Role** to **driver**.
+- With an IBIS file from the manufacturer, choose **IBIS file**.
+- With levels, resistance and edges from a data sheet, choose **My own values**.
+- With only the output resistance, leave **Default** and type it in **Resistance**.
 
-You can assign an IBIS file to a part under **Parts** instead.
+See [Set board drivers and receivers](../../guide/board-signals/) for each choice. Leave the values unchanged here.
 
 ## Check the SPI signals
 
@@ -38,7 +39,7 @@ Open **Signal Integrity** and click **Check signal integrity**. Select **SPI_MOS
 
 ![The rising edge is on the left and the eye at the clock rate is on the right. The dashed trace includes the suggested resistor.](board-si.png "0.4 11.2 9.4 3.7")
 
-This eye uses a PRBS7 pattern at the clock rate set for the board. To choose another frequency or pattern for this net alone, set it under [**Driver setup**](../../guide/board-signals/index.html#set-the-frequency-and-pattern) or use an SI Lab copy as below.
+This eye uses a PRBS7 pattern at the clock rate set for the board. To choose another frequency or pattern for this net alone, set its [**Pattern** and frequency](../../guide/board-signals/index.html#set-the-frequency-and-pattern) on **Drivers and receivers** or use an SI Lab copy as below.
 
 ## Copy the signal to SI Lab
 

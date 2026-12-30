@@ -4,7 +4,7 @@ Use it when you need a choice of pattern, all the model corners together or a sw
 
 ## Choose what to copy
 
-1. Set the [driver, receiver and models](../board-signals/) first, because they are copied too.
+1. Set the [drivers and receivers](../board-signals/) first, because their models and values are copied too.
 2. Select the net on **Board** or in **Signals**.
 3. Choose **Signals > Open in SI Lab…** (**Ctrl+Shift+W**). The same command is on the right-click menu of the board.
 4. Check **Main signal**, then set **Include**.
@@ -43,7 +43,7 @@ Click **Review circuit**. Check that the drivers and receivers are the ones you 
 | Traces | Lines, with values from the field solver |
 | Vias and their stubs | **Via** blocks |
 | Series and shunt parts | Resistors, capacitors and inductors |
-| IBIS model or **Driver setup** | The same values on the driver or receiver |
+| IBIS model or your own values | The same values on the driver or receiver |
 | Frequency and pattern set on the driver | The stimulus of the schematic |
 | Neighbouring aggressors, if you include them | Coupled lines, each with its own pattern |
 

@@ -47,7 +47,7 @@ Both trace layers are at **50.1 Ω**. The TDR peaks at **59.5 Ω** just after Vi
 2. Click at the TDR peak after Via 1. The cursor stays there and the button at the lower right reads **Pinned**.
 3. Open **Board**. A yellow ring marks the same position on the copper.
 
-![The ring marks the position of the pinned cursor on SPI_CS.](route-board.png "58.6 54.0 3.2 5.0")
+![The ring marks the position of the pinned cursor on SPI_CS.](route-board.png "58.6 54.1 3.2 5.0")
 
 ## Check the changes of width
 

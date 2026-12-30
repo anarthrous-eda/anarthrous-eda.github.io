@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | Source of the line | Routing and stackup of your design | Values or a cross-section that you enter |
 | Signals in one run | Every tagged signal and pair | One link |
-| Ideal driver | Levels or swing, common mode, resistance, rise and fall in **Driver setup** or on **Drivers and receivers** | The same values on the driver block |
+| Ideal driver | Levels or swing, common mode, resistance, rise and fall on **Simulation > Drivers and receivers** | The same values on the driver block |
 | IBIS model | Linear version of the buffer, or full tables with **Run Accurate** on **Signal Integrity** | Linear (**Live**) or full tables (**Accurate**) |
 | Pattern | A clock or random data for each driver, else PRBS7 at the clock rate on **Signal Integrity**. PRBS7 to 15 on **All pairs** | Step, clock, PRBS or your own bits |
 | Corners and value sweeps | One IBIS corner at a time with **Run Accurate**. Use a copy in SI Lab for sweeps | In the toolbar |

@@ -72,21 +72,20 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <article class="guide"><a class="back" href="../../guide/">← User guide</a>
 <div class="eyebrow">Board mode</div><h1>Set board drivers and receivers</h1><p class="summary">Set the driver and receivers of each signal, with an IBIS model or typed levels and edges, and its own frequency and pattern.</p><div class="lesson"><a class="worked" href="../../tutorials/routed-signal/"><span>Tutorial</span> Simulate a routed signal</a><a class="download" href="../../../../assets/docs/fysa/examples/Demo_Board.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
 <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download Demo board <small>ZIP</small></a></div>
-<details class="mobile-toc"><summary>On this page</summary><a href="#set-up-drivers-and-receivers-in-one-place">Set up drivers and receivers in one place</a><a href="#set-the-frequency-and-pattern">Set the frequency and pattern</a><a href="#set-pin-roles">Set pin roles</a><a href="#choose-how-to-describe-a-driver">Choose how to describe a driver</a><a href="#set-up-an-ideal-driver">Set up an ideal driver</a><a href="#open-the-models-page">Open the Models page</a><a href="#use-an-ibis-model">Use an IBIS model</a><a href="#set-a-resistance-or-edge-on-the-models-page">Set a resistance or edge on the Models page</a></details>
-<div class="prose"><p>In <strong>Board mode</strong>, a driver or receiver is a pin of a part on your design. You set the role of the pin and the electrical data of the part. To add a driver to a drawn link, see <a href="../drivers/">Drivers</a> in SI Lab.</p>
+<details class="mobile-toc"><summary>On this page</summary><a href="#set-up-drivers-and-receivers-in-one-place">Set up drivers and receivers in one place</a><a href="#set-the-frequency-and-pattern">Set the frequency and pattern</a><a href="#set-pin-roles">Set pin roles</a><a href="#choose-how-to-describe-a-driver">Choose how to describe a driver</a><a href="#set-up-an-ideal-driver">Set up an ideal driver</a><a href="#use-an-ibis-model">Use an IBIS model</a><a href="#set-a-resistance-capacitance-or-edge">Set a resistance, capacitance or edge</a><a href="#set-values-for-a-whole-part">Set values for a whole part</a><a href="#order-of-the-values">Order of the values</a></details>
+<div class="prose"><p>In <strong>Board mode</strong>, a driver or receiver is a pin of a part on your design. You mark the pin on <strong>Board</strong> or choose it from a list, and set its values on <strong>Simulation &gt; Drivers and receivers</strong>. To add a driver to a drawn link, see <a href="../drivers/">Drivers</a> in SI Lab.</p>
 <h2 id="set-up-drivers-and-receivers-in-one-place">Set up drivers and receivers in one place</h2>
-<p><strong>Simulation &gt; Drivers and receivers</strong> lists every signal with its driver, its receivers and the values that FYSA uses. You can set up each signal here without the <strong>Board</strong> tab.</p>
+<p><strong>Simulation &gt; Drivers and receivers</strong> lists every signal with its driver, its receivers and the values that FYSA uses.</p>
 <ol>
 <li>Click the <strong>Simulation</strong> tab at the top of the window, then the <strong>Drivers and receivers</strong> page.</li>
 <li>Select a signal. To shorten the list, type in the filter or tick <strong>Set up only</strong>.</li>
 <li>Under <strong>Driver</strong>, check <strong>Driving pin</strong>. The list shows <strong>(assumed)</strong> where FYSA chose the pin itself.</li>
-<li>For an IBIS buffer, click <strong>IBIS file…</strong>. If the file offers several models for the pin, choose one in <strong>IBIS model</strong>. Without an IBIS file, tick <strong>Set up this driver</strong> and enter the levels, resistance and edges from the data sheet.</li>
 <li>Set the <a href="#set-the-frequency-and-pattern">pattern and frequency</a> if this driver differs from the rest of the board.</li>
+<li>Choose the <a href="#choose-how-to-describe-a-driver"><strong>Driver model</strong></a>. The page shows only the fields that apply to it.</li>
 <li>Under <strong>Receivers</strong>, give each receiver an IBIS file, or type its resistance and capacitance to ground. <strong>Simulated as</strong> shows the load that FYSA uses.</li>
 </ol>
-<figure><a class="zoom" href="../../../../assets/docs/fysa/board-drivers.png" aria-label="Enlarge image. SPI_SCK is set up as a 25 MHz clock with typed levels and edges. The other signals run at the clock frequency of the board settings."><img loading="lazy" src="../../../../assets/docs/fysa/board-drivers.png" alt="SPI_SCK is set up as a 25 MHz clock with typed levels and edges. The other signals run at the clock frequency of the board settings."><i style="left:5.1%;top:11.4%;width:9.4%;height:3.8%"></i><i style="left:1.4%;top:46.3%;width:40.8%;height:3.9%"></i><i style="left:54.7%;top:19.7%;width:42.6%;height:45.4%"></i></a><figcaption>SPI_SCK is set up as a 25 MHz clock with typed levels and edges. The other signals run at the clock frequency of the board settings.</figcaption></figure>
-<p>An IBIS file belongs to its part, so FYSA also uses it for the other pins of that part.</p>
-<p>The sections below give the same values from the <strong>Board</strong> tab, where you click the pad, and from the <strong>Models</strong> page, where you type the pin.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/board-drivers.png" aria-label="Enlarge image. SPI_SCK is set up as a 25 MHz clock with typed levels and edges. The other signals run at the clock frequency of the board settings."><img loading="lazy" src="../../../../assets/docs/fysa/board-drivers.png" alt="SPI_SCK is set up as a 25 MHz clock with typed levels and edges. The other signals run at the clock frequency of the board settings."><i style="left:5.1%;top:11.6%;width:9.3%;height:3.4%"></i><i style="left:1.5%;top:46.5%;width:40.6%;height:3.4%"></i><i style="left:54.9%;top:19.7%;width:42.3%;height:45.8%"></i></a><figcaption>SPI_SCK is set up as a 25 MHz clock with typed levels and edges. The other signals run at the clock frequency of the board settings.</figcaption></figure>
+<p>Click <strong>Show on board</strong> beside <strong>Driving pin</strong>, or below the receivers, to see that pin on <strong>Board</strong>.</p>
 <h2 id="set-the-frequency-and-pattern">Set the frequency and pattern</h2>
 <p>By default every driver uses <strong>Clock frequency</strong> and <strong>Activity</strong> from <strong>Simulation &gt; Settings</strong>. To run signals at different speeds together, set <strong>Pattern</strong> and the frequency for each driver. They work with an IBIS model and with an ideal driver.</p>
 <div class="table-scroll"><table>
@@ -124,116 +123,99 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <h2 id="set-pin-roles">Set pin roles</h2>
 <ol>
 <li>On <strong>Board</strong>, click a pad. <strong>Selection</strong> shows the net and the pin.</li>
-<li>Click <strong>Driver</strong> or <strong>Receiver</strong> under the pin. Use <strong>Clear</strong> beside them to remove your choice.</li>
-<li>Check the markers. Drivers are purple and receivers are yellow.</li>
+<li>Click <strong>Driver</strong> or <strong>Receiver</strong> under the pin. FYSA marks the pin and opens <strong>Drivers and receivers</strong> at its signal.</li>
+<li>Click <strong>Show on board</strong> to return, and check the markers. Drivers are purple and receivers are yellow.</li>
 </ol>
-<figure><a class="zoom" href="../../../../assets/docs/fysa/board-pin.png" aria-label="Enlarge image. Selection shows the net, its routed length and the role of the selected pin."><img loading="lazy" src="../../../../assets/docs/fysa/board-pin.png" alt="Selection shows the net, its routed length and the role of the selected pin."><i style="left:0.4%;top:66.2%;width:18.6%;height:13.9%"></i></a><figcaption>Selection shows the net, its routed length and the role of the selected pin.</figcaption></figure>
-<p>Each net needs one driver and at least one receiver. For a bus that works in both directions, run it once with each end as the driver.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/board-pin.png" aria-label="Enlarge image. Selection shows the net, its routed length and the role of the selected pin."><img loading="lazy" src="../../../../assets/docs/fysa/board-pin.png" alt="Selection shows the net, its routed length and the role of the selected pin."><i style="left:0.4%;top:62.9%;width:18.6%;height:17.3%"></i></a><figcaption>Selection shows the net, its routed length and the role of the selected pin.</figcaption></figure>
+<p>To remove a role, select the pin on <strong>Board</strong> and click <strong>Clear</strong> beside <strong>Receiver</strong>.</p>
+<p>Each net needs one driver and at least one receiver. If you mark a second pin as the driver, FYSA removes the mark from the first. For a bus that works in both directions, run it once with each end as the driver.</p>
 <h2 id="choose-how-to-describe-a-driver">Choose how to describe a driver</h2>
+<p>Set <strong>Driver model</strong> on <strong>Drivers and receivers</strong> to match the data you have.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
 <th>You have</th>
-<th>Use</th>
+<th><strong>Driver model</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>Nothing yet</td>
+<td><strong>Default</strong>, which uses the values for the whole board</td>
+</tr>
+<tr>
+<td>Only the output resistance, capacitance or edge time</td>
+<td><strong>Default</strong>, then <a href="#set-a-resistance-capacitance-or-edge">type the values that you know</a></td>
+</tr>
+<tr>
 <td>A manufacturer’s IBIS file</td>
-<td><a href="#use-an-ibis-model">An IBIS model</a> on <strong>Drivers and receivers</strong> or <strong>Models</strong></td>
+<td><a href="#use-an-ibis-model"><strong>IBIS file</strong></a></td>
 </tr>
 <tr>
 <td>Levels, resistance and edge times from a data sheet</td>
-<td><a href="#set-up-an-ideal-driver"><strong>Driver setup</strong></a> on <strong>Board</strong> or <strong>Drivers and receivers</strong></td>
-</tr>
-<tr>
-<td>One edge time for a whole part</td>
-<td><strong>Parts</strong> on the <strong>Models</strong> page</td>
-</tr>
-<tr>
-<td>Nothing yet</td>
-<td>The defaults for the whole board</td>
+<td><a href="#set-up-an-ideal-driver"><strong>My own values</strong></a></td>
 </tr>
 </tbody>
 </table></div>
+<p>When you choose another model, FYSA keeps the values of the last one. They return if you choose it again.</p>
 <h2 id="set-up-an-ideal-driver">Set up an ideal driver</h2>
-<p><strong>Driver setup</strong> describes one driver, or both legs of a pair, with the same values as an ideal driver in SI Lab.</p>
+<p><strong>My own values</strong> describes one driver, or both legs of a pair, with the same values as an ideal driver in SI Lab.</p>
 <ol>
-<li>On <strong>Board</strong>, click the driver’s pad. You can also select a signal that already has a driver.</li>
-<li>In the side panel, open <strong>Driver setup</strong> and tick <strong>Set up this driver</strong>. The fields start with the values that FYSA was already using.</li>
+<li>On <strong>Drivers and receivers</strong>, select the signal and check <strong>Driving pin</strong>.</li>
+<li>Set <strong>Driver model</strong> to <strong>My own values</strong>. The fields start with the values that FYSA was already using.</li>
 <li>Enter the <strong>Low level</strong>, <strong>High level</strong>, <strong>Resistance</strong>, <strong>Rise time</strong> and <strong>Fall time</strong>.</li>
 </ol>
-<figure><a class="zoom" href="../../../../assets/docs/fysa/board-driver.png" aria-label="Enlarge image. Driver setup is below Selection. It applies to the pin named at the top, here U1.2."><img loading="lazy" src="../../../../assets/docs/fysa/board-driver.png" alt="Driver setup is below Selection. It applies to the pin named at the top, here U1.2."><i style="left:0.4%;top:57.2%;width:18.6%;height:37.0%"></i></a><figcaption>Driver setup is below Selection. It applies to the pin named at the top, here U1.2.</figcaption></figure>
-<p>For a pair, click either leg. <strong>Differential</strong> is ticked when FYSA recognises the pair and both legs are on the same part. Enter the <strong>Open-circuit swing</strong>, <strong>Common mode</strong> and the delay of N in <strong>N after P</strong>. The resistance is for each leg.</p>
-<figure><a class="zoom" href="../../../../assets/docs/fysa/board-driver-pair.png" aria-label="Enlarge image. Both legs of this LVDS driver share one setup. The swing is quoted with no load."><img loading="lazy" src="../../../../assets/docs/fysa/board-driver-pair.png" alt="Both legs of this LVDS driver share one setup. The swing is quoted with no load."><i style="left:0.4%;top:57.2%;width:18.6%;height:41.0%"></i></a><figcaption>Both legs of this LVDS driver share one setup. The swing is quoted with no load.</figcaption></figure>
-<p>A driver setup replaces the IBIS model, edge and voltage settings for that driver. It also replaces the edge and swing of an interface profile. Untick <strong>Set up this driver</strong> to return to them. <strong>Pattern</strong> and the frequency are separate and apply with or without a driver setup. <strong>Signal Integrity</strong> checks each leg of a pair as a separate signal. <strong>All pairs</strong>, under <strong>Interfaces</strong>, and <strong>Noise</strong> use the whole setup except the common mode, which does not change their results.</p>
-<h2 id="open-the-models-page">Open the Models page</h2>
-<p>Click the <strong>Simulation</strong> tab at the top of the window, then the <strong>Models</strong> page. This page holds the electrical data for your parts and pins.</p>
-<figure><a class="zoom" href="../../../../assets/docs/fysa/board-models.png" aria-label="Enlarge image. Simulation is in the Setup group of tabs. Parts applies to every pin of a component. Pin overrides applies to one pin."><img loading="lazy" src="../../../../assets/docs/fysa/board-models.png" alt="Simulation is in the Setup group of tabs. Parts applies to every pin of a component. Pin overrides applies to one pin."><i style="left:23.6%;top:6.2%;width:6.9%;height:3.9%"></i><i style="left:19.1%;top:11.4%;width:4.5%;height:3.8%"></i><i style="left:1.9%;top:19.3%;width:96.1%;height:30.1%"></i><i style="left:1.9%;top:57.7%;width:96.1%;height:11.3%"></i></a><figcaption>Simulation is in the Setup group of tabs. Parts applies to every pin of a component. Pin overrides applies to one pin.</figcaption></figure>
+<p>For a pair, select either leg. <strong>Differential</strong> is ticked when FYSA recognises the pair and both legs are on the same part. Enter the <strong>Open-circuit swing</strong>, <strong>Common mode</strong> and the delay of N in <strong>N after P</strong>. The resistance is for each leg.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/board-driver-pair.png" aria-label="Enlarge image. Both legs of this LVDS driver share one set of values. The swing is quoted with no load."><img loading="lazy" src="../../../../assets/docs/fysa/board-driver-pair.png" alt="Both legs of this LVDS driver share one set of values. The swing is quoted with no load."><i style="left:54.9%;top:19.7%;width:42.3%;height:49.3%"></i></a><figcaption>Both legs of this LVDS driver share one set of values. The swing is quoted with no load.</figcaption></figure>
+<p>These values replace the IBIS model, edge and voltage settings for that driver. They also replace the edge and swing of an interface profile. Choose <strong>Default</strong> or <strong>IBIS file</strong> to return to them. <strong>Pattern</strong> and the frequency are separate and apply with every driver model. <strong>Signal Integrity</strong> checks each leg of a pair as a separate signal. <strong>All pairs</strong>, under <strong>Interfaces</strong>, and <strong>Noise</strong> use all of the values except the common mode, which does not change their results.</p>
+<h2 id="use-an-ibis-model">Use an IBIS model</h2>
+<ol>
+<li>On <strong>Drivers and receivers</strong>, select the signal and check <strong>Driving pin</strong>.</li>
+<li>Set <strong>Driver model</strong> to <strong>IBIS file</strong>. If the part has no file yet, choose the manufacturer’s file. If it contains several components, select the one that matches the part.</li>
+<li>If the file offers several models for the pin, choose one in <strong>IBIS model</strong>.</li>
+<li>Leave <strong>Edge</strong> blank to use the edge from the IBIS file.</li>
+</ol>
+<p>For a receiver, select its row under <strong>Receivers</strong> and click <strong>IBIS file for selected…</strong>.</p>
+<p>An IBIS file belongs to its part, so FYSA also uses it for the other pins of that part. To leave one pin out, set its <strong>Driver model</strong> to <strong>Default</strong>, or set the <strong>IBIS model</strong> of a receiver to <strong>Not used</strong>. To take the file away from the whole part, use <a href="#set-values-for-a-whole-part"><strong>Parts and power</strong></a>.</p>
+<p>Board mode first uses a linear version of each buffer. To use the full IBIS tables, select the net on <strong>Signal Integrity</strong> and click <a href="../board-run/index.html#use-the-full-ibis-tables"><strong>Run Accurate</strong></a>.</p>
+<h2 id="set-a-resistance-capacitance-or-edge">Set a resistance, capacitance or edge</h2>
+<p>You can change one value of a driver and leave the rest at the defaults.</p>
+<ol>
+<li>On <strong>Drivers and receivers</strong>, select the signal and set <strong>Driver model</strong> to <strong>Default</strong>.</li>
+<li>Enter the output resistance in <strong>Resistance</strong>, the capacitance at the pin in <strong>C to ground</strong> or the 10–90% edge in <strong>Edge</strong>. Leave a field blank to use the value shown in grey.</li>
+<li>Read <strong>Simulated as</strong>, below the fields, to check the result.</li>
+</ol>
+<p>If you type a resistance or a capacitance, <strong>Driver model</strong> changes to <strong>Default, with own R or C</strong>.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/board-driver-model.png" aria-label="Enlarge image. U1.2 has an output resistance of 18 Ω. Its edge comes from the part, U1."><img loading="lazy" src="../../../../assets/docs/fysa/board-driver-model.png" alt="U1.2 has an output resistance of 18 Ω. Its edge comes from the part, U1."><i style="left:22.2%;top:48.9%;width:75.6%;height:9.8%"></i><i style="left:22.2%;top:59.3%;width:75.6%;height:9.2%"></i></a><figcaption>U1.2 has an output resistance of 18 Ω. Its edge comes from the part, U1.</figcaption></figure>
+<p>For a receiver, type <strong>R to ground</strong> and <strong>C to ground</strong> in its row. They replace its IBIS model.</p>
+<h2 id="set-values-for-a-whole-part">Set values for a whole part</h2>
+<p><strong>Simulation &gt; Parts and power</strong> holds the values that apply to every pin of a part. To add one, type its designator under <strong>Parts</strong>, such as <code>U1</code>, and click <strong>Add part</strong>.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/board-parts.png" aria-label="Enlarge image. Parts has one row for each component. U1 has an edge of 0.4 ns."><img loading="lazy" src="../../../../assets/docs/fysa/board-parts.png" alt="Parts has one row for each component. U1 has an edge of 0.4 ns."><i style="left:19.1%;top:11.6%;width:7.7%;height:3.4%"></i><i style="left:2.2%;top:19.7%;width:95.7%;height:45.6%"></i></a><figcaption>Parts has one row for each component. U1 has an edge of 0.4 ns.</figcaption></figure>
 <div class="table-scroll"><table>
 <thead>
 <tr>
-<th>Table</th>
 <th>Column</th>
 <th>Enter</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Parts</strong></td>
 <td><strong>IBIS file</strong></td>
-<td>The manufacturer’s model for the part</td>
+<td>The manufacturer’s model for the part. It is the same file as on <strong>Drivers and receivers</strong></td>
 </tr>
 <tr>
-<td><strong>Parts</strong></td>
 <td><strong>IBIS component</strong></td>
 <td>The name of the part inside that file</td>
 </tr>
 <tr>
-<td><strong>Parts</strong></td>
 <td><strong>Edge</strong></td>
 <td>The 10–90% edge of its outputs, in ns</td>
-</tr>
-<tr>
-<td><strong>Pin overrides</strong></td>
-<td><strong>Resistance</strong></td>
-<td>Series output resistance of a driver, or load resistance of a receiver to ground</td>
-</tr>
-<tr>
-<td><strong>Pin overrides</strong></td>
-<td><strong>C to ground</strong></td>
-<td>Capacitance at the pin, in pF</td>
-</tr>
-<tr>
-<td><strong>Pin overrides</strong></td>
-<td><strong>Role</strong></td>
-<td>What the pin does when you enter a resistance or capacitance</td>
-</tr>
-<tr>
-<td><strong>Pin overrides</strong></td>
-<td><strong>Edge</strong></td>
-<td>The 10–90% edge of this output, in ns</td>
 </tr>
 </tbody>
 </table></div>
 <p>Leave a cell blank to use the next source of data. <strong>PSRR</strong>, <strong>EMIRR</strong>, <strong>Regulator</strong> and <strong>Power distribution</strong> affect the <strong>Noise</strong> results. You do not need them for an edge or an eye.</p>
-<h2 id="use-an-ibis-model">Use an IBIS model</h2>
-<ol>
-<li>On <strong>Simulation &gt; Models</strong>, type the designator under <strong>Parts</strong>, such as <code>U1</code>, and click <strong>Add part</strong>.</li>
-<li>Select its row and click <strong>IBIS file for selected…</strong>. Choose the manufacturer’s file.</li>
-<li>Check <strong>IBIS component</strong>. Enter a name if the file contains more than one component. FYSA cannot use the file without it.</li>
-<li>Leave <strong>Edge</strong> blank to use the edge from the IBIS file.</li>
-</ol>
-<p>A resistance or capacitance in <strong>Pin overrides</strong> replaces the IBIS model for that pin. So does a <strong>Driver setup</strong>. Leave them blank to keep the model.</p>
-<p>Board mode first uses a linear version of each buffer. To use the full IBIS tables, select the net on <strong>Signal Integrity</strong> and click <a href="../board-run/index.html#use-the-full-ibis-tables"><strong>Run Accurate</strong></a>.</p>
-<h2 id="set-a-resistance-or-edge-on-the-models-page">Set a resistance or edge on the Models page</h2>
-<p>Use this page to enter values for many pins, or for a receiver.</p>
-<ol>
-<li>On <strong>Simulation &gt; Models</strong>, type the pin under <strong>Pin overrides</strong>, such as <code>U1.2</code>, and click <strong>Add pin</strong>.</li>
-<li>Enter the output resistance in <strong>Resistance</strong>. Set <strong>Role</strong> to <strong>driver</strong>.</li>
-<li>Enter the edge time in <strong>Edge</strong>. To use one edge for every output of the part, enter it under <strong>Parts</strong> instead.</li>
-<li>Open <strong>Simulation &gt; Settings</strong> to set the <strong>Signal swing</strong>. It applies to the whole board.</li>
-</ol>
+<p>If the project holds values for pins on no signal, such as supply pins, the page also lists them under <strong>Values of pins on no signal</strong>. FYSA does not simulate them.</p>
+<h2 id="order-of-the-values">Order of the values</h2>
 <p>FYSA uses the most specific value that you enter.</p>
 <div class="table-scroll"><table>
 <thead>
@@ -246,17 +228,17 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <tbody>
 <tr>
 <td>One driver or pair</td>
-<td><strong>Driver setup</strong> on <strong>Board</strong> or <strong>Drivers and receivers</strong></td>
-<td>Pattern, frequency, levels or swing, common mode, resistance, rise and fall</td>
+<td><strong>Drivers and receivers</strong>, under <strong>Driver</strong></td>
+<td>Pattern, frequency, driver model, levels or swing, common mode, resistance, capacitance and edges</td>
 </tr>
 <tr>
-<td>One pin</td>
-<td><strong>Simulation &gt; Models &gt; Pin overrides</strong></td>
-<td>Resistance, capacitance, role and edge</td>
+<td>One receiver</td>
+<td><strong>Drivers and receivers</strong>, under <strong>Receivers</strong></td>
+<td>IBIS model, resistance and capacitance to ground</td>
 </tr>
 <tr>
 <td>One part</td>
-<td><strong>Simulation &gt; Models &gt; Parts</strong></td>
+<td><strong>Parts and power</strong>, under <strong>Parts</strong></td>
 <td>IBIS file and edge</td>
 </tr>
 <tr>
@@ -270,7 +252,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <p>Next, <a href="../board-run/">run the board</a>.</p>
 </div>
 <a class="next" href="../../guide/board-check/">Check the layout against geometry rules <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#set-up-drivers-and-receivers-in-one-place">Set up drivers and receivers in one place</a><a href="#set-the-frequency-and-pattern">Set the frequency and pattern</a><a href="#set-pin-roles">Set pin roles</a><a href="#choose-how-to-describe-a-driver">Choose how to describe a driver</a><a href="#set-up-an-ideal-driver">Set up an ideal driver</a><a href="#open-the-models-page">Open the Models page</a><a href="#use-an-ibis-model">Use an IBIS model</a><a href="#set-a-resistance-or-edge-on-the-models-page">Set a resistance or edge on the Models page</a></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#set-up-drivers-and-receivers-in-one-place">Set up drivers and receivers in one place</a><a href="#set-the-frequency-and-pattern">Set the frequency and pattern</a><a href="#set-pin-roles">Set pin roles</a><a href="#choose-how-to-describe-a-driver">Choose how to describe a driver</a><a href="#set-up-an-ideal-driver">Set up an ideal driver</a><a href="#use-an-ibis-model">Use an IBIS model</a><a href="#set-a-resistance-capacitance-or-edge">Set a resistance, capacitance or edge</a><a href="#set-values-for-a-whole-part">Set values for a whole part</a><a href="#order-of-the-values">Order of the values</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
 <span>FYSA · Board mode and SI Lab</span>

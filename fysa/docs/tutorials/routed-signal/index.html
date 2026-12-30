@@ -84,26 +84,27 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </ol>
 <h2 id="check-the-driver-and-receiver-pins">Check the driver and receiver pins</h2>
 <p>Look at <strong>Selection</strong> in the side panel. It shows the net, then the selected pin. U1.2 should read <strong>driver</strong>. Purple triangles mark drivers on the board and yellow triangles mark receivers.</p>
-<figure><a class="zoom" href="../../../../assets/docs/fysa/board-pin.png" aria-label="Enlarge image. SPI_MOSI is selected. The buttons under the pin set it as a driver or a receiver."><img loading="lazy" src="../../../../assets/docs/fysa/board-pin.png" alt="SPI_MOSI is selected. The buttons under the pin set it as a driver or a receiver."><i style="left:0.4%;top:66.2%;width:18.6%;height:13.9%"></i></a><figcaption>SPI_MOSI is selected. The buttons under the pin set it as a driver or a receiver.</figcaption></figure>
-<p>On your own design, select a pin and click <strong>Driver</strong> or <strong>Receiver</strong> to change it. <strong>Driver setup</strong>, lower in the panel, can describe that driver’s frequency, levels and edges. Leave it unchanged here.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/board-pin.png" aria-label="Enlarge image. SPI_MOSI is selected. The buttons under the pin set it as a driver or a receiver."><img loading="lazy" src="../../../../assets/docs/fysa/board-pin.png" alt="SPI_MOSI is selected. The buttons under the pin set it as a driver or a receiver."><i style="left:0.4%;top:62.9%;width:18.6%;height:17.3%"></i></a><figcaption>SPI_MOSI is selected. The buttons under the pin set it as a driver or a receiver.</figcaption></figure>
+<p>On your own design, select a pin and click <strong>Driver</strong> or <strong>Receiver</strong> to mark it.</p>
 <h2 id="check-the-driver-strength">Check the driver strength</h2>
-<p>Open <strong>Simulation &gt; Models</strong>. The two values for this driver are saved with the demo board, so they are already filled in.</p>
+<p>With U1.2 selected, click <strong>Driver</strong>. FYSA opens <strong>Simulation &gt; Drivers and receivers</strong> at this pin. The values for this driver are saved with the demo board, so they are already filled in.</p>
 <ul>
-<li><strong>Parts</strong> gives U1 an edge of <strong>0.4 ns</strong>.</li>
-<li><strong>Pin overrides</strong> has <strong>18</strong> in the <strong>Resistance</strong> column of the <strong>U1.2</strong> row. This is the output resistance of the driver, in series with its output.</li>
+<li><strong>Driver model</strong> is <strong>Default, with own R or C</strong>.</li>
+<li><strong>Resistance</strong> is <strong>18</strong>. This is the output resistance of the driver in ohms, in series with its output.</li>
+<li><strong>Edge</strong> shows <strong>0.4 (from U1)</strong>. This edge is set for the whole part, on the <strong>Parts and power</strong> page.</li>
 </ul>
-<figure><a class="zoom" href="../../../../assets/docs/fysa/board-models.png" aria-label="Enlarge image. Parts sets the model or edge time of a whole part. Pin overrides changes a single pin."><img loading="lazy" src="../../../../assets/docs/fysa/board-models.png" alt="Parts sets the model or edge time of a whole part. Pin overrides changes a single pin."><i style="left:1.9%;top:19.3%;width:96.1%;height:30.1%"></i><i style="left:1.9%;top:57.7%;width:96.1%;height:11.3%"></i></a><figcaption>Parts sets the model or edge time of a whole part. Pin overrides changes a single pin.</figcaption></figure><figure><a class="zoom" href="../../../../assets/docs/fysa/board-pin-override.png" aria-label="Enlarge image. The 18 Ω output resistance of U1.2 is in the Resistance column of Pin overrides."><img loading="lazy" src="../../../../assets/docs/fysa/board-pin-override.png" alt="The 18 Ω output resistance of U1.2 is in the Resistance column of Pin overrides."><i style="left:21.1%;top:50.6%;width:18.5%;height:17.9%"></i></a><figcaption>The 18 Ω output resistance of U1.2 is in the Resistance column of Pin overrides.</figcaption></figure>
-<p>On your own design, enter the driver as follows:</p>
-<ol>
-<li>Type the pin, such as <code>U1.2</code>, in the box under <strong>Pin overrides</strong> and click <strong>Add pin</strong>.</li>
-<li>Enter the output resistance in <strong>Resistance</strong>.</li>
-<li>Set <strong>Role</strong> to <strong>driver</strong>.</li>
-</ol>
-<p>You can assign an IBIS file to a part under <strong>Parts</strong> instead.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/board-driver-page.png" aria-label="Enlarge image. Drivers and receivers opens at the selected pin. The driver is above and its receiver is below."><img loading="lazy" src="../../../../assets/docs/fysa/board-driver-page.png" alt="Drivers and receivers opens at the selected pin. The driver is above and its receiver is below."><i style="left:5.1%;top:11.6%;width:9.3%;height:3.4%"></i><i style="left:54.9%;top:19.7%;width:43.1%;height:34.8%"></i><i style="left:54.9%;top:54.9%;width:43.1%;height:39.3%"></i></a><figcaption>Drivers and receivers opens at the selected pin. The driver is above and its receiver is below.</figcaption></figure><figure><a class="zoom" href="../../../../assets/docs/fysa/board-driver-model.png" aria-label="Enlarge image. The 18 Ω output resistance of U1.2 is in Resistance, below Driver model."><img loading="lazy" src="../../../../assets/docs/fysa/board-driver-model.png" alt="The 18 Ω output resistance of U1.2 is in Resistance, below Driver model."><i style="left:22.2%;top:48.9%;width:75.6%;height:9.8%"></i><i style="left:22.2%;top:59.3%;width:75.6%;height:9.2%"></i></a><figcaption>The 18 Ω output resistance of U1.2 is in Resistance, below Driver model.</figcaption></figure>
+<p>On your own design, choose the <strong>Driver model</strong> that matches your data:</p>
+<ul>
+<li>With an IBIS file from the manufacturer, choose <strong>IBIS file</strong>.</li>
+<li>With levels, resistance and edges from a data sheet, choose <strong>My own values</strong>.</li>
+<li>With only the output resistance, leave <strong>Default</strong> and type it in <strong>Resistance</strong>.</li>
+</ul>
+<p>See <a href="../../guide/board-signals/">Set board drivers and receivers</a> for each choice. Leave the values unchanged here.</p>
 <h2 id="check-the-spi-signals">Check the SPI signals</h2>
 <p>Open <strong>Signal Integrity</strong> and click <strong>Check signal integrity</strong>. Select <strong>SPI_MOSI</strong>. It should show an overshoot of <strong>21.2%</strong> and a suggested series resistor of <strong>33 Ω</strong>.</p>
 <figure><a class="zoom" href="../../../../assets/docs/fysa/board-si.png" aria-label="Enlarge image. The rising edge is on the left and the eye at the clock rate is on the right. The dashed trace includes the suggested resistor."><img loading="lazy" src="../../../../assets/docs/fysa/board-si.png" alt="The rising edge is on the left and the eye at the clock rate is on the right. The dashed trace includes the suggested resistor."><i style="left:0.4%;top:11.2%;width:9.4%;height:3.7%"></i></a><figcaption>The rising edge is on the left and the eye at the clock rate is on the right. The dashed trace includes the suggested resistor.</figcaption></figure>
-<p>This eye uses a PRBS7 pattern at the clock rate set for the board. To choose another frequency or pattern for this net alone, set it under <a href="../../guide/board-signals/index.html#set-the-frequency-and-pattern"><strong>Driver setup</strong></a> or use an SI Lab copy as below.</p>
+<p>This eye uses a PRBS7 pattern at the clock rate set for the board. To choose another frequency or pattern for this net alone, set its <a href="../../guide/board-signals/index.html#set-the-frequency-and-pattern"><strong>Pattern</strong> and frequency</a> on <strong>Drivers and receivers</strong> or use an SI Lab copy as below.</p>
 <h2 id="copy-the-signal-to-si-lab">Copy the signal to SI Lab</h2>
 <p>The rest of this tutorial uses <strong>SI Lab</strong>.</p>
 <ol>
