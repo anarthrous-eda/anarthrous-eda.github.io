@@ -44,9 +44,12 @@ Click **Review circuit**. Check that the drivers and receivers are the ones you 
 | Vias and their stubs | **Via** blocks |
 | Series and shunt parts | Resistors, capacitors and inductors |
 | IBIS model or **Driver setup** | The same values on the driver or receiver |
+| Frequency and pattern set on the driver | The stimulus of the schematic |
 | Neighbouring aggressors, if you include them | Coupled lines, each with its own pattern |
 
 Click a block to highlight its copper on the open board. Right-click it and choose **Show on Board** to go there.
+
+A What-if schematic has one bit rate or clock frequency. Neighbours that run at another frequency on the board therefore run at the rate of the copied signal, and a message says so. Use **Noise** in Board mode to run them at their own frequencies.
 
 Check the driver resistance and the receiver thresholds before you read a pass or fail.
 

@@ -9,9 +9,9 @@ This tutorial starts in **Board mode**. On a routed design, FYSA takes the line 
 
 Look at **Selection** in the side panel. It shows the net, then the selected pin. U1.2 should read **driver**. Purple triangles mark drivers on the board and yellow triangles mark receivers.
 
-![SPI_MOSI is selected. The buttons under the pin set it as a driver or a receiver.](board-pin.png "0.4 71.0 19.7 14.2")
+![SPI_MOSI is selected. The buttons under the pin set it as a driver or a receiver.](board-pin.png "0.4 66.2 19.7 13.9")
 
-On your own design, select a pin and click **Driver** or **Receiver** to change it. **Driver setup**, lower in the panel, can describe that driver’s levels and edges. Leave it unticked here.
+On your own design, select a pin and click **Driver** or **Receiver** to change it. **Driver setup**, lower in the panel, can describe that driver’s frequency, levels and edges. Leave it unchanged here.
 
 ## Check the driver strength
 
@@ -25,7 +25,7 @@ Open **SI** and click **Check signal integrity**. Select **SPI_MOSI**. It should
 
 ![The rising edge is on the left and the eye at the clock rate is on the right. The dashed trace includes the suggested resistor.](board-si.png "0.4 11.2 10.0 3.7")
 
-This eye uses a PRBS7 pattern at the clock rate set for the board. To choose another pattern or bit rate for this net alone, use a What-if copy as below.
+This eye uses a PRBS7 pattern at the clock rate set for the board. To choose another frequency or pattern for this net alone, set it under [**Driver setup**](../../guide/board-signals/index.html#set-the-frequency-and-pattern) or use a What-if copy as below.
 
 ## Copy the signal to What-if
 

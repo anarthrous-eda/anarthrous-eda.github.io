@@ -47,7 +47,9 @@ At least one pin on the net needs an [IBIS model](../board-signals/). Without on
 
 ## Read an eye for a single-ended signal
 
-The right plot on **SI** is an eye with a PRBS7 pattern. Each bit lasts one clock cycle, so the default **50 MHz** clock gives 50 Mb/s. Set **Clock frequency** on **Simulation > Settings**. You cannot choose another pattern on this tab. **Eye mask** above the plot tests the opening against an [eye mask](../eye-masks/).
+The right plot on **SI** is an eye with a PRBS7 pattern. Each bit lasts one clock cycle, so the default **50 MHz** clock gives 50 Mb/s. Set **Clock frequency** on **Simulation > Settings**. A driver with its own [frequency and pattern](../board-signals/index.html#set-the-frequency-and-pattern) uses those instead. The title of the plot then gives the rate.
+
+For a driver set to **Clock**, the plot shows the high and low halves of the clock over each other. **Eye mask** above the plot tests the opening of a data signal against an [eye mask](../eye-masks/). It does not apply to a clock.
 
 ## Read a PRBS eye for a differential pair
 
@@ -59,7 +61,7 @@ A pair whose net class matches an interface profile, such as LVDS, runs at the d
 
 A pair without a profile uses **Data rate** and **PRBS order** from **Simulation > Settings**, under **Channel**. The choices are PRBS7, 9, 11 and 15. The same group sets the transmitter swing, impedance and edge. The pair fails only if the eye is closed.
 
-A pair with a [**Driver setup**](../board-signals/index.html#set-up-an-ideal-driver) uses the swing, resistance and edges that you entered there.
+A pair with a [**Driver setup**](../board-signals/index.html#set-up-an-ideal-driver) uses the swing, resistance and edges that you entered there. If its **Pattern** is **Random data**, the pair also runs at the data rate of the driver. This replaces the rate of the settings and of a profile. A pair whose driver is set to **Clock** still runs here with a PRBS. Read that clock on **SI**.
 
 To see a PRBS eye for a single net, type its name in **Also single-ended** and click **Simulate channels**.
 

@@ -203,7 +203,7 @@ example = "routed-signal"
 mode = "Board mode"
 slug = "board-signals"
 title = "Set board drivers and receivers"
-summary = "Set the role of each pin, then describe the driver with levels and edges or an IBIS model."
+summary = "Set the driver and receivers of each signal, with an IBIS model or typed levels and edges, and its own frequency and pattern."
 example = "routed-signal"
 
 [[guide]]
