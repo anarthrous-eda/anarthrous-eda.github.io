@@ -2,10 +2,9 @@
 
     python _build/make_fysa_examples.py ../FYSA
 
-The SI Lab topologies and the IBIS file are made up for the tutorials. They
-describe no real part. LICENSE, NOTICE, the demo board and the I2C board come
-from the last commit of the FYSA checkout given, so uncommitted changes there
-are ignored.
+The first, LVDS and IBIS links are made up for the tutorials. The demo board,
+I2C board, via transition board and circuit, LICENSE and NOTICE come from
+the last commit of the FYSA checkout given.
 """
 
 from __future__ import annotations
@@ -303,12 +302,14 @@ def main(repo: Path) -> None:
     made = {"First_Link": first_link(), "LVDS_Link": lvds_link(), "IBIS_Link": ibis_link()}
     for name, files in made.items():
         write(name, {k: v.encode("ascii") for k, v in files.items()}, legal)
-    for name in ("Demo_Board", "I2C_Board"):
+    for name in ("Demo_Board", "I2C_Board", "Via_Transition"):
         folder = f"ExampleDesigns/{name}/"
         tracked = subprocess.run(
             ["git", "-C", str(repo), "ls-tree", "-r", "--name-only", "HEAD", folder],
             check=True, capture_output=True, text=True,
         ).stdout.splitlines()
+        if not tracked:
+            raise ValueError(f"FYSA checkout has no tracked files under {folder}")
         write(name, {p.removeprefix(folder): committed(repo, p) for p in tracked}, legal)
 
 

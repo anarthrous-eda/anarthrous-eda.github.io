@@ -97,6 +97,18 @@ plot_note = "The rise time is measured across the shaded band. The limit at 400 
 download = "I2C_Board.zip"
 
 [[tutorials]]
+slug = "via-return-path"
+title = "Compare return vias in a transient simulation"
+summary = "Follow a pulse through a four-layer board. Add four return vias and compare the electric field, surface current and peak voltage between the planes."
+mode = "Board mode and SI Lab"
+level = "Advanced"
+minutes = 15
+board = "Via transition"
+image = "card-transient.png"
+transient_player = true
+download = "Via_Transition.zip"
+
+[[tutorials]]
 slug = "routed-signal"
 title = "Simulate a routed signal"
 summary = "Check the pins of a routed SPI signal and read its edge on the board’s Signal Integrity tab. Then copy it to SI Lab and try a series resistor."
@@ -241,6 +253,15 @@ slug = "board-to-whatif"
 title = "Copy a board signal to SI Lab"
 summary = "Copy a routed signal into SI Lab to choose a pattern, use corners and test a change."
 example = "routed-signal"
+
+[[guide]]
+chapter = "Transient analysis"
+image = "card-transient.png"
+mode = "Board mode and SI Lab"
+slug = "transient-simulator"
+title = "Transient Simulator"
+summary = "Choose a circuit, plane or 3D model. Set the stimulus, place probes and compare two runs on a common time axis."
+example = "via-return-path"
 
 [[verification]]
 chapter = "Results"

@@ -12,6 +12,7 @@ from typing import Any
 from markdown_it import MarkdownIt
 
 import build
+import transient_player
 import verification
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -237,7 +238,9 @@ def topic(data: dict, page: dict, root: str, media: str) -> str:
     info = ""
     if group == "tutorials":
         info = f'<div class="lesson">{meta(page)}{download(page, media)}</div>'
-        if page.get("plot"):
+        if page.get("transient_player"):
+            info += transient_player.player(media)
+        elif page.get("plot"):
             description = data.get("plot_description", page["plot_title"])
             alt = page.get("plot_alt", f"{description} for {page['board']}")
             info += f"""<figure class="result">
@@ -317,7 +320,7 @@ def render_page(key, data, path, *, page=None):
 <link rel="icon" href="{product}{tool["icon"]}" type="image/svg+xml">
 {build.THEME_HEAD}
 <style>{build.COMPARE_CSS}{build.B2_CSS}</style>
-<link rel="stylesheet" href="{static}docs.css">
+<link rel="stylesheet" href="{static}docs.css">{transient_player.styles(media) if page and page.get("transient_player") else ""}
 </head>
 <body data-root="{root or "./"}">
 <a class="skip" href="#main">Skip to content</a>

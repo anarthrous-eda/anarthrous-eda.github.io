@@ -193,7 +193,8 @@ TOOLS = {
         head_a="Signal integrity,", head_em="from trace to eye.", head_b="",
         lede=("FYSA traces noise to its source (crosstalk, the supply, the return path) and checks "
               "that fast signals arrive clean and on time, with impedance, TDR, eye diagrams and "
-              "channel verdicts. It opens Altium, KiCad, Allegro, IPC-2581 and ODB++ designs."),
+              "channel verdicts. The Transient Simulator shows how a pulse crosses a via in Board mode "
+              "and SI Lab. FYSA opens Altium, KiCad, Allegro, IPC-2581 and ODB++ designs."),
         formats=["Altium", "KiCad", "Allegro", "IPC-2581", "ODB++", "IBIS / IBIS-AMI", "Touchstone"],
         hero=("img/fysa-field.png", "Field lines around an edge-coupled microstrip pair", "real",
               "Odd-mode field around an edge-coupled microstrip pair"),
@@ -292,6 +293,7 @@ TOOLS = {
         vimg=None,
         limits=["No measurement has been compared for stripline, differential pairs, vias, crosstalk or eyes.",
                 "Microstrip dispersion is modelled for single traces only. Coupled traces use low-frequency values.",
+                "The built-in 3D transient solver uses a finite four-layer coupon with straight feeds. Check peak voltages on a finer mesh.",
                 "The fast via model puts a stub's resonance 5 to 8&nbsp;% too low. Solve critical vias in 3D.",
                 "Ground copper beside a single trace is included in simulations and in the Impedance tab's <i>Along the path</i> view. The tab's table leaves it out.",
                 "The Impedance tab passes a net with 95&nbsp;% of its length in tolerance, and judges a pair on its average for each layer. <i>Impedance deviation</i> on the board shows each stretch.",

@@ -1,9 +1,11 @@
 """Check the generated documentation without a running server or a network connection."""
 
+import base64
 import csv
 import json
 import re
 import stat
+import struct
 import tomllib
 import unittest
 from html.parser import HTMLParser
@@ -90,6 +92,11 @@ FYSA_EXAMPLES = {
     "I2C_Board": {"README.md", "I2C_Board.kicad_pcb", "I2C_Board.kicad_pro"},
     "IBIS_Link": {"README.md", "Example_Buffers.ibs", "IBIS_Link.whatif"},
     "LVDS_Link": {"README.md", "LVDS_Link.whatif"},
+    "Via_Transition": {
+        "Via_Transition.kicad_pcb",
+        "Via_Transition.example.fysa",
+        "Via_Transition.whatif",
+    },
 }
 EXAMPLES = {"fyta": FYTA_EXAMPLES, "fypa": FYPA_EXAMPLES, "fysa": FYSA_EXAMPLES}
 SECTIONS = ("tutorials", "guide", "verification")
@@ -389,6 +396,67 @@ class DocumentationTests(unittest.TestCase):
             data = index.read_text(encoding="utf-8").strip()
             entries = json.loads(data.removeprefix("const guideIndex = ").removesuffix(";"))
             self.assertCountEqual([entry[0] for entry in entries], expected)
+
+    def test_fysa_transient_pages(self):
+        media = ROOT / "assets/docs/fysa"
+        tutorial = ROOT / "fysa/docs/tutorials/via-return-path/index.html"
+        guide = ROOT / "fysa/docs/guide/transient-simulator/index.html"
+        for path in (ROOT / "index.html", ROOT / "fysa/index.html", tutorial):
+            links = {target for target, _ in local_links(path, Page(path))}
+            for name in ("transient.css", "transient-data.js", "transient.js",
+                         "card-transient.png", "transient-four.png"):
+                self.assertIn(media / name, links, path)
+                self.assertTrue((media / name).is_file())
+            self.assertIn(guide, links, path)
+            if path != tutorial:
+                self.assertIn(tutorial, links, path)
+        self.assertIn(tutorial, {p for p, _ in local_links(guide, Page(guide))})
+        self.assertEqual(set(Page(tutorial).downloads), {"Via_Transition.zip", "transient-p1.csv"})
+
+    def test_fysa_transient_data(self):
+        media = ROOT / "assets/docs/fysa"
+        script = (media / "transient-data.js").read_text(encoding="utf-8")
+        data = json.loads(script.split("const fysaTransient = ", 1)[1].strip().removesuffix(";"))
+        self.assertEqual([len(c["returns"]) for c in data["cases"]], [0, 4])
+        self.assertEqual(data["probe"], [21, 7.5])
+        self.assertEqual(data["limit"], 240)
+        frames = len(data["time"])
+        self.assertEqual(frames, 121)
+        self.assertTrue(all(a < b for a, b in pairwise(data["time"])))
+        cols = data["columns"]
+        self.assertEqual(frames % cols, 0)
+        png = (media / "transient-fields.png").read_bytes()
+        self.assertEqual(struct.unpack(">II", png[16:24]), (cols * 100, 2 * frames // cols * 50))
+        with (media / "transient-p1.csv").open(encoding="utf-8", newline="") as source:
+            reader = csv.reader(source)
+            self.assertEqual(next(reader), ["Time (ps)", "P1 no returns (mV)", "P1 four returns (mV)"])
+            clock, *traces = zip(*(map(float, row) for row in reader), strict=True)
+        self.assertEqual(len(clock), 2192)
+        self.assertTrue(all(a < b for a, b in pairwise(clock)))
+        for time, index in zip(data["time"], data["samples"], strict=True):
+            self.assertAlmostEqual(clock[index], time, delta=.00051)
+        for case, trace, peak in zip(data["cases"], traces, [-119.98, 21.02], strict=True):
+            angles = base64.b64decode(case["direction"], validate=True)
+            self.assertEqual(len(angles), frames * (100 // data["stride"]) * (50 // data["stride"]))
+            self.assertTrue(any(angles))
+            self.assertEqual(case["peak"], abs(peak))
+            self.assertAlmostEqual(max(trace, key=abs), peak, places=2)
+            for value, expected in zip(case["mv"], trace, strict=True):
+                self.assertAlmostEqual(value, expected, delta=.00051)
+
+    def test_via_transition_download(self):
+        stem = "ExampleDesigns/Via_Transition/Via_Transition"
+        with ZipFile(ROOT / "assets/docs/fysa/examples/Via_Transition.zip") as z:
+            setup = json.loads(z.read(stem + ".example.fysa"))
+            self.assertEqual(setup["design_path"], "Via_Transition.kicad_pcb")
+            self.assertIn("VIA_TEST", setup["net_tags"])
+            self.assertIn(b'"VIA_TEST"', z.read(stem + ".kicad_pcb"))
+            circuit = json.loads(z.read(stem + ".whatif"))
+            self.assertEqual(circuit["format"], "fysa-whatif")
+            via, = [b for b in circuit["blocks"] if b["type"] == "via"]
+            transition = via["origin"]["transition"]
+            self.assertEqual(transition["stitches"], [])
+            self.assertEqual(transition["ref_a"], transition["ref_b"])
 
     def test_example_contents(self):
         qfn = "examples/KiCad_QFN_10W.zip"

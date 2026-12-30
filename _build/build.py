@@ -14,6 +14,7 @@ import re
 import sys
 
 from content import ORDER, TOOLS
+import transient_player
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
@@ -728,6 +729,10 @@ def build_b(key):
     steps = "".join(f'<div class="step"><b>STEP {i + 1:02d}</b><h3>{a}</h3><p>{b}</p></div>' for i, (a, b) in enumerate(t["steps"]))
     n = len(t["pillars"])
     c = t["compare"]
+    transient = SITE and key == "fysa"
+    head = THEME_HEAD + (transient_player.styles("../assets/docs/fysa/") if transient else "")
+    hero = transient_player.feature("../") if transient else f'''<figure class="fig"><div class="img">{tag(hero_kind)}<img src="{hero_img}" alt="{hero_alt}"></div>
+<figcaption><span><b>FIG. 1</b> &mdash; {hero_title}</span><span>{"Real capture" if hero_kind == "real" else "Illustrative example"}</span></figcaption></figure>'''
     body = f'''
 <div class="frame">
 <div class="ramp"></div>
@@ -762,8 +767,7 @@ def build_b(key):
   </aside>
 </section>
 
-<figure class="fig"><div class="img">{tag(hero_kind)}<img src="{hero_img}" alt="{hero_alt}"></div>
-<figcaption><span><b>FIG. 1</b> &mdash; {hero_title}</span><span>{"Real capture" if hero_kind == "real" else "Illustrative example"}</span></figcaption></figure>
+{hero}
 
 <section class="stats" id="validation-stats">{stats}</section>
 <p class="statnote">{t["stats_note"]}</p>
@@ -796,7 +800,7 @@ def build_b(key):
 <footer><span>&copy; 2026 Anarthrous EDA &middot; <a href="{"../" if SITE else "index.html"}">Copperhead PCB Analysis Suite</a></span><span>{t["name"]} &middot; {t["expansion"]}</span><a href="https://github.com/anarthrous-eda">github.com/anarthrous-eda</a></footer>
 </div>
 '''
-    return page(v, key, t["name"], B_CSS + B2_CSS + (DOCS_NAV_CSS if docs else ""), body + THEME_JS + RELEASE_JS + LOCAL_LINKS_JS, "light dark", head=THEME_HEAD)
+    return page(v, key, t["name"], B_CSS + B2_CSS + (DOCS_NAV_CSS if docs else ""), body + THEME_JS + RELEASE_JS + LOCAL_LINKS_JS, "light dark", head=head)
 
 
 # ======================================================================== C
@@ -1216,6 +1220,7 @@ def build_home():
 <meta name="description" content="Copperhead PCB Analysis Suite: open-source PCB power, signal and thermal analysis tools from Anarthrous EDA.">
 <link rel="icon" href="assets/copperhead-gem.svg" type="image/svg+xml">{THEME_HEAD}
 <style>{SHARED_CSS}{B_CSS}{B2_CSS}{HOME_CSS}</style>
+{transient_player.styles("assets/docs/fysa/")}
 </head>
 <body>
 <div class="frame">
@@ -1250,7 +1255,10 @@ def build_home():
 <div class="sec-h" id="tools"><span>01</span>The tools<i></i></div>
 <section class="tools">{"".join(cols)}</section>
 
-<div class="sec-h"><span>02</span>Figures<i></i></div>
+<div class="sec-h"><span>02</span>Signal integrity tutorial<i></i></div>
+{transient_player.feature("", home=True)}
+
+<div class="sec-h"><span>03</span>Figures<i></i></div>
 <section class="figs">{figs}</section>
 
 <footer><span>&copy; 2026 Anarthrous EDA</span><span>Copperhead PCB Analysis Suite</span><a href="https://github.com/anarthrous-eda">github.com/anarthrous-eda</a></footer>

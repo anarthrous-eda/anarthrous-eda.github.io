@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FYSA Signal Analyser &middot; Copperhead PCB Analysis Suite</title>
-<meta name="description" content="FYSA traces noise to its source (crosstalk, the supply, the return path) and checks that fast signals arrive clean and on time, with impedance, TDR, eye diagrams and channel verdicts. It opens Altium, KiCad, Allegro, IPC-2581 and ODB++ designs.">
+<meta name="description" content="FYSA traces noise to its source (crosstalk, the supply, the return path) and checks that fast signals arrive clean and on time, with impedance, TDR, eye diagrams and channel verdicts. The Transient Simulator shows how a pulse crosses a via in Board mode and SI Lab. FYSA opens Altium, KiCad, Allegro, IPC-2581 and ODB++ designs.">
 
 <link rel="icon" href="../assets/sa-icon.svg" type="image/svg+xml">
 <meta name="color-scheme" content="light dark">
@@ -15,7 +15,7 @@
     var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
     document.documentElement.setAttribute('data-color', dark ? 'dark' : 'light');
   })();
-</script>
+</script><link rel="stylesheet" href="../assets/docs/fysa/transient.css">
 <style>
 *{box-sizing:border-box}
 img{max-width:100%}
@@ -254,7 +254,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
   <div class="l">
     <span class="label"><b>&#9632;</b> <a class="suite-link" href="../">Copperhead PCB Analysis Suite</a> &middot; FEM Y-parameter Signal Analyser</span>
     <h1>Signal integrity, <span class="hl">from trace to eye.</span></h1>
-    <p class="lede">FYSA traces noise to its source (crosstalk, the supply, the return path) and checks that fast signals arrive clean and on time, with impedance, TDR, eye diagrams and channel verdicts. It opens Altium, KiCad, Allegro, IPC-2581 and ODB++ designs.</p>
+    <p class="lede">FYSA traces noise to its source (crosstalk, the supply, the return path) and checks that fast signals arrive clean and on time, with impedance, TDR, eye diagrams and channel verdicts. The Transient Simulator shows how a pulse crosses a via in Board mode and SI Lab. FYSA opens Altium, KiCad, Allegro, IPC-2581 and ODB++ designs.</p>
     <div class="ctas"><a class="btn primary" href="https://github.com/anarthrous-eda/FYSA/releases/latest">Download for Windows <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn ghost" href="https://github.com/anarthrous-eda/FYSA"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>FYSA on GitHub</a></div>
   </div>
   <aside class="spec">
@@ -271,8 +271,57 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
   </aside>
 </section>
 
-<figure class="fig"><div class="img"><span class="tag real">Real capture</span><img src="../assets/tools/fysa-field.webp" alt="Field lines around an edge-coupled microstrip pair"></div>
-<figcaption><span><b>FIG. 1</b> &mdash; Odd-mode field around an edge-coupled microstrip pair</span><span>Real capture</span></figcaption></figure>
+<section class="pulse-feature" aria-labelledby="pulse-heading">
+  <div class="pulse-intro">
+    <div><span class="label">FYSA / Transient Simulator</span>
+      <h2 id="pulse-heading">Return current at a signal via</h2>
+      <p>Four ground vias, each 1.2 mm from the signal via, reduce the simulated peak
+      voltage between the planes from 120 mV to 21 mV on this four-layer example.</p>
+    </div>
+    <div class="pulse-links">
+      <a class="btn primary" href="docs/tutorials/via-return-path/">Run the tutorial →</a>
+      <a class="btn ghost" href="docs/guide/transient-simulator/">Simulator guide</a>
+    </div>
+  </div>
+  <figure class="pulse"
+    aria-label="Simulated plane voltage and electric field with zero or four return vias">
+  <div class="pulse-pair">
+    <div class="pulse-case">
+      <div class="pulse-case-title"><strong><span>A</span> No return vias</strong>
+        <span>Peak |V| <b>120 mV</b></span></div>
+      <img src="../assets/docs/fysa/card-transient.png" alt="Sheet current spreads across the plane without local returns." width="784" height="338" loading="lazy">
+      <canvas width="1000" height="504" role="img" aria-label="Sheet current spreads across the plane without local returns."></canvas>
+    </div>
+    <div class="pulse-case">
+      <div class="pulse-case-title"><strong><span>B</span> Four return vias</strong>
+        <span>Peak |V| <b>21 mV</b></span></div>
+      <img src="../assets/docs/fysa/transient-four.png" alt="Four returns near the signal via confine most of the disturbance." width="784" height="338" loading="lazy">
+      <canvas width="1000" height="504" role="img" aria-label="Four returns near the signal via confine most of the disturbance."></canvas>
+    </div>
+  </div>
+  <div class="pulse-key">
+    <span>Electric field · 0 <i></i> ≥240 V/m</span>
+    <label hidden><input type="checkbox" checked> L2 current arrows</label>
+    <span class="pulse-probe">P1 · Plane voltage</span>
+  </div>
+  <div class="pulse-live" hidden>
+    <div class="pulse-plot">
+      <div class="pulse-readings"><b>P1 <span>/ mV</span></b>
+        <span>A <span class="pulse-value"></span></span><span>B <span class="pulse-value"></span></span></div>
+      <canvas role="img" aria-label="Plane voltage at P1 over one nanosecond. The largest excursions are about minus 120 mV without return vias and plus 21 mV with four."></canvas>
+    </div>
+    <div class="pulse-controls">
+      <button type="button" class="pulse-play">Play</button>
+      <input type="range" min="0" max="120" step="1" value="37" aria-label="Time in the transient simulation">
+      <span class="pulse-time"></span>
+      <button type="button" class="pulse-jump" title="Pause at the frame nearest 310 ps">Jump to 310 ps</button>
+    </div>
+  </div>
+  <figcaption>FYSA · SI Lab simulation of a 100 ps pulse over 1 ns. Both views use the same field scale. Peak values are absolute voltages at P1, 6 mm from the signal via.</figcaption>
+</figure>
+<script defer src="../assets/docs/fysa/transient-data.js"></script>
+<script defer src="../assets/docs/fysa/transient.js"></script>
+</section>
 
 <section class="stats" id="validation-stats"><div class="stat"><b>0.06 %</b><span>stripline Z<sub>0</sub> against Cohn's exact result</span></div><div class="stat"><b>0.1 %</b><span>coupled stripline, even and odd modes</span></div><div class="stat"><b>0.32 %</b><span>microstrip Z<sub>0</sub> against Hammerstad&ndash;Jensen</span></div><div class="stat"><b>&le; 1.3 s</b><span>slowest cross-section in the validation set</span></div></section>
 <p class="statnote">FYSA's 2D field solver against published exact results and formulas.</p>
@@ -320,7 +369,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <section class="two val">
   <div><span class="label">Formulas and independent solvers</span><h3>Solver verification</h3>
     <table class="v"><thead><tr><th>Case</th><th>Compared with</th><th>FYSA</th><th>Expected</th><th>Error</th></tr></thead><tbody><tr><td>Stripline w/b = 0.5, Dk 4</td><td>Cohn (exact)</td><td>50.186 &Omega;</td><td>50.216 &Omega;</td><td>&minus;0.06 %</td></tr><tr><td>Coupled stripline, odd mode</td><td>Cohn (exact)</td><td>40.606 &Omega;</td><td>40.646 &Omega;</td><td>&minus;0.10 %</td></tr><tr><td>Microstrip w/h = 1, Dk 4.3</td><td>Hammerstad&ndash;Jensen</td><td>71.654 &Omega;</td><td>71.751 &Omega;</td><td>&minus;0.14 %</td></tr><tr><td>Microstrip under soldermask</td><td>js-2d-fields, field solver</td><td>50.99 &Omega;</td><td>51.21 &Omega;</td><td>&minus;0.4 %</td></tr><tr><td>Overshoot on an unterminated line</td><td>ngspice</td><td>5.197 V</td><td>5.195 V</td><td>+0.04 %</td></tr><tr><td>Via delay, fast model</td><td>openEMS, 3D</td><td>9.58 ps</td><td>10.13 ps</td><td>&minus;5 %</td></tr><tr><td>Via stub resonance, fast model</td><td>openEMS, 3D</td><td>19.1 GHz</td><td>20.8 GHz</td><td>&minus;8 %</td></tr></tbody></table><span class="label vlabel2">Experimental validation</span><table class="v m"><thead><tr><th>Test configuration</th><th>Source</th><th>Quantity</th><th>Error</th></tr></thead><tbody><tr><td>3 mm microstrip, two FR-4 boards</td><td>scikit-rf project</td><td>Impedance</td><td>&minus;0.9 and +1.0 %</td></tr><tr><td>Stepped microstrip</td><td>scikit-rf project</td><td>First S<sub>21</sub> minimum</td><td>+3.6 %</td></tr><tr><td>Open stubs, four-layer board</td><td>Antmicro</td><td>Resonance</td><td>0.0 to &minus;6.1 %</td></tr><tr><td>Narrow microstrip section</td><td>Ziad Hatab, TU Graz</td><td>Phase delay at 5 and 14 GHz</td><td>&minus;0.1 and +0.3 %</td></tr></tbody></table><p class="vnote">Dk and Df were fitted on a plain line where one was measured. The open stubs use the board file's Dk, with <i>Model surface pads</i> off. With it on, the default, they resonate 2.9 to 11.8&nbsp;% low.</p><style>@media(max-width:570px){table.v th,table.v td,table.v td:first-child{font-size:11px;padding-right:6px;white-space:normal}}</style><style>@media(max-width:570px){table.v td:nth-child(3),table.v td:nth-child(4){white-space:normal;font-size:12px}table.v td:nth-child(5){font-size:12px;padding-right:0}}</style><div class="ctas" style="margin-top:26px"><a class="btn primary" href="docs/verification/">Verification results and procedures <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
-  <div><span class="label">Stated plainly</span><h3>Known limitations</h3><ul class="limits"><li>No measurement has been compared for stripline, differential pairs, vias, crosstalk or eyes.</li><li>Microstrip dispersion is modelled for single traces only. Coupled traces use low-frequency values.</li><li>The fast via model puts a stub's resonance 5 to 8&nbsp;% too low. Solve critical vias in 3D.</li><li>Ground copper beside a single trace is included in simulations and in the Impedance tab's <i>Along the path</i> view. The tab's table leaves it out.</li><li>The Impedance tab passes a net with 95&nbsp;% of its length in tolerance, and judges a pair on its average for each layer. <i>Impedance deviation</i> on the board shows each stretch.</li><li>The Coupling tab's crosstalk estimate assumes matched line ends. An unterminated victim can pick up more. The Noise tab simulates the actual ends.</li><li>SI Lab's Live engine overstates overshoot where an IBIS clamp conducts. Use Accurate for those nets.</li><li>The fast via model treats planes as endless, so it leaves out their resonances. The supply noise model includes them.</li><li>Windows build; on Linux and macOS, run it from source.</li></ul></div>
+  <div><span class="label">Stated plainly</span><h3>Known limitations</h3><ul class="limits"><li>No measurement has been compared for stripline, differential pairs, vias, crosstalk or eyes.</li><li>Microstrip dispersion is modelled for single traces only. Coupled traces use low-frequency values.</li><li>The built-in 3D transient solver uses a finite four-layer coupon with straight feeds. Check peak voltages on a finer mesh.</li><li>The fast via model puts a stub's resonance 5 to 8&nbsp;% too low. Solve critical vias in 3D.</li><li>Ground copper beside a single trace is included in simulations and in the Impedance tab's <i>Along the path</i> view. The tab's table leaves it out.</li><li>The Impedance tab passes a net with 95&nbsp;% of its length in tolerance, and judges a pair on its average for each layer. <i>Impedance deviation</i> on the board shows each stretch.</li><li>The Coupling tab's crosstalk estimate assumes matched line ends. An unterminated victim can pick up more. The Noise tab simulates the actual ends.</li><li>SI Lab's Live engine overstates overshoot where an IBIS clamp conducts. Use Accurate for those nets.</li><li>The fast via model treats planes as endless, so it leaves out their resonances. The supply noise model includes them.</li><li>Windows build; on Linux and macOS, run it from source.</li></ul></div>
 </section>
 
 <div class="sec-h" id="start"><span>09</span>Get started<i></i></div>

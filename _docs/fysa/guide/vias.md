@@ -31,4 +31,6 @@ Back-drilling removes most of a stub. Click **⇄** beside **Stub beyond b** and
 
 ## Know the limits of a via block
 
-The barrel is a line without loss. The block does not include the pads, the path of the return current between planes or the coupling between the two barrels of a pair. For a via on a finished layout, [solve it in 3D](../board-vias/index.html#solve-a-structure-in-3d) in Board mode.
+The standard block models the barrel as a lossless line. It omits the pads, the return path between planes and coupling between the two barrels of a pair.
+
+To inspect the return current and compare stitching patterns, select the via and open the [Transient Simulator](../transient-simulator/). For a via on a finished layout, [solve it in 3D](../board-vias/index.html#solve-a-structure-in-3d) in Board mode.

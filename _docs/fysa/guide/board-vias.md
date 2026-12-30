@@ -1,5 +1,7 @@
 In **Board mode**, FYSA models each via, surface pad and gap in a reference plane from the copper of your design. This page explains the settings that affect them, and how to solve one in 3D when the fast model is not enough.
 
+To compare return via positions over time, select the signal and open the [Transient Simulator](../transient-simulator/). The [four-layer tutorial](../../tutorials/via-return-path/) shows how to measure the voltage between the reference planes.
+
 ## Check the via and plane settings
 
 Open **Simulation > Settings** and find **Channel**. The defaults suit most boards.

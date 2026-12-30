@@ -1,0 +1,72 @@
+/* FYSA's shared field comparison. Keep the plot scale and colours in both themes. */
+.pulse-feature {border-bottom:1px solid var(--line); padding:clamp(16px,3.8vw,42px)}
+.pulse-intro {display:flex; flex-wrap:wrap; gap:18px 32px; align-items:center; margin-bottom:24px}
+.pulse-intro>div:first-child {flex:1 1 440px}
+.pulse-intro h2 {color:var(--ink); font:680 clamp(25px,3vw,36px)/1.13 "Segoe UI",system-ui,sans-serif; letter-spacing:-.03em; margin:8px 0 10px}
+.pulse-intro p {color:var(--muted); max-width:680px; margin:0}
+.pulse-links {display:flex; gap:10px; flex-wrap:wrap}
+.pulse-links .btn {padding:10px 14px}
+.pulse {--a:#ffb66e; --b:#5fe2d4; --rule:#2a4258; margin:0; min-width:0;
+  color:#e7f0fc; background:#0b1725; font:14px/1.5 "Segoe UI",system-ui,sans-serif;
+  border-radius:6px; overflow:hidden; container-type:inline-size}
+.pulse [hidden],.pulse:not(.ready) .pulse-case canvas,.pulse.ready img,.pulse-compact .pulse-plot {display:none}
+.pulse:not(.ready) .pulse-live {visibility:hidden}
+.pulse-pair {display:grid; grid-template-columns:repeat(2,minmax(0,1fr))}
+@supports (grid-template-rows:subgrid) {
+  .pulse-case {display:grid; grid-row:span 2; grid-template-rows:subgrid}
+}
+.pulse-case+.pulse-case {border-left:1px solid var(--rule)}
+.pulse-case-title,.pulse-key,.pulse-controls,.pulse-readings {display:flex; align-items:center; gap:8px 16px; flex-wrap:wrap}
+.pulse-case-title {justify-content:space-between; padding:14px 18px 4px; font-size:15px}
+.pulse-case-title>span,.pulse-key,.pulse-readings b span {font:12px/1.4 var(--mono); color:#afc5dd}
+.pulse-case-title b {font-size:16px; font-weight:600; color:#f2f7ff}
+.pulse-case-title strong {font-weight:600}
+.pulse-case-title strong span {display:inline-block; padding-right:5px; font:600 15px/1 var(--mono)}
+.pulse-case:first-child strong span,.pulse-readings>span:first-of-type {color:var(--a)}
+.pulse-case:last-child strong span,.pulse-readings>span:last-of-type {color:var(--b)}
+.pulse-case img,.pulse-case canvas {display:block; width:100%; height:auto}
+.pulse-case img {aspect-ratio:500/252; object-fit:contain}
+.pulse-key {justify-content:center; border-block:1px solid var(--rule); padding:10px 12px; gap:8px 24px}
+.pulse-key label,.pulse-key>span {display:flex; align-items:center; gap:7px}
+.pulse-key i {width:clamp(60px,15cqw,142px); height:8px; background:linear-gradient(90deg,#081b37,#154576,#008fbc,#28dec4,#ebed62,#ff9549,#fff3e3)}
+.pulse-key label {cursor:pointer}
+.pulse input {accent-color:var(--b); cursor:pointer; margin:0}
+.pulse-key input {width:16px; height:16px; appearance:auto}
+.pulse-plot {padding:12px 18px 4px; background:#0e1c2d}
+.pulse-plot canvas {display:block; width:100%; height:clamp(115px,17cqw,158px); cursor:crosshair; touch-action:pan-y}
+.pulse-readings {margin:0 0 7px; color:#fff; font:13px/1.4 var(--mono)}
+.pulse-value {display:inline-block; text-align:right; width:9ch; white-space:nowrap}
+.pulse-controls {border-top:1px solid var(--rule); padding:11px 18px; gap:12px}
+.pulse-compact .pulse-controls {border-top:none}
+.pulse-controls button {cursor:pointer; font:600 13px/1.2 "Segoe UI",system-ui,sans-serif;
+  min-height:36px; border:1px solid #55708d; border-radius:4px; padding:7px 12px;
+  background:#142a41; color:#e4effb}
+.pulse-controls .pulse-play {background:var(--b); color:#072b33; min-width:74px; border-color:var(--b)}
+.pulse-controls button:hover {filter:brightness(1.18)}
+.pulse :is(button,input):focus-visible {outline:2px solid white; outline-offset:3px}
+.pulse-controls input {flex:1; min-width:72px; height:26px}
+.pulse-time {font:600 14px/1.4 var(--mono); width:9ch; white-space:nowrap; text-align:right}
+.pulse figcaption {display:block; border-top:1px solid var(--rule); color:#bdd0e6;
+  font:13px/1.5 "Segoe UI",system-ui,sans-serif; letter-spacing:0; text-transform:none;
+  padding:10px 18px; background:#112338}
+@container (max-width:700px) {
+  .pulse-case-title {padding:10px 12px 2px; font-size:14px; gap:3px 8px}
+  .pulse-key {gap:10px 15px}
+  .pulse-probe {display:none!important}
+  .pulse-controls {padding:10px 12px; gap:10px}
+  .pulse-plot {padding:10px 12px 0}
+}
+@container (max-width:550px) {
+  .pulse-pair {grid-template-columns:1fr}
+  .pulse-case+.pulse-case {border-left:none; border-top:1px solid var(--rule)}
+  .pulse-controls input {order:-1; flex:1 1 100%}
+  .pulse-controls {justify-content:space-between; gap:6px}
+  .pulse-controls button {min-width:62px; padding-inline:8px}
+  .pulse-readings {gap:8px; font-size:12px; justify-content:space-between}
+  .pulse figcaption {padding-inline:12px}
+}
+@media print {
+  .pulse .pulse-live,.pulse.ready canvas,.pulse-key {display:none}
+  .pulse.ready img {display:block}
+  .pulse {break-inside:avoid}
+}

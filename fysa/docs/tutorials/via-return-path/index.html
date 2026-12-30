@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en-GB" style="--accent:#365D8D;--accent-hi:#90afd5;--bright:#fca636;--r1:#8f0da4;--r2:#e16462;--r3:#fca636;--r4:#f0f921;--ramp:linear-gradient(90deg,#8f0da4,#e16462,#fca636,#f0f921);--ramp-text:linear-gradient(90deg,#e16462,#fca636,#f0f921);">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare return vias in a transient simulation · FYSA documentation</title>
+<meta name="description" content="Follow a pulse through a four-layer board. Add four return vias and compare the electric field, surface current and peak voltage between the planes.">
+<link rel="icon" href="../../../../assets/sa-icon.svg" type="image/svg+xml">
+
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-color', dark ? 'dark' : 'light');
+  })();
+</script>
+<style>/* before / after */
+.ba{position:relative;overflow:hidden;user-select:none;line-height:0;border-radius:inherit}
+.ba>img,.ba-before img{display:block;width:100%;height:auto}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-before img{width:100%;height:100%}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}
+.ba-handle span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.ba-handle span::before{content:"\2039\00a0\203A";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 20px/1 system-ui;color:#111}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-tag{position:absolute;bottom:14px;font:600 12px/1 Inter,"Segoe UI",system-ui;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px}
+
+html[data-color="dark"]{--paper:#2a2b2f;--card:#323438;--ink:#ecebe6;--muted:#adaaa3;--line:#45474d;--tx-accent:var(--accent-hi);--hl:color-mix(in srgb,var(--accent-hi) 30%,transparent)}
+html[data-color="dark"] .pill{background:#3c3e43;color:#c6c3bb}
+html[data-color="dark"] .pill.released{background:#33473a;color:#a6dcb2}
+html[data-color="dark"] .pill.pre{background:#4a3d30;color:#f3c18a}
+html[data-color="dark"] .pill.early{background:#333e57;color:#bccafc}
+a.pill.version{text-decoration:none;font-variant-numeric:tabular-nums}
+a.pill.version:hover{color:var(--ink)}
+.pill.version[hidden]{display:none}
+.spec dd.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html[data-color="dark"] .fig .img,html[data-color="dark"] .feat .vis,html[data-color="dark"] .compare .vis{background:#1f2023}
+html[data-color="dark"] .vfig{background:#1f2023;border-color:var(--line)}
+html[data-color="dark"] .vfig img{filter:invert(.88) hue-rotate(180deg) saturate(1.3)}
+html[data-color="dark"] .btn.ghost{border-color:#6a6c72}
+html[data-color="dark"] .code{background:#1c1d20;border-color:var(--line)}
+html[data-color="dark"] table.v th{border-bottom-color:#73757b}
+html[data-color="dark"] .nav{background:rgba(42,43,47,.94);backdrop-filter:blur(10px)}
+html[data-color="dark"] .cta .btn{color:#121418}
+html[data-color="dark"] .cta .btn.ghost{color:#fff}
+html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display:none!important}
+.theme-toggle{width:38px;height:38px;flex:none;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.theme-toggle:hover{color:var(--ink);border-color:var(--ink)}
+.theme-toggle:focus-visible{outline:2px solid var(--tx-accent);outline-offset:2px}
+.theme-toggle svg{width:18px;height:18px}
+</style>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css"><link rel="stylesheet" href="../../../../assets/docs/fysa/transient.css">
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"></div><div class="wrap mast">
+<div class="identity">
+<a href="../../../../" aria-label="Copperhead PCB Analysis Suite home"><img class="gem" src="../../../../assets/copperhead-gem.svg" alt=""></a>
+<a href="../../../" aria-label="FYSA overview">
+<img class="on-light" src="../../../../assets/fysa-wordmark.svg" alt="FYSA">
+<img class="on-dark" src="../../../../assets/fysa-wordmark-dark.svg" alt="FYSA"></a></div>
+<a href="../../" class="brand">Documentation</a>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/" aria-current="page">Tutorials</a><a href="../../guide/">User guide</a><a href="../../verification/">Verification</a></nav>
+<button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg><span>Search</span>
+<kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
+<main id="main" class="wrap"><div class="reader">
+<nav class="side" aria-label="Tutorials"><a class="category" href="../../tutorials/">Tutorials</a><span class="level beginner">Beginner</span><a href="../../tutorials/first-simulation/">Your first signal simulation</a><a href="../../tutorials/differential-eye/">Read a differential eye</a><span class="level intermediate">Intermediate</span><a href="../../tutorials/ibis-buffers/">Use IBIS models</a><a href="../../tutorials/field-plot/">Plot the field around a trace pair</a><a href="../../tutorials/impedance-along-route/">Plot impedance along a route</a><a href="../../tutorials/i2c-bus/">Test an I2C bus</a><span class="level advanced">Advanced</span><a aria-current="page" href="../../tutorials/via-return-path/">Compare return vias in a transient simulation</a><a href="../../tutorials/routed-signal/">Simulate a routed signal</a></nav>
+<article class="tutorials"><a class="back" href="../../tutorials/">← Tutorials</a>
+<h1>Compare return vias in a transient simulation</h1><p class="summary">Follow a pulse through a four-layer board. Add four return vias and compare the electric field, surface current and peak voltage between the planes.</p><div class="lesson"><span class="meta"><span class="level advanced">Advanced</span><span>Board mode and SI Lab</span><span>~15 min</span></span><a class="download" href="../../../../assets/docs/fysa/examples/Via_Transition.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download Via transition <small>ZIP</small></a></div><figure class="pulse"
+    aria-label="Simulated plane voltage and electric field with zero or four return vias">
+  <div class="pulse-pair">
+    <div class="pulse-case">
+      <div class="pulse-case-title"><strong><span>A</span> No return vias</strong>
+        <span>Peak |V| <b>120 mV</b></span></div>
+      <img src="../../../../assets/docs/fysa/card-transient.png" alt="Sheet current spreads across the plane without local returns." width="784" height="338" loading="lazy">
+      <canvas width="1000" height="504" role="img" aria-label="Sheet current spreads across the plane without local returns."></canvas>
+    </div>
+    <div class="pulse-case">
+      <div class="pulse-case-title"><strong><span>B</span> Four return vias</strong>
+        <span>Peak |V| <b>21 mV</b></span></div>
+      <img src="../../../../assets/docs/fysa/transient-four.png" alt="Four returns near the signal via confine most of the disturbance." width="784" height="338" loading="lazy">
+      <canvas width="1000" height="504" role="img" aria-label="Four returns near the signal via confine most of the disturbance."></canvas>
+    </div>
+  </div>
+  <div class="pulse-key">
+    <span>Electric field · 0 <i></i> ≥240 V/m</span>
+    <label hidden><input type="checkbox" checked> L2 current arrows</label>
+    <span class="pulse-probe">P1 · Plane voltage</span>
+  </div>
+  <div class="pulse-live" hidden>
+    <div class="pulse-plot">
+      <div class="pulse-readings"><b>P1 <span>/ mV</span></b>
+        <span>A <span class="pulse-value"></span></span><span>B <span class="pulse-value"></span></span></div>
+      <canvas role="img" aria-label="Plane voltage at P1 over one nanosecond. The largest excursions are about minus 120 mV without return vias and plus 21 mV with four."></canvas>
+    </div>
+    <div class="pulse-controls">
+      <button type="button" class="pulse-play">Play</button>
+      <input type="range" min="0" max="120" step="1" value="37" aria-label="Time in the transient simulation">
+      <span class="pulse-time"></span>
+      <button type="button" class="pulse-jump" title="Pause at the frame nearest 310 ps">Jump to 310 ps</button>
+    </div>
+  </div>
+  <figcaption>FYSA · SI Lab simulation of a 100 ps pulse over 1 ns. Both views use the same field scale. Peak values are absolute voltages at P1, 6 mm from the signal via.</figcaption>
+</figure>
+<script defer src="../../../../assets/docs/fysa/transient-data.js"></script>
+<script defer src="../../../../assets/docs/fysa/transient.js"></script>
+<details class="mobile-toc"><summary>On this page</summary><a href="#start-in-board-mode">Start in Board mode</a><a href="#start-in-si-lab">Start in SI Lab</a><a href="#set-the-pulse">Set the pulse</a><a href="#add-four-return-vias">Add four return vias</a><a href="#measure-peak-plane-voltage">Measure peak plane voltage</a><a href="#compare-placement-and-edge-rate">Compare placement and edge rate</a><a href="#compare-return-paths-at-equal-current">Compare return paths at equal current</a><a href="#check-a-neighbouring-signal">Check a neighbouring signal</a></details>
+<div class="prose"><p>Select <strong>Jump to 310 ps</strong> to pause at the nearest saved frame. In A, current spreads across the inner face of the upper ground plane. In B, most of the visible current stays close to the signal via. Clear <strong>L2 current arrows</strong> to see the electric field between the planes. The graph shows the signed voltage at P1. The labels above the boards give the largest absolute voltage in each run.</p>
+<p><strong>The example comes with FYSA.</strong> Choose either starting point below. The ZIP is optional. Use a build with <strong>Simulate &gt; Transient Simulator…</strong>. This tutorial uses the built-in solver and needs no separate openEMS installation.</p>
+<h2 id="start-in-board-mode">Start in Board mode</h2>
+<ol>
+<li>On the FYSA start page choose <strong>Try an example board…</strong>. Under <strong>Boards</strong>, select <strong>Via transition</strong> and click <strong>Open</strong>.</li>
+<li>In <strong>Signals</strong>, select <strong>VIA_TEST</strong>. Follow the trace from U1 on the top layer, through the central via, to U2 on the bottom layer.</li>
+<li>Choose <strong>Simulate &gt; Transient Simulator…</strong> or press <strong>Ctrl+Shift+T</strong>. Check that <strong>Circuit</strong> shows <strong>Selection • VIA_TEST</strong> and that the selected via is <strong>VIA</strong>.</li>
+<li>On <strong>Via</strong>, check that both references are <strong>GND</strong> and <strong>Stitching</strong> is <strong>As drawn</strong>. The two planes have the same net name but no copper connection between them. Continue to <a href="#set-the-pulse">Set the pulse</a>.</li>
+</ol>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/transient-board.png" aria-label="Enlarge image. The Board window with VIA_TEST selected and the Transient Simulator command on the Simulate menu."><img loading="lazy" src="../../../../assets/docs/fysa/transient-board.png" alt="The Board window with VIA_TEST selected and the Transient Simulator command on the Simulate menu."><i style="left:0.6%;top:69.8%;width:18.1%;height:2.9%"></i><i style="left:13.4%;top:3.2%;width:16.1%;height:3.2%"></i></a><figcaption>The Board window with VIA_TEST selected and the Transient Simulator command on the Simulate menu.</figcaption></figure>
+<p>If using the ZIP, extract it first. Choose <strong>Open Design…</strong> and open <code>ExampleDesigns/Via_Transition/Via_Transition.kicad_pcb</code>. Keep <code>Via_Transition.example.fysa</code> beside it so FYSA can read the driver and receiver settings.</p>
+<h2 id="start-in-si-lab">Start in SI Lab</h2>
+<ol>
+<li>On the FYSA start page choose <strong>Try an SI Lab example…</strong>. Under <strong>SI Lab designs</strong>, select <strong>Via transition circuit</strong> and click <strong>Open</strong>. For the ZIP, use <strong>File &gt; Open…</strong> in SI Lab and select <code>Via_Transition.whatif</code> in the same folder as the board.</li>
+<li>Follow the schematic from <strong>TX</strong> through <strong>Top</strong>, <strong>V1</strong> and <strong>Bottom</strong> to <strong>RX</strong>. Select <strong>V1</strong> and choose <strong>Simulate &gt; Transient Simulator…</strong>.</li>
+<li>Keep the current circuit selected. Check that <strong>Via</strong> shows <strong>V1</strong>. Under <strong>Via</strong>, choose <strong>As drawn</strong>. The signal via is at (15, 7.5) mm on a 30 × 15 mm plane pair.</li>
+</ol>
+<p>For a quick run without opening a design, choose <strong>Demo • four-layer via</strong> in the simulator's <strong>Circuit</strong> list. Use the SI Lab example if you want to save edits to the schematic.</p>
+<h2 id="set-the-pulse">Set the pulse</h2>
+<ol>
+<li>In the solver list choose <strong>3D fields • built-in</strong>. Leave <strong>Finer 3D mesh</strong> and <strong>Replay loaded TX from circuit</strong> clear.</li>
+<li>On <strong>Stimulus</strong>, select <strong>Pulse</strong>. Use the following values in both runs.</li>
+</ol>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th style="text-align:right">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Duration / sample interval</td>
+<td style="text-align:right">1 ns / 2 ps</td>
+</tr>
+<tr>
+<td>Low / high</td>
+<td style="text-align:right">0 V / 2 V</td>
+</tr>
+<tr>
+<td>Delay</td>
+<td style="text-align:right">50 ps</td>
+</tr>
+<tr>
+<td>Rise / fall</td>
+<td style="text-align:right">40 ps / 40 ps</td>
+</tr>
+<tr>
+<td>Pulse width</td>
+<td style="text-align:right">100 ps</td>
+</tr>
+<tr>
+<td>Source / load</td>
+<td style="text-align:right">50 Ω / 50 Ω</td>
+</tr>
+</tbody>
+</table></div>
+<ol start="3">
+<li>On <strong>Probes</strong>, keep the first probe, <strong>P1</strong>, about 6 mm to the right of the via. SI Lab uses (21, 7.5) mm. Board mode derives a slightly smaller rectangle from the copper and places P1 at about (20.98, 7.49) mm.</li>
+<li>Click <strong>Run transient</strong>. On <strong>Field view</strong>, select <strong>E + surface current</strong> and <strong>L2 inner</strong>. Colour shows electric field magnitude halfway between the planes. Arrows indicate current direction on the selected face.</li>
+</ol>
+<h2 id="add-four-return-vias">Add four return vias</h2>
+<ol>
+<li>With the first result displayed, tick <strong>Pin A</strong>. This holds the original result and locks the colour scale.</li>
+<li>On <strong>Via</strong>, set <strong>Stitching</strong> to <strong>4 vias</strong> and <strong>Radius</strong> to <strong>1.2 mm</strong>. Keep the same pulse, mesh, time settings and probe position. Click <strong>Run transient</strong>.</li>
+<li>Click <strong>Pause</strong> and drag the cursor to about <strong>310 ps</strong>. Compare the area occupied by the field in A and B. Use <strong>Surface current</strong> to inspect the outer and inner faces of each plane.</li>
+<li>In the voltage plot, show <strong>A · Planes 1</strong> and <strong>B · Planes 1</strong>. Hide the port traces if they obscure the smaller plane voltages.</li>
+</ol>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/transient-silab.png" aria-label="Enlarge image. Pin A keeps the original on the left. The right-hand run uses four return vias on a 1.2 mm radius. Both cursors are at the same time."><img loading="lazy" src="../../../../assets/docs/fysa/transient-silab.png" alt="Pin A keeps the original on the left. The right-hand run uses four return vias on a 1.2 mm radius. Both cursors are at the same time."><i style="left:1.2%;top:12.3%;width:24.2%;height:8.0%"></i><i style="left:26.4%;top:57.6%;width:4.3%;height:3.4%"></i></a><figcaption>Pin A keeps the original on the left. The right-hand run uses four return vias on a 1.2 mm radius. Both cursors are at the same time.</figcaption></figure>
+<h2 id="measure-peak-plane-voltage">Measure peak plane voltage</h2>
+<p>Click <strong>CSV</strong> in the scope. In each plane voltage column, take the largest absolute value over the full record and multiply volts by 1,000 to obtain millivolts. The displayed field frames sample only part of that record. <a href="../../../../assets/docs/fysa/transient-p1.csv" download="">Download the SI Lab P1 traces in mV</a> to compare against the values below.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Standard mesh, 1 ns</th>
+<th style="text-align:right">No returns</th>
+<th style="text-align:right">Four returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Board mode</td>
+<td style="text-align:right">120.1 mV</td>
+<td style="text-align:right">21.1 mV</td>
+</tr>
+<tr>
+<td>SI Lab</td>
+<td style="text-align:right">120.0 mV</td>
+<td style="text-align:right">21.0 mV</td>
+</tr>
+</tbody>
+</table></div>
+<p>In SI Lab, P1 reaches −120 mV at about 479 ps without local returns and +21 mV at about 537 ps with four. The peak falls by about <strong>82%</strong> at this probe. The rising edge initially drives current along the upper reference plane. At the signal via, the return path changes planes. The added vias provide a nearby conductive path, reducing how much current spreads across the plane pair.</p>
+<h2 id="compare-placement-and-edge-rate">Compare placement and edge rate</h2>
+<p>Clear <strong>Pin A</strong>. In SI Lab, change one setting at a time and rerun <strong>3D fields • built-in</strong>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Four returns</th>
+<th style="text-align:right">Radius</th>
+<th style="text-align:right">Rise and fall</th>
+<th style="text-align:right">Peak at P1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline</td>
+<td style="text-align:right">1.2 mm</td>
+<td style="text-align:right">40 ps</td>
+<td style="text-align:right">21.0 mV</td>
+</tr>
+<tr>
+<td>Move the vias outwards</td>
+<td style="text-align:right">2.4 mm</td>
+<td style="text-align:right">40 ps</td>
+<td style="text-align:right">43.6 mV</td>
+</tr>
+<tr>
+<td>Restore the radius and slow both edges</td>
+<td style="text-align:right">1.2 mm</td>
+<td style="text-align:right">80 ps</td>
+<td style="text-align:right">17.2 mV</td>
+</tr>
+</tbody>
+</table></div>
+<p>For the last run, keep the pulse width at 100 ps. The longer ramps also shorten the time spent at the high level. This comparison applies to that pulse shape.</p>
+<h2 id="compare-return-paths-at-equal-current">Compare return paths at equal current</h2>
+<ol>
+<li>Restore both edges to <strong>40 ps</strong>, the radius to <strong>1.2 mm</strong> and <strong>Stitching</strong> to <strong>As drawn</strong>.</li>
+<li>Select <strong>Compare return paths</strong>. Tick <strong>Use finite via in circuit</strong>, set <strong>Bandwidth</strong> to <strong>10 GHz</strong> and click <strong>Run transient</strong>.</li>
+<li>Read <strong>Peak (mV)</strong> in <strong>Return paths</strong>. For the SI Lab example, expect approximately 144 mV with no stitches, 72 mV with one, 43 mV with two and 13 mV with four. <strong>Optimised</strong> searches a limited set of positions and gives about 2 mV here.</li>
+<li>Double-click a row to load that geometry and recalculate the circuit. Check the candidate positions against the actual copper and drill clearances.</li>
+<li>In SI Lab, use <strong>Apply via to SI Lab</strong> only if you want to keep that geometry. Save the schematic to retain the change. Board mode leaves the PCB untouched.</li>
+</ol>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/transient-returns.png" aria-label="Enlarge image. The Return paths table compares replacement patterns using the same injected current. The highlighted row has four stitches."><img loading="lazy" src="../../../../assets/docs/fysa/transient-returns.png" alt="The Return paths table compares replacement patterns using the same injected current. The highlighted row has four stitches."><i style="left:72.8%;top:1.1%;width:18.2%;height:4.0%"></i><i style="left:26.9%;top:29.4%;width:41.6%;height:3.7%"></i></a><figcaption>The Return paths table compares replacement patterns using the same injected current. The highlighted row has four stitches.</figcaption></figure>
+<p>The table uses a rectangular plane model driven by the same current in every case. The 3D solver recalculates fields and currents for each geometry. Compare rows within one model. For the 3D result, repeat both runs with <strong>Finer 3D mesh</strong> and read <a href="../../guide/transient-simulator/index.html#check-mesh-sensitivity">mesh sensitivity and model limits</a>.</p>
+<h2 id="check-a-neighbouring-signal">Check a neighbouring signal</h2>
+<p>The demo has one signal via. On a board with several transitions, select the driven signal and a quiet route sharing its plane pair. Use <strong>Circuit + plane voltage</strong> and enable <strong>Probe neighbouring vias</strong> on <strong>Probes</strong> to measure plane noise at nearby via locations. To calculate a quiet receiver's voltage, include its driver, route and termination, enable <strong>Use finite via in circuit</strong> and <strong>Include other vias on this plane pair</strong>, then inspect the receiver pin. A plane probe alone cannot give that receiver voltage.</p>
+<p>The experiment was inspired by <a href="https://www.youtube.com/watch?v=2UKfWowTvOs">Robert Feranec and Eric Bogatin's demonstration</a>. FYSA uses an original example with estimated dimensions. All figures on this page are simulations of that example.</p>
+</div>
+<a class="next" href="../../tutorials/routed-signal/">Simulate a routed signal <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#start-in-board-mode">Start in Board mode</a><a href="#start-in-si-lab">Start in SI Lab</a><a href="#set-the-pulse">Set the pulse</a><a href="#add-four-return-vias">Add four return vias</a><a href="#measure-peak-plane-voltage">Measure peak plane voltage</a><a href="#compare-placement-and-edge-rate">Compare placement and edge rate</a><a href="#compare-return-paths-at-equal-current">Compare return paths at equal current</a><a href="#check-a-neighbouring-signal">Check a neighbouring signal</a></nav>
+</div></main>
+<footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
+<span>FYSA · Board mode and SI Lab</span>
+<a href="https://github.com/anarthrous-eda/FYSA/releases/latest">Download for Windows ↗</a></footer>
+<dialog aria-label="Search documentation">
+<div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg>
+<input type="search" id="query" aria-label="Search guides" placeholder="Search guides and tutorials" autofocus>
+<button id="close-search" aria-label="Close search">Esc</button></div>
+<div id="results"></div></dialog>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    var label = function () {
+      btn.setAttribute('aria-label', root.getAttribute('data-color') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+    label();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-color') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-color', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-color', e.matches ? 'dark' : 'light'); label(); }
+    });
+  })();
+</script><script>
+  /* Opened from disk (file://), a link to a folder shows a file listing rather
+     than the page: point such links at the folder's index.html. Online,
+     where the server does that itself, this does nothing. */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!/^([a-z]+:|#|\/\/)/i.test(h) && /\/$/.test(h)) a.setAttribute('href', h + 'index.html');
+    });
+  }
+</script>
+<script>
+document.querySelectorAll('.ba').forEach(function (ba) {
+  var r = ba.querySelector('input');
+  var set = function () { ba.style.setProperty('--pos', r.value + '%'); };
+  r.addEventListener('input', set); set();
+});
+document.querySelectorAll('[data-tabs]').forEach(function (root) {
+  var tabs = root.querySelectorAll('[role=tab]'), panels = root.querySelectorAll('[role=tabpanel]');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x, j) { x.setAttribute('aria-selected', i === j); panels[j].hidden = i !== j; });
+    });
+  });
+});
+</script>
+<script src="../../../../assets/docs/fysa/search.js"></script>
+<script src="../../../../assets/docs/docs.js"></script>
+</body></html>

@@ -254,10 +254,25 @@ window, `board-*.png`, `route-board.png`, `route-pair.png` and `route-steps.png`
 are 1440 by 860 in the dark theme. They were retaken with FYSA a1be8fc, which has the
 **Signal Integrity** and **Interfaces** tabs, with the same readings. The SI Lab plots and dialogs use 0e5a385, and their readings were rerun on
 v1.0.0 with no change. The captures of its whole window were retaken when What-if
-was renamed to SI Lab, after v1.4.0, with the same readings. Rebuild the five ZIPs from a FYSA checkout with
-`python _build/make_fysa_examples.py ../FYSA`. It takes the Demo Board, LICENSE
-and NOTICE from that checkout's HEAD and writes the SI Lab links itself. The
-buffers in `Example_Buffers.ibs` are made up for the tutorial.
+was renamed to SI Lab, after v1.4.0, with the same readings. Rebuild the six ZIPs with
+`python _build/make_fysa_examples.py ../FYSA`. It reads the Demo Board, I2C
+board, Via Transition example, LICENSE and NOTICE from the FYSA checkout's HEAD
+and writes the other three SI Lab links itself. The buffers in
+`Example_Buffers.ibs` are made up for the tutorial.
+
+The transient comparison uses FYSA d1651cd. FYSA packages the board, setup
+and SI Lab circuit in `ExampleDesigns/Via_Transition`. The website ZIP supplies
+the same files for separate use. To regenerate the playback data and two
+static previews, run `python _build/make_fysa_transient.py ../FYSA` using
+the FYSA Python environment and a clean checkout at that revision. Adjust
+the path to the checkout when using a worktree. The normal site build uses
+the generated assets directly.
+
+The 121 XY sections per layout use a common 0 to 240 V/m scale. Arrows encode
+the direction of L2 inner sheet current above 2% of the unstitched maximum.
+The CSV retains all 2,192 solver samples in ps and mV. Run
+`python _build/test_docs.py` after rebuilding to check the traces, playback
+data, example files and links.
 
 The first link uses a 3.3 V, 15 Ω, 500 ps driver, 150 mm of 50 Ω line at an
 effective Dk of 3.6 and a 3 pF receiver. Its step readings use the automatic
