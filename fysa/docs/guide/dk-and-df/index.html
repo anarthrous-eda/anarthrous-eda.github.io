@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en-GB" style="--accent:#365D8D;--accent-hi:#90afd5;--bright:#fca636;--r1:#8f0da4;--r2:#e16462;--r3:#fca636;--r4:#f0f921;--ramp:linear-gradient(90deg,#8f0da4,#e16462,#fca636,#f0f921);--ramp-text:linear-gradient(90deg,#e16462,#fca636,#f0f921);">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dk, Df and frequency · FYSA documentation</title>
+<meta name="description" content="The frequency that Dk and Df are entered for, how FYSA applies them at other frequencies, and how to convert a datasheet value.">
+<link rel="icon" href="../../../../assets/sa-icon.svg" type="image/svg+xml">
+
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-color', dark ? 'dark' : 'light');
+  })();
+</script>
+<style>/* before / after */
+.ba{position:relative;overflow:hidden;user-select:none;line-height:0;border-radius:inherit}
+.ba>img,.ba-before img{display:block;width:100%;height:auto}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-before img{width:100%;height:100%}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}
+.ba-handle span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.ba-handle span::before{content:"\2039\00a0\203A";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 20px/1 system-ui;color:#111}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-tag{position:absolute;bottom:14px;font:600 12px/1 Inter,"Segoe UI",system-ui;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px}
+
+html[data-color="dark"]{--paper:#2a2b2f;--card:#323438;--ink:#ecebe6;--muted:#adaaa3;--line:#45474d;--tx-accent:var(--accent-hi);--hl:color-mix(in srgb,var(--accent-hi) 30%,transparent)}
+html[data-color="dark"] .pill{background:#3c3e43;color:#c6c3bb}
+html[data-color="dark"] .pill.released{background:#33473a;color:#a6dcb2}
+html[data-color="dark"] .pill.pre{background:#4a3d30;color:#f3c18a}
+html[data-color="dark"] .pill.early{background:#333e57;color:#bccafc}
+a.pill.version{text-decoration:none;font-variant-numeric:tabular-nums}
+a.pill.version:hover{color:var(--ink)}
+.pill.version[hidden]{display:none}
+.spec dd.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html[data-color="dark"] .fig .img,html[data-color="dark"] .feat .vis,html[data-color="dark"] .compare .vis{background:#1f2023}
+html[data-color="dark"] .vfig{background:#1f2023;border-color:var(--line)}
+html[data-color="dark"] .vfig img{filter:invert(.88) hue-rotate(180deg) saturate(1.3)}
+html[data-color="dark"] .btn.ghost{border-color:#6a6c72}
+html[data-color="dark"] .code{background:#1c1d20;border-color:var(--line)}
+html[data-color="dark"] table.v th{border-bottom-color:#73757b}
+html[data-color="dark"] .nav{background:rgba(42,43,47,.94);backdrop-filter:blur(10px)}
+html[data-color="dark"] .cta .btn{color:#121418}
+html[data-color="dark"] .cta .btn.ghost{color:#fff}
+html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display:none!important}
+.theme-toggle{width:38px;height:38px;flex:none;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.theme-toggle:hover{color:var(--ink);border-color:var(--ink)}
+.theme-toggle:focus-visible{outline:2px solid var(--tx-accent);outline-offset:2px}
+.theme-toggle svg{width:18px;height:18px}
+</style>
+<link rel="stylesheet" href="../../../../assets/docs/docs.css">
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"></div><div class="wrap mast">
+<div class="identity">
+<a href="../../../../" aria-label="Copperhead PCB Analysis Suite home"><img class="gem" src="../../../../assets/copperhead-gem.svg" alt=""></a>
+<a href="../../../" aria-label="FYSA overview">
+<img class="on-light" src="../../../../assets/fysa-wordmark.svg" alt="FYSA">
+<img class="on-dark" src="../../../../assets/fysa-wordmark-dark.svg" alt="FYSA"></a></div>
+<a href="../../" class="brand">Documentation</a>
+<nav aria-label="Main"><a href="../.././">Overview</a><a href="../../tutorials/">Tutorials</a><a href="../../guide/" aria-current="page">User guide</a><a href="../../verification/">Verification</a></nav>
+<button id="open-search" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg><span>Search</span>
+<kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="on-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="on-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button></div></header>
+<main id="main" class="wrap"><div class="reader">
+<nav class="side" aria-label="User guide"><span class="category">What-if mode</span><a href="../../guide/set-up-a-link/">Draw a link</a><a href="../../guide/drivers/">Drivers</a><a href="../../guide/receivers/">Receivers and termination</a><a href="../../guide/vias/">Vias</a><a href="../../guide/ibis-models/">IBIS models</a><a href="../../guide/stimulus/">Patterns and bit rates</a><a href="../../guide/run/">Engines, corners and sweeps</a><a href="../../guide/waveforms/">Waveforms and reflections</a><a href="../../guide/eye-diagrams/">Eye diagrams and margins</a><a href="../../guide/eye-masks/">Eye masks</a><a href="../../guide/compare/">Compare two versions</a><a href="../../guide/troubleshooting/">What-if troubleshooting</a><span class="category">Board mode</span><a href="../../guide/board-set-up/">Open and prepare a board</a><a aria-current="page" href="../../guide/dk-and-df/">Dk, Df and frequency</a><a href="../../guide/board-signals/">Set board drivers and receivers</a><a href="../../guide/board-run/">Run a board and read the results</a><a href="../../guide/board-vias/">Vias, plane gaps and Solve in 3D</a><a href="../../guide/board-to-whatif/">Copy a board signal to What-if</a></nav>
+<article class="guide"><a class="back" href="../../guide/">← User guide</a>
+<div class="eyebrow">Board mode</div><h1>Dk, Df and frequency</h1><p class="summary">The frequency that Dk and Df are entered for, how FYSA applies them at other frequencies, and how to convert a datasheet value.</p><div class="lesson"><a class="worked" href="../../tutorials/routed-signal/"><span>Tutorial</span> Simulate a routed signal</a><a class="download" href="../../../../assets/docs/fysa/examples/Demo_Board.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download Demo board <small>ZIP</small></a></div>
+<details class="mobile-toc"><summary>On this page</summary><a href="#change-with-frequency">Change with frequency</a><a href="#convert-a-value-quoted-at-another-frequency">Convert a value quoted at another frequency</a><a href="#where-the-entered-values-are-used-directly">Where the entered values are used directly</a></details>
+<div class="prose"><p>FYSA takes each <strong>Dk</strong> (relative permittivity) and <strong>Df</strong> (loss tangent) as the value at <strong>1 GHz</strong>. It calculates the values at other frequencies from that pair, so you enter one Dk and one Df for each material.</p>
+<p>This applies to the <strong>Stackup</strong> and <strong>Scenarios</strong> tabs in Board mode, and to a line defined by <strong>stackup</strong> in What-if mode.</p>
+<p>A What-if line defined by <strong>simple</strong> has no Df. Enter its loss, and the frequency of that loss in <strong>Loss quoted at</strong>.</p>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/board-stackup.png" aria-label="Enlarge image. Point at the icon beside Dk or Df on Stackup to see the frequency."><img loading="lazy" src="../../../../assets/docs/fysa/board-stackup.png" alt="Point at the icon beside Dk or Df on Stackup to see the frequency."><i style="left:33.7%;top:22.3%;width:8.5%;height:2.8%"></i></a><figcaption>Point at the icon beside Dk or Df on Stackup to see the frequency.</figcaption></figure>
+<h2 id="change-with-frequency">Change with frequency</h2>
+<p>FYSA uses the Djordjevic-Sarkar model, a standard wideband model for laminates such as FR-4. In this model the loss and the fall of Dk are linked. A material with a higher Df also has a Dk that falls faster.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entered at 1 GHz</th>
+<th>100 MHz</th>
+<th>1 GHz</th>
+<th>5 GHz</th>
+<th>10 GHz</th>
+<th>20 GHz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dk 4.20</td>
+<td>4.32</td>
+<td>4.20</td>
+<td>4.11</td>
+<td>4.08</td>
+<td>4.04</td>
+</tr>
+<tr>
+<td>Df 0.020</td>
+<td>0.0194</td>
+<td>0.0200</td>
+<td>0.0204</td>
+<td>0.0205</td>
+<td>0.0205</td>
+</tr>
+<tr>
+<td>Dk 3.50</td>
+<td>3.52</td>
+<td>3.50</td>
+<td>3.49</td>
+<td>3.48</td>
+<td>3.47</td>
+</tr>
+<tr>
+<td>Df 0.004</td>
+<td>0.0040</td>
+<td>0.0040</td>
+<td>0.0040</td>
+<td>0.0040</td>
+<td>0.0040</td>
+</tr>
+</tbody>
+</table></div>
+<p>Df stays almost constant, so the dielectric loss in dB rises roughly in proportion to frequency. A stripline in the first material loses 0.037 dB/cm in the dielectric at 1 GHz and 0.38 dB/cm at 10 GHz. Conductor loss is separate and rises more slowly.</p>
+<h2 id="convert-a-value-quoted-at-another-frequency">Convert a value quoted at another frequency</h2>
+<p>Laminate datasheets often quote Dk and Df at 2, 5 or 10 GHz. Enter the Df as it is, because it changes by about 2 % between 1 and 10 GHz. Raise the Dk with this formula, where <em>f</em> is the quoted frequency in GHz:</p>
+<p>Dk at 1 GHz = quoted Dk × (1 + 1.47 × Df × log₁₀ <em>f</em>)</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Datasheet</th>
+<th>Enter as Dk</th>
+<th>Enter as Df</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dk 4.00, Df 0.020 at 10 GHz</td>
+<td>4.12</td>
+<td>0.020</td>
+</tr>
+<tr>
+<td>Dk 4.00, Df 0.020 at 5 GHz</td>
+<td>4.08</td>
+<td>0.020</td>
+</tr>
+<tr>
+<td>Dk 3.50, Df 0.004 at 10 GHz</td>
+<td>3.52</td>
+<td>0.004</td>
+</tr>
+</tbody>
+</table></div>
+<p>Impedance varies as one over the square root of Dk. Entering the 10 GHz value of the first material without the conversion makes the impedance about 1.5 % high.</p>
+<p>If the datasheet gives values at several frequencies, use those at or nearest 1 GHz. FYSA does not fit a table of values. Where the datasheet shows a Df that rises strongly with frequency, FYSA reads the loss low at the high end.</p>
+<h2 id="where-the-entered-values-are-used-directly">Where the entered values are used directly</h2>
+<ul>
+<li><strong>Impedance and delay in tables.</strong> The <strong>Impedance</strong> tab, the <strong>50 Ω width</strong> and the <strong>Delay</strong> on <strong>Stackup</strong> use the Dk as entered, without a change with frequency.</li>
+<li><strong>Solve in 3D.</strong> The 3D solver uses the entered Dk at every frequency. It takes the entered Df as the value at <strong>5 GHz</strong>, and its loss tangent falls as frequency rises.</li>
+<li><strong>Simulations without losses.</strong> With <strong>Model losses</strong> off in <strong>Simulation &gt; Settings</strong>, there is no dielectric loss and the Dk of the material is constant.</li>
+</ul>
+<p>A single trace on an outer layer also has <strong>Microstrip dispersion</strong>. This raises its <em>effective</em> Dk with frequency as more of the field moves into the board. It is a property of the trace and is added to the change of the material.</p>
+<p>For comparisons with other solvers, see <a href="../../verification/loss/">Conductor and dielectric loss</a>.</p>
+</div>
+<a class="next" href="../../guide/board-signals/">Set board drivers and receivers <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#change-with-frequency">Change with frequency</a><a href="#convert-a-value-quoted-at-another-frequency">Convert a value quoted at another frequency</a><a href="#where-the-entered-values-are-used-directly">Where the entered values are used directly</a></nav>
+</div></main>
+<footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
+<span>FYSA · Board and What-if modes</span>
+<a href="https://github.com/anarthrous-eda/FYSA/releases/latest">Download for Windows ↗</a></footer>
+<dialog aria-label="Search documentation">
+<div class="search-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/>
+<path d="m15 15 6 6"/></svg>
+<input type="search" id="query" aria-label="Search guides" placeholder="Search guides and tutorials" autofocus>
+<button id="close-search" aria-label="Close search">Esc</button></div>
+<div id="results"></div></dialog>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    var label = function () {
+      btn.setAttribute('aria-label', root.getAttribute('data-color') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+    label();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-color') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-color', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-color', e.matches ? 'dark' : 'light'); label(); }
+    });
+  })();
+</script><script>
+  /* Opened from disk (file://), a link to a folder shows a file listing rather
+     than the page: point such links at the folder's index.html. Online,
+     where the server does that itself, this does nothing. */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!/^([a-z]+:|#|\/\/)/i.test(h) && /\/$/.test(h)) a.setAttribute('href', h + 'index.html');
+    });
+  }
+</script>
+<script>
+document.querySelectorAll('.ba').forEach(function (ba) {
+  var r = ba.querySelector('input');
+  var set = function () { ba.style.setProperty('--pos', r.value + '%'); };
+  r.addEventListener('input', set); set();
+});
+document.querySelectorAll('[data-tabs]').forEach(function (root) {
+  var tabs = root.querySelectorAll('[role=tab]'), panels = root.querySelectorAll('[role=tabpanel]');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x, j) { x.setAttribute('aria-selected', i === j); panels[j].hidden = i !== j; });
+    });
+  });
+});
+</script>
+<script src="../../../../assets/docs/fysa/search.js"></script>
+<script src="../../../../assets/docs/docs.js"></script>
+</body></html>

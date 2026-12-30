@@ -194,6 +194,13 @@ example = "routed-signal"
 
 [[guide]]
 mode = "Board mode"
+slug = "dk-and-df"
+title = "Dk, Df and frequency"
+summary = "The frequency that Dk and Df are entered for, how FYSA applies them at other frequencies, and how to convert a datasheet value."
+example = "routed-signal"
+
+[[guide]]
+mode = "Board mode"
 slug = "board-signals"
 title = "Set board drivers and receivers"
 summary = "Set the role of each pin, then describe the driver with levels and edges or an IBIS model."
