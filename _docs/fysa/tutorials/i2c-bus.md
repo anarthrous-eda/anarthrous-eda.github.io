@@ -54,7 +54,7 @@ Open **Devices**. It gives the leakage and capacitance of each device and where 
 
 Suppose that the datasheet of U4 gives 1 µA and 6 pF.
 
-1. Double-click **Leakage** on a **U4** row, type **1** and press **Enter**. Wait for the check to finish.
+1. Double-click **Leakage** on a **U4** row, type **1** and press **Enter**.
 2. Double-click **Capacitance** on the same row, type **6** and press **Enter**.
 
 ![The figures of U4 now come from the user. They apply to both lines.](i2c-devices.png "1.3 65.7 93.6 3.6,1.3 83.1 93.6 3.6")
