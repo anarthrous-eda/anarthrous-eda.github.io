@@ -273,7 +273,7 @@ default 35 ps TDR edge and the Demo Board's own setup, read at the distances in
 the tutorial's table.
 
 The I2C tutorial uses FYSA d7acea4, before a release with the **I2C** tab. Its
-board is written by `make_fysa_examples.py` and is made up. Its readings are
-the slower line, SDA, in the order of the tutorial's results table. The probe
-reading is the board as designed with 10 pF off-board. Check it again when the
-device figures in FYSA's `i2c_devices.json` change.
+board is made up and comes from FYSA, where `tools/make_i2c_board.py` writes
+it. Its readings are the slower line, SDA, in the order of the tutorial's
+results table. The probe reading is the board as designed with 10 pF off-board.
+Check it again when the device figures in FYSA's `i2c_devices.json` change.

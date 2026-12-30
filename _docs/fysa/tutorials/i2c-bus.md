@@ -4,7 +4,7 @@ The I2C lines are open-drain, so a pull-up resistor raises them. The rise time d
 
 ## Check the bus
 
-1. Download the ZIP and extract it. On the FYSA start page, choose **Open Design…** and select **I2C_Board.kicad_pcb**.
+1. On the FYSA start page, choose **Try an example board… > I2C bus**. If using the downloaded ZIP, extract it, choose **Open Design…** and select **I2C_Board.kicad_pcb**.
 2. Open **I2C** and click **Check I2C buses**.
 3. Select the **400 kHz** row. Drag the divider under the table upwards to make the plot larger.
 
