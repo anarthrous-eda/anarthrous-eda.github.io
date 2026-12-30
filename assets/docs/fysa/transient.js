@@ -124,7 +124,7 @@
 
   // Cache all solver samples once per resize. Only the cursor changes per frame.
   const xAt = f => axis.left + f*(plotWidth-axis.left-axis.right);
-  const yAt = mv => 10 + (40-mv)/170*(plotHeight-32);
+  const yAt = mv => 10 + (40-mv)/215*(plotHeight-32);
   function drawScope() {
     if (!plot.offsetWidth) return;
     plotWidth = plot.clientWidth;
@@ -137,7 +137,7 @@
     c.font = '11px monospace';
     c.fillStyle = '#b2c5d7';
     c.textAlign = 'right';
-    for (const mv of [-120,-80,-40,0,40]) {
+    for (const mv of [-160,-120,-80,-40,0,40]) {
       const y = yAt(mv);
       path(c, [[xAt(0),y],[xAt(1),y]], mv ? '#22394f' : '#527090');
       c.fillText(mv,axis.left-7,y+3);
@@ -213,7 +213,7 @@
   range.max = last;
   range.addEventListener('pointerdown', () => { playing = false; update(); });
   range.addEventListener('input', () => seek(+range.value));
-  root.querySelector('.pulse-jump').addEventListener('click', () => seek(last*.31));
+  root.querySelector('.pulse-jump').addEventListener('click', () => seek(last*.265));
   arrows.addEventListener('change', draw);
   motion.addEventListener('change', () => { if (motion.matches) { playing = false; update(); } });
   document.addEventListener('visibilitychange', update);

@@ -15,7 +15,7 @@ from capture_fysa_routed import area, pump, save
 import numpy as np
 
 #: Peak at P1 in SI Lab without and with four return vias, as in the tutorial.
-PEAK_MV = {"none": 120.0, "four": 21.0}
+PEAK_MV = {"none": 146.9, "four": 18.6}
 
 
 def run(dialog, seconds=100):
@@ -78,7 +78,7 @@ def capture(_win):
     setup.radius.setValue(1.2)
     run(dialog)
     check_peak(dialog, "four")
-    dialog._seek(309e-12)
+    dialog._seek(265e-12)
     settings_tab(dialog, 1)
     form = setup.via_form
     stitching = area(dialog, form.labelForField(setup.mode)).united(area(dialog, setup.mode))

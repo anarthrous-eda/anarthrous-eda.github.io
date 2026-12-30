@@ -1,4 +1,4 @@
-Select **Jump to 310 ps** to pause at the nearest saved frame. In A, current spreads across the inner face of the upper ground plane. In B, most of the visible current stays close to the signal via. Clear **L2 current arrows** to see the electric field between the planes. The graph shows the signed voltage at P1. The labels above the boards give the largest absolute voltage in each run.
+Select **Jump to 265 ps** to pause at the nearest saved frame. In A, current spreads across the inner face of the upper ground plane. In B, most of the visible current stays close to the signal via. Clear **L2 current arrows** to see the electric field between the planes. The graph shows the signed voltage at P1. The labels above the boards give the largest absolute voltage in each run.
 
 **The example comes with FYSA.** Choose either starting point below. The ZIP is optional. Use a build with **Simulate > Transient Simulator…**. This tutorial uses the built-in solver and needs no separate openEMS installation.
 
@@ -49,7 +49,7 @@ Double-clicking the field view adds a probe. Select an unwanted probe in the vie
 
 1. With the first result displayed, tick **Pin A**. This holds the original result and locks the colour scale.
 2. On **Via**, set **Stitching** to **4 vias** and **Radius** to **1.2 mm**. Keep the same pulse, mesh, time settings and probe position. Click **Run transient**.
-3. Click **Pause** and drag the cursor to about **310 ps**. Compare the area occupied by the field in A and B. Use **Surface current** to inspect the outer and inner faces of each plane.
+3. Click **Pause** and drag the cursor to about **265 ps**. Compare the area occupied by the field in A and B. Use **Surface current** to inspect the outer and inner faces of each plane.
 4. In the voltage plot, show **A · Planes 1** and **B · Planes 1**. Hide the port traces if they obscure the smaller plane voltages.
 
 ![Pin A keeps the original on the left. The right-hand run uses four return vias on a 1.2 mm radius. Both cursors are at the same time.](transient-silab.png "1.4 12.9 24.0 6.9,26.4 57.7 4.1 3.0")
@@ -60,10 +60,12 @@ Click **CSV** in the scope. In each plane voltage column, take the largest absol
 
 | Standard mesh, 1 ns | No returns | Four returns |
 | --- | ---: | ---: |
-| Board mode | 120.1 mV | 21.1 mV |
-| SI Lab | 120.0 mV | 21.0 mV |
+| Board mode | 147.0 mV | 18.6 mV |
+| SI Lab | 146.9 mV | 18.6 mV |
 
-In SI Lab, P1 reaches −120 mV at about 479 ps without local returns and +21 mV at about 537 ps with four. The peak falls by about **82%** at this probe. The rising edge initially drives current along the upper reference plane. At the signal via, the return path changes planes. The added vias provide a nearby conductive path, reducing how much current spreads across the plane pair.
+These values need a FYSA build newer than 1.5.0. The coarser mesh in 1.5.0 gives about 120 mV and 21 mV.
+
+In SI Lab, P1 reaches −147 mV at about 418 ps without local returns and +19 mV at about 466 ps with four. The peak falls by about **87%** at this probe. The rising edge initially drives current along the upper reference plane. At the signal via, the return path changes planes. The added vias provide a nearby conductive path, reducing how much current spreads across the plane pair.
 
 ## Compare placement and edge rate
 
@@ -71,9 +73,9 @@ Clear **Pin A**. In SI Lab, change one setting at a time and rerun **3D fields �
 
 | Four returns | Radius | Rise and fall | Peak at P1 |
 | --- | ---: | ---: | ---: |
-| Baseline | 1.2 mm | 40 ps | 21.0 mV |
-| Move the vias outwards | 2.4 mm | 40 ps | 43.6 mV |
-| Restore the radius and slow both edges | 1.2 mm | 80 ps | 17.2 mV |
+| Baseline | 1.2 mm | 40 ps | 18.6 mV |
+| Move the vias outwards | 2.4 mm | 40 ps | 43.1 mV |
+| Restore the radius and slow both edges | 1.2 mm | 80 ps | 13.7 mV |
 
 For the last run, keep the pulse width at 100 ps. The longer ramps also shorten the time spent at the high level. This comparison applies to that pulse shape.
 

@@ -76,13 +76,13 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
   <div class="pulse-pair">
     <div class="pulse-case">
       <div class="pulse-case-title"><strong><span>A</span> No return vias</strong>
-        <span>Peak |V| <b>120 mV</b></span></div>
+        <span>Peak |V| <b>147 mV</b></span></div>
       <img src="../../../../assets/docs/fysa/card-transient.png" alt="Sheet current spreads across the plane without local returns." width="784" height="338" loading="lazy">
       <canvas width="1000" height="504" role="img" aria-label="Sheet current spreads across the plane without local returns."></canvas>
     </div>
     <div class="pulse-case">
       <div class="pulse-case-title"><strong><span>B</span> Four return vias</strong>
-        <span>Peak |V| <b>21 mV</b></span></div>
+        <span>Peak |V| <b>19 mV</b></span></div>
       <img src="../../../../assets/docs/fysa/transient-four.png" alt="Four returns near the signal via confine most of the disturbance." width="784" height="338" loading="lazy">
       <canvas width="1000" height="504" role="img" aria-label="Four returns near the signal via confine most of the disturbance."></canvas>
     </div>
@@ -96,13 +96,13 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
     <div class="pulse-plot">
       <div class="pulse-readings"><b>P1 <span>/ mV</span></b>
         <span>A <span class="pulse-value"></span></span><span>B <span class="pulse-value"></span></span></div>
-      <canvas role="img" aria-label="Plane voltage at P1 over one nanosecond. The largest excursions are about minus 120 mV without return vias and plus 21 mV with four."></canvas>
+      <canvas role="img" aria-label="Plane voltage at P1 over one nanosecond. The largest excursions are about minus 147 mV without return vias and plus 19 mV with four."></canvas>
     </div>
     <div class="pulse-controls">
       <button type="button" class="pulse-play">Play</button>
-      <input type="range" min="0" max="120" step="1" value="37" aria-label="Time in the transient simulation">
+      <input type="range" min="0" max="120" step="1" value="32" aria-label="Time in the transient simulation">
       <span class="pulse-time"></span>
-      <button type="button" class="pulse-jump" title="Pause at the frame nearest 310 ps">Jump to 310 ps</button>
+      <button type="button" class="pulse-jump" title="Pause at the frame nearest 265 ps">Jump to 265 ps</button>
     </div>
   </div>
   <figcaption>FYSA · SI Lab simulation of a 100 ps pulse over 1 ns. Both views use the same field scale. Peak values are absolute voltages at P1, 6 mm from the signal via.</figcaption>
@@ -110,7 +110,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <script defer src="../../../../assets/docs/fysa/transient-data.js"></script>
 <script defer src="../../../../assets/docs/fysa/transient.js"></script>
 <details class="mobile-toc"><summary>On this page</summary><a href="#start-in-board-mode">Start in Board mode</a><a href="#start-in-si-lab">Start in SI Lab</a><a href="#set-the-pulse">Set the pulse</a><a href="#add-four-return-vias">Add four return vias</a><a href="#measure-peak-plane-voltage">Measure peak plane voltage</a><a href="#compare-placement-and-edge-rate">Compare placement and edge rate</a><a href="#compare-return-paths-at-equal-current">Compare return paths at equal current</a><a href="#check-a-neighbouring-signal">Check a neighbouring signal</a></details>
-<div class="prose"><p>Select <strong>Jump to 310 ps</strong> to pause at the nearest saved frame. In A, current spreads across the inner face of the upper ground plane. In B, most of the visible current stays close to the signal via. Clear <strong>L2 current arrows</strong> to see the electric field between the planes. The graph shows the signed voltage at P1. The labels above the boards give the largest absolute voltage in each run.</p>
+<div class="prose"><p>Select <strong>Jump to 265 ps</strong> to pause at the nearest saved frame. In A, current spreads across the inner face of the upper ground plane. In B, most of the visible current stays close to the signal via. Clear <strong>L2 current arrows</strong> to see the electric field between the planes. The graph shows the signed voltage at P1. The labels above the boards give the largest absolute voltage in each run.</p>
 <p><strong>The example comes with FYSA.</strong> Choose either starting point below. The ZIP is optional. Use a build with <strong>Simulate &gt; Transient Simulator…</strong>. This tutorial uses the built-in solver and needs no separate openEMS installation.</p>
 <h2 id="start-in-board-mode">Start in Board mode</h2>
 <ol>
@@ -179,7 +179,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <ol>
 <li>With the first result displayed, tick <strong>Pin A</strong>. This holds the original result and locks the colour scale.</li>
 <li>On <strong>Via</strong>, set <strong>Stitching</strong> to <strong>4 vias</strong> and <strong>Radius</strong> to <strong>1.2 mm</strong>. Keep the same pulse, mesh, time settings and probe position. Click <strong>Run transient</strong>.</li>
-<li>Click <strong>Pause</strong> and drag the cursor to about <strong>310 ps</strong>. Compare the area occupied by the field in A and B. Use <strong>Surface current</strong> to inspect the outer and inner faces of each plane.</li>
+<li>Click <strong>Pause</strong> and drag the cursor to about <strong>265 ps</strong>. Compare the area occupied by the field in A and B. Use <strong>Surface current</strong> to inspect the outer and inner faces of each plane.</li>
 <li>In the voltage plot, show <strong>A · Planes 1</strong> and <strong>B · Planes 1</strong>. Hide the port traces if they obscure the smaller plane voltages.</li>
 </ol>
 <figure><a class="zoom" href="../../../../assets/docs/fysa/transient-silab.png" aria-label="Enlarge image. Pin A keeps the original on the left. The right-hand run uses four return vias on a 1.2 mm radius. Both cursors are at the same time."><img loading="lazy" src="../../../../assets/docs/fysa/transient-silab.png" alt="Pin A keeps the original on the left. The right-hand run uses four return vias on a 1.2 mm radius. Both cursors are at the same time."><i style="left:1.4%;top:12.9%;width:24.0%;height:6.9%"></i><i style="left:26.4%;top:57.7%;width:4.1%;height:3.0%"></i></a><figcaption>Pin A keeps the original on the left. The right-hand run uses four return vias on a 1.2 mm radius. Both cursors are at the same time.</figcaption></figure>
@@ -196,17 +196,18 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <tbody>
 <tr>
 <td>Board mode</td>
-<td style="text-align:right">120.1 mV</td>
-<td style="text-align:right">21.1 mV</td>
+<td style="text-align:right">147.0 mV</td>
+<td style="text-align:right">18.6 mV</td>
 </tr>
 <tr>
 <td>SI Lab</td>
-<td style="text-align:right">120.0 mV</td>
-<td style="text-align:right">21.0 mV</td>
+<td style="text-align:right">146.9 mV</td>
+<td style="text-align:right">18.6 mV</td>
 </tr>
 </tbody>
 </table></div>
-<p>In SI Lab, P1 reaches −120 mV at about 479 ps without local returns and +21 mV at about 537 ps with four. The peak falls by about <strong>82%</strong> at this probe. The rising edge initially drives current along the upper reference plane. At the signal via, the return path changes planes. The added vias provide a nearby conductive path, reducing how much current spreads across the plane pair.</p>
+<p>These values need a FYSA build newer than 1.5.0. The coarser mesh in 1.5.0 gives about 120 mV and 21 mV.</p>
+<p>In SI Lab, P1 reaches −147 mV at about 418 ps without local returns and +19 mV at about 466 ps with four. The peak falls by about <strong>87%</strong> at this probe. The rising edge initially drives current along the upper reference plane. At the signal via, the return path changes planes. The added vias provide a nearby conductive path, reducing how much current spreads across the plane pair.</p>
 <h2 id="compare-placement-and-edge-rate">Compare placement and edge rate</h2>
 <p>Clear <strong>Pin A</strong>. In SI Lab, change one setting at a time and rerun <strong>3D fields • built-in</strong>.</p>
 <div class="table-scroll"><table>
@@ -223,19 +224,19 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <td>Baseline</td>
 <td style="text-align:right">1.2 mm</td>
 <td style="text-align:right">40 ps</td>
-<td style="text-align:right">21.0 mV</td>
+<td style="text-align:right">18.6 mV</td>
 </tr>
 <tr>
 <td>Move the vias outwards</td>
 <td style="text-align:right">2.4 mm</td>
 <td style="text-align:right">40 ps</td>
-<td style="text-align:right">43.6 mV</td>
+<td style="text-align:right">43.1 mV</td>
 </tr>
 <tr>
 <td>Restore the radius and slow both edges</td>
 <td style="text-align:right">1.2 mm</td>
 <td style="text-align:right">80 ps</td>
-<td style="text-align:right">17.2 mV</td>
+<td style="text-align:right">13.7 mV</td>
 </tr>
 </tbody>
 </table></div>

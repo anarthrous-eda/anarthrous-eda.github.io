@@ -507,11 +507,11 @@ class DocumentationTests(unittest.TestCase):
             reader = csv.reader(source)
             self.assertEqual(next(reader), ["Time (ps)", "P1 no returns (mV)", "P1 four returns (mV)"])
             clock, *traces = zip(*(map(float, row) for row in reader), strict=True)
-        self.assertEqual(len(clock), 2192)
+        self.assertEqual(len(clock), 5282)
         self.assertTrue(all(a < b for a, b in pairwise(clock)))
         for time, index in zip(data["time"], data["samples"], strict=True):
             self.assertAlmostEqual(clock[index], time, delta=.00051)
-        for case, trace, peak in zip(data["cases"], traces, [-119.98, 21.02], strict=True):
+        for case, trace, peak in zip(data["cases"], traces, [-146.93, 18.55], strict=True):
             angles = base64.b64decode(case["direction"], validate=True)
             self.assertEqual(len(angles), frames * (100 // data["stride"]) * (50 // data["stride"]))
             self.assertTrue(any(angles))

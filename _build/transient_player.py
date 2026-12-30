@@ -8,9 +8,9 @@ def styles(media):
 def player(media, *, compact=False):
     """The two preview captures also work in print and without JavaScript."""
     cases = [
-        ("A", "No return vias", "120", "card-transient.png",
+        ("A", "No return vias", "147", "card-transient.png",
          "Sheet current spreads across the plane without local returns."),
-        ("B", "Four return vias", "21", "transient-four.png",
+        ("B", "Four return vias", "19", "transient-four.png",
          "Four returns near the signal via confine most of the disturbance."),
     ]
     panels = "".join(f"""
@@ -33,13 +33,13 @@ def player(media, *, compact=False):
     <div class="pulse-plot">
       <div class="pulse-readings"><b>P1 <span>/ mV</span></b>
         <span>A <span class="pulse-value"></span></span><span>B <span class="pulse-value"></span></span></div>
-      <canvas role="img" aria-label="Plane voltage at P1 over one nanosecond. The largest excursions are about minus 120 mV without return vias and plus 21 mV with four."></canvas>
+      <canvas role="img" aria-label="Plane voltage at P1 over one nanosecond. The largest excursions are about minus 147 mV without return vias and plus 19 mV with four."></canvas>
     </div>
     <div class="pulse-controls">
       <button type="button" class="pulse-play">Play</button>
-      <input type="range" min="0" max="120" step="1" value="37" aria-label="Time in the transient simulation">
+      <input type="range" min="0" max="120" step="1" value="32" aria-label="Time in the transient simulation">
       <span class="pulse-time"></span>
-      <button type="button" class="pulse-jump" title="Pause at the frame nearest 310 ps">Jump to 310 ps</button>
+      <button type="button" class="pulse-jump" title="Pause at the frame nearest 265 ps">Jump to 265 ps</button>
     </div>
   </div>
   <figcaption>FYSA · SI Lab simulation of a 100 ps pulse over 1 ns. Both views use the same field scale. Peak values are absolute voltages at P1, 6 mm from the signal via.</figcaption>
@@ -56,7 +56,7 @@ def feature(prefix, *, home=False):
     <div><span class="label">FYSA / Transient Simulator</span>
       <h2 id="pulse-heading">Return current at a signal via</h2>
       <p>Four ground vias, each 1.2 mm from the signal via, reduce the simulated peak
-      voltage between the planes from 120 mV to 21 mV on this four-layer example.</p>
+      voltage between the planes from 147 mV to 19 mV on this four-layer example.</p>
     </div>
     <div class="pulse-links">
       <a class="btn primary" href="{root}tutorials/via-return-path/">Run the tutorial →</a>

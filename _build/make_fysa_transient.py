@@ -4,6 +4,7 @@
 
 The regular website build uses only the checked-in outputs. A single indexed
 PNG holds 121 equal-size XY sections per run, with one identical colour scale.
+The solver's mesh is uneven, so the sections are interpolated to one even grid.
 No field values are inferred from screenshots or the source video.
 """
 import base64
@@ -19,12 +20,21 @@ import numpy as np
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 from PySide6.QtGui import QColor, QFont, QFontDatabase, QImage
 from PySide6.QtWidgets import QApplication
+from scipy.interpolate import RegularGridInterpolator
 
 MEDIA = Path(__file__).resolve().parents[1] / "assets/docs/fysa"
 COLUMNS = 11
 LIMIT = 240  # V/m at the top of the common linear display scale
 STRIDE = 5   # sample sheet current every 5 XY cells
 P1 = (21., 7.5)
+X, Y = (np.arange(100) + .5) * .3, (np.arange(50) + .5) * .3  # mm, 100 x 50 cells
+
+
+def even(movie, frames):
+    """Interpolate (time, y, x, ...) samples to the even cells of the display."""
+    points = np.meshgrid(Y, X, indexing="ij")
+    return np.stack([RegularGridInterpolator((movie.y_mm, movie.x_mm), f, bounds_error=False,
+                                             fill_value=None)(tuple(points)) for f in frames])
 
 
 def main(repo):
@@ -60,22 +70,22 @@ def main(repo):
         lo, hi = view._faces()
         mid = np.argmin(abs(m.z_mm - (lo + hi) / 2))
         face = np.searchsorted(m.z_mm, hi) - 1
-        e = np.linalg.norm(m.e[:, mid], axis=-1)
+        e = even(m, np.linalg.norm(m.e[:, mid], axis=-1))
         assert e.shape == (121, 50, 100)
         # Row zero of the texture is the board's local y = 0 edge.
         frames.append(np.rint(np.clip(e / LIMIT, 0, 1) * 255).astype("uint8"))
-        currents = np.stack([view._current(h) for h in m.h[:, face]])
+        currents = even(m, [view._current(h) for h in m.h[:, face]])
         if count == 0:
             times, clock = m.times_s, result.time
             threshold = .02 * np.linalg.norm(currents, axis=-1).max()
-        view.frame = int(np.argmin(abs(times - 310e-12)))
-        view.gain = float(e.max() / LIMIT)
+        view.frame = int(np.argmin(abs(times - 265e-12)))
+        view.gain = float(np.linalg.norm(m.e[:, mid], axis=-1).max() / LIMIT)
         app.processEvents()
         still = "transient-four.png" if count else "card-transient.png"
         if not view.grab().save(str(MEDIA / still)):
             raise OSError("Could not render field preview")
-        np.testing.assert_array_equal(times, m.times_s)
-        np.testing.assert_array_equal(clock, result.time)
+        # The return vias change the mesh and so the time step, by less than this.
+        np.testing.assert_allclose(times, m.times_s, atol=.2e-12)
         # Byte zero suppresses arrows below the common threshold. Values 1..255
         # encode the angle of the actual local sheet current in the XY plane.
         k = currents[:, STRIDE//2::STRIDE, STRIDE//2::STRIDE]
@@ -83,14 +93,15 @@ def main(repo):
         arrow = (np.rint(theta * (255 / (2 * np.pi))) % 255 + 1).astype("uint8")
         arrow[np.linalg.norm(k, axis=-1) < threshold] = 0
         mv = result.volts["Planes 1"] * 1000
-        records.append(mv)
         peak = float(np.max(abs(mv)))
+        mv = np.interp(clock, result.time, mv)
+        records.append(mv)
         print(count, "returns, peak at P1 (mV)", peak)
         cases.append(dict(returns=t.stitches, peak=round(peak, 2),
                           mv=mv.round(3).tolist(),
                           direction=base64.b64encode(arrow.tobytes()).decode("ascii")))
     # Make any future change in the underlying example visible at regeneration.
-    np.testing.assert_allclose([c["peak"] for c in cases], [119.98, 21.02], atol=.05)
+    np.testing.assert_allclose([c["peak"] for c in cases], [146.93, 18.55], atol=.05)
     grid = np.stack(frames).reshape(2, -1, COLUMNS, 50, 100)
     atlas = grid.transpose(0, 1, 3, 2, 4).copy().reshape(-1, COLUMNS * 100)
     image = QImage(atlas.data, atlas.shape[1], atlas.shape[0], atlas.strides[0],

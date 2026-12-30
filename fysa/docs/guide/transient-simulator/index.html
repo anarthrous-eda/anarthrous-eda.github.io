@@ -132,7 +132,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <li><strong>Electric field</strong> and <strong>Magnetic field</strong> show magnitude. <strong>E z</strong> shows the signed vertical component. <strong>Power flow</strong> uses the vector product of the electric and magnetic fields.</li>
 <li><strong>Displacement current</strong> uses the change in electric field between stored frames. Shorten the record if a transition occupies too few frames.</li>
 <li><strong>Arrows</strong> sets the length of the arrows. <strong>Uniform</strong> shows direction alone. <strong>Proportional</strong> follows the magnitude and <strong>Square root</strong> brings out the weaker arrows.</li>
-<li><strong>Pin A</strong> holds the first result, including the colour scale. Run B with the same solver and time grid. Check that both probe positions are identical.</li>
+<li><strong>Pin A</strong> holds the first result, including the colour scale. Run B with the same solver and time settings. Check that both probe positions are identical.</li>
 </ul>
 <figure><a class="zoom" href="../../../../assets/docs/fysa/transient-silab.png" aria-label="Enlarge image. The SI Lab field view with one time cursor for both runs. The upper views share a colour scale and the lower plot shows voltage between the planes."><img loading="lazy" src="../../../../assets/docs/fysa/transient-silab.png" alt="The SI Lab field view with one time cursor for both runs. The upper views share a colour scale and the lower plot shows voltage between the planes."><i style="left:26.4%;top:57.7%;width:4.1%;height:3.0%"></i><i style="left:26.4%;top:9.5%;width:17.4%;height:3.6%"></i></a><figcaption>The SI Lab field view with one time cursor for both runs. The upper views share a colour scale and the lower plot shows voltage between the planes.</figcaption></figure>
 <h2 id="check-mesh-sensitivity">Check mesh sensitivity</h2>
@@ -149,18 +149,58 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <tbody>
 <tr>
 <td>No return vias</td>
-<td style="text-align:right">120 mV</td>
-<td style="text-align:right">98.4 mV</td>
+<td style="text-align:right">147 mV</td>
+<td style="text-align:right">145 mV</td>
 </tr>
 <tr>
 <td>Four return vias</td>
-<td style="text-align:right">21.0 mV</td>
-<td style="text-align:right">20.3 mV</td>
+<td style="text-align:right">18.6 mV</td>
+<td style="text-align:right">18.8 mV</td>
 </tr>
 </tbody>
 </table></div>
-<p>Both grids predict lower plane voltage with local returns. The unstitched peak changes by about 18% on refinement. Further refinement is needed to assess convergence. These results have no measured calibration.</p>
-<p>The coupon has perfect conductors, a uniform dielectric, loss approximated at 5 GHz and an absorbing region outside the board. Its plane pair is 30 × 15 mm with a 1 mm gap and 0.2 mm outer dielectrics. The signal via has a 0.3 mm drill, 0.6 mm pad and 1 mm antipad. The traces are 0.38 mm wide. Small gaps and antipads are sensitive to grid alignment. Check critical amplitudes against measurements or a converged model of the actual geometry.</p>
+<p>The two meshes agree within 3% here. These results have no measured calibration.</p>
+<p>The mesh is fine at the edges of the traces and round the via, and coarse over the rest of the planes. Trace width, pad, antipad, drill and layer heights all count, including steps much smaller than a cell. With 0.2 mm outer dielectrics and a Dk of 4.2, the feed impedance follows the Hammerstad and Jensen closed form:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Trace width</th>
+<th style="text-align:right">Standard mesh</th>
+<th style="text-align:right">Finer mesh</th>
+<th style="text-align:right">Closed form</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.2 mm</td>
+<td style="text-align:right">71.4 Ω</td>
+<td style="text-align:right">72.1 Ω</td>
+<td style="text-align:right">72.5 Ω</td>
+</tr>
+<tr>
+<td>0.38 mm</td>
+<td style="text-align:right">51.3 Ω</td>
+<td style="text-align:right">51.5 Ω</td>
+<td style="text-align:right">51.3 Ω</td>
+</tr>
+<tr>
+<td>0.5 mm</td>
+<td style="text-align:right">43.2 Ω</td>
+<td style="text-align:right">43.3 Ω</td>
+<td style="text-align:right">43.2 Ω</td>
+</tr>
+<tr>
+<td>0.59 mm</td>
+<td style="text-align:right">38.7 Ω</td>
+<td style="text-align:right">38.8 Ω</td>
+<td style="text-align:right">38.7 Ω</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>FYSA 1.5.0 and earlier use one coarse mesh.</strong> There, trace widths from 0.38 to 0.59 mm give identical results and a return via's drill has no effect. Use a newer build to compare trace widths or drills.</p>
+</blockquote>
+<p>The coupon has perfect conductors, a uniform dielectric, loss approximated at 5 GHz and an absorbing region outside the board. Its plane pair is 30 × 15 mm with a 1 mm gap and 0.2 mm outer dielectrics. The signal via has a 0.3 mm drill, 0.6 mm pad and 1 mm antipad. The traces are 0.38 mm wide. Check critical amplitudes against measurements or a converged model of the actual geometry.</p>
 <p><strong>Replay loaded TX from circuit</strong> launches the loaded single-ended transmitter waveform from a matched 50 Ω source. The 3D reflection cannot feed back into the driver in this mode.</p>
 </div>
 <a class="next" href="../../guide/">All guide topics <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>

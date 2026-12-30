@@ -44,7 +44,7 @@ Select **E + surface current** and choose the face to inspect. Colour gives the 
 - **Electric field** and **Magnetic field** show magnitude. **E z** shows the signed vertical component. **Power flow** uses the vector product of the electric and magnetic fields.
 - **Displacement current** uses the change in electric field between stored frames. Shorten the record if a transition occupies too few frames.
 - **Arrows** sets the length of the arrows. **Uniform** shows direction alone. **Proportional** follows the magnitude and **Square root** brings out the weaker arrows.
-- **Pin A** holds the first result, including the colour scale. Run B with the same solver and time grid. Check that both probe positions are identical.
+- **Pin A** holds the first result, including the colour scale. Run B with the same solver and time settings. Check that both probe positions are identical.
 
 ![The SI Lab field view with one time cursor for both runs. The upper views share a colour scale and the lower plot shows voltage between the planes.](transient-silab.png "26.4 57.7 4.1 3.0,26.4 9.5 17.4 3.6")
 
@@ -56,11 +56,22 @@ Repeat the [four-layer example](../../tutorials/via-return-path/) with **Finer 3
 
 | Peak absolute voltage at P1 | Standard mesh | Finer mesh |
 | --- | ---: | ---: |
-| No return vias | 120 mV | 98.4 mV |
-| Four return vias | 21.0 mV | 20.3 mV |
+| No return vias | 147 mV | 145 mV |
+| Four return vias | 18.6 mV | 18.8 mV |
 
-Both grids predict lower plane voltage with local returns. The unstitched peak changes by about 18% on refinement. Further refinement is needed to assess convergence. These results have no measured calibration.
+The two meshes agree within 3% here. These results have no measured calibration.
 
-The coupon has perfect conductors, a uniform dielectric, loss approximated at 5 GHz and an absorbing region outside the board. Its plane pair is 30 × 15 mm with a 1 mm gap and 0.2 mm outer dielectrics. The signal via has a 0.3 mm drill, 0.6 mm pad and 1 mm antipad. The traces are 0.38 mm wide. Small gaps and antipads are sensitive to grid alignment. Check critical amplitudes against measurements or a converged model of the actual geometry.
+The mesh is fine at the edges of the traces and round the via, and coarse over the rest of the planes. Trace width, pad, antipad, drill and layer heights all count, including steps much smaller than a cell. With 0.2 mm outer dielectrics and a Dk of 4.2, the feed impedance follows the Hammerstad and Jensen closed form:
+
+| Trace width | Standard mesh | Finer mesh | Closed form |
+| --- | ---: | ---: | ---: |
+| 0.2 mm | 71.4 Ω | 72.1 Ω | 72.5 Ω |
+| 0.38 mm | 51.3 Ω | 51.5 Ω | 51.3 Ω |
+| 0.5 mm | 43.2 Ω | 43.3 Ω | 43.2 Ω |
+| 0.59 mm | 38.7 Ω | 38.8 Ω | 38.7 Ω |
+
+> **FYSA 1.5.0 and earlier use one coarse mesh.** There, trace widths from 0.38 to 0.59 mm give identical results and a return via's drill has no effect. Use a newer build to compare trace widths or drills.
+
+The coupon has perfect conductors, a uniform dielectric, loss approximated at 5 GHz and an absorbing region outside the board. Its plane pair is 30 × 15 mm with a 1 mm gap and 0.2 mm outer dielectrics. The signal via has a 0.3 mm drill, 0.6 mm pad and 1 mm antipad. The traces are 0.38 mm wide. Check critical amplitudes against measurements or a converged model of the actual geometry.
 
 **Replay loaded TX from circuit** launches the loaded single-ended transmitter waveform from a matched 50 Ω source. The 3D reflection cannot feed back into the driver in this mode.
