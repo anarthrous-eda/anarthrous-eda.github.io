@@ -2,7 +2,7 @@ A **Board mode** run checks many signals at once. Read single-ended signals on *
 
 ## Run the analyses
 
-Press **Run** at the right of the tabs. FYSA runs **Impedance**, **Coupling**, **Noise**, **SI**, **Channels** and **I2C** in turn, and skips any that are up to date. The button turns grey when all the results are current.
+Press **Run** at the right of the tabs. FYSA runs **Impedance**, **Coupling**, **Noise**, **SI**, **Channels** and **Interfaces** in turn, and skips any that are up to date. The button turns grey when all the results are current.
 
 Each results tab also has its own button. Use **Check signal integrity** on **SI** or **Simulate channels** on **Channels** to run only that tab. For **Impedance**, see [Plot impedance along a route](../../tutorials/impedance-along-route/). For **I2C**, see [Test an I2C bus](../../tutorials/i2c-bus/).
 
@@ -24,6 +24,20 @@ Open **SI** and select a net. The left plot shows the rising edge at each receiv
 If a net is missing, check that it is tagged as an aggressor. You can also type its name in **Nets** at the top of the tab.
 
 FYSA estimates the clamp diodes of a receiver that has no model. This can limit the overshoot on **SI** to one diode drop above the supply.
+
+## Check an interface against its own limits
+
+**Interfaces** has a page for each kind of interface that FYSA finds from the net names. **Check interfaces** runs every page shown.
+
+| Page | What it checks |
+| --- | --- |
+| **I2C** | Rise time, levels and pull-ups at 100 kHz, 400 kHz and 1 MHz |
+| **DDR** | Skew, setup and hold margins and eyes of each byte lane, and of the address nets at each memory |
+| **PCIe** | Loss, return loss, skew, impedance and AC coupling capacitors of each lane, and the highest generation the routing supports |
+
+FYSA assigns each net its role from its name. Check the roles on **Nets** for DDR and on **Lanes** for PCIe, and double-click one to correct it. Enter what the board does not contain on **Setup**, such as the memory speed or this board’s share of the PCIe loss budget. If a page is missing, select **Show interfaces not found**.
+
+The results are guidance and not a compliance test. **Notes** on each page lists the assumptions.
 
 ## Use the full IBIS tables
 

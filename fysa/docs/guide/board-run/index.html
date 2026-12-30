@@ -72,10 +72,10 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <article class="guide"><a class="back" href="../../guide/">← User guide</a>
 <div class="eyebrow">Board mode</div><h1>Run a board and read the results</h1><p class="summary">Run every analysis, then read edges, reflections and eye diagrams on SI and Channels.</p><div class="lesson"><a class="worked" href="../../tutorials/routed-signal/"><span>Tutorial</span> Simulate a routed signal</a><a class="download" href="../../../../assets/docs/fysa/examples/Demo_Board.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
 <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download Demo board <small>ZIP</small></a></div>
-<details class="mobile-toc"><summary>On this page</summary><a href="#run-the-analyses">Run the analyses</a><a href="#read-an-edge-and-its-reflections">Read an edge and its reflections</a><a href="#use-the-full-ibis-tables">Use the full IBIS tables</a><a href="#read-an-eye-for-a-single-ended-signal">Read an eye for a single-ended signal</a><a href="#read-a-prbs-eye-for-a-differential-pair">Read a PRBS eye for a differential pair</a><a href="#allow-for-jitter-and-an-equaliser">Allow for jitter and an equaliser</a><a href="#check-a-ddr-interface">Check a DDR interface</a><a href="#update-the-results">Update the results</a></details>
+<details class="mobile-toc"><summary>On this page</summary><a href="#run-the-analyses">Run the analyses</a><a href="#read-an-edge-and-its-reflections">Read an edge and its reflections</a><a href="#check-an-interface-against-its-own-limits">Check an interface against its own limits</a><a href="#use-the-full-ibis-tables">Use the full IBIS tables</a><a href="#read-an-eye-for-a-single-ended-signal">Read an eye for a single-ended signal</a><a href="#read-a-prbs-eye-for-a-differential-pair">Read a PRBS eye for a differential pair</a><a href="#allow-for-jitter-and-an-equaliser">Allow for jitter and an equaliser</a><a href="#check-a-ddr-interface">Check a DDR interface</a><a href="#update-the-results">Update the results</a></details>
 <div class="prose"><p>A <strong>Board mode</strong> run checks many signals at once. Read single-ended signals on <strong>SI</strong> and differential pairs on <strong>Channels</strong>.</p>
 <h2 id="run-the-analyses">Run the analyses</h2>
-<p>Press <strong>Run</strong> at the right of the tabs. FYSA runs <strong>Impedance</strong>, <strong>Coupling</strong>, <strong>Noise</strong>, <strong>SI</strong>, <strong>Channels</strong> and <strong>I2C</strong> in turn, and skips any that are up to date. The button turns grey when all the results are current.</p>
+<p>Press <strong>Run</strong> at the right of the tabs. FYSA runs <strong>Impedance</strong>, <strong>Coupling</strong>, <strong>Noise</strong>, <strong>SI</strong>, <strong>Channels</strong> and <strong>Interfaces</strong> in turn, and skips any that are up to date. The button turns grey when all the results are current.</p>
 <p>Each results tab also has its own button. Use <strong>Check signal integrity</strong> on <strong>SI</strong> or <strong>Simulate channels</strong> on <strong>Channels</strong> to run only that tab. For <strong>Impedance</strong>, see <a href="../../tutorials/impedance-along-route/">Plot impedance along a route</a>. For <strong>I2C</strong>, see <a href="../../tutorials/i2c-bus/">Test an I2C bus</a>.</p>
 <h2 id="read-an-edge-and-its-reflections">Read an edge and its reflections</h2>
 <p>Open <strong>SI</strong> and select a net. The left plot shows the rising edge at each receiver.</p>
@@ -116,6 +116,32 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </table></div>
 <p>If a net is missing, check that it is tagged as an aggressor. You can also type its name in <strong>Nets</strong> at the top of the tab.</p>
 <p>FYSA estimates the clamp diodes of a receiver that has no model. This can limit the overshoot on <strong>SI</strong> to one diode drop above the supply.</p>
+<h2 id="check-an-interface-against-its-own-limits">Check an interface against its own limits</h2>
+<p><strong>Interfaces</strong> has a page for each kind of interface that FYSA finds from the net names. <strong>Check interfaces</strong> runs every page shown.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Page</th>
+<th>What it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>I2C</strong></td>
+<td>Rise time, levels and pull-ups at 100 kHz, 400 kHz and 1 MHz</td>
+</tr>
+<tr>
+<td><strong>DDR</strong></td>
+<td>Skew, setup and hold margins and eyes of each byte lane, and of the address nets at each memory</td>
+</tr>
+<tr>
+<td><strong>PCIe</strong></td>
+<td>Loss, return loss, skew, impedance and AC coupling capacitors of each lane, and the highest generation the routing supports</td>
+</tr>
+</tbody>
+</table></div>
+<p>FYSA assigns each net its role from its name. Check the roles on <strong>Nets</strong> for DDR and on <strong>Lanes</strong> for PCIe, and double-click one to correct it. Enter what the board does not contain on <strong>Setup</strong>, such as the memory speed or this board’s share of the PCIe loss budget. If a page is missing, select <strong>Show interfaces not found</strong>.</p>
+<p>The results are guidance and not a compliance test. <strong>Notes</strong> on each page lists the assumptions.</p>
 <h2 id="use-the-full-ibis-tables">Use the full IBIS tables</h2>
 <p>The check above uses a linear version of each buffer, so that it can run many nets quickly. <strong>Run Accurate</strong> runs the nets you choose again with the full IBIS curves, clamps and switching waveforms. Use it for the final result on a net with IBIS models, and for any net that the first check flags.</p>
 <ol>
@@ -176,7 +202,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <p>To test a change on one signal without editing the layout, <a href="../board-to-whatif/">make a What-if copy</a>.</p>
 </div>
 <a class="next" href="../../guide/board-vias/">Vias, plane gaps and Solve in 3D <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#run-the-analyses">Run the analyses</a><a href="#read-an-edge-and-its-reflections">Read an edge and its reflections</a><a href="#use-the-full-ibis-tables">Use the full IBIS tables</a><a href="#read-an-eye-for-a-single-ended-signal">Read an eye for a single-ended signal</a><a href="#read-a-prbs-eye-for-a-differential-pair">Read a PRBS eye for a differential pair</a><a href="#allow-for-jitter-and-an-equaliser">Allow for jitter and an equaliser</a><a href="#check-a-ddr-interface">Check a DDR interface</a><a href="#update-the-results">Update the results</a></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#run-the-analyses">Run the analyses</a><a href="#read-an-edge-and-its-reflections">Read an edge and its reflections</a><a href="#check-an-interface-against-its-own-limits">Check an interface against its own limits</a><a href="#use-the-full-ibis-tables">Use the full IBIS tables</a><a href="#read-an-eye-for-a-single-ended-signal">Read an eye for a single-ended signal</a><a href="#read-a-prbs-eye-for-a-differential-pair">Read a PRBS eye for a differential pair</a><a href="#allow-for-jitter-and-an-equaliser">Allow for jitter and an equaliser</a><a href="#check-a-ddr-interface">Check a DDR interface</a><a href="#update-the-results">Update the results</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
 <span>FYSA · Board and What-if modes</span>

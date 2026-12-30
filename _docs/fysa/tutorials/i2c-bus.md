@@ -1,14 +1,14 @@
-This tutorial uses **Board mode**. The **I2C** tab finds each I2C bus on a board and checks it at 100 kHz, 400 kHz and 1 MHz against the limits in NXP’s I2C specification, UM10204 Rev. 7.0. The example board has one 3.3 V bus with a controller, three devices, 10 kΩ pull-ups and a connector for a cable. The board is made up for this tutorial.
+This tutorial uses **Board mode**. The **Interfaces** tab finds each I2C bus on a board and checks it at 100 kHz, 400 kHz and 1 MHz against the limits in NXP’s I2C specification, UM10204 Rev. 7.0. The example board has one 3.3 V bus with a controller, three devices, 10 kΩ pull-ups and a connector for a cable. The board is made up for this tutorial.
 
 The I2C lines are open-drain, so a pull-up resistor raises them. The rise time depends on that resistor and on the total capacitance of the traces and devices. The specification limits the rise time from 0.3 to 0.7 of the supply.
 
 ## Check the bus
 
 1. On the FYSA start page, choose **Try an example board… > I2C bus**. If using the downloaded ZIP, extract it, choose **Open Design…** and select **I2C_Board.kicad_pcb**.
-2. Open **I2C** and click **Check I2C buses**.
+2. Open **Interfaces**. FYSA shows a page for each kind of interface it finds, here **I2C**. Click **Check I2C buses**.
 3. Select the **400 kHz** row. Drag the divider under the table upwards to make the plot larger.
 
-![The bus passes at 100 kHz and fails at 400 kHz. The plot shows the clock and data at the selected speed.](i2c-bus.png "0.7 11.7 6.9 2.8,0.7 31.3 98.6 3.6")
+![The bus passes at 100 kHz and fails at 400 kHz. The plot shows the clock and data at the selected speed.](i2c-bus.png "1.4 19.7 6.8 2.8,1.4 39.4 97.2 3.5")
 
 FYSA finds a bus from its net names, here **I2C1_SCL** and **I2C1_SDA**. It reads the pull-ups and the supply from the board. The table has a row for each speed.
 
@@ -29,7 +29,7 @@ At 400 kHz, **Change** suggests **6.2 kΩ**.
 1. Enter **6.2k** in **Pull-up on each line (Ω)** and press **Enter**. FYSA runs the check again.
 2. Select the **400 kHz** row. The rise time is now **264 ns**, with a margin of **+12%**.
 
-![With 6.2 kΩ pull-ups the bus passes at 400 kHz.](i2c-pullup.png "14.5 41.0 17.2 3.4,0.7 31.3 98.6 3.6")
+![With 6.2 kΩ pull-ups the bus passes at 400 kHz.](i2c-pullup.png "15.3 50.6 16.9 3.4,1.4 39.4 97.2 3.5")
 
 The value replaces the board’s pull-ups in the check only. To keep the change, update R1 and R2 in the schematic.
 
@@ -42,7 +42,7 @@ The bus leaves the board at J1. FYSA does not know what is connected there, and 
 1. Enter **100** in **Off-board (pF)** and press **Enter**. It stands for the cable and anything at its far end.
 2. Select the **400 kHz** row and open **Checks**.
 
-![The cable raises the bus capacitance to 147 pF, and the rise time fails on both lines.](i2c-cable.png "31.7 41.0 13.6 3.4,1.3 55.2 49.8 3.6,1.3 79.6 49.8 3.6")
+![The cable raises the bus capacitance to 147 pF, and the rise time fails on both lines.](i2c-cable.png "32.4 50.6 13.5 3.4,2.1 64.8 49.6 3.5,2.1 89.2 49.6 3.5")
 
 The rise time is now **823 ns**, so the bus fails at 400 kHz again. **Checks** lists every limit at the selected speed. Only the rise time fails on each line. **Clock period**, further down, fails too, because the slow edges leave too little time for the clock’s LOW and HIGH periods.
 
@@ -57,7 +57,7 @@ Suppose that the datasheet of U4 gives 1 µA and 6 pF.
 1. Double-click **Leakage** on a **U4** row, type **1** and press **Enter**.
 2. Double-click **Capacitance** on the same row, type **6** and press **Enter**.
 
-![The figures of U4 now come from the user. They apply to both lines.](i2c-devices.png "1.3 65.7 93.6 3.6,1.3 83.1 93.6 3.6")
+![The figures of U4 now come from the user. They apply to both lines.](i2c-devices.png "2.1 75.2 93.4 3.5,2.1 92.7 93.4 3.5")
 
 The rise time at 400 kHz becomes **245 ns**. FYSA saves these figures with the project. Clear a cell to return to FYSA’s own figure.
 
