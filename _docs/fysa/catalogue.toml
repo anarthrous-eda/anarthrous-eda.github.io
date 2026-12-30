@@ -223,6 +223,13 @@ example = "routed-signal"
 
 [[guide]]
 mode = "Board mode"
+slug = "board-check"
+title = "Check the layout against geometry rules"
+summary = "Run 48 geometry checks on the routing, planes, decoupling and connectors, then accept findings and set your own limits."
+example = "routed-signal"
+
+[[guide]]
+mode = "Board mode"
 slug = "board-run"
 title = "Run a board and read the results"
 summary = "Run every analysis, then read edges, reflections and eye diagrams on Signal Integrity, and check each bus and link on Interfaces."

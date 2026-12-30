@@ -250,7 +250,8 @@ TOOLS = {
             dict(k="On the board", t="Results painted on the copper",
                  b="Colour the copper by impedance deviation, by crosstalk or by verdict. A Checklist lists "
                    "what the design doesn't say, most important first, with a button to where each is set.",
-                 li=["Summary tiles on every results tab", "A realistic 3D board view with component bodies",
+                 li=["Board check: 48 geometry rules on the layout, each with its limit and source",
+                     "Summary tiles on every results tab", "A realistic 3D board view with component bodies",
                      "JSON output and exit codes for CI"],
                  img="img/fysa-viewer.png", kind="real", cap="The board view, coloured by impedance against each net's target."),
         ],
@@ -267,7 +268,7 @@ TOOLS = {
                      cap="An HDMI 2.0 lane at 6 Gb/s, PRBS7, judged against its interface profile."),
         steps=[("Open your design", "An Altium .PrjPcb or .PcbDoc, a KiCad .kicad_pcb, an Allegro .brd, an IPC-2581 .xml or an ODB++ job."),
                ("Tag what matters", "Click a signal and press A for aggressor or V for victim, or set rules by class and name."),
-               ("Run the results tabs", "Impedance, Coupling, Noise, Signal Integrity and Interfaces, worst first, each saying what it assumed.")],
+               ("Run the results tabs", "Impedance, Coupling, Board check, Noise, Signal Integrity and Interfaces, worst first, each saying what it assumed.")],
         code=[("# a routed board signal, into SI Lab", ""),
               ("python FYSA.py silab from-board", "Board.PrjPcb clk.whatif --net CLK"),
               ("# every corner, accurate engine, a PDF report", ""),
