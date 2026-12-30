@@ -290,6 +290,10 @@ pair with a 0.253 mm gap on F.Cu of the Demo Board. The path readings use the
 default 35 ps TDR edge and the Demo Board's own setup, read at the distances in
 the tutorial's table.
 
+The Board check guide uses FYSA 25a853f, the first with that tab, and the Demo Board
+with its own setup. `board-check-limits.png` has the X2 spacing set to 2. The other
+`board-*.png` pictures were taken before the tab was added.
+
 The I2C tutorial uses FYSA d7acea4, before a release with the **Interfaces** tab. The pictures of that
 tab, `i2c-*.png`, `interfaces-spi.png` and `board-channels.png`, use FYSA's
 `feature/interfaces-tab` branch, the last two with the Demo Board. Its
