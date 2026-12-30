@@ -251,7 +251,7 @@ effective capacitance, 28 mΩ ESR and the package ESL with and without L1.
 
 The board readings and their captures use FYSA v1.0.0 (3701c91) with the dark
 theme. The What-if captures use 0e5a385, and their readings were rerun on v1.0.0
-with no change. Rebuild the four ZIPs from a FYSA checkout with
+with no change. Rebuild the five ZIPs from a FYSA checkout with
 `python _build/make_fysa_examples.py ../FYSA`. It takes the Demo Board, LICENSE
 and NOTICE from that checkout's HEAD and writes the What-if links itself. The
 buffers in `Example_Buffers.ibs` are made up for the tutorial.
@@ -271,3 +271,9 @@ The field plot and impedance tutorials use FYSA 3701c91. The field is a 0.127 mm
 pair with a 0.253 mm gap on F.Cu of the Demo Board. The path readings use the
 default 35 ps TDR edge and the Demo Board's own setup, read at the distances in
 the tutorial's table.
+
+The I2C tutorial uses FYSA d7acea4, before a release with the **I2C** tab. Its
+board is written by `make_fysa_examples.py` and is made up. Its readings are
+the slower line, SDA, in the order of the tutorial's results table. The probe
+reading is the board as designed with 10 pF off-board. Check it again when the
+device figures in FYSA's `i2c_devices.json` change.

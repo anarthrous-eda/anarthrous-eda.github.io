@@ -82,6 +82,21 @@ plot_note = "The sections come from the field solver. The TDR dips at the pads a
 download = "Demo_Board.zip"
 
 [[tutorials]]
+slug = "i2c-bus"
+title = "Test an I2C bus"
+summary = "Check an I2C bus at 100 kHz, 400 kHz and 1 MHz. Correct its pull-ups, add a cable and enter the datasheet figures of a device."
+mode = "Board mode"
+level = "Intermediate"
+minutes = 15
+board = "I2C board"
+image = "card-i2c.png"
+plot = "plot-i2c.png"
+plot_alt = "Rising edge of SDA with 10 kilohm and 6.2 kilohm pull-ups. The 6.2 kilohm edge crosses the band from 0.3 to 0.7 of the supply in 264 ns, and the 10 kilohm edge takes 444 ns."
+plot_title = "I2C board · SDA rising edge"
+plot_note = "The rise time is measured across the shaded band. The limit at 400 kHz is 300 ns, so only the 6.2 kΩ edge passes."
+download = "I2C_Board.zip"
+
+[[tutorials]]
 slug = "routed-signal"
 title = "Simulate a routed signal"
 summary = "Check the pins of a routed SPI signal and read its edge on the board’s SI tab. Then copy it to What-if and try a series resistor."

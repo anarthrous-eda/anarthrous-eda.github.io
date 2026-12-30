@@ -2,9 +2,9 @@ A **Board mode** run checks many signals at once. Read single-ended signals on *
 
 ## Run the analyses
 
-Press **Run** at the right of the tabs. FYSA runs **Impedance**, **Coupling**, **Noise**, **SI** and **Channels** in turn, and skips any that are up to date. The button turns grey when all the results are current.
+Press **Run** at the right of the tabs. FYSA runs **Impedance**, **Coupling**, **Noise**, **SI**, **Channels** and **I2C** in turn, and skips any that are up to date. The button turns grey when all the results are current.
 
-Each results tab also has its own button. Use **Check signal integrity** on **SI** or **Simulate channels** on **Channels** to run only that tab. For **Impedance**, see [Plot impedance along a route](../../tutorials/impedance-along-route/).
+Each results tab also has its own button. Use **Check signal integrity** on **SI** or **Simulate channels** on **Channels** to run only that tab. For **Impedance**, see [Plot impedance along a route](../../tutorials/impedance-along-route/). For **I2C**, see [Test an I2C bus](../../tutorials/i2c-bus/).
 
 ## Read an edge and its reflections
 

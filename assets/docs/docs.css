@@ -334,8 +334,8 @@ html[data-color="dark"] .draw .on {fill:#fff}
 .draw .wide {stroke:var(--muted); stroke-width:4; stroke-opacity:.5}
 .draw .series {fill:none; stroke:var(--tx-accent); stroke-width:1.6}
 .verification td,.verification th {overflow-wrap:break-word}
-.verification pre {overflow-x:auto; padding:14px 18px; background:var(--card); border:1px solid var(--line); border-radius:6px; font-size:15px}
-.verification .prose pre code {border:0; padding:0; background:none}
+.verification pre,.prose pre {overflow-x:auto; padding:14px 18px; background:var(--card); border:1px solid var(--line); border-radius:6px; font-size:15px}
+.prose pre code {border:0; padding:0; background:none}
 @media(max-width:650px) {
   .case {grid-template-columns:minmax(0,1fr); padding:16px 14px; gap:12px}
   .case-fig {max-width:230px; width:100%; margin:auto}

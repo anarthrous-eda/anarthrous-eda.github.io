@@ -87,6 +87,7 @@ FYSA_EXAMPLES = {
         "README.md",
     },
     "First_Link": {"README.md", "First_Link.whatif", "First_Link_33R.whatif"},
+    "I2C_Board": {"README.md", "I2C_Board.kicad_pcb", "I2C_Board.kicad_pro"},
     "IBIS_Link": {"README.md", "Example_Buffers.ibs", "IBIS_Link.whatif"},
     "LVDS_Link": {"README.md", "LVDS_Link.whatif"},
 }
