@@ -1,4 +1,4 @@
-Open **Simulate > Transient Simulator…** (**Ctrl+Shift+T**) from Board mode or SI Lab. Choose a circuit and a solver in the top row. Use the example above to [play the two field recordings](../../tutorials/via-return-path/) or reproduce the comparison in FYSA.
+Open **Simulate > Transient Simulator…** (**Ctrl+Shift+T**) from Board mode or SI Lab. Set **Circuit**, **Via** and **Solver** in the top row. Use the example above to [play the two field recordings](../../tutorials/via-return-path/) or reproduce the comparison in FYSA.
 
 ## Select a model
 
@@ -29,7 +29,9 @@ Select a step, pulse, sine, clock, PRBS or repeating bit pattern. **Circuit stim
 
 For recorded data, select **CSV / SPICE PWL**. Supply time and voltage columns such as `Time [ns],V [mV]`, or a waveform such as `PWL(0 0 50p 0 100p 2 200p 0)`. **Expression** accepts time in seconds and frequency in hertz.
 
-Double-click a horizontal field section to add a plane probe and rerun. The scope can display voltage or current. Select traces, drag the cursor to inspect a sample and use the mouse wheel to zoom. **CSV** exports all traces in SI units. See **Measurements & model** for assumptions and available receiver measurements.
+Double-click a horizontal field section to add a plane probe and rerun. Click a probe to select it and press **Delete** to remove it. Drag it to move it before a run. **Probes** lists the positions, where you can type exact values.
+
+The scope can display voltage or current. Select traces, drag the cursor to inspect a sample and use the mouse wheel to zoom. **CSV** exports all traces in SI units. See **Measurements & model** for assumptions and available receiver measurements.
 
 For **Circuit + plane voltage**, drag the cursor in **Impedance** to see the spatial response to a 1 A drive at the selected via. A neighbouring plane probe measures unloaded exposure. Include the quiet circuit and its termination to study receiver crosstalk. With the finite model enabled, up to 16 eligible tagged vias can load each other on one plane pair.
 
@@ -37,12 +39,14 @@ For **Circuit + plane voltage**, drag the cursor in **Impedance** to see the spa
 
 Select **E + surface current** and choose the face to inspect. Colour gives the electric field magnitude halfway between the planes. Arrows show sheet current direction on the selected face above a display threshold. The two planes have separate inner and outer faces.
 
-- **XY + XZ** shows a horizontal section and a vertical cut along the feed. **Slice** moves the section. Drag to rotate and scroll to zoom.
+- **XY + XZ** shows a horizontal section and a vertical cut along the feed. **Slice** moves the section.
+- Drag to pan, hold **Shift** and drag to orbit, and scroll to zoom, as in the 3D board view.
 - **Electric field** and **Magnetic field** show magnitude. **E z** shows the signed vertical component. **Power flow** uses the vector product of the electric and magnetic fields.
 - **Displacement current** uses the change in electric field between stored frames. Shorten the record if a transition occupies too few frames.
+- **Arrows** sets the length of the arrows. **Uniform** shows direction alone. **Proportional** follows the magnitude and **Square root** brings out the weaker arrows.
 - **Pin A** holds the first result, including the colour scale. Run B with the same solver and time grid. Check that both probe positions are identical.
 
-![The SI Lab field view with one time cursor for both runs. The upper views share a colour scale and the lower plot shows voltage between the planes.](transient-silab.png "26.4 57.6 4.3 3.4,27.2 9.2 20.1 3.8")
+![The SI Lab field view with one time cursor for both runs. The upper views share a colour scale and the lower plot shows voltage between the planes.](transient-silab.png "26.4 57.7 4.1 3.0,26.4 9.5 17.4 3.6")
 
 ## Check mesh sensitivity
 

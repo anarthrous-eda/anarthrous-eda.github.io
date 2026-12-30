@@ -23,8 +23,11 @@ For a quick run without opening a design, choose **Demo • four-layer via** in 
 
 ## Set the pulse
 
-1. In the solver list choose **3D fields • built-in**. Leave **Finer 3D mesh** and **Replay loaded TX from circuit** clear.
-2. On **Stimulus**, select **Pulse**. Use the following values in both runs.
+1. In the top row, set **Solver** to **3D fields • built-in**. The list is to the left of **Run transient**. In FYSA 1.5.0 it has no label.
+2. On the **Stimulus** tab, leave **Replay loaded TX from circuit** and **Finer 3D mesh** clear. These boxes are at the bottom of the tab and appear only with a **3D fields** solver.
+3. Set **Drive** to **Pulse**. Use the following values in both runs.
+
+![The Solver list in the top row and the two boxes at the bottom of the Stimulus tab.](transient-solver.png "60.6 1.1 29.9 4.1,1.4 46.7 24.0 6.3")
 
 | Setting | Value |
 | --- | ---: |
@@ -35,8 +38,12 @@ For a quick run without opening a design, choose **Demo • four-layer via** in 
 | Pulse width | 100 ps |
 | Source / load | 50 Ω / 50 Ω |
 
-3. On **Probes**, keep the first probe, **P1**, about 6 mm to the right of the via. SI Lab uses (21, 7.5) mm. Board mode derives a slightly smaller rectangle from the copper and places P1 at about (20.98, 7.49) mm.
-4. Click **Run transient**. On **Field view**, select **E + surface current** and **L2 inner**. Colour shows electric field magnitude halfway between the planes. Arrows indicate current direction on the selected face.
+4. On **Probes**, keep the first probe, **P1**, about 6 mm to the right of the via. SI Lab uses (21, 7.5) mm. Board mode derives a slightly smaller rectangle from the copper and places P1 at about (20.98, 7.49) mm.
+5. Click **Run transient**. On **Field view**, select **E + surface current** and **L2 inner**. Colour shows electric field magnitude halfway between the planes. Arrows indicate current direction on the selected face.
+
+The mouse moves the field view as it does the 3D board. Drag to pan, hold **Shift** and drag to orbit, and scroll to zoom. **Reset view** restores the starting view.
+
+Double-clicking the field view adds a probe. Select an unwanted probe in the view or on **Probes** and press **Delete**.
 
 ## Add four return vias
 
@@ -45,7 +52,7 @@ For a quick run without opening a design, choose **Demo • four-layer via** in 
 3. Click **Pause** and drag the cursor to about **310 ps**. Compare the area occupied by the field in A and B. Use **Surface current** to inspect the outer and inner faces of each plane.
 4. In the voltage plot, show **A · Planes 1** and **B · Planes 1**. Hide the port traces if they obscure the smaller plane voltages.
 
-![Pin A keeps the original on the left. The right-hand run uses four return vias on a 1.2 mm radius. Both cursors are at the same time.](transient-silab.png "1.2 12.3 24.2 8.0,26.4 57.6 4.3 3.4")
+![Pin A keeps the original on the left. The right-hand run uses four return vias on a 1.2 mm radius. Both cursors are at the same time.](transient-silab.png "1.4 12.9 24.0 6.9,26.4 57.7 4.1 3.0")
 
 ## Measure peak plane voltage
 
@@ -73,17 +80,17 @@ For the last run, keep the pulse width at 100 ps. The longer ramps also shorten 
 ## Compare return paths at equal current
 
 1. Restore both edges to **40 ps**, the radius to **1.2 mm** and **Stitching** to **As drawn**.
-2. Select **Compare return paths**. Tick **Use finite via in circuit**, set **Bandwidth** to **10 GHz** and click **Run transient**.
+2. Set **Solver** to **Compare return paths**. On **Stimulus**, tick **Use finite via in circuit**, set **Bandwidth** to **10 GHz** and click **Run transient**.
 3. Read **Peak (mV)** in **Return paths**. For the SI Lab example, expect approximately 144 mV with no stitches, 72 mV with one, 43 mV with two and 13 mV with four. **Optimised** searches a limited set of positions and gives about 2 mV here.
 4. Double-click a row to load that geometry and recalculate the circuit. Check the candidate positions against the actual copper and drill clearances.
 5. In SI Lab, use **Apply via to SI Lab** only if you want to keep that geometry. Save the schematic to retain the change. Board mode leaves the PCB untouched.
 
-![The Return paths table compares replacement patterns using the same injected current. The highlighted row has four stitches.](transient-returns.png "72.8 1.1 18.2 4.0,26.9 29.4 41.6 3.7")
+![The Return paths table compares replacement patterns using the same injected current. The highlighted row has four stitches.](transient-returns.png "60.6 1.1 29.9 4.1,26.8 29.6 40.2 3.4")
 
 The table uses a rectangular plane model driven by the same current in every case. The 3D solver recalculates fields and currents for each geometry. Compare rows within one model. For the 3D result, repeat both runs with **Finer 3D mesh** and read [mesh sensitivity and model limits](../../guide/transient-simulator/index.html#check-mesh-sensitivity).
 
 ## Check a neighbouring signal
 
-The demo has one signal via. On a board with several transitions, select the driven signal and a quiet route sharing its plane pair. Use **Circuit + plane voltage** and enable **Probe neighbouring vias** on **Probes** to measure plane noise at nearby via locations. To calculate a quiet receiver's voltage, include its driver, route and termination, enable **Use finite via in circuit** and **Include other vias on this plane pair**, then inspect the receiver pin. A plane probe alone cannot give that receiver voltage.
+The demo has one signal via. On a board with several transitions, select the driven signal and a quiet route sharing its plane pair. Set **Solver** to **Circuit + plane voltage** and enable **Probe neighbouring vias** on **Probes** to measure plane noise at nearby via locations. To calculate a quiet receiver's voltage, include its driver, route and termination, enable **Use finite via in circuit** and **Include other vias on this plane pair**, then inspect the receiver pin. A plane probe alone cannot give that receiver voltage.
 
 The experiment was inspired by [Robert Feranec and Eric Bogatin's demonstration](https://www.youtube.com/watch?v=2UKfWowTvOs). FYSA uses an original example with estimated dimensions. All figures on this page are simulations of that example.

@@ -130,9 +130,11 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <p>For a quick run without opening a design, choose <strong>Demo • four-layer via</strong> in the simulator's <strong>Circuit</strong> list. Use the SI Lab example if you want to save edits to the schematic.</p>
 <h2 id="set-the-pulse">Set the pulse</h2>
 <ol>
-<li>In the solver list choose <strong>3D fields • built-in</strong>. Leave <strong>Finer 3D mesh</strong> and <strong>Replay loaded TX from circuit</strong> clear.</li>
-<li>On <strong>Stimulus</strong>, select <strong>Pulse</strong>. Use the following values in both runs.</li>
+<li>In the top row, set <strong>Solver</strong> to <strong>3D fields • built-in</strong>. The list is to the left of <strong>Run transient</strong>. In FYSA 1.5.0 it has no label.</li>
+<li>On the <strong>Stimulus</strong> tab, leave <strong>Replay loaded TX from circuit</strong> and <strong>Finer 3D mesh</strong> clear. These boxes are at the bottom of the tab and appear only with a <strong>3D fields</strong> solver.</li>
+<li>Set <strong>Drive</strong> to <strong>Pulse</strong>. Use the following values in both runs.</li>
 </ol>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/transient-solver.png" aria-label="Enlarge image. The Solver list in the top row and the two boxes at the bottom of the Stimulus tab."><img loading="lazy" src="../../../../assets/docs/fysa/transient-solver.png" alt="The Solver list in the top row and the two boxes at the bottom of the Stimulus tab."><i style="left:60.6%;top:1.1%;width:29.9%;height:4.1%"></i><i style="left:1.4%;top:46.7%;width:24.0%;height:6.3%"></i></a><figcaption>The Solver list in the top row and the two boxes at the bottom of the Stimulus tab.</figcaption></figure>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -167,10 +169,12 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </tr>
 </tbody>
 </table></div>
-<ol start="3">
+<ol start="4">
 <li>On <strong>Probes</strong>, keep the first probe, <strong>P1</strong>, about 6 mm to the right of the via. SI Lab uses (21, 7.5) mm. Board mode derives a slightly smaller rectangle from the copper and places P1 at about (20.98, 7.49) mm.</li>
 <li>Click <strong>Run transient</strong>. On <strong>Field view</strong>, select <strong>E + surface current</strong> and <strong>L2 inner</strong>. Colour shows electric field magnitude halfway between the planes. Arrows indicate current direction on the selected face.</li>
 </ol>
+<p>The mouse moves the field view as it does the 3D board. Drag to pan, hold <strong>Shift</strong> and drag to orbit, and scroll to zoom. <strong>Reset view</strong> restores the starting view.</p>
+<p>Double-clicking the field view adds a probe. Select an unwanted probe in the view or on <strong>Probes</strong> and press <strong>Delete</strong>.</p>
 <h2 id="add-four-return-vias">Add four return vias</h2>
 <ol>
 <li>With the first result displayed, tick <strong>Pin A</strong>. This holds the original result and locks the colour scale.</li>
@@ -178,7 +182,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <li>Click <strong>Pause</strong> and drag the cursor to about <strong>310 ps</strong>. Compare the area occupied by the field in A and B. Use <strong>Surface current</strong> to inspect the outer and inner faces of each plane.</li>
 <li>In the voltage plot, show <strong>A · Planes 1</strong> and <strong>B · Planes 1</strong>. Hide the port traces if they obscure the smaller plane voltages.</li>
 </ol>
-<figure><a class="zoom" href="../../../../assets/docs/fysa/transient-silab.png" aria-label="Enlarge image. Pin A keeps the original on the left. The right-hand run uses four return vias on a 1.2 mm radius. Both cursors are at the same time."><img loading="lazy" src="../../../../assets/docs/fysa/transient-silab.png" alt="Pin A keeps the original on the left. The right-hand run uses four return vias on a 1.2 mm radius. Both cursors are at the same time."><i style="left:1.2%;top:12.3%;width:24.2%;height:8.0%"></i><i style="left:26.4%;top:57.6%;width:4.3%;height:3.4%"></i></a><figcaption>Pin A keeps the original on the left. The right-hand run uses four return vias on a 1.2 mm radius. Both cursors are at the same time.</figcaption></figure>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/transient-silab.png" aria-label="Enlarge image. Pin A keeps the original on the left. The right-hand run uses four return vias on a 1.2 mm radius. Both cursors are at the same time."><img loading="lazy" src="../../../../assets/docs/fysa/transient-silab.png" alt="Pin A keeps the original on the left. The right-hand run uses four return vias on a 1.2 mm radius. Both cursors are at the same time."><i style="left:1.4%;top:12.9%;width:24.0%;height:6.9%"></i><i style="left:26.4%;top:57.7%;width:4.1%;height:3.0%"></i></a><figcaption>Pin A keeps the original on the left. The right-hand run uses four return vias on a 1.2 mm radius. Both cursors are at the same time.</figcaption></figure>
 <h2 id="measure-peak-plane-voltage">Measure peak plane voltage</h2>
 <p>Click <strong>CSV</strong> in the scope. In each plane voltage column, take the largest absolute value over the full record and multiply volts by 1,000 to obtain millivolts. The displayed field frames sample only part of that record. <a href="../../../../assets/docs/fysa/transient-p1.csv" download="">Download the SI Lab P1 traces in mV</a> to compare against the values below.</p>
 <div class="table-scroll"><table>
@@ -239,15 +243,15 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <h2 id="compare-return-paths-at-equal-current">Compare return paths at equal current</h2>
 <ol>
 <li>Restore both edges to <strong>40 ps</strong>, the radius to <strong>1.2 mm</strong> and <strong>Stitching</strong> to <strong>As drawn</strong>.</li>
-<li>Select <strong>Compare return paths</strong>. Tick <strong>Use finite via in circuit</strong>, set <strong>Bandwidth</strong> to <strong>10 GHz</strong> and click <strong>Run transient</strong>.</li>
+<li>Set <strong>Solver</strong> to <strong>Compare return paths</strong>. On <strong>Stimulus</strong>, tick <strong>Use finite via in circuit</strong>, set <strong>Bandwidth</strong> to <strong>10 GHz</strong> and click <strong>Run transient</strong>.</li>
 <li>Read <strong>Peak (mV)</strong> in <strong>Return paths</strong>. For the SI Lab example, expect approximately 144 mV with no stitches, 72 mV with one, 43 mV with two and 13 mV with four. <strong>Optimised</strong> searches a limited set of positions and gives about 2 mV here.</li>
 <li>Double-click a row to load that geometry and recalculate the circuit. Check the candidate positions against the actual copper and drill clearances.</li>
 <li>In SI Lab, use <strong>Apply via to SI Lab</strong> only if you want to keep that geometry. Save the schematic to retain the change. Board mode leaves the PCB untouched.</li>
 </ol>
-<figure><a class="zoom" href="../../../../assets/docs/fysa/transient-returns.png" aria-label="Enlarge image. The Return paths table compares replacement patterns using the same injected current. The highlighted row has four stitches."><img loading="lazy" src="../../../../assets/docs/fysa/transient-returns.png" alt="The Return paths table compares replacement patterns using the same injected current. The highlighted row has four stitches."><i style="left:72.8%;top:1.1%;width:18.2%;height:4.0%"></i><i style="left:26.9%;top:29.4%;width:41.6%;height:3.7%"></i></a><figcaption>The Return paths table compares replacement patterns using the same injected current. The highlighted row has four stitches.</figcaption></figure>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/transient-returns.png" aria-label="Enlarge image. The Return paths table compares replacement patterns using the same injected current. The highlighted row has four stitches."><img loading="lazy" src="../../../../assets/docs/fysa/transient-returns.png" alt="The Return paths table compares replacement patterns using the same injected current. The highlighted row has four stitches."><i style="left:60.6%;top:1.1%;width:29.9%;height:4.1%"></i><i style="left:26.8%;top:29.6%;width:40.2%;height:3.4%"></i></a><figcaption>The Return paths table compares replacement patterns using the same injected current. The highlighted row has four stitches.</figcaption></figure>
 <p>The table uses a rectangular plane model driven by the same current in every case. The 3D solver recalculates fields and currents for each geometry. Compare rows within one model. For the 3D result, repeat both runs with <strong>Finer 3D mesh</strong> and read <a href="../../guide/transient-simulator/index.html#check-mesh-sensitivity">mesh sensitivity and model limits</a>.</p>
 <h2 id="check-a-neighbouring-signal">Check a neighbouring signal</h2>
-<p>The demo has one signal via. On a board with several transitions, select the driven signal and a quiet route sharing its plane pair. Use <strong>Circuit + plane voltage</strong> and enable <strong>Probe neighbouring vias</strong> on <strong>Probes</strong> to measure plane noise at nearby via locations. To calculate a quiet receiver's voltage, include its driver, route and termination, enable <strong>Use finite via in circuit</strong> and <strong>Include other vias on this plane pair</strong>, then inspect the receiver pin. A plane probe alone cannot give that receiver voltage.</p>
+<p>The demo has one signal via. On a board with several transitions, select the driven signal and a quiet route sharing its plane pair. Set <strong>Solver</strong> to <strong>Circuit + plane voltage</strong> and enable <strong>Probe neighbouring vias</strong> on <strong>Probes</strong> to measure plane noise at nearby via locations. To calculate a quiet receiver's voltage, include its driver, route and termination, enable <strong>Use finite via in circuit</strong> and <strong>Include other vias on this plane pair</strong>, then inspect the receiver pin. A plane probe alone cannot give that receiver voltage.</p>
 <p>The experiment was inspired by <a href="https://www.youtube.com/watch?v=2UKfWowTvOs">Robert Feranec and Eric Bogatin's demonstration</a>. FYSA uses an original example with estimated dimensions. All figures on this page are simulations of that example.</p>
 </div>
 <a class="next" href="../../tutorials/routed-signal/">Simulate a routed signal <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
