@@ -249,8 +249,10 @@ effective capacitance, 28 mΩ ESR and the package ESL with and without L1.
 
 ### FYSA examples
 
-The board readings and their captures use FYSA v1.0.0 (3701c91) with the dark
-theme. The SI Lab plots and dialogs use 0e5a385, and their readings were rerun on
+The board readings use FYSA v1.0.0 (3701c91). The captures of the whole board
+window, `board-*.png`, `route-board.png`, `route-pair.png` and `route-steps.png`,
+are 1440 by 860 in the dark theme. They were retaken with FYSA a1be8fc, which has the
+**Signal Integrity** and **Interfaces** tabs, with the same readings. The SI Lab plots and dialogs use 0e5a385, and their readings were rerun on
 v1.0.0 with no change. The captures of its whole window were retaken when What-if
 was renamed to SI Lab, after v1.4.0, with the same readings. Rebuild the five ZIPs from a FYSA checkout with
 `python _build/make_fysa_examples.py ../FYSA`. It takes the Demo Board, LICENSE

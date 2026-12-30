@@ -12,7 +12,7 @@ The table has a row for each net, layer and trace width. **Target** comes from t
 
 Select **LINK_P**. FYSA finds the other leg, **LINK_N**, and plots both as a pair under **Along the path**.
 
-![Compute impedances fills the table. Selecting LINK_P plots the pair from U1 to J2.](route-pair.png "0.4 11.2 10.2 3.7,0.8 42.8 90.4 3.5")
+![Compute impedances fills the table. Selecting LINK_P plots the pair from U1 to J2.](route-pair.png "0.4 11.2 9.7 3.7,0.8 42.8 85.3 3.5")
 
 | Part of the plot | Meaning |
 | --- | --- |
@@ -47,7 +47,7 @@ Both trace layers are at **50.1 Ω**. The TDR peaks at **59.5 Ω** just after Vi
 2. Click at the TDR peak after Via 1. The cursor stays there and the button at the lower right reads **Pinned**.
 3. Open **Board**. A yellow ring marks the same position on the copper.
 
-![The ring marks the position of the pinned cursor on SPI_CS.](route-board.png "59.4 53.9 3.2 5.0")
+![The ring marks the position of the pinned cursor on SPI_CS.](route-board.png "58.6 54.0 3.2 5.0")
 
 ## Check the changes of width
 
@@ -55,7 +55,7 @@ Both trace layers are at **50.1 Ω**. The TDR peaks at **59.5 Ω** just after Vi
 2. Enter **50** in the fallback target box, to the right of **Class targets…**. It applies ±10% to every net without a target of its own.
 3. Select a row of **STEPPED**.
 
-![The fallback target applies to STEPPED. Two of its three widths fail.](route-steps.png "75.0 11.2 7.3 3.7,0.8 28.8 90.4 10.5")
+![The fallback target applies to STEPPED. Two of its three widths fail.](route-steps.png "76.4 11.2 6.9 3.7,0.8 28.8 85.3 10.5")
 
 The trace starts at 0.19 mm wide, narrows to 0.08 mm, widens to 0.125 mm and returns to 0.19 mm. A narrower trace has a higher impedance. The two narrow sections fail the 50 Ω target. The TDR changes gradually at each step because of its 35 ps edge.
 

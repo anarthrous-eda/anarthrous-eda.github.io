@@ -10,7 +10,7 @@ Each results tab also has its own button. Use **Check signal integrity** on **Si
 
 Open **Signal Integrity** and select a net. The left plot shows the rising edge at each receiver.
 
-![The table lists the nets with the largest overshoot first. The plots show the selected net.](board-si.png "0.4 11.2 10.0 3.7,1.2 29.5 97.6 20.8")
+![The table lists the nets with the largest overshoot first. The plots show the selected net.](board-si.png "0.4 11.2 9.4 3.7,1.2 29.5 97.6 20.8")
 
 | Column | Meaning |
 | --- | --- |
@@ -61,7 +61,7 @@ The check above uses a linear version of each buffer, so that it can run many ne
 4. Set **IBIS corner** to **Typical**, **Slow** or **Fast**. Use **Fast** to check overshoot.
 5. Click **Run Accurate**. Allow several seconds for each net.
 
-![Run Accurate is under the table. The Overshoot column keeps the linear result, and the Accurate columns are beside it.](board-accurate.png "7.4 50.1 24.9 4.0,30.0 30.1 8.2 9.3,45.2 30.1 22.4 9.3")
+![Run Accurate is under the table. The Overshoot column keeps the linear result, and the Accurate columns are beside it.](board-accurate.png "7.0 50.1 23.7 4.0,28.1 30.1 7.9 9.3,42.6 30.1 21.2 9.3")
 
 Both edges appear on the left plot. The eye on the right is the Accurate one. The Accurate result decides whether the net is flagged. The first check always uses the typical corner, so a **Fast** or **Slow** result also includes the change of corner.
 

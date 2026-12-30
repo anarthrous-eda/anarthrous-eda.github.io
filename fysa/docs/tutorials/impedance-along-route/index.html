@@ -86,7 +86,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <p>The table has a row for each net, layer and trace width. <strong>Target</strong> comes from the name of the net class. <strong>SPI_50Z</strong> gives 50 Ω, and <strong>LVDS_100Z_DIFF</strong> gives 100 Ω differential. The tolerance is ±10% unless you change it in <strong>Class targets…</strong>.</p>
 <h2 id="plot-a-differential-pair">Plot a differential pair</h2>
 <p>Select <strong>LINK_P</strong>. FYSA finds the other leg, <strong>LINK_N</strong>, and plots both as a pair under <strong>Along the path</strong>.</p>
-<figure><a class="zoom" href="../../../../assets/docs/fysa/route-pair.png" aria-label="Enlarge image. Compute impedances fills the table. Selecting LINK_P plots the pair from U1 to J2."><img loading="lazy" src="../../../../assets/docs/fysa/route-pair.png" alt="Compute impedances fills the table. Selecting LINK_P plots the pair from U1 to J2."><i style="left:0.4%;top:11.2%;width:10.2%;height:3.7%"></i><i style="left:0.8%;top:42.8%;width:90.4%;height:3.5%"></i></a><figcaption>Compute impedances fills the table. Selecting LINK_P plots the pair from U1 to J2.</figcaption></figure>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/route-pair.png" aria-label="Enlarge image. Compute impedances fills the table. Selecting LINK_P plots the pair from U1 to J2."><img loading="lazy" src="../../../../assets/docs/fysa/route-pair.png" alt="Compute impedances fills the table. Selecting LINK_P plots the pair from U1 to J2."><i style="left:0.4%;top:11.2%;width:9.7%;height:3.7%"></i><i style="left:0.8%;top:42.8%;width:85.3%;height:3.5%"></i></a><figcaption>Compute impedances fills the table. Selecting LINK_P plots the pair from U1 to J2.</figcaption></figure>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -132,14 +132,14 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <li>Click at the TDR peak after Via 1. The cursor stays there and the button at the lower right reads <strong>Pinned</strong>.</li>
 <li>Open <strong>Board</strong>. A yellow ring marks the same position on the copper.</li>
 </ol>
-<figure><a class="zoom" href="../../../../assets/docs/fysa/route-board.png" aria-label="Enlarge image. The ring marks the position of the pinned cursor on SPI_CS."><img loading="lazy" src="../../../../assets/docs/fysa/route-board.png" alt="The ring marks the position of the pinned cursor on SPI_CS."><i style="left:59.4%;top:53.9%;width:3.2%;height:5.0%"></i></a><figcaption>The ring marks the position of the pinned cursor on SPI_CS.</figcaption></figure>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/route-board.png" aria-label="Enlarge image. The ring marks the position of the pinned cursor on SPI_CS."><img loading="lazy" src="../../../../assets/docs/fysa/route-board.png" alt="The ring marks the position of the pinned cursor on SPI_CS."><i style="left:58.6%;top:54.0%;width:3.2%;height:5.0%"></i></a><figcaption>The ring marks the position of the pinned cursor on SPI_CS.</figcaption></figure>
 <h2 id="check-the-changes-of-width">Check the changes of width</h2>
 <ol>
 <li>Return to <strong>Impedance</strong>. <strong>STEPPED</strong> has no target, because its net class has none.</li>
 <li>Enter <strong>50</strong> in the fallback target box, to the right of <strong>Class targets…</strong>. It applies ±10% to every net without a target of its own.</li>
 <li>Select a row of <strong>STEPPED</strong>.</li>
 </ol>
-<figure><a class="zoom" href="../../../../assets/docs/fysa/route-steps.png" aria-label="Enlarge image. The fallback target applies to STEPPED. Two of its three widths fail."><img loading="lazy" src="../../../../assets/docs/fysa/route-steps.png" alt="The fallback target applies to STEPPED. Two of its three widths fail."><i style="left:75.0%;top:11.2%;width:7.3%;height:3.7%"></i><i style="left:0.8%;top:28.8%;width:90.4%;height:10.5%"></i></a><figcaption>The fallback target applies to STEPPED. Two of its three widths fail.</figcaption></figure>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/route-steps.png" aria-label="Enlarge image. The fallback target applies to STEPPED. Two of its three widths fail."><img loading="lazy" src="../../../../assets/docs/fysa/route-steps.png" alt="The fallback target applies to STEPPED. Two of its three widths fail."><i style="left:76.4%;top:11.2%;width:6.9%;height:3.7%"></i><i style="left:0.8%;top:28.8%;width:85.3%;height:10.5%"></i></a><figcaption>The fallback target applies to STEPPED. Two of its three widths fail.</figcaption></figure>
 <p>The trace starts at 0.19 mm wide, narrows to 0.08 mm, widens to 0.125 mm and returns to 0.19 mm. A narrower trace has a higher impedance. The two narrow sections fail the 50 Ω target. The TDR changes gradually at each step because of its 35 ps edge.</p>
 <p>FYSA saves the fallback target with the project. Clear the box to remove it.</p>
 <h2 id="check-your-results">Check your results</h2>

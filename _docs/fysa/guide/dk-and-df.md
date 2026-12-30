@@ -4,7 +4,7 @@ This applies to the **Stackup** and **Scenarios** tabs in Board mode, and to a l
 
 An SI Lab line defined by **simple** has no Df. Enter its loss, and the frequency of that loss in **Loss quoted at**.
 
-![Point at the icon beside Dk or Df on Stackup to see the frequency.](board-stackup.png "33.7 22.3 8.5 2.8")
+![Point at the icon beside Dk or Df on Stackup to see the frequency.](board-stackup.png "38.0 21.7 8.1 2.8")
 
 ## Change with frequency
 

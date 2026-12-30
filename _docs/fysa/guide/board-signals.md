@@ -11,7 +11,7 @@ In **Board mode**, a driver or receiver is a pin of a part on your design. You s
 5. Set the [pattern and frequency](#set-the-frequency-and-pattern) if this driver differs from the rest of the board.
 6. Under **Receivers**, give each receiver an IBIS file, or type its resistance and capacitance to ground. **Simulated as** shows the load that FYSA uses.
 
-![SPI_SCK is set up as a 25 MHz clock with typed levels and edges. The other signals run at the clock frequency of the board settings.](board-drivers.png "5.2 11.4 10.2 4.0,1.4 46.3 43.2 4.0,55.0 20.0 41.9 44.8")
+![SPI_SCK is set up as a 25 MHz clock with typed levels and edges. The other signals run at the clock frequency of the board settings.](board-drivers.png "5.1 11.4 9.4 3.8,1.4 46.3 40.8 3.9,54.7 19.7 42.6 45.4")
 
 An IBIS file belongs to its part, so FYSA also uses it for the other pins of that part.
 
@@ -37,7 +37,7 @@ If the edges are too slow for the frequency, the driver never reaches its levels
 2. Click **Driver** or **Receiver** under the pin. Use **Clear** beside them to remove your choice.
 3. Check the markers. Drivers are purple and receivers are yellow.
 
-![Selection shows the net, its routed length and the role of the selected pin.](board-pin.png "0.4 66.2 19.7 13.9")
+![Selection shows the net, its routed length and the role of the selected pin.](board-pin.png "0.4 66.2 18.6 13.9")
 
 Each net needs one driver and at least one receiver. For a bus that works in both directions, run it once with each end as the driver.
 
@@ -58,11 +58,11 @@ Each net needs one driver and at least one receiver. For a bus that works in bot
 2. In the side panel, open **Driver setup** and tick **Set up this driver**. The fields start with the values that FYSA was already using.
 3. Enter the **Low level**, **High level**, **Resistance**, **Rise time** and **Fall time**.
 
-![Driver setup is below Selection. It applies to the pin named at the top, here U1.2.](board-driver.png "0.4 57.2 19.7 37.0")
+![Driver setup is below Selection. It applies to the pin named at the top, here U1.2.](board-driver.png "0.4 57.2 18.6 37.0")
 
 For a pair, click either leg. **Differential** is ticked when FYSA recognises the pair and both legs are on the same part. Enter the **Open-circuit swing**, **Common mode** and the delay of N in **N after P**. The resistance is for each leg.
 
-![Both legs of this LVDS driver share one setup. The swing is quoted with no load.](board-driver-pair.png "0.4 53.7 19.7 39.9")
+![Both legs of this LVDS driver share one setup. The swing is quoted with no load.](board-driver-pair.png "0.4 57.2 18.6 41.0")
 
 A driver setup replaces the IBIS model, edge and voltage settings for that driver. It also replaces the edge and swing of an interface profile. Untick **Set up this driver** to return to them. **Pattern** and the frequency are separate and apply with or without a driver setup. **Signal Integrity** checks each leg of a pair as a separate signal. **All pairs**, under **Interfaces**, and **Noise** use the whole setup except the common mode, which does not change their results.
 
@@ -70,7 +70,7 @@ A driver setup replaces the IBIS model, edge and voltage settings for that drive
 
 Click the **Simulation** tab at the top of the window, then the **Models** page. This page holds the electrical data for your parts and pins.
 
-![Simulation is in the Setup group of tabs. Parts applies to every pin of a component. Pin overrides applies to one pin.](board-models.png "25.0 3.2 7.3 5.2,20.1 10.4 5 5,2.1 20.9 95.9 40.5,2.1 72.5 95.9 15.2")
+![Simulation is in the Setup group of tabs. Parts applies to every pin of a component. Pin overrides applies to one pin.](board-models.png "22.0 6.2 6.9 3.9,19.1 11.4 4.5 3.8,1.9 19.3 96.1 30.1,1.9 57.7 96.1 11.3")
 
 | Table | Column | Enter |
 | --- | --- | --- |

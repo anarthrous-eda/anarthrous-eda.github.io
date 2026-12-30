@@ -36,7 +36,7 @@ FYSA does not change the design. It saves your setup in a `.fysa` file beside it
 
 Open **Checklist**. It lists what the design does not say and the default that FYSA uses instead.
 
-![The tiles show which analyses are ready. Each row names the missing value and the tab where you set it.](board-checklist.png "0.4 13.8 41 7,0.4 24.2 98.8 6.6")
+![The tiles show which analyses are ready. Each row names the missing value and the tab where you set it.](board-checklist.png "0.4 13.8 39.1 7,0.4 24.2 98.8 6.6")
 
 Work through the **high** and **medium** items first. Click **Open** on a row to go to the right tab. **Dismiss** an item when you accept its default.
 

@@ -9,7 +9,7 @@ This tutorial starts in **Board mode**. On a routed design, FYSA takes the line 
 
 Look at **Selection** in the side panel. It shows the net, then the selected pin. U1.2 should read **driver**. Purple triangles mark drivers on the board and yellow triangles mark receivers.
 
-![SPI_MOSI is selected. The buttons under the pin set it as a driver or a receiver.](board-pin.png "0.4 66.2 19.7 13.9")
+![SPI_MOSI is selected. The buttons under the pin set it as a driver or a receiver.](board-pin.png "0.4 66.2 18.6 13.9")
 
 On your own design, select a pin and click **Driver** or **Receiver** to change it. **Driver setup**, lower in the panel, can describe that driver’s frequency, levels and edges. Leave it unchanged here.
 
@@ -17,13 +17,13 @@ On your own design, select a pin and click **Driver** or **Receiver** to change 
 
 Open **Simulation > Models**. **Parts** gives U1 an edge of **0.4 ns**. **Pin overrides** gives U1.2 an output resistance of **18 Ω**. You can assign an IBIS file to a part here instead.
 
-![Parts sets the model or edge time of a whole part. Pin overrides changes a single pin.](board-models.png "2.1 20.9 95.9 40.5,2.1 72.5 95.9 15.2")
+![Parts sets the model or edge time of a whole part. Pin overrides changes a single pin.](board-models.png "1.9 19.3 96.1 30.1,1.9 57.7 96.1 11.3")
 
 ## Check the SPI signals
 
 Open **Signal Integrity** and click **Check signal integrity**. Select **SPI_MOSI**. It should show an overshoot of **21.2%** and a suggested series resistor of **33 Ω**.
 
-![The rising edge is on the left and the eye at the clock rate is on the right. The dashed trace includes the suggested resistor.](board-si.png "0.4 11.2 10.0 3.7")
+![The rising edge is on the left and the eye at the clock rate is on the right. The dashed trace includes the suggested resistor.](board-si.png "0.4 11.2 9.4 3.7")
 
 This eye uses a PRBS7 pattern at the clock rate set for the board. To choose another frequency or pattern for this net alone, set it under [**Driver setup**](../../guide/board-signals/index.html#set-the-frequency-and-pattern) or use an SI Lab copy as below.
 
