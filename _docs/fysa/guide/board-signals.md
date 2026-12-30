@@ -70,14 +70,14 @@ A driver setup replaces the IBIS model, edge and voltage settings for that drive
 
 Click the **Simulation** tab at the top of the window, then the **Models** page. This page holds the electrical data for your parts and pins.
 
-![Simulation is in the Setup group of tabs. Parts applies to every pin of a component. Pin overrides applies to one pin.](board-models.png "22.0 6.2 6.9 3.9,19.1 11.4 4.5 3.8,1.9 19.3 96.1 30.1,1.9 57.7 96.1 11.3")
+![Simulation is in the Setup group of tabs. Parts applies to every pin of a component. Pin overrides applies to one pin.](board-models.png "23.6 6.2 6.9 3.9,19.1 11.4 4.5 3.8,1.9 19.3 96.1 30.1,1.9 57.7 96.1 11.3")
 
 | Table | Column | Enter |
 | --- | --- | --- |
 | **Parts** | **IBIS file** | The manufacturer’s model for the part |
 | **Parts** | **IBIS component** | The name of the part inside that file |
 | **Parts** | **Edge** | The 10–90% edge of its outputs, in ns |
-| **Pin overrides** | **R to ground** | Output resistance of a driver, or load resistance of a receiver |
+| **Pin overrides** | **Resistance** | Series output resistance of a driver, or load resistance of a receiver to ground |
 | **Pin overrides** | **C to ground** | Capacitance at the pin, in pF |
 | **Pin overrides** | **Role** | What the pin does when you enter a resistance or capacitance |
 | **Pin overrides** | **Edge** | The 10–90% edge of this output, in ns |
@@ -100,7 +100,7 @@ Board mode first uses a linear version of each buffer. To use the full IBIS tabl
 Use this page to enter values for many pins, or for a receiver.
 
 1. On **Simulation > Models**, type the pin under **Pin overrides**, such as `U1.2`, and click **Add pin**.
-2. Enter the output resistance in **R to ground**. Set **Role** to **driver**.
+2. Enter the output resistance in **Resistance**. Set **Role** to **driver**.
 3. Enter the edge time in **Edge**. To use one edge for every output of the part, enter it under **Parts** instead.
 4. Open **Simulation > Settings** to set the **Signal swing**. It applies to the whole board.
 

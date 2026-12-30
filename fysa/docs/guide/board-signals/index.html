@@ -169,7 +169,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <p>A driver setup replaces the IBIS model, edge and voltage settings for that driver. It also replaces the edge and swing of an interface profile. Untick <strong>Set up this driver</strong> to return to them. <strong>Pattern</strong> and the frequency are separate and apply with or without a driver setup. <strong>Signal Integrity</strong> checks each leg of a pair as a separate signal. <strong>All pairs</strong>, under <strong>Interfaces</strong>, and <strong>Noise</strong> use the whole setup except the common mode, which does not change their results.</p>
 <h2 id="open-the-models-page">Open the Models page</h2>
 <p>Click the <strong>Simulation</strong> tab at the top of the window, then the <strong>Models</strong> page. This page holds the electrical data for your parts and pins.</p>
-<figure><a class="zoom" href="../../../../assets/docs/fysa/board-models.png" aria-label="Enlarge image. Simulation is in the Setup group of tabs. Parts applies to every pin of a component. Pin overrides applies to one pin."><img loading="lazy" src="../../../../assets/docs/fysa/board-models.png" alt="Simulation is in the Setup group of tabs. Parts applies to every pin of a component. Pin overrides applies to one pin."><i style="left:22.0%;top:6.2%;width:6.9%;height:3.9%"></i><i style="left:19.1%;top:11.4%;width:4.5%;height:3.8%"></i><i style="left:1.9%;top:19.3%;width:96.1%;height:30.1%"></i><i style="left:1.9%;top:57.7%;width:96.1%;height:11.3%"></i></a><figcaption>Simulation is in the Setup group of tabs. Parts applies to every pin of a component. Pin overrides applies to one pin.</figcaption></figure>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/board-models.png" aria-label="Enlarge image. Simulation is in the Setup group of tabs. Parts applies to every pin of a component. Pin overrides applies to one pin."><img loading="lazy" src="../../../../assets/docs/fysa/board-models.png" alt="Simulation is in the Setup group of tabs. Parts applies to every pin of a component. Pin overrides applies to one pin."><i style="left:23.6%;top:6.2%;width:6.9%;height:3.9%"></i><i style="left:19.1%;top:11.4%;width:4.5%;height:3.8%"></i><i style="left:1.9%;top:19.3%;width:96.1%;height:30.1%"></i><i style="left:1.9%;top:57.7%;width:96.1%;height:11.3%"></i></a><figcaption>Simulation is in the Setup group of tabs. Parts applies to every pin of a component. Pin overrides applies to one pin.</figcaption></figure>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -196,8 +196,8 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 </tr>
 <tr>
 <td><strong>Pin overrides</strong></td>
-<td><strong>R to ground</strong></td>
-<td>Output resistance of a driver, or load resistance of a receiver</td>
+<td><strong>Resistance</strong></td>
+<td>Series output resistance of a driver, or load resistance of a receiver to ground</td>
 </tr>
 <tr>
 <td><strong>Pin overrides</strong></td>
@@ -230,7 +230,7 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <p>Use this page to enter values for many pins, or for a receiver.</p>
 <ol>
 <li>On <strong>Simulation &gt; Models</strong>, type the pin under <strong>Pin overrides</strong>, such as <code>U1.2</code>, and click <strong>Add pin</strong>.</li>
-<li>Enter the output resistance in <strong>R to ground</strong>. Set <strong>Role</strong> to <strong>driver</strong>.</li>
+<li>Enter the output resistance in <strong>Resistance</strong>. Set <strong>Role</strong> to <strong>driver</strong>.</li>
 <li>Enter the edge time in <strong>Edge</strong>. To use one edge for every output of the part, enter it under <strong>Parts</strong> instead.</li>
 <li>Open <strong>Simulation &gt; Settings</strong> to set the <strong>Signal swing</strong>. It applies to the whole board.</li>
 </ol>

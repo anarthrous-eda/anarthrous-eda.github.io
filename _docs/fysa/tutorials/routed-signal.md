@@ -15,9 +15,22 @@ On your own design, select a pin and click **Driver** or **Receiver** to change 
 
 ## Check the driver strength
 
-Open **Simulation > Models**. **Parts** gives U1 an edge of **0.4 ns**. **Pin overrides** gives U1.2 an output resistance of **18 Ω**. You can assign an IBIS file to a part here instead.
+Open **Simulation > Models**. The two values for this driver are saved with the demo board, so they are already filled in.
+
+- **Parts** gives U1 an edge of **0.4 ns**.
+- **Pin overrides** has **18** in the **Resistance** column of the **U1.2** row. This is the output resistance of the driver, in series with its output.
 
 ![Parts sets the model or edge time of a whole part. Pin overrides changes a single pin.](board-models.png "1.9 19.3 96.1 30.1,1.9 57.7 96.1 11.3")
+
+![The 18 Ω output resistance of U1.2 is in the Resistance column of Pin overrides.](board-pin-override.png "21.1 50.6 18.5 17.9")
+
+On your own design, enter the driver as follows:
+
+1. Type the pin, such as `U1.2`, in the box under **Pin overrides** and click **Add pin**.
+2. Enter the output resistance in **Resistance**.
+3. Set **Role** to **driver**.
+
+You can assign an IBIS file to a part under **Parts** instead.
 
 ## Check the SPI signals
 
