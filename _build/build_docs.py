@@ -83,6 +83,9 @@ def render_article(
         if figures and token.type == "fence" and token.info.strip() == "case":
             token.type = "html_block"
             token.content = verification.case(token.content, MD.renderInline, figures)
+        if token.type == "fence" and token.info.strip() == "via-board":
+            token.type = "html_block"
+            token.content = transient_player.player(asset, embedded=True)
         if token.type == "heading_open" and token.tag == "h2":
             heading = tokens[i + 1].content
             anchor = re.sub("[^a-z0-9]+", "-", heading.lower()).strip("-")
@@ -240,7 +243,7 @@ def topic(data: dict, page: dict, root: str, media: str) -> str:
     if group == "tutorials":
         info = f'<div class="lesson">{meta(page)}{download(page, media)}</div>'
         if page.get("transient_player"):
-            info += transient_player.player(media)
+            info += transient_player.video_player(media)
         elif page.get("pdn_plot"):
             info += pdn_plot.figure(media, page)
         elif page.get("plot"):

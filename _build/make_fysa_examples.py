@@ -1,17 +1,18 @@
 """Write the FYSA tutorial downloads in assets/docs/fysa/examples.
 
     python _build/make_fysa_examples.py ../FYSA
+    python _build/make_fysa_examples.py ../../FYSA --via-only
 
 The first, LVDS and IBIS links are made up for the tutorials. The demo board,
-I2C board, via transition board and circuit, LICENSE and NOTICE come from
+I2C board, three via transition boards and circuits, LICENSE and NOTICE come from
 the last commit of the FYSA checkout given.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import subprocess
-import sys
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
@@ -284,10 +285,15 @@ def committed(repo: Path, path: str) -> bytes:
 
 
 def write(name: str, files: dict[str, bytes], legal: dict[str, bytes]) -> None:
+    write_bundle(name, {f"{name}/{k}": v for k, v in files.items()}, legal)
+
+
+def write_bundle(name: str, files: dict[str, bytes], legal: dict[str, bytes]) -> None:
+    """Paths in files are relative to ExampleDesigns, including the project folder."""
     OUT.mkdir(parents=True, exist_ok=True)
     with ZipFile(OUT / f"{name}.zip", "w", ZIP_DEFLATED) as z:
         for path, content in [
-            *((f"ExampleDesigns/{name}/{k}", v) for k, v in files.items()),
+            *((f"ExampleDesigns/{k}", v) for k, v in files.items()),
             *legal.items(),
         ]:
             info = ZipInfo(path, (2026, 1, 1, 0, 0, 0))  # the same bytes on every run
@@ -297,12 +303,19 @@ def write(name: str, files: dict[str, bytes], legal: dict[str, bytes]) -> None:
     print(name, len(files), "files")
 
 
-def main(repo: Path) -> None:
+def main(repo: Path, *, via_only: bool = False) -> None:
     legal = {n: committed(repo, n) for n in ("LICENSE", "NOTICE")}
+    # Retain the original download URL and project path alongside the two new designs.
+    projects = ("Via_Transition", "Via_Transition_One_Return", "Via_Transition_Four_Returns")
+    paths = (f"{p}/{p}.{ext}" for p in projects for ext in ("kicad_pcb", "example.fysa", "whatif"))
+    write_bundle("Via_Transition", {p: committed(repo, f"ExampleDesigns/{p}") for p in paths}, legal)
+    if via_only:
+        return
+
     made = {"First_Link": first_link(), "LVDS_Link": lvds_link(), "IBIS_Link": ibis_link()}
     for name, files in made.items():
         write(name, {k: v.encode("ascii") for k, v in files.items()}, legal)
-    for name in ("Demo_Board", "I2C_Board", "Via_Transition"):
+    for name in ("Demo_Board", "I2C_Board"):
         folder = f"ExampleDesigns/{name}/"
         tracked = subprocess.run(
             ["git", "-C", str(repo), "ls-tree", "-r", "--name-only", "HEAD", folder],
@@ -314,4 +327,8 @@ def main(repo: Path) -> None:
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    parser = argparse.ArgumentParser(description="Build FYSA tutorial archives.")
+    parser.add_argument("repo", type=Path, help="FYSA source checkout")
+    parser.add_argument("--via-only", action="store_true", help="Only refresh Via_Transition.zip")
+    args = parser.parse_args()
+    main(args.repo, via_only=args.via_only)

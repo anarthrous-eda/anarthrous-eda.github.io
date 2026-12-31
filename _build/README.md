@@ -256,7 +256,7 @@ are 1440 by 860 in the dark theme. They were retaken with FYSA a1be8fc, which ha
 v1.0.0 with no change. The captures of its whole window were retaken when What-if
 was renamed to SI Lab, after v1.4.0, with the same readings. Rebuild the six ZIPs with
 `python _build/make_fysa_examples.py ../FYSA`. It reads the Demo Board, I2C
-board, Via Transition example, LICENSE and NOTICE from the FYSA checkout's HEAD
+board, three Via Transition examples, LICENSE and NOTICE from the FYSA checkout's HEAD
 and writes the other three SI Lab links itself. The buffers in
 `Example_Buffers.ibs` are made up for the tutorial.
 
@@ -281,17 +281,32 @@ website environment. The build writes the SVG cards and embeds each
 lesson's samples in its HTML for local use. After a data refresh, check
 the readings, screenshot highlights and expected results together.
 
-The transient comparison uses FYSA d1651cd. FYSA packages the board, setup
-and SI Lab circuit in `ExampleDesigns/Via_Transition`. The website ZIP supplies
-the same files for separate use. To regenerate the playback data and two
-static previews, run `python _build/make_fysa_transient.py ../FYSA` using
-the FYSA Python environment and a clean checkout at that revision. Adjust
-the path to the checkout when using a worktree. The normal site build uses
-the generated assets directly.
+The via return path tutorial has two separate comparisons. Use FYSA's Python
+environment and a clean FYSA checkout for the captures. Adjust the relative
+path to the checkout when using a worktree. A normal site build reads the
+checked-in assets directly.
+
+The 14 × 4 mm video preset uses FYSA 1b4f4eb. From a website worktree, run
+`python _build/make_fysa_video.py ../../FYSA` to record the desktop field
+view at 5 ps intervals over 600 ps, including the three previews at 115 ps.
+Each case has its own time column and full P1 trace in
+`transient-video-p1.csv`. Copy `docs/transient-video-comparison.png` from
+the FYSA checkout to `assets/docs/fysa/`. The twelve rows in
+`transient-openems.csv` come from FYSA's `docs/transient-validation.md`.
+To repeat those runs with openEMS 0.37.0 installed, use
+`python -m scripts.crosscheck_transient_openems` from the FYSA checkout.
+These results are normalised to 1 V at the driven port.
+
+Run `python _build/make_fysa_examples.py ../../FYSA --via-only` to package
+the three 30 × 15 mm designs, each with a board, setup and SI Lab circuit.
+For the two-panel animation and previews of the larger board, run
+`python _build/make_fysa_transient.py ../../FYSA`. Refresh the simulator
+screenshots with `python _build/capture_fysa_transient.py ../../FYSA`.
+Both scripts were tested with FYSA 93ff23a.
 
 The 121 XY sections per layout use a common 0 to 240 V/m scale. Arrows encode
 the direction of L2 inner sheet current above 2% of the unstitched maximum.
-The CSV retains all 2,192 solver samples in ps and mV. Run
+The CSV retains all 5,282 solver samples in ps and mV. Run
 `python _build/test_docs.py` after rebuilding to check the traces, playback
 data, example files and links.
 

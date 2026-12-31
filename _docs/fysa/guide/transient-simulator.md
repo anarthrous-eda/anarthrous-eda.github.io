@@ -1,4 +1,12 @@
-Open **Simulate > Transient Simulator…** (**Ctrl+Shift+T**) from Board mode or SI Lab. Set **Circuit**, **Via** and **Solver** in the top row. Use the example above to [play the two field recordings](../../tutorials/via-return-path/) or reproduce the comparison in FYSA.
+Open **Simulate > Transient Simulator…** (**Ctrl+Shift+T**) from Board mode or SI Lab. Set **Circuit**, **Via** and **Solver** in the top row. The [via return path tutorial](../../tutorials/via-return-path/) shows zero, one and four return vias playing side by side.
+
+## Run the video preset
+
+1. In **Circuit**, select **Video demo • via transition** and click **Run transient**. This works without an open design. The preset selects **3D fields • built-in**, **Jsurf + E field**, **L2 outer** and **Video style**.
+2. Pause near **115 ps**. Follow the return current under the incoming trace and watch the field spread between the planes. Drag the time cursor to **350 ps** to inspect reflections.
+3. Tick **Pin A**. On **Via**, change **Stitching** from **None** to **1 via (+Y)** or **4 vias**. Keep **Radius** at 1.2 mm and run again. The two views share a camera, time cursor and colour limits.
+
+The preset uses a 14 × 4 mm plane pair and a 600 ps record. Its dimensions and pulse timing are estimates from the video. The three packaged **Via transition** examples use 30 × 15 mm planes, longer feeds and a later pulse. Their arrival times and peak voltages differ.
 
 ## Select a model
 
@@ -17,7 +25,7 @@ In Board mode, select the signal before opening the simulator. FYSA uses the nea
 
 On **Via**, check the reference nets, plane dimensions, layer separations, dielectric properties, drill, pad and antipad. X and Y are in millimetres from the lower left corner of the plane rectangle.
 
-- **Same net.** Select a ring of return vias or choose **Custom**. Drag the green posts in the preview or enter one X,Y pair per line.
+- **Same net.** Select a ring of return vias or choose **Custom**. Drag the return posts in the preview or enter one X,Y pair per line.
 - **Different nets.** Use a mounted capacitor. Enter its position, capacitance, equivalent series resistance and equivalent series inductance. A copper via would short the nets.
 - **Use finite via in circuit.** Substitute a short single-ended via with pad capacitance, outer posts and the loaded plane pair. This option requires a barrel without integral stubs. Leave it clear to retain the original circuit model.
 
@@ -37,7 +45,11 @@ For **Circuit + plane voltage**, drag the cursor in **Impedance** to see the spa
 
 ## Read the 3D fields
 
-Select **E + surface current** and choose the face to inspect. Colour gives the electric field magnitude halfway between the planes. Arrows show sheet current direction on the selected face above a display threshold. The two planes have separate inner and outer faces.
+In **Jsurf + E field**, the copper face shows sheet current magnitude in A/m. **L2 outer** faces the incoming trace and **L2 inner** faces the gap. The edges of the gap show electric field magnitude in V/m. Orbit to inspect the other edges.
+
+**Video style** uses ten colour bands. The preset fixes **Jsurf max** at 59 A/m and **E max** at 500 V/m. Values above either limit share the top colour. Enter zero in either box for **Auto**.
+
+To see current direction, select **E + surface current**. Colour gives the electric field magnitude halfway between the planes. Arrows show sheet current direction on the selected face above a display threshold.
 
 - **XY + XZ** shows a horizontal section and a vertical cut along the feed. **Slice** moves the section.
 - Drag to pan, hold **Shift** and drag to orbit, and scroll to zoom, as in the 3D board view.
@@ -46,13 +58,21 @@ Select **E + surface current** and choose the face to inspect. Colour gives the 
 - **Arrows** sets the length of the arrows. **Uniform** shows direction alone. **Proportional** follows the magnitude and **Square root** brings out the weaker arrows.
 - **Pin A** holds the first result, including the colour scale. Run B with the same solver and time settings. Check that both probe positions are identical.
 
-![The SI Lab field view with one time cursor for both runs. The upper views share a colour scale and the lower plot shows voltage between the planes.](transient-silab.png "26.4 57.7 4.1 3.0,26.4 9.5 17.4 3.6")
+![SI Lab compares the 30 × 15 mm example with zero and four returns. The two views share a colour scale. The lower plot shows voltage between the planes at P1.](transient-silab.png "26.4 57.8 4.0 2.9,26.4 9.2 16.4 3.5")
+
+## Check the video preset against openEMS
+
+Set up openEMS in Board under **Simulate > Solve in 3D**. Run one of the three video preset cases and click **Check against openEMS**. This check matches the preset's trapezoidal pulse. The separate **3D fields • openEMS coupon** solver uses a Gaussian pulse.
+
+**Measurements & model** compares peak voltage at P1, sheet current under the incoming trace and electric field at a fixed point inside the gap. Both solvers' peaks are normalised to 1 V peak at the driven port. Repeat with **Finer 3D mesh** on **Stimulus** to check mesh sensitivity.
+
+On the finer meshes, four returns reduced peak voltage at P1 by 88.0% in FYSA and 90.5% in openEMS 0.37.0 relative to zero returns. The remaining electric field peaks at the sample point differed by 25.1% of the openEMS value. This comparison checks agreement between solvers. It provides no experimental calibration.
 
 ## Check mesh sensitivity
 
 The built-in solver updates E and H on a staggered Yee grid. It interpolates the fields to cell centres at the same half time step for display. The mesh sets the internal time step. **Sample interval** controls the input waveform. The scope retains every solver step even when memory limits the animation frame count.
 
-Repeat the [four-layer example](../../tutorials/via-return-path/) with **Finer 3D mesh**. Use the same 1 ns pulse record, 40 ps edges, 50 Ω source and load, 1.2 mm return radius and P1 at (21, 7.5) mm in SI Lab.
+In SI Lab, open **Via transition without a return via** or **Via transition with four return vias**. Select **3D fields • built-in** and leave **Stitching** at **As drawn**. Run once on the standard mesh and repeat with **Finer 3D mesh**. The table uses a 1 ns record, 40 ps edges, 50 Ω source and load, 1.2 mm return radius and P1 at (21, 7.5) mm.
 
 | Peak absolute voltage at P1 | Standard mesh | Finer mesh |
 | --- | ---: | ---: |

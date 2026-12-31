@@ -1,10 +1,15 @@
-/* One time index controls both field slices, the scope and the two readouts.
-   The PNG holds XY planes from FYSA, arranged in two 11 x 11 grids. */
-(() => {
-  const root = document.querySelector('.pulse');
-  if (!root || typeof fysaTransient === 'undefined') return;
-  const data = fysaTransient;
-  const fields = new Image();
+/* Each comparison has its own clock. The video preset uses the desktop
+   renderer's frames. The larger board has a switchable current overlay. */
+document.querySelectorAll('.pulse').forEach(root => {
+  const video = root.classList.contains('pulse-video');
+  const data = video ? typeof fysaVideo !== 'undefined' && fysaVideo
+                     : typeof fysaTransient !== 'undefined' && fysaTransient;
+  if (!data) return;
+  const duration = data.duration || 1000;
+  const base = document.currentScript.src;
+  const sources = video ? data.cases.map(run => 'transient-video-' + run.returns + '.png')
+                        : ['transient-fields.png'];
+  const sheets = sources.map(() => new Image());
   const panels = [...root.querySelectorAll('.pulse-case canvas')];
   const plot = root.querySelector('.pulse-plot canvas');
   const readings = root.querySelectorAll('.pulse-value');
@@ -13,11 +18,11 @@
   const arrows = root.querySelector('input[type=checkbox]');
   const play = root.querySelector('.pulse-play');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const directions = data.cases.map(c => atob(c.direction));
+  const directions = video ? [] : data.cases.map(c => atob(c.direction));
   const last = data.time.length - 1;
-  const source = new URL('transient-fields.png', document.currentScript.src);
   const curve = document.createElement('canvas');
-  const colours = ['#ffb66e', '#5fe2d4'];
+  const colours = video ? ['#ffb66e', '#c0abff', '#5fe2d4'] : ['#ffb66e', '#5fe2d4'];
+  const levels = video ? [-600,-400,-200,0,200,400] : [-160,-120,-80,-40,0,40];
   const axis = {left:37, right:10};
   let frame = Number(range.value);
   let playing = !motion.matches, visible = false, ready = false, timer;
@@ -37,6 +42,12 @@
   }
   function board(canvas, side) {
     const c = canvas.getContext('2d');
+    if (video) {
+      const {columns, width, height} = data;
+      c.drawImage(sheets[side], (frame % columns)*width, Math.floor(frame/columns)*height,
+                  width, height, 0, 0, width, height);
+      return;
+    }
     c.setTransform(2,0,0,2,0,0);
     c.clearRect(0,0,500,252);
     c.lineJoin = c.lineCap = 'round';
@@ -53,7 +64,7 @@
     const sy = Math.floor((side * data.time.length + frame) / columns) * 50;
     c.save();
     c.transform(13.4, -2.25, -4.8, -7.5, ...project(0,0));
-    c.drawImage(fields, sx,sy,100,50, 0,0,30,15);
+    c.drawImage(sheets[0], sx,sy,100,50, 0,0,30,15);
     c.restore();
     sheet(15, 'rgba(54,116,166,.06)');
     sheet(23, 'rgba(54,116,166,.025)');
@@ -124,7 +135,7 @@
 
   // Cache all solver samples once per resize. Only the cursor changes per frame.
   const xAt = f => axis.left + f*(plotWidth-axis.left-axis.right);
-  const yAt = mv => 10 + (40-mv)/215*(plotHeight-32);
+  const yAt = mv => 10 + (levels.at(-1)-mv)/(levels.at(-1)-levels[0])*(plotHeight-32);
   function drawScope() {
     if (!plot.offsetWidth) return;
     plotWidth = plot.clientWidth;
@@ -137,17 +148,17 @@
     c.font = '11px monospace';
     c.fillStyle = '#b2c5d7';
     c.textAlign = 'right';
-    for (const mv of [-160,-120,-80,-40,0,40]) {
+    for (const mv of levels) {
       const y = yAt(mv);
       path(c, [[xAt(0),y],[xAt(1),y]], mv ? '#22394f' : '#527090');
       c.fillText(mv,axis.left-7,y+3);
     }
-    const ticks = plotWidth < 450 ? 2 : 5;
+    const ticks = plotWidth < 450 ? 2 : video ? 6 : 5;
     for (let i=0; i<=ticks; i++) {
       const x = xAt(i/ticks);
       path(c, [[x,10],[x,plotHeight-22]], '#253e54');
       c.textAlign = i===ticks ? 'right' : i ? 'center' : 'left';
-      c.fillText((i*1000/ticks) + ' ps',x,plotHeight-5);
+      c.fillText((i*duration/ticks) + ' ps',x,plotHeight-5);
     }
     data.cases.forEach((run,i) => {
       // Solver readings are spaced uniformly at the centre of each time step.
@@ -162,10 +173,10 @@
     c.clearRect(0,0,plot.width,plot.height);
     c.drawImage(curve,0,0);
     c.scale(plot.width/plotWidth, plot.height/plotHeight);
-    const x = xAt(data.time[frame]/1000);
+    const x = xAt(data.time[frame]/duration);
     path(c, [[x,5],[x,plotHeight-20]], '#c0d2e9');
     data.cases.forEach((run,i) => {
-      const value = run.mv[data.samples[frame]];
+      const value = run.mv[(run.samples || data.samples)[frame]];
       readings[i].textContent = value.toFixed(1) + ' mV';
       c.beginPath();
       c.arc(x,yAt(value),3.8,0,2*Math.PI);
@@ -182,14 +193,18 @@
     range.setAttribute('aria-valuetext',time.textContent);
     drawCursor();
   }
+  function advance() {
+    frame = (frame+1) % data.time.length;
+    draw();
+    // Hold the two frames discussed in the tutorial for a closer look.
+    const hold = video && (data.time[frame] === 115 || data.time[frame] === 350);
+    timer = setTimeout(advance, hold ? 1050 : 75);
+  }
   function update() {
-    clearInterval(timer);
+    clearTimeout(timer);
     play.textContent = playing ? 'Pause' : 'Play';
     if (ready && visible && playing && !document.hidden) {
-      timer = setInterval(() => {
-        frame = (frame+1) % data.time.length;
-        draw();
-      }, 75);
+      timer = setTimeout(advance, 75);
     }
   }
   function seek(index) {
@@ -213,25 +228,33 @@
   range.max = last;
   range.addEventListener('pointerdown', () => { playing = false; update(); });
   range.addEventListener('input', () => seek(+range.value));
-  root.querySelector('.pulse-jump').addEventListener('click', () => seek(last*.265));
-  arrows.addEventListener('change', draw);
+  root.querySelectorAll('.pulse-jump').forEach(button => {
+    button.addEventListener('click', () => seek(last * Number(button.dataset.ps || 265) / duration));
+  });
+  arrows?.addEventListener('change', draw);
   motion.addEventListener('change', () => { if (motion.matches) { playing = false; update(); } });
   document.addEventListener('visibilitychange', update);
   // Reserve room for the controls before the player scrolls into view.
   const live = root.querySelector('.pulse-live');
   live.hidden = false;
-  fields.addEventListener('error', () => { live.hidden = true; });
-  fields.addEventListener('load', () => {
-    ready = true;
-    root.classList.add('ready');
-    arrows.closest('label').hidden = false;
-    draw();
-    new ResizeObserver(drawScope).observe(plot);
-    update();
+  let remaining = sheets.length;
+  sheets.forEach(sheet => {
+    sheet.addEventListener('error', () => { live.hidden = true; });
+    sheet.addEventListener('load', () => {
+      if (--remaining) return;
+      ready = true;
+      root.classList.add('ready');
+      if (arrows) arrows.closest('label').hidden = false;
+      draw();
+      new ResizeObserver(drawScope).observe(plot);
+      update();
+    });
   });
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    if (visible && !fields.hasAttribute('src')) fields.src = source.href;
+    if (visible && !sheets[0].hasAttribute('src')) {
+      sheets.forEach((sheet, i) => { sheet.src = new URL(sources[i], base).href; });
+    }
     update();
   }).observe(root);
-})();
+});

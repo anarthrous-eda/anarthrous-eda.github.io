@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Compare return vias in a transient simulation · FYSA documentation</title>
-<meta name="description" content="Follow a pulse through a four-layer board. Add four return vias and compare the electric field, surface current and peak voltage between the planes.">
+<meta name="description" content="Use the video preset to compare zero, one and four return vias. Watch the surface current and electric field, measure the voltage between the planes and check the results against openEMS.">
 <link rel="icon" href="../../../../assets/sa-icon.svg" type="image/svg+xml">
 
 <meta name="color-scheme" content="light dark">
@@ -70,51 +70,119 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <main id="main" class="wrap"><div class="reader">
 <nav class="side" aria-label="Tutorials"><a class="category" href="../../tutorials/">Tutorials</a><span class="level beginner">Beginner</span><a href="../../tutorials/first-simulation/">Your first signal simulation</a><a href="../../tutorials/differential-eye/">Read a differential eye</a><span class="level intermediate">Intermediate</span><a href="../../tutorials/ibis-buffers/">Use IBIS models</a><a href="../../tutorials/field-plot/">Plot the field around a trace pair</a><a href="../../tutorials/impedance-along-route/">Plot impedance along a route</a><a href="../../tutorials/i2c-bus/">Test an I2C bus</a><span class="level advanced">Advanced</span><a aria-current="page" href="../../tutorials/via-return-path/">Compare return vias in a transient simulation</a><a href="../../tutorials/routed-signal/">Simulate a routed signal</a><a href="../../tutorials/quiet-victim/">Trace noise on a quiet supply rail</a><a href="../../tutorials/simultaneous-switching/">Reduce droop from simultaneous switching</a></nav>
 <article class="tutorials"><a class="back" href="../../tutorials/">← Tutorials</a>
-<h1>Compare return vias in a transient simulation</h1><p class="summary">Follow a pulse through a four-layer board. Add four return vias and compare the electric field, surface current and peak voltage between the planes.</p><div class="lesson"><span class="meta"><span class="level advanced">Advanced</span><span>Board mode and SI Lab</span><span>~15 min</span></span><a class="download" href="../../../../assets/docs/fysa/examples/Via_Transition.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
-<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download Via transition <small>ZIP</small></a></div><figure class="pulse"
-    aria-label="Simulated plane voltage and electric field with zero or four return vias">
+<h1>Compare return vias in a transient simulation</h1><p class="summary">Use the video preset to compare zero, one and four return vias. Watch the surface current and electric field, measure the voltage between the planes and check the results against openEMS.</p><div class="lesson"><span class="meta"><span class="level advanced">Advanced</span><span>Board mode and SI Lab</span><span>~20 min</span></span><a class="download" href="../../../../assets/docs/fysa/examples/Via_Transition.zip" download><svg aria-hidden="true" viewBox="0 0 24 24">
+<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download Via transition examples <small>ZIP</small></a></div><figure class="pulse pulse-video" aria-label="Video preset with zero, one and four return vias">
   <div class="pulse-pair">
     <div class="pulse-case">
-      <div class="pulse-case-title"><strong><span>A</span> No return vias</strong>
-        <span>Peak |V| <b>147 mV</b></span></div>
-      <img src="../../../../assets/docs/fysa/card-transient.png" alt="Sheet current spreads across the plane without local returns." width="784" height="338" loading="lazy">
-      <canvas width="1000" height="504" role="img" aria-label="Sheet current spreads across the plane without local returns."></canvas>
+      <div class="pulse-case-title"><strong>No return via</strong>
+        <span>Peak |P1| <b>526.6 mV</b></span></div>
+      <img src="../../../../assets/docs/fysa/transient-video-0-still.png" width="500" height="178" alt="No return via at 115 ps. The electric field spreads towards both ends of the plane pair.">
+      <canvas width="500" height="178" role="img" aria-label="No return via. The electric field spreads towards both ends of the plane pair."></canvas>
     </div>
     <div class="pulse-case">
-      <div class="pulse-case-title"><strong><span>B</span> Four return vias</strong>
-        <span>Peak |V| <b>19 mV</b></span></div>
-      <img src="../../../../assets/docs/fysa/transient-four.png" alt="Four returns near the signal via confine most of the disturbance." width="784" height="338" loading="lazy">
-      <canvas width="1000" height="504" role="img" aria-label="Four returns near the signal via confine most of the disturbance."></canvas>
+      <div class="pulse-case-title"><strong>One return via</strong>
+        <span>Peak |P1| <b>312.8 mV</b></span></div>
+      <img src="../../../../assets/docs/fysa/transient-video-1-still.png" width="500" height="178" alt="One return via at 115 ps. One local return reduces the field at the edges.">
+      <canvas width="500" height="178" role="img" aria-label="One return via. One local return reduces the field at the edges."></canvas>
+    </div>
+    <div class="pulse-case">
+      <div class="pulse-case-title"><strong>Four return vias</strong>
+        <span>Peak |P1| <b>59.4 mV</b></span></div>
+      <img src="../../../../assets/docs/fysa/transient-video-4-still.png" width="500" height="178" alt="Four return vias at 115 ps. Four nearby returns give the lowest peak plane voltage.">
+      <canvas width="500" height="178" role="img" aria-label="Four return vias. Four nearby returns give the lowest peak plane voltage."></canvas>
     </div>
   </div>
-  <div class="pulse-key">
-    <span>Electric field · 0 <i></i> ≥240 V/m</span>
-    <label hidden><input type="checkbox" checked> L2 current arrows</label>
-    <span class="pulse-probe">P1 · Plane voltage</span>
+  <div class="pulse-key" style="--bands:linear-gradient(90deg,#2018de 0% 10%,#005dff 10% 20%,#00baff 20% 30%,#00ebcf 30% 40%,#00ed49 40% 50%,#8df624 50% 60%,#deff00 60% 70%,#ffe000 70% 80%,#ff8400 80% 90%,#fa1307 90% 100%)">
+    <span>Jsurf · L2 outer &nbsp; 0 <i></i> 59 A/m</span>
+    <span>E field · edges &nbsp; 0 <i></i> 500 V/m</span>
   </div>
   <div class="pulse-live" hidden>
     <div class="pulse-plot">
-      <div class="pulse-readings"><b>P1 <span>/ mV</span></b>
-        <span>A <span class="pulse-value"></span></span><span>B <span class="pulse-value"></span></span></div>
-      <canvas role="img" aria-label="Plane voltage at P1 over one nanosecond. The largest excursions are about minus 147 mV without return vias and plus 19 mV with four."></canvas>
+      <div class="pulse-readings"><b>P1 <span>/ mV</span></b><span>0 returns <span class="pulse-value"></span></span><span>1 return <span class="pulse-value"></span></span><span>4 returns <span class="pulse-value"></span></span></div>
+      <canvas role="img" aria-label="Signed voltage at P1 over 600 ps. Four returns give the smallest excursions."></canvas>
     </div>
     <div class="pulse-controls">
       <button type="button" class="pulse-play">Play</button>
-      <input type="range" min="0" max="120" step="1" value="32" aria-label="Time in the transient simulation">
+      <input type="range" min="0" max="120" step="1" value="23" aria-label="Video preset time">
       <span class="pulse-time"></span>
-      <button type="button" class="pulse-jump" title="Pause at the frame nearest 265 ps">Jump to 265 ps</button>
+      <button type="button" class="pulse-jump" data-ps="115" aria-label="Pause at 115 ps">115 ps</button>
+      <button type="button" class="pulse-jump" data-ps="350" aria-label="Pause at 350 ps">350 ps</button>
     </div>
   </div>
-  <figcaption>FYSA · SI Lab simulation of a 100 ps pulse over 1 ns. Both views use the same field scale. Peak values are absolute voltages at P1, 6 mm from the signal via.</figcaption>
+  <figcaption>Video preset · 14 × 4 mm · Standard mesh. <span class="pulse-still">The stills show 115 ps. </span>The headings give peak absolute voltage at P1 over 600 ps. All three views use the same two colour scales.</figcaption>
 </figure>
+<script defer src="../../../../assets/docs/fysa/transient-video-data.js"></script>
 <script defer src="../../../../assets/docs/fysa/transient-data.js"></script>
 <script defer src="../../../../assets/docs/fysa/transient.js"></script>
-<details class="mobile-toc"><summary>On this page</summary><a href="#start-in-board-mode">Start in Board mode</a><a href="#start-in-si-lab">Start in SI Lab</a><a href="#set-the-pulse">Set the pulse</a><a href="#add-four-return-vias">Add four return vias</a><a href="#measure-peak-plane-voltage">Measure peak plane voltage</a><a href="#compare-placement-and-edge-rate">Compare placement and edge rate</a><a href="#compare-return-paths-at-equal-current">Compare return paths at equal current</a><a href="#check-a-neighbouring-signal">Check a neighbouring signal</a></details>
-<div class="prose"><p>Select <strong>Jump to 265 ps</strong> to pause at the nearest saved frame. In A, current spreads across the inner face of the upper ground plane. In B, most of the visible current stays close to the signal via. Clear <strong>L2 current arrows</strong> to see the electric field between the planes. The graph shows the signed voltage at P1. The labels above the boards give the largest absolute voltage in each run.</p>
-<p><strong>The example comes with FYSA.</strong> Choose either starting point below. The ZIP is optional. Use a build with <strong>Simulate &gt; Transient Simulator…</strong>. This tutorial uses the built-in solver and needs no separate openEMS installation.</p>
+<details class="mobile-toc"><summary>On this page</summary><a href="#run-the-video-preset">Run the video preset</a><a href="#check-against-openems">Check against openEMS</a><a href="#open-the-packaged-examples">Open the packaged examples</a><a href="#start-in-board-mode">Start in Board mode</a><a href="#start-in-si-lab">Start in SI Lab</a><a href="#set-the-pulse">Set the pulse</a><a href="#add-four-return-vias">Add four return vias</a><a href="#measure-peak-plane-voltage">Measure peak plane voltage</a><a href="#compare-placement-and-edge-rate">Compare placement and edge rate</a><a href="#compare-return-paths-at-equal-current">Compare return paths at equal current</a><a href="#check-a-neighbouring-signal">Check a neighbouring signal</a></details>
+<div class="prose"><p>Select <strong>115 ps</strong> to pause all three runs. Follow the incoming trace to the orange signal via. The signal changes layers here, so its return current must change reference planes. With no nearby connection, the electric field spreads through the gap. One blue via connects the planes locally. With four, much less of the disturbance reaches the edges.</p>
+<p>The top face shows <strong>Jsurf</strong>, the magnitude of the sheet current on the outer face of L2. The sides show <strong>E</strong>, the electric field magnitude at the edges of the gap. The scales stay fixed throughout playback. Red includes values above the scale limit.</p>
+<p>The graph shows signed voltage between the planes at <strong>P1</strong>, 2.8 mm from the signal via. At 115 ps the three readings are approximately −324, −129 and −2 mV.</p>
+<p>Select <strong>350 ps</strong> to inspect the reflections. The first two readings are now within 1 mV of each other, at −206.2 and −207.0 mV. Their peak magnitudes over the full record differ by 214 mV. <a href="../../../../assets/docs/fysa/transient-video-p1.csv" download="">Download the three P1 traces</a> to compare them. Each run has its own time column because the solver time step depends on the mesh.</p>
+<h2 id="run-the-video-preset">Run the video preset</h2>
+<ol>
+<li>In Board mode or SI Lab, press <strong>Ctrl+Shift+T</strong> to open <strong>Simulate &gt; Transient Simulator…</strong>. No design or download is required.</li>
+<li>Under <strong>Circuit</strong>, select <strong>Video demo • via transition</strong>. Leave <strong>Stitching</strong> at <strong>None</strong> on the <strong>Via</strong> tab. Click <strong>Run transient</strong>.</li>
+<li>In <strong>Field view</strong>, check <strong>Jsurf + E field</strong>, <strong>L2 outer</strong> and <strong>Video style</strong>. The preset uses <strong>3D fields • built-in</strong> with limits of 59 A/m and 500 V/m.</li>
+<li>Tick <strong>Pin A</strong> to keep the run without returns. Under <strong>Via</strong>, set <strong>Stitching</strong> to <strong>1 via (+Y)</strong> and <strong>Radius</strong> to <strong>1.2 mm</strong>. Run again and pause near <strong>115 ps</strong>.</li>
+<li>Leave A pinned, choose <strong>4 vias</strong> and run again. FYSA compares two runs at a time. Drag the shared cursor to <strong>350 ps</strong> and compare the two <strong>Planes 1</strong> traces.</li>
+</ol>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/transient-video-comparison.png" aria-label="Enlarge image. The video preset at 115 ps. Pin A holds the original run on the left. Four return vias connect the planes on the right."><img loading="lazy" src="../../../../assets/docs/fysa/transient-video-comparison.png" alt="The video preset at 115 ps. Pin A holds the original run on the left. Four return vias connect the planes on the right."><i style="left:4.0%;top:1.1%;width:26.1%;height:3.1%"></i><i style="left:1.4%;top:11.4%;width:23.7%;height:2.9%"></i><i style="left:26.8%;top:58.3%;width:4.2%;height:2.5%"></i></a><figcaption>The video preset at 115 ps. Pin A holds the original run on the left. Four return vias connect the planes on the right.</figcaption></figure>
+<p>FYSA estimates the geometry and timing from <a href="https://www.youtube.com/watch?v=2UKfWowTvOs">Robert Feranec and Eric Bogatin's demonstration</a>. The original Ansys project was unavailable. The preset uses a <strong>14 × 4 mm</strong> plane pair with a 1 mm gap, a signal via at (7, 2) mm and P1 at (9.8, 2) mm. The 2 V open-circuit pulse starts at 0 ps, with 32 ps rise and fall times measured from 10% to 90%, and 80 ps between the starts of the ramps. Source and load are both 50 Ω.</p>
+<h2 id="check-against-openems">Check against openEMS</h2>
+<ol>
+<li>For this optional check, configure openEMS in Board mode under <strong>Simulate &gt; Solve in 3D</strong>.</li>
+<li>Run one of the three preset cases with the built-in solver. Select <strong>Check against openEMS</strong> below the setup panel. Read the peaks in <strong>Measurements &amp; model</strong>. The check matches the trapezoidal drive. The separate <strong>3D fields • openEMS coupon</strong> solver uses a Gaussian pulse.</li>
+<li>Tick <strong>Finer 3D mesh</strong> on <strong>Stimulus</strong>, run again and repeat the check. Keep all other preset settings unchanged. Reselect the preset to restore them if necessary.</li>
+</ol>
+<p>The table compares FYSA's finer mesh with the fine mesh in openEMS 0.37.0. Each solver's results are scaled to <strong>1 V peak at the driven port</strong>. The animation above uses the standard mesh and the original drive, so its voltages differ. Each percentage is the absolute difference between the peaks divided by the openEMS peak.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align:right">Returns</th>
+<th style="text-align:right">FYSA P1</th>
+<th style="text-align:right">openEMS P1</th>
+<th style="text-align:right">P1 difference</th>
+<th style="text-align:right">Jsurf difference</th>
+<th style="text-align:right">E difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0</td>
+<td style="text-align:right">517.77 mV</td>
+<td style="text-align:right">552.07 mV</td>
+<td style="text-align:right">6.2%</td>
+<td style="text-align:right">3.2%</td>
+<td style="text-align:right">5.4%</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">303.33 mV</td>
+<td style="text-align:right">319.95 mV</td>
+<td style="text-align:right">5.2%</td>
+<td style="text-align:right">3.0%</td>
+<td style="text-align:right">0.6%</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">62.25 mV</td>
+<td style="text-align:right">52.30 mV</td>
+<td style="text-align:right">19.0%</td>
+<td style="text-align:right">1.6%</td>
+<td style="text-align:right">25.1%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Four returns reduced peak voltage at P1 by <strong>88.0% in FYSA</strong> and <strong>90.5% in openEMS</strong> relative to each solver's run without returns. The check samples Jsurf under the incoming trace at (3.5, 2) mm and E inside the gap at (5.25, 0.75, 0.60) mm. The animation shows E along the perimeter.</p>
+<p>The small remaining field is sensitive to mesh spacing and how each solver models the via barrels. With four returns, FYSA gives 41.34 V/m at the sample point and openEMS gives 33.05 V/m. Agreement on the reduction provides a check between solvers. It does not establish accuracy against measurements or agreement at every point in the animation.</p>
+<p><a href="../../../../assets/docs/fysa/transient-openems.csv" download="">Download all 12 results for both mesh settings</a>.</p>
+<h2 id="open-the-packaged-examples">Open the packaged examples</h2>
+<p>For an editable design, use the <strong>30 × 15 mm</strong> examples supplied with FYSA or the optional ZIP at the top of this page. The longer feeds and later pulse change the arrival times and peak voltages. Choose <strong>Via transition without a return via</strong>, <strong>Via transition with one return via</strong> or <strong>Via transition with four return vias</strong>. Use <strong>As drawn</strong> to run each layout separately.</p>
+<p>To compare layouts in one window, start with the first example in either mode below.</p>
 <h2 id="start-in-board-mode">Start in Board mode</h2>
 <ol>
-<li>On the FYSA start page choose <strong>Try an example board…</strong>. Under <strong>Boards</strong>, select <strong>Via transition</strong> and click <strong>Open</strong>.</li>
+<li>On the FYSA start page choose <strong>Try an example board…</strong>. Under <strong>Boards</strong>, select <strong>Via transition without a return via</strong> and click <strong>Open</strong>.</li>
 <li>In <strong>Signals</strong>, select <strong>VIA_TEST</strong>. Follow the trace from U1 on the top layer, through the central via, to U2 on the bottom layer.</li>
 <li>Choose <strong>Simulate &gt; Transient Simulator…</strong> or press <strong>Ctrl+Shift+T</strong>. Check that <strong>Circuit</strong> shows <strong>Selection • VIA_TEST</strong> and that the selected via is <strong>VIA</strong>.</li>
 <li>On <strong>Via</strong>, check that both references are <strong>GND</strong> and <strong>Stitching</strong> is <strong>As drawn</strong>. The two planes have the same net name but no copper connection between them. Continue to <a href="#set-the-pulse">Set the pulse</a>.</li>
@@ -123,18 +191,18 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <p>If using the ZIP, extract it first. Choose <strong>Open Design…</strong> and open <code>ExampleDesigns/Via_Transition/Via_Transition.kicad_pcb</code>. Keep <code>Via_Transition.example.fysa</code> beside it so FYSA can read the driver and receiver settings.</p>
 <h2 id="start-in-si-lab">Start in SI Lab</h2>
 <ol>
-<li>On the FYSA start page choose <strong>Try an SI Lab example…</strong>. Under <strong>SI Lab designs</strong>, select <strong>Via transition circuit</strong> and click <strong>Open</strong>. For the ZIP, use <strong>File &gt; Open…</strong> in SI Lab and select <code>Via_Transition.whatif</code> in the same folder as the board.</li>
+<li>On the FYSA start page choose <strong>Try an SI Lab example…</strong>. Under <strong>SI Lab designs</strong>, select <strong>Via transition without a return via (circuit)</strong> and click <strong>Open</strong>. For the ZIP, use <strong>File &gt; Open…</strong> in SI Lab and select <code>Via_Transition.whatif</code> in the same folder as the board.</li>
 <li>Follow the schematic from <strong>TX</strong> through <strong>Top</strong>, <strong>V1</strong> and <strong>Bottom</strong> to <strong>RX</strong>. Select <strong>V1</strong> and choose <strong>Simulate &gt; Transient Simulator…</strong>.</li>
 <li>Keep the current circuit selected. Check that <strong>Via</strong> shows <strong>V1</strong>. Under <strong>Via</strong>, choose <strong>As drawn</strong>. The signal via is at (15, 7.5) mm on a 30 × 15 mm plane pair.</li>
 </ol>
-<p>For a quick run without opening a design, choose <strong>Demo • four-layer via</strong> in the simulator's <strong>Circuit</strong> list. Use the SI Lab example if you want to save edits to the schematic.</p>
+<p>To run the larger board without opening a design, choose <strong>Demo • no return via</strong> in the simulator's <strong>Circuit</strong> list. Use the SI Lab example if you want to save edits to the schematic.</p>
 <h2 id="set-the-pulse">Set the pulse</h2>
 <ol>
-<li>In the top row, set <strong>Solver</strong> to <strong>3D fields • built-in</strong>. The list is to the left of <strong>Run transient</strong>. In FYSA 1.5.0 it has no label.</li>
+<li>In the top row, set <strong>Solver</strong> to <strong>3D fields • built-in</strong>.</li>
 <li>On the <strong>Stimulus</strong> tab, leave <strong>Replay loaded TX from circuit</strong> and <strong>Finer 3D mesh</strong> clear. These boxes are at the bottom of the tab and appear only with a <strong>3D fields</strong> solver.</li>
 <li>Set <strong>Drive</strong> to <strong>Pulse</strong>. Use the following values in both runs.</li>
 </ol>
-<figure><a class="zoom" href="../../../../assets/docs/fysa/transient-solver.png" aria-label="Enlarge image. The Solver list in the top row and the two boxes at the bottom of the Stimulus tab."><img loading="lazy" src="../../../../assets/docs/fysa/transient-solver.png" alt="The Solver list in the top row and the two boxes at the bottom of the Stimulus tab."><i style="left:60.6%;top:1.1%;width:29.9%;height:4.1%"></i><i style="left:1.4%;top:46.7%;width:24.0%;height:6.3%"></i></a><figcaption>The Solver list in the top row and the two boxes at the bottom of the Stimulus tab.</figcaption></figure>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/transient-solver.png" aria-label="Enlarge image. The Solver list in the top row and the two boxes at the bottom of the Stimulus tab."><img loading="lazy" src="../../../../assets/docs/fysa/transient-solver.png" alt="The Solver list in the top row and the two boxes at the bottom of the Stimulus tab."><i style="left:60.7%;top:1.1%;width:29.9%;height:4.0%"></i><i style="left:1.4%;top:45.2%;width:24.0%;height:6.1%"></i></a><figcaption>The Solver list in the top row and the two boxes at the bottom of the Stimulus tab.</figcaption></figure>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -176,20 +244,58 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <p>The mouse moves the field view as it does the 3D board. Drag to pan, hold <strong>Shift</strong> and drag to orbit, and scroll to zoom. <strong>Reset view</strong> restores the starting view.</p>
 <p>Double-clicking the field view adds a probe. Select an unwanted probe in the view or on <strong>Probes</strong> and press <strong>Delete</strong>.</p>
 <h2 id="add-four-return-vias">Add four return vias</h2>
+<figure class="pulse"
+    aria-label="Simulated plane voltage and electric field with zero or four return vias">
+  <div class="pulse-pair">
+    <div class="pulse-case">
+      <div class="pulse-case-title"><strong><span>A</span> No return vias</strong>
+        <span>Peak |V| <b>147 mV</b></span></div>
+      <img src="../../../../assets/docs/fysa/card-transient.png" alt="Sheet current spreads across the plane without local returns." width="784" height="338" loading="lazy">
+      <canvas width="1000" height="504" role="img" aria-label="Sheet current spreads across the plane without local returns."></canvas>
+    </div>
+    <div class="pulse-case">
+      <div class="pulse-case-title"><strong><span>B</span> Four return vias</strong>
+        <span>Peak |V| <b>19 mV</b></span></div>
+      <img src="../../../../assets/docs/fysa/transient-four.png" alt="Four returns near the signal via confine most of the disturbance." width="784" height="338" loading="lazy">
+      <canvas width="1000" height="504" role="img" aria-label="Four returns near the signal via confine most of the disturbance."></canvas>
+    </div>
+  </div>
+  <div class="pulse-key">
+    <span>Electric field · 0 <i></i> ≥240 V/m</span>
+    <label hidden><input type="checkbox" checked> L2 current arrows</label>
+    <span class="pulse-probe">P1 · Plane voltage</span>
+  </div>
+  <div class="pulse-live" hidden>
+    <div class="pulse-plot">
+      <div class="pulse-readings"><b>P1 <span>/ mV</span></b>
+        <span>A <span class="pulse-value"></span></span><span>B <span class="pulse-value"></span></span></div>
+      <canvas role="img" aria-label="Plane voltage at P1 over one nanosecond. The largest excursions are about minus 147 mV without return vias and plus 19 mV with four."></canvas>
+    </div>
+    <div class="pulse-controls">
+      <button type="button" class="pulse-play">Play</button>
+      <input type="range" min="0" max="120" step="1" value="32" aria-label="Time in the transient simulation">
+      <span class="pulse-time"></span>
+      <button type="button" class="pulse-jump" title="Pause at the frame nearest 265 ps">Jump to 265 ps</button>
+    </div>
+  </div>
+  <figcaption>FYSA · SI Lab simulation of a 100 ps pulse over 1 ns. Both views use the same field scale. Peak values are absolute voltages at P1, 6 mm from the signal via.</figcaption>
+</figure><p>Select <strong>Jump to 265 ps</strong> to pause at the nearest saved frame. In A, current spreads across the inner face of the upper ground plane. In B, most of the visible current stays close to the signal via. Clear <strong>L2 current arrows</strong> to see the electric field between the planes.</p>
 <ol>
 <li>With the first result displayed, tick <strong>Pin A</strong>. This holds the original result and locks the colour scale.</li>
 <li>On <strong>Via</strong>, set <strong>Stitching</strong> to <strong>4 vias</strong> and <strong>Radius</strong> to <strong>1.2 mm</strong>. Keep the same pulse, mesh, time settings and probe position. Click <strong>Run transient</strong>.</li>
 <li>Click <strong>Pause</strong> and drag the cursor to about <strong>265 ps</strong>. Compare the area occupied by the field in A and B. Use <strong>Surface current</strong> to inspect the outer and inner faces of each plane.</li>
 <li>In the voltage plot, show <strong>A · Planes 1</strong> and <strong>B · Planes 1</strong>. Hide the port traces if they obscure the smaller plane voltages.</li>
 </ol>
-<figure><a class="zoom" href="../../../../assets/docs/fysa/transient-silab.png" aria-label="Enlarge image. Pin A keeps the original on the left. The right-hand run uses four return vias on a 1.2 mm radius. Both cursors are at the same time."><img loading="lazy" src="../../../../assets/docs/fysa/transient-silab.png" alt="Pin A keeps the original on the left. The right-hand run uses four return vias on a 1.2 mm radius. Both cursors are at the same time."><i style="left:1.4%;top:12.9%;width:24.0%;height:6.9%"></i><i style="left:26.4%;top:57.7%;width:4.1%;height:3.0%"></i></a><figcaption>Pin A keeps the original on the left. The right-hand run uses four return vias on a 1.2 mm radius. Both cursors are at the same time.</figcaption></figure>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/transient-silab.png" aria-label="Enlarge image. Pin A keeps the original on the left. The right-hand run uses four return vias on a 1.2 mm radius. Both cursors are at the same time."><img loading="lazy" src="../../../../assets/docs/fysa/transient-silab.png" alt="Pin A keeps the original on the left. The right-hand run uses four return vias on a 1.2 mm radius. Both cursors are at the same time."><i style="left:1.4%;top:12.5%;width:24.0%;height:6.7%"></i><i style="left:26.4%;top:57.8%;width:4.0%;height:2.9%"></i><i style="left:26.4%;top:9.2%;width:16.4%;height:3.5%"></i></a><figcaption>Pin A keeps the original on the left. The right-hand run uses four return vias on a 1.2 mm radius. Both cursors are at the same time.</figcaption></figure>
+<p>For the intermediate case, change <strong>Stitching</strong> to <strong>1 via (+Y)</strong> and run again at the same radius. This puts the return via perpendicular to the trace. Restore <strong>4 vias</strong> for the placement comparison below.</p>
 <h2 id="measure-peak-plane-voltage">Measure peak plane voltage</h2>
-<p>Click <strong>CSV</strong> in the scope. In each plane voltage column, take the largest absolute value over the full record and multiply volts by 1,000 to obtain millivolts. The displayed field frames sample only part of that record. <a href="../../../../assets/docs/fysa/transient-p1.csv" download="">Download the SI Lab P1 traces in mV</a> to compare against the values below.</p>
+<p>Click <strong>CSV</strong> in the scope. In each plane voltage column, take the largest absolute value over the full record and multiply volts by 1,000 to obtain millivolts. The displayed field frames sample only part of that record. <a href="../../../../assets/docs/fysa/transient-p1.csv" download="">Download the SI Lab traces for zero and four returns</a> to compare against the values below.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Standard mesh, 1 ns</th>
 <th style="text-align:right">No returns</th>
+<th style="text-align:right">One return</th>
 <th style="text-align:right">Four returns</th>
 </tr>
 </thead>
@@ -197,16 +303,17 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <tr>
 <td>Board mode</td>
 <td style="text-align:right">147.0 mV</td>
+<td style="text-align:right">72.3 mV</td>
 <td style="text-align:right">18.6 mV</td>
 </tr>
 <tr>
 <td>SI Lab</td>
 <td style="text-align:right">146.9 mV</td>
+<td style="text-align:right">72.1 mV</td>
 <td style="text-align:right">18.6 mV</td>
 </tr>
 </tbody>
 </table></div>
-<p>These values need a FYSA build newer than 1.5.0. The coarser mesh in 1.5.0 gives about 120 mV and 21 mV.</p>
 <p>In SI Lab, P1 reaches −147 mV at about 418 ps without local returns and +19 mV at about 466 ps with four. The peak falls by about <strong>87%</strong> at this probe. The rising edge initially drives current along the upper reference plane. At the signal via, the return path changes planes. The added vias provide a nearby conductive path, reducing how much current spreads across the plane pair.</p>
 <h2 id="compare-placement-and-edge-rate">Compare placement and edge rate</h2>
 <p>Clear <strong>Pin A</strong>. In SI Lab, change one setting at a time and rerun <strong>3D fields • built-in</strong>.</p>
@@ -249,14 +356,13 @@ html:not([data-color="dark"]) .on-dark,html[data-color="dark"] .on-light{display
 <li>Double-click a row to load that geometry and recalculate the circuit. Check the candidate positions against the actual copper and drill clearances.</li>
 <li>In SI Lab, use <strong>Apply via to SI Lab</strong> only if you want to keep that geometry. Save the schematic to retain the change. Board mode leaves the PCB untouched.</li>
 </ol>
-<figure><a class="zoom" href="../../../../assets/docs/fysa/transient-returns.png" aria-label="Enlarge image. The Return paths table compares replacement patterns using the same injected current. The highlighted row has four stitches."><img loading="lazy" src="../../../../assets/docs/fysa/transient-returns.png" alt="The Return paths table compares replacement patterns using the same injected current. The highlighted row has four stitches."><i style="left:60.6%;top:1.1%;width:29.9%;height:4.1%"></i><i style="left:26.8%;top:29.6%;width:40.2%;height:3.4%"></i></a><figcaption>The Return paths table compares replacement patterns using the same injected current. The highlighted row has four stitches.</figcaption></figure>
+<figure><a class="zoom" href="../../../../assets/docs/fysa/transient-returns.png" aria-label="Enlarge image. The Return paths table compares replacement patterns using the same injected current. The highlighted row has four stitches."><img loading="lazy" src="../../../../assets/docs/fysa/transient-returns.png" alt="The Return paths table compares replacement patterns using the same injected current. The highlighted row has four stitches."><i style="left:60.7%;top:1.1%;width:29.9%;height:4.0%"></i><i style="left:26.8%;top:29.1%;width:38.1%;height:3.4%"></i></a><figcaption>The Return paths table compares replacement patterns using the same injected current. The highlighted row has four stitches.</figcaption></figure>
 <p>The table uses a rectangular plane model driven by the same current in every case. The 3D solver recalculates fields and currents for each geometry. Compare rows within one model. For the 3D result, repeat both runs with <strong>Finer 3D mesh</strong> and read <a href="../../guide/transient-simulator/index.html#check-mesh-sensitivity">mesh sensitivity and model limits</a>.</p>
 <h2 id="check-a-neighbouring-signal">Check a neighbouring signal</h2>
 <p>The demo has one signal via. On a board with several transitions, select the driven signal and a quiet route sharing its plane pair. Set <strong>Solver</strong> to <strong>Circuit + plane voltage</strong> and enable <strong>Probe neighbouring vias</strong> on <strong>Probes</strong> to measure plane noise at nearby via locations. To calculate a quiet receiver's voltage, include its driver, route and termination, enable <strong>Use finite via in circuit</strong> and <strong>Include other vias on this plane pair</strong>, then inspect the receiver pin. A plane probe alone cannot give that receiver voltage.</p>
-<p>The experiment was inspired by <a href="https://www.youtube.com/watch?v=2UKfWowTvOs">Robert Feranec and Eric Bogatin's demonstration</a>. FYSA uses an original example with estimated dimensions. All figures on this page are simulations of that example.</p>
 </div>
 <a class="next" href="../../tutorials/routed-signal/">Simulate a routed signal <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#start-in-board-mode">Start in Board mode</a><a href="#start-in-si-lab">Start in SI Lab</a><a href="#set-the-pulse">Set the pulse</a><a href="#add-four-return-vias">Add four return vias</a><a href="#measure-peak-plane-voltage">Measure peak plane voltage</a><a href="#compare-placement-and-edge-rate">Compare placement and edge rate</a><a href="#compare-return-paths-at-equal-current">Compare return paths at equal current</a><a href="#check-a-neighbouring-signal">Check a neighbouring signal</a></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#run-the-video-preset">Run the video preset</a><a href="#check-against-openems">Check against openEMS</a><a href="#open-the-packaged-examples">Open the packaged examples</a><a href="#start-in-board-mode">Start in Board mode</a><a href="#start-in-si-lab">Start in SI Lab</a><a href="#set-the-pulse">Set the pulse</a><a href="#add-four-return-vias">Add four return vias</a><a href="#measure-peak-plane-voltage">Measure peak plane voltage</a><a href="#compare-placement-and-edge-rate">Compare placement and edge rate</a><a href="#compare-return-paths-at-equal-current">Compare return paths at equal current</a><a href="#check-a-neighbouring-signal">Check a neighbouring signal</a></nav>
 </div></main>
 <footer class="wrap"><a href="../../../../">Copperhead PCB Analysis Suite</a>
 <span>FYSA · Board mode and SI Lab</span>

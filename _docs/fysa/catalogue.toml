@@ -99,12 +99,12 @@ download = "I2C_Board.zip"
 [[tutorials]]
 slug = "via-return-path"
 title = "Compare return vias in a transient simulation"
-summary = "Follow a pulse through a four-layer board. Add four return vias and compare the electric field, surface current and peak voltage between the planes."
+summary = "Use the video preset to compare zero, one and four return vias. Watch the surface current and electric field, measure the voltage between the planes and check the results against openEMS."
 mode = "Board mode and SI Lab"
 level = "Advanced"
-minutes = 15
-board = "Via transition"
-image = "card-transient.png"
+minutes = 20
+board = "Via transition examples"
+image = "transient-video-0-still.png"
 transient_player = true
 download = "Via_Transition.zip"
 
@@ -291,7 +291,7 @@ image = "card-transient.png"
 mode = "Board mode and SI Lab"
 slug = "transient-simulator"
 title = "Transient Simulator"
-summary = "Choose a circuit, plane or 3D model. Set the stimulus, place probes and compare two runs on a common time axis."
+summary = "Run the video preset, choose a circuit, plane or 3D model, place probes and compare fields on a common time axis."
 example = "via-return-path"
 
 [[verification]]
