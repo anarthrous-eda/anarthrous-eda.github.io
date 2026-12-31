@@ -477,7 +477,12 @@ class DocumentationTests(unittest.TestCase):
         media = ROOT / "assets/docs/fysa"
         tutorial = ROOT / "fysa/docs/tutorials/via-return-path/index.html"
         guide = ROOT / "fysa/docs/guide/transient-simulator/index.html"
-        for path in (ROOT / "index.html", ROOT / "fysa/index.html", tutorial):
+        home = Page(ROOT / "index.html")
+        self.assertNotIn("pulse-heading", home.ids)
+        self.assertNotIn("assets/docs/fysa/transient.css", home.links)
+        self.assertNotIn("assets/docs/fysa/transient-data.js", home.links)
+        self.assertNotIn("assets/docs/fysa/transient.js", home.links)
+        for path in (ROOT / "fysa/index.html", tutorial):
             links = {target for target, _ in local_links(path, Page(path))}
             for name in ("transient.css", "transient-data.js", "transient.js",
                          "card-transient.png", "transient-four.png"):

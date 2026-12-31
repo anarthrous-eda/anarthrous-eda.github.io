@@ -1220,7 +1220,6 @@ def build_home():
 <meta name="description" content="Copperhead PCB Analysis Suite: open-source PCB power, signal and thermal analysis tools from Anarthrous EDA.">
 <link rel="icon" href="assets/copperhead-gem.svg" type="image/svg+xml">{THEME_HEAD}
 <style>{SHARED_CSS}{B_CSS}{B2_CSS}{HOME_CSS}</style>
-{transient_player.styles("assets/docs/fysa/")}
 </head>
 <body>
 <div class="frame">
@@ -1255,10 +1254,7 @@ def build_home():
 <div class="sec-h" id="tools"><span>01</span>The tools<i></i></div>
 <section class="tools">{"".join(cols)}</section>
 
-<div class="sec-h"><span>02</span>Signal integrity tutorial<i></i></div>
-{transient_player.feature("", home=True)}
-
-<div class="sec-h"><span>03</span>Figures<i></i></div>
+<div class="sec-h"><span>02</span>Figures<i></i></div>
 <section class="figs">{figs}</section>
 
 <footer><span>&copy; 2026 Anarthrous EDA</span><span>Copperhead PCB Analysis Suite</span><a href="https://github.com/anarthrous-eda">github.com/anarthrous-eda</a></footer>

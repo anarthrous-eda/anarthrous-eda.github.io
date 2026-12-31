@@ -273,7 +273,6 @@ html[data-color="dark"] .figs .img{background:#1f2023}
 .figs .img.whole img{object-fit:contain}
 @media (max-width:900px){.glance{grid-template-columns:1fr 1fr}.glance div:nth-child(2){border-right:0}.tools,.figs{grid-template-columns:1fr}.tool,.figs a{border-right:0;border-bottom:1px solid var(--line)}}
 </style>
-<link rel="stylesheet" href="assets/docs/fysa/transient.css">
 </head>
 <body>
 <div class="frame">
@@ -353,60 +352,7 @@ html[data-color="dark"] .figs .img{background:#1f2023}
   </div>
 </article></section>
 
-<div class="sec-h"><span>02</span>Signal integrity tutorial<i></i></div>
-<section class="pulse-feature" aria-labelledby="pulse-heading">
-  <div class="pulse-intro">
-    <div><span class="label">FYSA / Transient Simulator</span>
-      <h2 id="pulse-heading">Return current at a signal via</h2>
-      <p>Four ground vias, each 1.2 mm from the signal via, reduce the simulated peak
-      voltage between the planes from 147 mV to 19 mV on this four-layer example.</p>
-    </div>
-    <div class="pulse-links">
-      <a class="btn primary" href="fysa/docs/tutorials/via-return-path/">Run the tutorial →</a>
-      <a class="btn ghost" href="fysa/docs/guide/transient-simulator/">Simulator guide</a>
-    </div>
-  </div>
-  <figure class="pulse pulse-compact"
-    aria-label="Simulated plane voltage and electric field with zero or four return vias">
-  <div class="pulse-pair">
-    <div class="pulse-case">
-      <div class="pulse-case-title"><strong><span>A</span> No return vias</strong>
-        <span>Peak |V| <b>147 mV</b></span></div>
-      <img src="assets/docs/fysa/card-transient.png" alt="Sheet current spreads across the plane without local returns." width="784" height="338" loading="lazy">
-      <canvas width="1000" height="504" role="img" aria-label="Sheet current spreads across the plane without local returns."></canvas>
-    </div>
-    <div class="pulse-case">
-      <div class="pulse-case-title"><strong><span>B</span> Four return vias</strong>
-        <span>Peak |V| <b>19 mV</b></span></div>
-      <img src="assets/docs/fysa/transient-four.png" alt="Four returns near the signal via confine most of the disturbance." width="784" height="338" loading="lazy">
-      <canvas width="1000" height="504" role="img" aria-label="Four returns near the signal via confine most of the disturbance."></canvas>
-    </div>
-  </div>
-  <div class="pulse-key">
-    <span>Electric field · 0 <i></i> ≥240 V/m</span>
-    <label hidden><input type="checkbox" checked> L2 current arrows</label>
-    <span class="pulse-probe">P1 · Plane voltage</span>
-  </div>
-  <div class="pulse-live" hidden>
-    <div class="pulse-plot">
-      <div class="pulse-readings"><b>P1 <span>/ mV</span></b>
-        <span>A <span class="pulse-value"></span></span><span>B <span class="pulse-value"></span></span></div>
-      <canvas role="img" aria-label="Plane voltage at P1 over one nanosecond. The largest excursions are about minus 147 mV without return vias and plus 19 mV with four."></canvas>
-    </div>
-    <div class="pulse-controls">
-      <button type="button" class="pulse-play">Play</button>
-      <input type="range" min="0" max="120" step="1" value="32" aria-label="Time in the transient simulation">
-      <span class="pulse-time"></span>
-      <button type="button" class="pulse-jump" title="Pause at the frame nearest 265 ps">Jump to 265 ps</button>
-    </div>
-  </div>
-  <figcaption>FYSA · SI Lab simulation of a 100 ps pulse over 1 ns. Both views use the same field scale. Peak values are absolute voltages at P1, 6 mm from the signal via.</figcaption>
-</figure>
-<script defer src="assets/docs/fysa/transient-data.js"></script>
-<script defer src="assets/docs/fysa/transient.js"></script>
-</section>
-
-<div class="sec-h"><span>03</span>Figures<i></i></div>
+<div class="sec-h"><span>02</span>Figures<i></i></div>
 <section class="figs"><a href="fypa/"><figure style="margin:0"><div class="img"><span class="tag real">Real capture</span><img src="assets/tools/fypa-hero.webp" alt="" loading="lazy"></div>
 <figcaption><span><b>FIG. 1</b> &mdash; FYPA &middot; voltage drop across the 2V5_SL plane in 3D, 16-layer board</span></figcaption></figure></a><a href="fysa/"><figure style="margin:0"><div class="img whole"><span class="tag real">Real capture</span><img src="assets/tools/fysa-field.webp" alt="" loading="lazy"></div>
 <figcaption><span><b>FIG. 2</b> &mdash; FYSA &middot; odd-mode field around a microstrip pair</span></figcaption></figure></a><a href="fyta/"><figure style="margin:0"><div class="img whole"><span class="tag real">Real capture</span><img src="assets/tools/fyta-hero.webp" alt="" loading="lazy"></div>
