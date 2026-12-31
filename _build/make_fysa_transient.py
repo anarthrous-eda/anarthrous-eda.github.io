@@ -74,7 +74,7 @@ def main(repo):
         assert e.shape == (121, 50, 100)
         # Row zero of the texture is the board's local y = 0 edge.
         frames.append(np.rint(np.clip(e / LIMIT, 0, 1) * 255).astype("uint8"))
-        currents = even(m, [view._current(h) for h in m.h[:, face]])
+        currents = even(m, [view._current(i, face) for i in range(len(m.times_s))])
         if count == 0:
             times, clock = m.times_s, result.time
             threshold = .02 * np.linalg.norm(currents, axis=-1).max()

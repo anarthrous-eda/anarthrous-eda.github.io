@@ -97,9 +97,9 @@ FYSA_EXAMPLES = {
         "README.md", "shared.ports.json", "shared.s3p", "switch.ibs",
     },
     "Via_Transition": {
-        "Via_Transition.kicad_pcb",
-        "Via_Transition.example.fysa",
-        "Via_Transition.whatif",
+        f"{project}/{project}.{ext}"
+        for project in ("Via_Transition", "Via_Transition_One_Return", "Via_Transition_Four_Returns")
+        for ext in ("kicad_pcb", "example.fysa", "whatif")
     },
 }
 EXAMPLES = {"fyta": FYTA_EXAMPLES, "fypa": FYPA_EXAMPLES, "fysa": FYSA_EXAMPLES}
@@ -473,6 +473,63 @@ class DocumentationTests(unittest.TestCase):
                 if name.startswith("02"):
                     self.assertEqual(circuit["sweeps"], [{"target": "U2.delay_ps", "values": [0, 1000]}])
 
+    def test_fysa_video_recordings(self):
+        from zlib import crc32
+
+        media = ROOT / "assets/docs/fysa"
+        script = (media / "transient-video-data.js").read_text(encoding="utf-8")
+        data = json.loads(script.split("const fysaVideo = ", 1)[1].strip().removesuffix(";"))
+        self.assertEqual(data["probe"], [9.8, 2])
+        self.assertEqual((data["jsurfMax"], data["edgeMax"], len(data["bands"])), (59, 500, 10))
+        self.assertEqual(data["duration"], 600)
+        self.assertEqual(data["time"], list(range(0, 601, 5)))
+        self.assertEqual([c["returns"] for c in data["cases"]], [0, 1, 4])
+        cols, w, h = data["columns"], data["width"], data["height"]
+        self.assertEqual(cols * cols, len(data["time"]))
+        with (media / "transient-video-p1.csv").open(encoding="utf-8", newline="") as source:
+            reader = csv.reader(source)
+            self.assertEqual(next(reader), [
+                f"{layout} {quantity}" for layout in ("0 returns", "1 return", "4 returns")
+                for quantity in ("time (ps)", "P1 (mV)")
+            ])
+            columns = list(zip(*reader, strict=True))
+        self.assertEqual(len(columns), 6)
+        self.assertEqual(len(columns[0]), 6047)
+        images = set()
+        for i, case in enumerate(data["cases"]):
+            count = case["returns"]
+            with self.subTest(returns=count):
+                # Each mesh has its own midpoint clock. Only the four-return run is shorter.
+                size = (6047, 6047, 6046)[i]
+                times, values = columns[2 * i:2 * i + 2]
+                self.assertFalse(any(times[size:] + values[size:]))
+                clock, trace = list(map(float, times[:size])), list(map(float, values[:size]))
+                peak = (-526.63, 312.78, -59.41)[i]
+                self.assertEqual(case["peak"], abs(peak))
+                self.assertAlmostEqual(max(trace, key=abs), peak, places=2)
+                for j, t in enumerate(clock):
+                    self.assertAlmostEqual(t, (j + .5) * data["duration"] / size, delta=.00000051)
+                for value, expected in zip(case["mv"], trace, strict=True):
+                    self.assertAlmostEqual(value, expected, delta=.00051)
+                for target, t, j in zip(data["time"], case["time"], case["samples"], strict=True):
+                    self.assertIn(j, range(size))
+                    self.assertEqual(clock[j], t)
+                    self.assertAlmostEqual(t, target, delta=.1)
+
+                for suffix, dimensions in (("-still", (w, h)), ("", (cols * w, cols * h))):
+                    png = (media / f"transient-video-{count}{suffix}.png").read_bytes()
+                    self.assertTrue(png.startswith(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR"))
+                    self.assertEqual(struct.unpack(">II", png[16:24]), dimensions)
+                    self.assertIn(b"IDAT", png)
+                    self.assertTrue(png.endswith(b"IEND\xaeB\x60\x82"))
+                    pos = 8
+                    while pos < len(png):
+                        end = pos + 8 + struct.unpack_from(">I", png, pos)[0]
+                        self.assertEqual(crc32(png[pos + 4:end]), struct.unpack_from(">I", png, end)[0])
+                        pos = end + 4
+                    images.add(png)
+        self.assertEqual(len(images), 6)
+
     def test_fysa_transient_pages(self):
         media = ROOT / "assets/docs/fysa"
         tutorial = ROOT / "fysa/docs/tutorials/via-return-path/index.html"
@@ -492,7 +549,41 @@ class DocumentationTests(unittest.TestCase):
             if path != tutorial:
                 self.assertIn(tutorial, links, path)
         self.assertIn(tutorial, {p for p, _ in local_links(guide, Page(guide))})
-        self.assertEqual(set(Page(tutorial).downloads), {"Via_Transition.zip", "transient-p1.csv"})
+        self.assertEqual(set(Page(tutorial).downloads), {
+            "Via_Transition.zip", "transient-p1.csv", "transient-video-p1.csv", "transient-openems.csv",
+        })
+        html = tutorial.read_text(encoding="utf-8")
+        self.assertEqual(html.count('class="pulse-case"'), 5)
+        self.assertEqual(html.count('src="../../../../assets/docs/fysa/transient.js"'), 1)
+        for time in (115, 350):
+            self.assertIn(f'data-ps="{time}"', html)
+        for n, peak in [(0, 526.6), (1, 312.8), (4, 59.4)]:
+            self.assertIn(f"transient-video-{n}-still.png", html)
+            self.assertIn(f"{peak} mV", html)
+        self.assertIn("transient-video-data.js", html)
+
+    def test_fysa_openems_comparison(self):
+        html = (ROOT / "fysa/docs/tutorials/via-return-path/index.html").read_text(encoding="utf-8")
+        with (ROOT / "assets/docs/fysa/transient-openems.csv").open(encoding="utf-8", newline="") as source:
+            header, *rows = csv.reader(source)
+        self.assertEqual(header[4:], ["P1 peak (mV)", "Jsurf peak (A/m)", "E peak (V/m)"])
+        self.assertEqual(len(rows), 12)
+        peaks = {}
+        for vias, solver, mesh, port, *values in rows:
+            self.assertEqual(port, "1")
+            self.assertEqual(len(values), 3)
+            peaks[int(vias), solver, mesh] = list(map(float, values))
+        for n in (0, 1, 4):
+            for solver, mesh in (("FYSA", "standard"), ("openEMS 0.37.0", "normal")):
+                self.assertIn((n, solver, mesh), peaks)
+            a, b = peaks[n, "FYSA", "finer"], peaks[n, "openEMS 0.37.0", "fine"]
+            differences = [f"{abs(x-y)/y:.1%}" for x, y in zip(a, b)]
+            row = [str(n), f"{a[0]:.2f} mV", f"{b[0]:.2f} mV", *differences]
+            self.assertIn(row, [re.findall(r"<td[^>]*>(.*?)</td>", tr)
+                                for tr in re.findall(r"<tr>(.*?)</tr>", html, re.S)])
+        for case in (("FYSA", "finer"), ("openEMS 0.37.0", "fine")):
+            reduction = 1 - peaks[4, *case][0] / peaks[0, *case][0]
+            self.assertIn(f"{reduction:.1%} in {case[0].split()[0]}", html)
 
     def test_fysa_transient_data(self):
         media = ROOT / "assets/docs/fysa"
@@ -526,18 +617,28 @@ class DocumentationTests(unittest.TestCase):
                 self.assertAlmostEqual(value, expected, delta=.00051)
 
     def test_via_transition_download(self):
-        stem = "ExampleDesigns/Via_Transition/Via_Transition"
+        layouts = {
+            "Via_Transition": [],
+            "Via_Transition_One_Return": [[15, 8.7]],
+            "Via_Transition_Four_Returns": [[16.2, 7.5], [15, 8.7], [13.8, 7.5], [15, 6.3]],
+        }
         with ZipFile(ROOT / "assets/docs/fysa/examples/Via_Transition.zip") as z:
-            setup = json.loads(z.read(stem + ".example.fysa"))
-            self.assertEqual(setup["design_path"], "Via_Transition.kicad_pcb")
-            self.assertIn("VIA_TEST", setup["net_tags"])
-            self.assertIn(b'"VIA_TEST"', z.read(stem + ".kicad_pcb"))
-            circuit = json.loads(z.read(stem + ".whatif"))
-            self.assertEqual(circuit["format"], "fysa-whatif")
-            via, = [b for b in circuit["blocks"] if b["type"] == "via"]
-            transition = via["origin"]["transition"]
-            self.assertEqual(transition["stitches"], [])
-            self.assertEqual(transition["ref_a"], transition["ref_b"])
+            for name, stitches in layouts.items():
+                with self.subTest(project=name):
+                    stem = f"ExampleDesigns/{name}/{name}"
+                    setup = json.loads(z.read(stem + ".example.fysa"))
+                    self.assertEqual(setup["design_path"], f"{name}.kicad_pcb")
+                    self.assertIn("VIA_TEST", setup["net_tags"])
+                    board = z.read(stem + ".kicad_pcb")
+                    self.assertIn(b'"VIA_TEST"', board)
+                    self.assertEqual(board.count(b'(layers "In1.Cu" "In2.Cu") (net 1)'), len(stitches))
+                    circuit = json.loads(z.read(stem + ".whatif"))
+                    self.assertEqual(circuit["format"], "fysa-whatif")
+                    via, = [b for b in circuit["blocks"] if b["type"] == "via"]
+                    t = via["origin"]["transition"]
+                    self.assertEqual((t["width_mm"], t["height_mm"]), (30, 15))
+                    self.assertCountEqual(t["stitches"], stitches)
+                    self.assertEqual(t["ref_a"], t["ref_b"])
 
     def test_example_contents(self):
         qfn = "examples/KiCad_QFN_10W.zip"
@@ -551,7 +652,9 @@ class DocumentationTests(unittest.TestCase):
 
     def check_examples(self, product, examples):
         for name, files in examples.items():
-            expected = {f"ExampleDesigns/{name}/{file}" for file in files} | {"LICENSE", "NOTICE"}
+            # Via_Transition contains three sibling folders rather than a single project.
+            prefix = "" if (product, name) == ("fysa", "Via_Transition") else name + "/"
+            expected = {f"ExampleDesigns/{prefix}{file}" for file in files} | {"LICENSE", "NOTICE"}
             folders = {str(p) + "/" for f in expected for p in PurePosixPath(f).parents if p.parts}
             archive = ROOT / f"assets/docs/{product}/examples/{name}.zip"
             with self.subTest(name=name), ZipFile(archive) as z:

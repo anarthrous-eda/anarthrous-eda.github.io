@@ -1,0 +1,13 @@
+Return vias,Solver,Mesh,Driven port peak (V),P1 peak (mV),Jsurf peak (A/m),E peak (V/m)
+0,FYSA,standard,1,514.84,42.35,488.38
+0,FYSA,finer,1,517.77,43.90,492.31
+0,openEMS 0.37.0,normal,1,548.28,45.59,521.06
+0,openEMS 0.37.0,fine,1,552.07,45.34,520.33
+1,FYSA,standard,1,305.79,42.35,281.15
+1,FYSA,finer,1,303.33,43.90,281.78
+1,openEMS 0.37.0,normal,1,321.87,45.63,288.49
+1,openEMS 0.37.0,fine,1,319.95,45.27,283.45
+4,FYSA,standard,1,58.08,42.40,36.27
+4,FYSA,finer,1,62.25,43.96,41.34
+4,openEMS 0.37.0,normal,1,55.97,45.54,33.07
+4,openEMS 0.37.0,fine,1,52.30,44.67,33.05
